@@ -5,6 +5,7 @@ import type { NextConfig } from 'next';
 import { ECO_CATEGORIES } from '../../packages/shared/src/lib/eco-category';
 
 import { buildContentSecurityPolicy } from './src/lib/contentSecurityPolicy';
+import { buildUnknownCategoryRewrite } from './src/lib/unknownCategoryRewrite';
 
 /**
  * packages/shared uses moduleResolution: "bundler" (no .js extensions in
@@ -36,17 +37,7 @@ const baseConfig: NextConfig = {
   },
 
   async rewrites() {
-    // An unknown slug never reaches `[category]`, where a 404 raised while rendering has an empty
-    // <body> that needs JavaScript. A path no route matches gets the complete not-found page.
-    // Returned as an array, this runs after fixed routes and files, and before dynamic routes.
-    // `%` stays out because `[category]` decodes its param: an encoded slug may be a valid one.
-    const categories = Object.values(ECO_CATEGORIES).join('|');
-    return [
-      {
-        source: `/:slug((?!(?:${categories})(?:/|$))[^/%]+)/`,
-        destination: '/not-found/unknown-category/',
-      },
-    ];
+    return [buildUnknownCategoryRewrite(Object.values(ECO_CATEGORIES))];
   },
 
   async headers() {
