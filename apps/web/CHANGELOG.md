@@ -1,3 +1,9 @@
+## [2.24.1](https://github.com/maf248/eco-metrics-earth/compare/web-v2.24.0...web-v2.24.1) (2026-11-28)
+
+### Bug Fixes
+
+* **web:** keep rsc requests of live categories out of the 404 rewrite ([84abc06](https://github.com/maf248/eco-metrics-earth/commit/84abc0607753b33a3f034537db6753c1039f6b3b))
+
 ## [2.24.0](https://github.com/maf248/eco-metrics-earth/compare/web-v2.23.1...web-v2.24.0) (2026-11-28)
 
 ### Features
