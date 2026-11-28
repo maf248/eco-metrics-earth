@@ -423,7 +423,6 @@ describe('generateStaticParams', () => {
     expect(params).not.toContainEqual({ category: ECO_CATEGORIES.WASTE_RECYCLING });
     expect(params).not.toContainEqual({ category: ECO_CATEGORIES.DEFORESTATION });
     expect(params).not.toContainEqual({ category: ECO_CATEGORIES.OCEAN_HEALTH });
-    expect(params).not.toContainEqual({ category: ECO_CATEGORIES.DEFORESTATION });
   });
 
   it('should never be empty, because the route needs one param to pre-render without the BFF', async () => {
