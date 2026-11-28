@@ -99,6 +99,13 @@ Hobby quotas:
 
 The project runs on the Vercel Hobby plan, which Vercel limits to personal, non-commercial use. If the site is ever monetized (ads, sponsorships, paid features), the project must move to a paid plan (Pro) first.
 
+## Post-deploy check: RSC requests of live categories
+
+On Vercel the RSC request of a category generated on demand is routed as `/<slug>.rsc`, which the unknown-slug rewrite would catch without its `rsc` header guard. Local servers cannot reproduce it, so verify on Vercel:
+
+- **Production:** `curl -s -o /dev/null -w '%{http_code} %{content_type}\n' -H 'RSC: 1' https://eco-metrics.earth/co2-emissions/` must print `200 text/x-component`.
+- **Develop preview** (behind Vercel Authentication, so no curl): in DevTools, Network, the `?_rsc=` requests to categories must answer `200`. Check it before opening the PR to `main`.
+
 ## Troubleshooting
 
 ### A production deployment is stuck waiting for a check

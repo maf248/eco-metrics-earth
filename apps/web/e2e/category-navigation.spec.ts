@@ -260,4 +260,25 @@ test.describe('Client navigation between categories', () => {
 
     expect(payloads.filter((bytes) => bytes > 100_000)).toEqual([]);
   });
+
+  test('follows a link to a live category without reloading the document', async ({ page }) => {
+    // Hydrated before the click: an unhydrated card is a plain link that reloads the document.
+    await page.goto('/', { waitUntil: 'networkidle' });
+    await page.evaluate(() => {
+      (window as Window & { __noReload?: boolean }).__noReload = true;
+    });
+
+    await page
+      .getByRole('listitem')
+      .filter({ has: page.getByRole('heading', { name: 'CO2 Emissions by Country' }) })
+      .click({ position: { x: 24, y: 24 } });
+
+    await expect(page).toHaveURL(/\/co2-emissions\/$/, { timeout: 30_000 });
+    await expect(page.getByRole('heading', { level: 1, name: 'CO2 Emissions' })).toBeVisible({
+      timeout: 30_000,
+    });
+    expect(
+      await page.evaluate(() => (window as Window & { __noReload?: boolean }).__noReload),
+    ).toBe(true);
+  });
 });
