@@ -20,18 +20,32 @@ const FIGURES = {
     /20\.72\s°C/,
     /\+0\.37\s°C vs the 1991–2020 average, ocean between 60°S–60°N, on 30 Jun 2025/,
     /Daily record since 2022: 21\.09\s°C on 20 Mar 2024/,
+    /average of the same calendar day/,
   ],
-  'ocean-key-figure-warming': [/\+1\.10\s°C/, /in 2025/, /Warmest year: 2024 \(\+1\.21\s°C\)/],
+  'ocean-key-figure-warming': [
+    /\+1\.10\s°C/,
+    /in 2025/,
+    /Warmest year: 2024 \(\+1\.21\s°C\)/,
+    /pre-industrial reference period/,
+  ],
   'ocean-key-figure-sea-level': [
     /\+10\scm/,
     /1993 average to 2024 average/,
     /Trend: 3\.11\smm\/year/,
+    /annual signal removed/,
   ],
-  'ocean-key-figure-acidity': [/\+17%/, /More acidic at Hawaii, 1989–2024/],
+  'ocean-key-figure-acidity': [
+    /\+17%/,
+    /More acidic at Hawaii, 1989–2024/,
+    /hydrogen ion concentration/,
+  ],
 } as const;
 
 /** Every headline figure and its text, in the server-rendered panel. */
 async function expectKeyFigures(page: Page): Promise<void> {
+  await expect(page.getByTestId('ocean-key-figures-baselines')).toContainText(
+    /not directly comparable: .*1991–2020 average.*1861–1890 average/,
+  );
   for (const [testId, texts] of Object.entries(FIGURES)) {
     for (const text of texts) {
       await expect(page.getByTestId(testId)).toContainText(text);

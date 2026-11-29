@@ -148,7 +148,7 @@ Lista de hallazgos del análisis de repositorio, ordenados por prioridad (más c
   - **Nivel del mar:** el archivo de NOAA LSA no se actualiza desde feb 2025 y se publica "for experimental use only". Evaluar NASA (GSFC/JPL) o Copernicus/AVISO.
   - **Calor oceánico:** de las series que publica OWID, CSIRO termina en 2015 e IAP y MRI/JMA en 2020; solo NOAA sigue, y cada una usa su propia referencia. Evaluar una fuente única y actualizada (NOAA NCEI directo o IAP).
   - **pH:** hoy es una sola estación (Hawaii). Evaluar un pH superficial global (p. ej. Copernicus Marine).
-- **I11.** Ocean health — cifras más claras y robustas: aclarar en una línea por qué las dos anomalías de SST difieren (base 1991–2020 en la diaria, 1861–1890 en la anual); sumar la aceleración de la suba del mar; sumar una cifra de calor oceánico al panel; una nota breve de metodología por cifra.
+- **I11.** Ocean health — cifras que faltan en el panel: sumar la aceleración de la suba del mar y una cifra de calor oceánico.
 - **I12.** Ocean health — indicadores faltantes: olas de calor marinas y estrés térmico de corales (NOAA Coral Reef Watch, dominio público). Biodiversidad marina, más adelante.
 
 ### 🟢 Producto

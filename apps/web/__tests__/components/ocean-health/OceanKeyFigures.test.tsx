@@ -139,6 +139,56 @@ describe('OceanKeyFigures', () => {
     expect(screen.queryByTestId('ocean-key-figure-sea-level')).not.toBeInTheDocument();
   });
 
+  it.each([
+    ['ocean-key-figure-sst', 'compares the day with the average of the same calendar day'],
+    ['ocean-key-figure-warming', 'against the pre-industrial reference period of this dataset'],
+    [
+      'ocean-key-figure-sea-level',
+      'First and last complete years of satellite data, annual signal removed. Trend note: no glacial isostatic adjustment correction.',
+    ],
+    ['ocean-key-figure-acidity', 'Change in hydrogen ion concentration'],
+  ])('should state the method of %s', (testId, note) => {
+    render(<OceanKeyFigures sections={ALL} />);
+
+    expect(text(testId)).toContain(note);
+  });
+
+  it('should say why the two temperature anomalies differ, with their reference periods', () => {
+    render(<OceanKeyFigures sections={ALL} />);
+
+    expect(text('ocean-key-figures-baselines')).toBe(
+      'The two temperature anomalies are not directly comparable: the daily one covers one day ' +
+        'of the ocean between 60°S–60°N against the 1991–2020 average, and the annual one a whole ' +
+        'year of the world’s ocean against the earlier 1861–1890 average.',
+    );
+  });
+
+  it.each([
+    ['the daily section is missing', { ...ALL, sst: undefined }],
+    ['the annual section is missing', { ...ALL, anomaly: undefined }],
+    [
+      'the annual section has no World value',
+      {
+        ...ALL,
+        anomaly: { data: { ...OCEAN_SST_ANOMALY_FIXTURE, regions: [] }, meta: OWID_OCEAN_META },
+      },
+    ],
+    [
+      'both use the same reference period',
+      {
+        ...ALL,
+        anomaly: {
+          data: { ...OCEAN_SST_ANOMALY_FIXTURE, baseline: OCEAN_SST_DAILY_FIXTURE.baseline },
+          meta: OWID_OCEAN_META,
+        },
+      },
+    ],
+  ])('should not compare the anomalies when %s', (_, sections: OceanHealthSections) => {
+    render(<OceanKeyFigures sections={sections} />);
+
+    expect(screen.queryByTestId('ocean-key-figures-baselines')).not.toBeInTheDocument();
+  });
+
   it('should render nothing when no section has data', () => {
     const { container } = render(<OceanKeyFigures sections={{}} />);
 

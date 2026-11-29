@@ -16,6 +16,8 @@ interface FigureProps {
   value: ReactNode;
   /** One or two short lines under the value: what, when and against what. */
   children: ReactNode;
+  /** One line on how the figure is calculated. */
+  note: string;
   source: string;
 }
 
@@ -23,7 +25,7 @@ interface FigureProps {
  * One figure. Below `sm` the figures stack, so a hairline between them keeps each one apart;
  * from `sm` up the two-column grid and its gap do that.
  */
-function Figure({ testId, label, value, children, source }: FigureProps) {
+function Figure({ testId, label, value, children, note, source }: FigureProps) {
   return (
     <li
       data-testid={testId}
@@ -32,6 +34,7 @@ function Figure({ testId, label, value, children, source }: FigureProps) {
       <p className="text-sm font-medium text-fg-secondary">{label}</p>
       <p className="mt-1 whitespace-nowrap text-3xl font-bold text-fg sm:text-4xl">{value}</p>
       <div className="mt-2 space-y-1 text-sm text-fg-body">{children}</div>
+      <p className="mt-2 text-xs text-fg-muted">{note}</p>
       <p className="mt-2 text-xs text-fg-muted">Source: {source}</p>
     </li>
   );
@@ -50,7 +53,7 @@ interface OceanKeyFiguresProps {
 
 /**
  * The headline figures of the page, one per section that has data, each derived from that
- * section's own payload and naming its period and source: the latest daily sea surface
+ * section's own payload and naming its period, method and source: the latest daily sea surface
  * temperature, the ocean's warming, the sea level rise and the change in acidity. Server-rendered
  * text with the dates in `<time>`, so it is indexable and readable without JavaScript. The copy
  * never says "today": the page is cached for a day and every source lags real time.
@@ -69,6 +72,7 @@ export function OceanKeyFigures({ sections }: OceanKeyFiguresProps) {
         testId="ocean-key-figure-sst"
         label="Latest daily sea surface temperature"
         value={`${latest.sst}\u00a0${unit}`}
+        note="The anomaly compares the day with the average of the same calendar day."
         source={meta.source.provider}
       >
         <p>
@@ -103,6 +107,7 @@ export function OceanKeyFigures({ sections }: OceanKeyFiguresProps) {
         testId="ocean-key-figure-warming"
         label="Ocean warming"
         value={`${warming.anomaly}\u00a0${data.unit}`}
+        note="Annual average, against the pre-industrial reference period of this dataset."
         source={sourceOf(data.origin, meta)}
       >
         <p>
@@ -127,6 +132,7 @@ export function OceanKeyFigures({ sections }: OceanKeyFiguresProps) {
         testId="ocean-key-figure-sea-level"
         label="Sea level rise"
         value={`${rise.changeCmText}\u00a0cm`}
+        note={`First and last complete years of satellite data, annual signal removed. Trend note: ${data.trend.note}.`}
         source={sourceOf(data.origin, meta)}
       >
         <p>
@@ -148,6 +154,7 @@ export function OceanKeyFigures({ sections }: OceanKeyFiguresProps) {
         testId="ocean-key-figure-acidity"
         label="Ocean acidity"
         value={`${acidity.percentText}%`}
+        note="Change in hydrogen ion concentration, which the pH scale measures logarithmically."
         source={sourceOf(data.origin, meta, data.origin.title)}
       >
         <p>
@@ -166,6 +173,12 @@ export function OceanKeyFigures({ sections }: OceanKeyFiguresProps) {
     return null;
   }
 
+  // The sentence says the annual reference period is the earlier one, so it has to be.
+  const differentBaselines =
+    sst && anomaly && warming && sst.data.baseline.startYear > anomaly.data.baseline.endYear
+      ? { coverage: sst.data.coverage, daily: sst.data.baseline, annual: anomaly.data.baseline }
+      : undefined;
+
   return (
     <section
       aria-label="Key figures"
@@ -173,6 +186,15 @@ export function OceanKeyFigures({ sections }: OceanKeyFiguresProps) {
       className={KEY_FIGURES_CLASS_NAME}
     >
       <ul className="grid sm:grid-cols-2 sm:gap-8">{figures}</ul>
+      {differentBaselines && (
+        <p className="mt-6 text-sm text-fg-muted" data-testid="ocean-key-figures-baselines">
+          The two temperature anomalies are not directly comparable: the daily one covers one day of
+          the ocean between {differentBaselines.coverage} against the{' '}
+          {differentBaselines.daily.startYear}–{differentBaselines.daily.endYear} average, and the
+          annual one a whole year of the world&rsquo;s ocean against the earlier{' '}
+          {differentBaselines.annual.startYear}–{differentBaselines.annual.endYear} average.
+        </p>
+      )}
     </section>
   );
 }
