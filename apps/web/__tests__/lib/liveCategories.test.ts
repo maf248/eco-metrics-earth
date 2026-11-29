@@ -22,6 +22,7 @@ describe('LIVE_CATEGORIES', () => {
   it('should list the categories with live data in navigation order', () => {
     expect(LIVE_CATEGORIES).toEqual([
       'waste-recycling',
+      'endangered-species',
       'global-temperature',
       'deforestation',
       'ocean-health',

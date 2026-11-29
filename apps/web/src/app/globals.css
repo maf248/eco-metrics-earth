@@ -102,6 +102,17 @@
   --chart-div-5: #679ecc; /* light blue */
   --chart-div-6: #2773c0; /* blue */
   --chart-div-7: #0d458c; /* dark blue */
+
+  /* IUCN Red List category palette (ordinal LC to EX, DD neutral), derived from the heat ramp: read
+   * by name by the chart theme adapter and the legend swatches, not Tailwind utilities. */
+  --iucn-lc: #edd97d; /* pale yellow */
+  --iucn-nt: #e3b102; /* amber */
+  --iucn-vu: #da814f; /* light orange */
+  --iucn-en: #c35608; /* orange */
+  --iucn-cr: #96423c; /* brick red */
+  --iucn-ew: #771d01; /* dark red */
+  --iucn-ex: #4f0121; /* wine */
+  --iucn-dd: #9e9e9e; /* neutral grey */
 }
 
 .dark {
@@ -188,6 +199,16 @@
   --chart-div-5: #417c9d; /* muted blue */
   --chart-div-6: #4f9ee4; /* blue */
   --chart-div-7: #78c6ff; /* bright blue */
+
+  /* IUCN Red List category palette (dark) */
+  --iucn-lc: #fee5be; /* pale peach */
+  --iucn-nt: #fbcb42; /* amber */
+  --iucn-vu: #fba270; /* light orange */
+  --iucn-en: #f57d06; /* orange */
+  --iucn-cr: #e64b17; /* brick red */
+  --iucn-ew: #ad555a; /* dusty red */
+  --iucn-ex: #a5300b; /* rust */
+  --iucn-dd: #868686; /* neutral grey */
 }
 
 @theme inline {

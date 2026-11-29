@@ -9,12 +9,17 @@ export type SkeletonBlock =
   /** A grid of headline figures: a label, a large value, short lines and a source each. */
   | {
       kind: 'figureGrid';
+      /** Heading of the panel, when it has one. */
+      heading?: string;
       figures: readonly {
         label: string;
         value: string;
         lines: readonly string[];
-        source: string;
+        /** The source line under the figure, when it has one. */
+        source?: string;
       }[];
+      /** Notes under the figures. */
+      notes?: readonly string[];
     }
   | {
       kind: 'explorer';
@@ -38,7 +43,17 @@ export type SkeletonBlock =
       /** Whether a collapsed "View data table" disclosure closes the card. */
       hasTableDisclosure?: boolean;
     }
-  | { kind: 'chart'; heading: string; intro: string; chartTitle: string }
+  | {
+      kind: 'chart';
+      heading: string;
+      /** Text under the heading, when the card has one. */
+      intro?: string;
+      chartTitle: string;
+      /** Silhouette of the chart; a line chart when omitted. */
+      variant?: 'series' | 'donut';
+      /** Whether the card follows another card of the page, which sets it apart by a margin. */
+      follows?: boolean;
+    }
   | { kind: 'productList'; status: string };
 
 /**
@@ -214,6 +229,67 @@ export const CATEGORY_SKELETONS: Partial<Record<EcoCategory, readonly SkeletonBl
       subtitle:
         'Tree cover loss detected by satellite each year, by dominant cause, in million hectares. It is not the same as deforestation: loss from fires and logging is often followed by regrowth.',
       follows: true,
+    },
+  ],
+  [ECO_CATEGORIES.ENDANGERED_SPECIES]: [
+    {
+      kind: 'intro',
+      text: 'How many species are threatened or extinct, by group and country, and how wildlife populations have changed since 1970.',
+    },
+    {
+      kind: 'figureGrid',
+      heading: 'Key figures',
+      figures: [
+        {
+          label: 'Species assessed',
+          value: '175,794',
+          lines: ['28.2% of them are threatened'],
+        },
+        {
+          label: 'Threatened species',
+          value: '49,505',
+          lines: ['Critically endangered, endangered or vulnerable'],
+        },
+        { label: 'Extinct species', value: '951', lines: ['Classed as extinct'] },
+        {
+          label: 'Extinct in the wild',
+          value: '83',
+          lines: ['Alive only in captivity or well outside their past range'],
+        },
+      ],
+      notes: [
+        'Counts cover only the species the IUCN has assessed, a small share of all described species. Checklist published on Jul 28, 2026.',
+        'Data: GBIF (CC BY deed), updated Jul 30, 2026. International Union for Conservation of Nature (IUCN): The IUCN Red List of Threatened Species (CC BY deed). IUCN (2026). The IUCN Red List of Threatened Species. Checklist dataset https://doi.org/10.15468/0qnb58, accessed via GBIF.org. The counts and percentages shown are computed by eco-metrics earth from the IUCN Red List checklist. The IUCN does not endorse this site. All data sources',
+      ],
+    },
+    {
+      kind: 'chart',
+      heading: 'IUCN Red List categories',
+      chartTitle: 'Species assessed by Red List category (175,794 species)',
+      variant: 'donut',
+      follows: true,
+    },
+    {
+      kind: 'chart',
+      heading: 'Species groups',
+      chartTitle: 'Estimated share of threatened species, by group',
+      follows: true,
+    },
+    {
+      kind: 'chart',
+      heading: 'Living Planet Index',
+      intro:
+        'The Living Planet Index is the average change in the relative abundance of monitored vertebrate populations since 1970, set to 1. It is not a count of species or individuals.',
+      chartTitle: 'Living Planet Index, 1970 to 2022 (1970 = 1)',
+      follows: true,
+    },
+    {
+      kind: 'map',
+      heading: 'Threatened species by country',
+      title: 'Threatened species by country in 2022: total',
+      hasMeasureToggle: true,
+      legendLabels: ['< 50', '50–100', '100–250', '250–600', '≥ 600', 'No data'],
+      hasTableDisclosure: true,
     },
   ],
 };

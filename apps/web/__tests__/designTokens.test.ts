@@ -15,6 +15,7 @@ import {
   CHART_COLOR_TOKENS,
   CHART_DIVERGENT_TOKENS,
   CHART_ENERGY_TOKENS,
+  CHART_IUCN_TOKENS,
   CHART_NO_DATA_TOKEN,
   CHART_SEQUENTIAL_GOOD_TOKENS,
   CHART_SEQUENTIAL_TOKENS,
@@ -73,13 +74,15 @@ const css = fs.readFileSync(GLOBALS_CSS, 'utf8');
 // Chart tokens are a separate group: hex values read by name by the chart theme adapter,
 // never exposed as Tailwind utilities (docs/design-system.md, Color Palettes): the categorical
 // `--chart-N`, the sequential `--chart-seq-N` and `--chart-seq-good-N` with `--chart-no-data`, the
-// divergent `--chart-div-N`, and the energy mix `--energy-*`.
+// divergent `--chart-div-N`, the energy mix `--energy-*` and the IUCN categories `--iucn-*`.
 const isCategoricalToken = (token: string): boolean => /^chart-\d+$/.test(token);
 const isSequentialToken = (token: string): boolean =>
   token.startsWith('chart-seq-') || token === CHART_NO_DATA_TOKEN;
 const isDivergentToken = (token: string): boolean => token.startsWith('chart-div-');
 const isEnergyToken = (token: string): boolean => token.startsWith('energy-');
-const isChartToken = (token: string): boolean => token.startsWith('chart-') || isEnergyToken(token);
+const isIucnToken = (token: string): boolean => token.startsWith('iucn-');
+const isChartToken = (token: string): boolean =>
+  token.startsWith('chart-') || isEnergyToken(token) || isIucnToken(token);
 const lightTokens = declaredProperties(css, ':root');
 const darkTokens = declaredProperties(css, '.dark');
 const lightUiTokens = lightTokens.filter((token) => !isChartToken(token));
@@ -89,6 +92,7 @@ const lightCategoricalTokens = lightTokens.filter(isCategoricalToken);
 const lightEnergyTokens = lightTokens.filter(isEnergyToken);
 const lightSequentialTokens = lightTokens.filter(isSequentialToken);
 const lightDivergentTokens = lightTokens.filter(isDivergentToken);
+const lightIucnTokens = lightTokens.filter(isIucnToken);
 
 const themeMappings = [
   ...css
@@ -118,6 +122,7 @@ describe('design tokens — globals.css', () => {
     expect(themeMappings.filter(({ rawToken }) => isChartToken(rawToken))).toEqual([]);
     expect(css.slice(css.indexOf('@theme inline {'))).not.toContain('--color-chart-');
     expect(css.slice(css.indexOf('@theme inline {'))).not.toContain('--color-energy-');
+    expect(css.slice(css.indexOf('@theme inline {'))).not.toContain('--color-iucn-');
   });
 
   it('should only map @theme inline entries to declared tokens', () => {
@@ -190,7 +195,8 @@ describe('design tokens — chart tokens', () => {
       isCategoricalToken(token) ||
       isSequentialToken(token) ||
       isDivergentToken(token) ||
-      isEnergyToken(token);
+      isEnergyToken(token) ||
+      isIucnToken(token);
     expect(lightChartTokens.filter((token) => !known(token))).toEqual([]);
   });
 });
@@ -247,6 +253,75 @@ function documentedRatio(pair: string, theme: Theme): string {
     .filter(Boolean);
   return cells[theme === 'light' ? 1 : 2];
 }
+
+describe('design tokens — IUCN category tokens', () => {
+  const docs = fs.readFileSync(path.join(REPO_ROOT, 'docs/design-system.md'), 'utf8');
+  const ORDINAL = CHART_IUCN_TOKENS.slice(0, 7);
+  const hexOf = (theme: Theme, token: string): string => {
+    const match = new RegExp(`--${token}:\\s*(#[0-9a-fA-F]{6});`).exec(themeBlock(theme));
+    if (!match) throw new Error(`No hex value for --${token} in the ${theme} theme`);
+    return match[1].toLowerCase();
+  };
+  /** OKLab lightness of a hex color. */
+  const lightnessOf = (hex: string): number => {
+    const channel = (offset: number): number => {
+      const value = Number.parseInt(hex.slice(offset, offset + 2), 16) / 255;
+      return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+    };
+    const [r, g, b] = [channel(1), channel(3), channel(5)];
+    const cube = (x: number): number => Math.cbrt(x);
+    const l = cube(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
+    const m = cube(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b);
+    const s = cube(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+    return 0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s;
+  };
+
+  it('should declare exactly the eight names the chart theme adapter reads, in order', () => {
+    expect(lightIucnTokens).toEqual([...CHART_IUCN_TOKENS]);
+    expect(lightIucnTokens).toHaveLength(8);
+    expect(CHART_IUCN_TOKENS.map((token) => token.replace('iucn-', ''))).toEqual([
+      'lc',
+      'nt',
+      'vu',
+      'en',
+      'cr',
+      'ew',
+      'ex',
+      'dd',
+    ]);
+  });
+
+  it('should give every IUCN token a dark value', () => {
+    expect(darkTokens.filter(isIucnToken)).toEqual([...CHART_IUCN_TOKENS]);
+  });
+
+  it('should have a consumer for every IUCN token: the legend swatches read them by name', () => {
+    const consumer = fs.readFileSync(path.join(SRC_DIR, 'lib/redListFigures.ts'), 'utf8');
+    expect(consumer).toContain('iucn-${code.toLowerCase()}');
+    expect(
+      fs.readFileSync(path.join(SRC_DIR, 'components/charts/chartTokens.ts'), 'utf8'),
+    ).toContain('iucnCategory: CHART_IUCN_TOKENS');
+  });
+
+  it('should list every IUCN token with both values in docs/design-system.md', () => {
+    for (const token of CHART_IUCN_TOKENS) {
+      const row = docs.split('\n').find((line) => line.startsWith(`| \`${token}\``));
+      expect(row).toBeDefined();
+      expect(row?.toLowerCase()).toContain(hexOf('light', token));
+      expect(row?.toLowerCase()).toContain(hexOf('dark', token));
+    }
+  });
+
+  it.each<Theme>(['light', 'dark'])(
+    'should keep the ordinal lightness monotonic with gaps of at least 0.06 (%s theme)',
+    (theme) => {
+      const lightness = ORDINAL.map((token) => lightnessOf(hexOf(theme, token)));
+      for (let index = 1; index < lightness.length; index += 1) {
+        expect(lightness[index - 1] - lightness[index]).toBeGreaterThanOrEqual(0.06);
+      }
+    },
+  );
+});
 
 describe('design tokens — warning tokens', () => {
   const consumers = ['components/StaleDataNotice.tsx', 'components/DataUnavailable.tsx']

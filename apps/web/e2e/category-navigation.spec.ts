@@ -148,6 +148,12 @@ test.describe('Client navigation between categories', () => {
         content: 'echart',
       },
       {
+        name: 'Endangered Species',
+        slug: 'endangered-species',
+        skeleton: 'chart-skeleton',
+        content: 'echart',
+      },
+      {
         name: 'Energy Sources',
         slug: 'energy-sources',
         skeleton: 'chart-skeleton',

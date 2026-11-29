@@ -18,6 +18,7 @@ const PUBLISHERS_FILE = join('apps', 'api', 'src', 'common', 'publishers', 'publ
 const ORIGIN_DECLARATIONS = [
   join('apps', 'api', 'src', 'modules', 'co2-emissions', 'co2-emissions.constants.ts'),
   join('apps', 'api', 'src', 'modules', 'deforestation', 'deforestation.constants.ts'),
+  join('apps', 'api', 'src', 'modules', 'endangered-species', 'endangered-species.constants.ts'),
   join('apps', 'api', 'src', 'modules', 'energy-sources', 'energy-sources.constants.ts'),
   join('apps', 'api', 'src', 'modules', 'ocean-health', 'ocean-health.constants.ts'),
   join(
@@ -29,6 +30,8 @@ const ORIGIN_DECLARATIONS = [
     'copernicus-climate-pulse',
     'copernicus-climate-pulse.constants.ts',
   ),
+  join('apps', 'api', 'src', 'modules', 'providers', 'gbif', 'gbif.constants.ts'),
+  join('apps', 'api', 'src', 'modules', 'providers', 'world-bank', 'world-bank.constants.ts'),
   join('apps', 'api', 'src', 'modules', 'waste-recycling', 'waste-recycling.attribution.ts'),
 ];
 

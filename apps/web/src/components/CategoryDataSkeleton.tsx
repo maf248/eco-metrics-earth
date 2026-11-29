@@ -52,12 +52,17 @@ function KeyFigures({ lead, details }: Readonly<{ lead: string; details: readonl
 }
 
 function FigureGrid({
+  heading,
   figures,
-}: Readonly<{
-  figures: readonly { label: string; value: string; lines: readonly string[]; source: string }[];
-}>) {
+  notes,
+}: Readonly<Extract<SkeletonBlock, { kind: 'figureGrid' }>>) {
   return (
     <div className={KEY_FIGURES_CLASS_NAME}>
+      {heading && (
+        <p className="mb-4 text-xl font-semibold">
+          <Bars>{heading}</Bars>
+        </p>
+      )}
       <ul className="grid sm:grid-cols-2 sm:gap-8">
         {figures.map(({ label, value, lines, source }) => (
           <li
@@ -77,12 +82,19 @@ function FigureGrid({
                 </p>
               ))}
             </div>
-            <p className="mt-2 text-xs">
-              <Bars>{source}</Bars>
-            </p>
+            {source && (
+              <p className="mt-2 text-xs">
+                <Bars>{source}</Bars>
+              </p>
+            )}
           </li>
         ))}
       </ul>
+      {notes?.map((note) => (
+        <p key={note} className="mt-4 text-sm">
+          <Bars>{note}</Bars>
+        </p>
+      ))}
     </div>
   );
 }
@@ -191,19 +203,23 @@ function ChartCard({
   heading,
   intro,
   chartTitle,
+  variant,
+  follows,
 }: Readonly<Extract<SkeletonBlock, { kind: 'chart' }>>) {
   return (
-    <div className={CARD_CLASS_NAME}>
+    <div className={`${follows ? 'mt-8 ' : ''}${CARD_CLASS_NAME}`}>
       <p className="mb-4 text-xl font-semibold">
         <Bars>{heading}</Bars>
       </p>
-      <p className="text-sm">
-        <Bars>{intro}</Bars>
-      </p>
+      {intro && (
+        <p className="text-sm">
+          <Bars>{intro}</Bars>
+        </p>
+      )}
       <p className="mb-2 mt-6 text-base font-semibold leading-snug sm:text-lg">
         <Bars>{chartTitle}</Bars>
       </p>
-      <ChartSkeleton />
+      <ChartSkeleton variant={variant} />
     </div>
   );
 }

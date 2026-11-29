@@ -2,6 +2,9 @@ import { readFileSync } from 'node:fs';
 import { createServer, type Server } from 'node:http';
 import { join } from 'node:path';
 
+/** The IUCN Red List checklist dataset on GBIF (its record is also the health probe). */
+const GBIF_DATASET_KEY = '19491596-35ae-4a91-9a98-85cf505f1bd3';
+
 interface FixtureRoute {
   file: string;
   contentType: string;
@@ -10,8 +13,10 @@ interface FixtureRoute {
 /**
  * The provider endpoints the API uses, mapped to committed fixtures (`file` is relative to
  * `e2e/fixtures/`). The query string is ignored. Our World in Data is served under `/grapher` and
- * `/v1`, Copernicus Climate Pulse under `/copernicus` and the NOAA Laboratory for Satellite
- * Altimetry under `/noaa-lsa`. Every file keeps the real format, so the real parsers run in E2E.
+ * `/v1`, Copernicus Climate Pulse under `/copernicus`, the NOAA Laboratory for Satellite
+ * Altimetry under `/noaa-lsa`, the World Bank under `/world-bank` and GBIF under `/gbif` (its
+ * species search is the one route that depends on the query, see `gbifSearchFixture`). Every file
+ * keeps the real format, so the real parsers run in E2E.
  */
 export const OWID_FIXTURE_ROUTES: Readonly<Record<string, FixtureRoute>> = {
   '/grapher/annual-co2-emissions-per-country.csv': {
@@ -122,7 +127,64 @@ export const OWID_FIXTURE_ROUTES: Readonly<Record<string, FixtureRoute>> = {
     file: 'noaa-lsa/slr_sla_gbl_free_ref_90.csv',
     contentType: 'text/csv; charset=utf-8',
   },
+  '/grapher/global-living-planet-index.csv': {
+    file: 'owid/living-planet-index.csv',
+    contentType: 'text/csv; charset=utf-8',
+  },
+  '/v1/indicators/1324884.metadata.json': {
+    file: 'owid/indicator-1324884-metadata.json',
+    contentType: 'application/json',
+  },
+  [`/gbif/dataset/${GBIF_DATASET_KEY}`]: {
+    file: 'gbif/dataset.json',
+    contentType: 'application/json',
+  },
+  '/world-bank/country/WLD': {
+    file: 'world-bank/country-wld.json',
+    contentType: 'application/json',
+  },
+  '/world-bank/country/all/indicator/EN.MAM.THRD.NO': {
+    file: 'world-bank/mammals.json',
+    contentType: 'application/json',
+  },
+  '/world-bank/country/all/indicator/EN.BIR.THRD.NO': {
+    file: 'world-bank/birds.json',
+    contentType: 'application/json',
+  },
+  '/world-bank/country/all/indicator/EN.FSH.THRD.NO': {
+    file: 'world-bank/fish.json',
+    contentType: 'application/json',
+  },
+  '/world-bank/country/all/indicator/EN.HPT.THRD.NO': {
+    file: 'world-bank/plants.json',
+    contentType: 'application/json',
+  },
 };
+
+const GBIF_SEARCH_PATH = '/gbif/species/search';
+
+/** The GBIF search files by the sorted, comma-joined `highertaxonKey` values (none = overall). */
+const GBIF_SEARCH_FILES: Readonly<Record<string, string>> = {
+  '': 'gbif/overall.json',
+  '342421406': 'gbif/mammals.json',
+  '342421683': 'gbif/birds.json',
+  '342414348': 'gbif/amphibians.json',
+  '342414319': 'gbif/reptiles.json',
+  '342414159,342414232,342414438,342421497,342422531': 'gbif/fishes.json',
+  '342427201': 'gbif/insects.json',
+  '342431004': 'gbif/plants.json',
+  '342429468': 'gbif/fungi.json',
+};
+
+/** The GBIF search fixture for a request: chosen by the sorted `highertaxonKey` values only. */
+export function gbifSearchFixture(searchParams: URLSearchParams): string | undefined {
+  const keys = searchParams.getAll('highertaxonKey').sort().join(',');
+  return GBIF_SEARCH_FILES[keys];
+}
+
+function toGbifRoute(file: string | undefined): FixtureRoute | undefined {
+  return file === undefined ? undefined : { file, contentType: 'application/json' };
+}
 
 /** Handles one request; exported so the routes can be unit-tested without a socket. */
 export function respondWithFixture(
@@ -133,13 +195,16 @@ export function respondWithFixture(
   contentType: string;
   body: string;
 } {
-  const pathname = new URL(url ?? '/', 'http://fixture.local').pathname;
+  const { pathname, searchParams } = new URL(url ?? '/', 'http://fixture.local');
 
   if (pathname === '/') {
     return { status: 200, contentType: 'text/plain', body: 'ok' };
   }
 
-  const route = OWID_FIXTURE_ROUTES[pathname];
+  const route: FixtureRoute | undefined =
+    pathname === GBIF_SEARCH_PATH
+      ? toGbifRoute(gbifSearchFixture(searchParams))
+      : OWID_FIXTURE_ROUTES[pathname];
   if (!route) {
     return { status: 404, contentType: 'text/plain', body: 'not found' };
   }

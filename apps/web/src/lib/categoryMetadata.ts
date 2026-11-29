@@ -20,7 +20,7 @@ export const CATEGORY_DESCRIPTIONS: Record<EcoCategory, string> = {
   'waste-recycling':
     'Municipal waste by country: how much each generates per person, how much is recycled, composted or dumped, and projections to 2050. Data from the World Bank.',
   'endangered-species':
-    'Endangered species data is coming soon: how many species are threatened with extinction and how that risk is changing over time.',
+    'Endangered species: IUCN Red List counts by group, the Living Planet Index and threatened species by country. Data from GBIF, Our World in Data and World Bank.',
   deforestation:
     'Forest area by country since 1990, a map and ranking of forest change, and tree cover loss by cause. Data from FAO, Global Forest Watch and Our World in Data.',
   'ocean-health':
@@ -49,6 +49,7 @@ const METADATA_TITLE_OVERRIDES: Partial<Record<EcoCategory, string>> = {
   'ocean-health': 'Ocean Health: Sea Temperature, Sea Level & pH',
   'energy-sources': 'Electricity Mix by Country',
   deforestation: 'Forest Area & Tree Cover Loss by Country',
+  'endangered-species': 'Endangered Species: IUCN Red List by Group & Country',
   'water-footprint': 'Water Footprint of Food & Products',
 };
 

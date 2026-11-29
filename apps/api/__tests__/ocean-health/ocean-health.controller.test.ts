@@ -205,6 +205,8 @@ describe('GET /api/v1/ocean-health healthy providers', () => {
       'owid',
       'copernicus-climate-pulse',
       'noaa-lsa',
+      'gbif',
+      'world-bank',
     ]);
   });
 

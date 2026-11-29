@@ -22,6 +22,8 @@ interface RowDataTableProps<R> {
   columns: RowDataColumn<R>[];
   /** Said before the table, for example that only the most recent rows are listed. */
   note?: string;
+  /** Said after "View data table" when the page has several tables that share the visible text. */
+  srLabel?: string;
 }
 
 const EMPTY_CELL = '—';
@@ -41,9 +43,10 @@ export function RowDataTable<R>({
   rows,
   columns,
   note,
+  srLabel,
 }: Readonly<RowDataTableProps<R>>) {
   return (
-    <DataTableDisclosure>
+    <DataTableDisclosure srLabel={srLabel}>
       {note ? <p className="mt-2 text-sm text-fg-muted">{note}</p> : null}
       <ScrollRegion label={`Data table for ${entityName}`} className="mt-2 max-h-96">
         {/* Borders on the cells: a collapsed border scrolls away from the sticky header. */}

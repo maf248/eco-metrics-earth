@@ -1,0 +1,20 @@
+{
+  "offset": 0,
+  "limit": 0,
+  "endOfRecords": false,
+  "count": 1351,
+  "results": [],
+  "facets": [
+    {
+      "field": "THREAT",
+      "counts": [
+        { "name": "LEAST_CONCERN", "count": 534 },
+        { "name": "DATA_DEFICIENT", "count": 293 },
+        { "name": "VULNERABLE", "count": 234 },
+        { "name": "ENDANGERED", "count": 130 },
+        { "name": "NEAR_THREATENED", "count": 112 },
+        { "name": "CRITICALLY_ENDANGERED", "count": 48 }
+      ]
+    }
+  ]
+}

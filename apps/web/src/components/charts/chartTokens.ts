@@ -81,6 +81,24 @@ export const CHART_TREE_COVER_LOSS_TOKENS = [
 ] as const;
 
 /**
+ * IUCN Red List category colors, in the order of `IUCN_CATEGORY_CODES` (LC, NT, VU, EN, CR, EW, EX,
+ * DD): seven ordinal steps derived from the sequential heat ramp, least to most intense, and a
+ * neutral grey for data deficient. Declared as `--iucn-*` in `globals.css`; read by name by the
+ * theme adapter and, through `var()`, by the legend swatches (docs/design-system.md, IUCN Red
+ * List categories).
+ */
+export const CHART_IUCN_TOKENS = [
+  'iucn-lc',
+  'iucn-nt',
+  'iucn-vu',
+  'iucn-en',
+  'iucn-cr',
+  'iucn-ew',
+  'iucn-ex',
+  'iucn-dd',
+] as const;
+
+/**
  * Sequential (choropleth) classes, low to high, in the order they were validated
  * (docs/design-system.md, Color Palettes). Declared as `--chart-seq-N` in `globals.css`;
  * the theme adapter gives them to the visual map, the map legend reads them with `var()`.
@@ -138,7 +156,12 @@ export const CHART_NO_DATA_TOKEN = 'chart-no-data';
 
 /** Which colour palette a chart takes its series colours from. */
 export type ChartPalette =
-  'categorical' | 'energyMix' | 'wasteTreatment' | 'wasteComposition' | 'treeCoverLoss';
+  | 'categorical'
+  | 'energyMix'
+  | 'wasteTreatment'
+  | 'wasteComposition'
+  | 'treeCoverLoss'
+  | 'iucnCategory';
 
 export const CHART_PALETTE_TOKENS: Record<ChartPalette, readonly string[]> = {
   categorical: CHART_COLOR_TOKENS,
@@ -146,6 +169,7 @@ export const CHART_PALETTE_TOKENS: Record<ChartPalette, readonly string[]> = {
   wasteTreatment: CHART_WASTE_TREATMENT_TOKENS,
   wasteComposition: CHART_WASTE_COMPOSITION_TOKENS,
   treeCoverLoss: CHART_TREE_COVER_LOSS_TOKENS,
+  iucnCategory: CHART_IUCN_TOKENS,
 };
 
 export type ChartColorToken = (typeof CHART_COLOR_TOKENS)[number];

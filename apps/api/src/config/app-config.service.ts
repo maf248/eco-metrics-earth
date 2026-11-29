@@ -62,6 +62,22 @@ export class AppConfigService {
     return this.configService.getOrThrow<number>('NOAA_LSA_CACHE_TTL_SECONDS');
   }
 
+  get gbifBaseUrl(): string {
+    return this.configService.getOrThrow<string>('GBIF_BASE_URL');
+  }
+
+  get gbifCacheTtlSeconds(): number {
+    return this.configService.getOrThrow<number>('GBIF_CACHE_TTL_SECONDS');
+  }
+
+  get worldBankBaseUrl(): string {
+    return this.configService.getOrThrow<string>('WORLD_BANK_BASE_URL');
+  }
+
+  get worldBankCacheTtlSeconds(): number {
+    return this.configService.getOrThrow<number>('WORLD_BANK_CACHE_TTL_SECONDS');
+  }
+
   /** Number of trusted reverse-proxy hops in front of the API (Express `trust proxy`). Default: 0. */
   get trustProxyHops(): number {
     return this.configService.get<number>('TRUST_PROXY_HOPS') ?? 0;

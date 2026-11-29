@@ -12,23 +12,23 @@ const corsOriginPatternErrorCodes = {
   invalidRegex: 'corsOriginPattern.invalidRegex',
 } as const;
 
-const owidBaseUrlErrorCodes = {
-  trailingSlash: 'owidBaseUrl.trailingSlash',
+const baseUrlErrorCodes = {
+  trailingSlash: 'baseUrl.trailingSlash',
 } as const;
 
-function owidBaseUrlValidator(defaultValue: string) {
+function baseUrlValidator(defaultValue: string) {
   return Joi.string()
     .uri()
     .default(defaultValue)
     .custom((value: string, helpers) => {
       if (value.endsWith('/')) {
-        return helpers.error(owidBaseUrlErrorCodes.trailingSlash, { value });
+        return helpers.error(baseUrlErrorCodes.trailingSlash, { value });
       }
 
       return value;
     })
     .messages({
-      [owidBaseUrlErrorCodes.trailingSlash]:
+      [baseUrlErrorCodes.trailingSlash]:
         '{{#label}} "{{#value}}" must not end with a trailing slash; it would produce broken request URLs like "{{#value}}//path".',
     });
 }
@@ -116,11 +116,11 @@ export const envValidationSchema = Joi.object({
     'any.only':
       'SWAGGER_ENABLED must be "false" when NODE_ENV=production (and "true" or "false" otherwise).',
   }),
-  OWID_GRAPHER_BASE_URL: owidBaseUrlValidator('https://ourworldindata.org/grapher'),
-  OWID_API_BASE_URL: owidBaseUrlValidator('https://api.ourworldindata.org/v1'),
+  OWID_GRAPHER_BASE_URL: baseUrlValidator('https://ourworldindata.org/grapher'),
+  OWID_API_BASE_URL: baseUrlValidator('https://api.ourworldindata.org/v1'),
   OWID_HTTP_TIMEOUT_MS: Joi.number().integer().min(1000).max(60000).default(10000),
   OWID_CACHE_TTL_SECONDS: Joi.number().integer().min(60).max(604800).default(86400),
-  COPERNICUS_CLIMATE_PULSE_BASE_URL: owidBaseUrlValidator(
+  COPERNICUS_CLIMATE_PULSE_BASE_URL: baseUrlValidator(
     'https://sites.ecmwf.int/data/climatepulse/data/series',
   ),
   COPERNICUS_CLIMATE_PULSE_CACHE_TTL_SECONDS: Joi.number()
@@ -128,10 +128,12 @@ export const envValidationSchema = Joi.object({
     .min(60)
     .max(86400)
     .default(21600),
-  NOAA_LSA_BASE_URL: owidBaseUrlValidator(
-    'https://www.star.nesdis.noaa.gov/socd/lsa/SeaLevelRise/slr',
-  ),
+  NOAA_LSA_BASE_URL: baseUrlValidator('https://www.star.nesdis.noaa.gov/socd/lsa/SeaLevelRise/slr'),
   NOAA_LSA_CACHE_TTL_SECONDS: Joi.number().integer().min(3600).max(2592000).default(604800),
+  GBIF_BASE_URL: baseUrlValidator('https://api.gbif.org/v1'),
+  GBIF_CACHE_TTL_SECONDS: Joi.number().integer().min(3600).max(604800).default(86400),
+  WORLD_BANK_BASE_URL: baseUrlValidator('https://api.worldbank.org/v2'),
+  WORLD_BANK_CACHE_TTL_SECONDS: Joi.number().integer().min(3600).max(2592000).default(604800),
   TRUST_PROXY_HOPS: Joi.number().integer().min(0).default(0).messages({
     'number.base': 'TRUST_PROXY_HOPS must be a non-negative integer.',
     'number.integer': 'TRUST_PROXY_HOPS must be a non-negative integer.',

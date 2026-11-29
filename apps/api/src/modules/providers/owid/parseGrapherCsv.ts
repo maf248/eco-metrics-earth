@@ -7,7 +7,7 @@ import {
   OwidParseError,
   OwidUnsupportedChartError,
 } from './owid-errors';
-import type { OwidDatedSeries } from './owid.types';
+import type { OwidDatedSeries, OwidNamedSeries } from './owid.types';
 
 const EXPECTED_HEADER_PREFIX = ['entity', 'code', 'year'];
 
@@ -321,4 +321,112 @@ export function selectDatedColumns(table: GrapherDatedTable, columns: string[]):
       values: indexes.map((index) => cells[index]),
     })),
   };
+}
+
+/** A parsed grapher CSV addressed by entity name: rows are kept whether or not `code` is empty. */
+export interface GrapherNamedTable {
+  valueColumns: string[];
+  entities: {
+    entityName: string;
+    /** Sorted ascending by year. */
+    rows: { year: number; cells: (number | null)[] }[];
+  }[];
+}
+
+/**
+ * Parses a filtered grapher CSV (`entity,code,year,<columns...>`) keeping every row by its
+ * entity name, including the entities with an empty `code`. Separate from
+ * {@link parseGrapherTable}, which skips those rows on purpose.
+ */
+export function parseGrapherNamedTable(csv: string): GrapherNamedTable {
+  const parser = createCsvParser(csv);
+
+  const header = parser.parseNextRow();
+  if (header === null) {
+    throw new OwidParseError('Malformed CSV: no header row found.');
+  }
+  validateHeader(header);
+
+  const valueColumns = header.slice(EXPECTED_HEADER_PREFIX.length);
+  const byName = new Map<string, GrapherNamedTable['entities'][number]>();
+
+  let rowIndex = 1;
+  let row = parser.parseNextRow();
+  while (row !== null) {
+    // A trailing newline yields no extra row; a lone blank line is tolerated only at the end.
+    if (!(row.length === 1 && row[0] === '')) {
+      if (row.length !== header.length) {
+        throw new OwidParseError(
+          `Malformed CSV: row ${rowIndex + 1} has ${row.length} columns, expected ${header.length}.`,
+        );
+      }
+
+      const [entityName, , yearRaw] = row;
+      const year = Number(yearRaw);
+      if (!Number.isInteger(year)) {
+        throw new OwidParseError(
+          `Malformed CSV: row ${rowIndex + 1} has non-integer year "${yearRaw}".`,
+        );
+      }
+
+      let entity = byName.get(entityName);
+      if (!entity) {
+        entity = { entityName, rows: [] };
+        byName.set(entityName, entity);
+      }
+      entity.rows.push({
+        year,
+        cells: row.slice(EXPECTED_HEADER_PREFIX.length).map((cell) => parseNumericValue(cell)),
+      });
+    }
+
+    row = parser.parseNextRow();
+    rowIndex += 1;
+  }
+
+  const entities = [...byName.values()];
+  for (const entity of entities) {
+    entity.rows.sort((a, b) => a.year - b.year);
+  }
+
+  return { valueColumns, entities };
+}
+
+/**
+ * Picks `entities` (in that order) and `columns` of a parsed named table. Always builds new
+ * objects, so the result never shares references with the (cached) table. A missing entity is
+ * an `OwidParseError`; a missing column an `OwidInvalidParameterError` listing the available ones.
+ */
+export function selectNamedSeries(
+  table: GrapherNamedTable,
+  entities: readonly string[],
+  columns: readonly string[],
+): OwidNamedSeries[] {
+  const indexes = columns.map((column) => {
+    const index = table.valueColumns.indexOf(column);
+    if (index === -1) {
+      throw new OwidInvalidParameterError(
+        `Unknown column "${column}". Available value columns: ${formatColumns(table.valueColumns)}.`,
+      );
+    }
+    return index;
+  });
+
+  return entities.map((name) => {
+    const entity = table.entities.find(({ entityName }) => entityName === name);
+    if (!entity) {
+      throw new OwidParseError(`Entity "${name}" is missing from the response.`);
+    }
+
+    return {
+      entityName: entity.entityName,
+      years: entity.rows.map(({ year }) => year),
+      values: Object.fromEntries(
+        columns.map((column, position) => [
+          column,
+          entity.rows.map(({ cells }) => cells[indexes[position]]),
+        ]),
+      ),
+    };
+  });
 }
