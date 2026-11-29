@@ -3,6 +3,7 @@ import { createHash } from 'crypto';
 import { Inject, Injectable, Logger } from '@nestjs/common';
 
 import { ProviderError } from '../errors/provider-error';
+import { ProviderFallbackReporter } from '../sentry/provider-fallback-reporter';
 
 import { SNAPSHOT_STORE, type SnapshotStore } from './snapshot-store';
 
@@ -58,7 +59,7 @@ function describeError(error: unknown): string {
  * The only thing a provider-backed category needs to survive a provider outage:
  * `resolve(key, load)` runs the category's assembly and serves its result, or,
  * when the provider fails, the last good payload (in memory first, then the
- * store). It decides when the store is written (content changed or older than
+ * store), and reports that the provider failed. It decides when the store is written (content changed or older than
  * 24 h) so the bucket stays inside the free tier, and no store failure ever
  * changes the outcome of a successful load.
  */
@@ -75,7 +76,10 @@ export class ProviderSnapshotService {
   /** Epoch ms before which a key is not read again after a read found nothing or failed. */
   private readonly readSkipUntil = new Map<string, number>();
 
-  constructor(@Inject(SNAPSHOT_STORE) private readonly store: SnapshotStore) {}
+  constructor(
+    @Inject(SNAPSHOT_STORE) private readonly store: SnapshotStore,
+    private readonly fallbackReporter: ProviderFallbackReporter,
+  ) {}
 
   // `key` must come from a fixed set of developer constants (one per category):
   // per-key state is never evicted.
@@ -101,6 +105,7 @@ export class ProviderSnapshotService {
       this.logger.warn(
         `Provider failed for "${key}" (${describeError(error)}); serving the snapshot from ${snapshot.fetchedAt}`,
       );
+      await this.fallbackReporter.report(key, error, snapshot.fetchedAt);
 
       return { payload: snapshot.payload, fetchedAt: snapshot.fetchedAt, stale: true };
     }
