@@ -1,3 +1,14 @@
+## [2.30.0](https://github.com/maf248/eco-metrics-earth/compare/v2.29.0...v2.30.0) (2026-11-29)
+
+### Features
+
+* **api:** report provider failures hidden by snapshots to sentry ([d84c5b6](https://github.com/maf248/eco-metrics-earth/commit/d84c5b64e055e52d73fd2f18249c6288efbed015))
+* **web:** explain the ocean health key figures ([9e925c3](https://github.com/maf248/eco-metrics-earth/commit/9e925c359457b34239a92b79c260fc06f5db56d0))
+
+### Bug Fixes
+
+* **web:** measure sea level rise between yearly averages ([2576456](https://github.com/maf248/eco-metrics-earth/commit/2576456a30071c1cd8d04f9ec50d2981f2ce55c9))
+
 ## [2.29.0](https://github.com/maf248/eco-metrics-earth/compare/v2.28.1...v2.29.0) (2026-11-29)
 
 ### Features
