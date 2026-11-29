@@ -163,7 +163,7 @@ A section SHALL draw one line per source for the selected depth on a shared year
 
 ### Requirement: Global mean sea level per satellite mission
 
-A section SHALL draw one line per mission, each with its own palette color, a legend and a time axis, with the trend, the rise from the first to the latest observation and the data end date shown as text.
+A section SHALL draw one line per mission, each with its own palette color, a legend and a time axis, with the trend, the rise between the averages of the first and the last complete years and the data end date shown as text. A year SHALL be complete when it has at least one observation of any mission in each of its 12 months, and its average SHALL be the mean of its 12 monthly means.
 
 #### Scenario: One line per mission
 
@@ -185,9 +185,21 @@ A section SHALL draw one line per mission, each with its own palette color, a le
 
 #### Scenario: Rise over the record
 
-- **GIVEN** the earliest observation is −19.33 mm on 1992-12-17 and the latest is 83.6 mm on 2025-02-15
+- **GIVEN** 1993 is the first complete year, with an average of −19.26 mm, and 2024 the last one, with 81.89 mm, and the record also covers part of 1992 and of 2025
 - **WHEN** the section renders
-- **THEN** under the trend it says that from the first measurement (17 Dec 1992) to the latest (15 Feb 2025) the global mean sea level rose 103 mm, about 10 cm, in 32 years
+- **THEN** under the trend it says that from the 1993 average to the 2024 average, the first and last complete years of the record, the global mean sea level rose 101 mm, about 10 cm
+
+#### Scenario: A single odd observation does not set the rise
+
+- **GIVEN** the first or the latest observation of the record is an outlier in an incomplete year
+- **WHEN** the rise is derived
+- **THEN** it does not change
+
+#### Scenario: Fewer than two complete years
+
+- **GIVEN** the record has no complete year, or only one
+- **WHEN** the section renders
+- **THEN** no rise sentence is shown and the trend, the chart and the end note are
 
 ### Requirement: Ocean pH at Hawaii with an explanatory note
 
@@ -425,10 +437,10 @@ After the daily SST figure the panel SHALL show, as server-rendered text derived
 
 #### Scenario: Sea level rise
 
-- **GIVEN** the earliest observation is −19.33 mm on 1992-12-17 and the latest is 83.6 mm on 2025-02-15
+- **GIVEN** 1993 is the first complete year, with an average of −19.26 mm, and 2024 the last one, with 81.89 mm
 - **WHEN** the key figures render
-- **THEN** the figure shows `+10 cm` (the change rounded to whole centimetres), Dec 1992 to Feb 2025, and the published trend
-- **AND** when two missions observed on the latest date, the value of the mission listed last in the payload is used
+- **THEN** the figure shows `+10 cm` (the change rounded to whole centimetres), the 1993 average to the 2024 average, and the published trend
+- **AND** with fewer than two complete years the sea level figure is left out
 
 #### Scenario: Ocean acidity
 

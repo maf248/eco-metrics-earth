@@ -118,9 +118,9 @@ export function OceanKeyFigures({ sections }: OceanKeyFiguresProps) {
     );
   }
 
-  if (seaLevel) {
+  const rise = seaLevel && deriveSeaLevelRise(seaLevel.data);
+  if (seaLevel && rise) {
     const { data, meta } = seaLevel;
-    const rise = deriveSeaLevelRise(data);
     figures.push(
       <Figure
         key="sea-level"
@@ -130,8 +130,7 @@ export function OceanKeyFigures({ sections }: OceanKeyFiguresProps) {
         source={sourceOf(data.origin, meta)}
       >
         <p>
-          Global mean sea level, <time dateTime={rise.first.date}>{rise.first.monthText}</time> to{' '}
-          <time dateTime={rise.latest.date}>{rise.latest.monthText}</time>
+          Global mean sea level, {rise.firstYear} average to {rise.lastYear} average
         </p>
         <p>
           Trend: {data.trend.value}&nbsp;{data.trend.unit}

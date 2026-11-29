@@ -96,8 +96,8 @@ describe('OceanKeyFigures', () => {
     expect(warming).toContain('Source: Met Office Hadley Centre, via Our World in Data');
 
     const seaLevel = text('ocean-key-figure-sea-level');
-    expect(seaLevel).toContain('+12 cm');
-    expect(seaLevel).toContain('Global mean sea level, Dec 1992 to Feb 2025');
+    expect(seaLevel).toContain('+10 cm');
+    expect(seaLevel).toContain('Global mean sea level, 1993 average to 2024 average');
     expect(seaLevel).toContain('Trend: 3.11 mm/year');
     expect(seaLevel).toContain('Source: NOAA Laboratory for Satellite Altimetry');
     expect(seaLevel).not.toContain('via');
@@ -123,6 +123,17 @@ describe('OceanKeyFigures', () => {
 
   it('should leave out the figure of a section without data', () => {
     render(<OceanKeyFigures sections={{ ...ALL, seaLevel: undefined }} />);
+
+    expect(screen.getAllByRole('listitem')).toHaveLength(3);
+    expect(screen.queryByTestId('ocean-key-figure-sea-level')).not.toBeInTheDocument();
+  });
+
+  it('should leave out the sea level figure without two complete years', () => {
+    const data = {
+      ...OCEAN_SEA_LEVEL_FIXTURE,
+      missions: OCEAN_SEA_LEVEL_FIXTURE.missions.slice(0, 1),
+    };
+    render(<OceanKeyFigures sections={{ ...ALL, seaLevel: { data, meta: NOAA_LSA_META } }} />);
 
     expect(screen.getAllByRole('listitem')).toHaveLength(3);
     expect(screen.queryByTestId('ocean-key-figure-sea-level')).not.toBeInTheDocument();

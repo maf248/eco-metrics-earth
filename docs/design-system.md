@@ -408,6 +408,8 @@ Conventions the ocean health page (`/ocean-health/`) established. None adds a co
 
 **Toggles.** The annual anomaly's region toggle ("Region": World, Northern Hemisphere, Southern Hemisphere) and the heat content's depth toggle ("Depth": 0–700 m, 0–2000 m) are `MeasureToggle` radio groups: component state only, no URL, nothing fetched. The chart and the table follow the selection, a hidden live region announces it, and a chart whose set of series changes with the toggle (the depths have four and three sources) remounts through `ChartPanel`'s `chartKey`, because ECharts merges a new option into the old one and would keep the series that is gone. A source keeps the same palette position at every depth.
 
+**A change over a record compares averages, not single observations.** The sea level rise (key figure and section sentence) is the difference between the averages of the first and the last complete calendar years, named in the text; a year is complete with an observation in each of its 12 months. Without two such years the figure and the sentence are left out.
+
 **End date derived from the data.** A feed that is not current (the NOAA sea level file ends in February 2025) states its last observation as the month and year taken from the payload's `endDate`, formatted in UTC, and says the series is not current when that date is far behind the time the payload was fetched; the copy never hard-codes the month.
 
 ### Deforestation page (forest area and tree cover loss)

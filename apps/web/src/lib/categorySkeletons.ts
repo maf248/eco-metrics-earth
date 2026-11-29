@@ -151,7 +151,7 @@ export const CATEGORY_SKELETONS: Partial<Record<EcoCategory, readonly SkeletonBl
         {
           label: 'Sea level rise',
           value: '+10 cm',
-          lines: ['Global mean sea level, Dec 1992 to Feb 2025', 'Trend: 3.11 mm/year'],
+          lines: ['Global mean sea level, 1993 average to 2024 average', 'Trend: 3.11 mm/year'],
           source: 'Source: NOAA Laboratory for Satellite Altimetry',
         },
         {

@@ -35,15 +35,17 @@ export function OceanSeaLevelSection({ data: { data, meta } }: OceanSeaLevelSect
         ({trend.note}).
       </p>
 
-      <p className="mt-2 text-sm text-fg-secondary" data-testid="ocean-sea-level-rise">
-        From the first measurement (<time dateTime={rise.first.date}>{rise.first.dateText}</time>)
-        to the latest (<time dateTime={rise.latest.date}>{rise.latest.dateText}</time>), the global
-        mean sea level {rise.changeMm < 0 ? 'fell' : 'rose'}{' '}
-        <strong className="whitespace-nowrap font-semibold text-fg">
-          {Math.abs(rise.changeMm)}&nbsp;mm
-        </strong>
-        , about {rise.changeCmText.replace(/^[+−]/, '')}&nbsp;cm, in {rise.years} years.
-      </p>
+      {rise && (
+        <p className="mt-2 text-sm text-fg-secondary" data-testid="ocean-sea-level-rise">
+          From the {rise.firstYear} average to the {rise.lastYear} average, the first and last
+          complete years of the record, the global mean sea level{' '}
+          {rise.changeMm < 0 ? 'fell' : 'rose'}{' '}
+          <strong className="whitespace-nowrap font-semibold text-fg">
+            {Math.abs(rise.changeMm)}&nbsp;mm
+          </strong>
+          , about {rise.changeCmText.replace(/^[+−]/, '')}&nbsp;cm.
+        </p>
+      )}
 
       <OceanSeaLevelChart data={data} />
 

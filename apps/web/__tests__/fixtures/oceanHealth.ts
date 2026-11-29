@@ -174,6 +174,15 @@ function annualValues(byYear: Record<number, number>): (number | null)[] {
   return Array.from({ length: 2025 - 1992 + 1 }, (_, index) => byYear[1992 + index] ?? null);
 }
 
+/** One date in every month of a year, on the given day. */
+export function monthlyDates(year: number, day = 15): string[] {
+  return Array.from(
+    { length: 12 },
+    (_, month) => `${year}-${String(month + 1).padStart(2, '0')}-${day}`,
+  );
+}
+
+/** Only 1993 (average −19) and 2024 (average 82) have an observation in every month. */
 export const OCEAN_SEA_LEVEL_FIXTURE: OceanSeaLevelData = {
   unit: 'mm',
   startDate: '1992-12-17',
@@ -187,14 +196,14 @@ export const OCEAN_SEA_LEVEL_FIXTURE: OceanSeaLevelData = {
     {
       id: 'topex-poseidon',
       name: 'TOPEX/Poseidon',
-      dates: ['1992-12-17', '1993-01-15'],
-      values: [-19.33, -24.03],
+      dates: ['1992-12-17', ...monthlyDates(1993)],
+      values: [-19.33, ...Array<number>(12).fill(-19)],
     },
     {
       id: 'jason-3',
       name: 'Jason-3',
-      dates: ['2024-12-20', '2025-01-18'],
-      values: [101.5, 103.2],
+      dates: [...monthlyDates(2024), '2025-01-18'],
+      values: [...Array<number>(12).fill(82), 103.2],
     },
     {
       id: 'sentinel-6mf',
@@ -210,9 +219,9 @@ export const OCEAN_SEA_LEVEL_FIXTURE: OceanSeaLevelData = {
       {
         id: 'topex-poseidon',
         name: 'TOPEX/Poseidon',
-        values: annualValues({ 1992: -19.33, 1993: -24.03 }),
+        values: annualValues({ 1992: -19.33, 1993: -19 }),
       },
-      { id: 'jason-3', name: 'Jason-3', values: annualValues({ 2024: 101.5, 2025: 103.2 }) },
+      { id: 'jason-3', name: 'Jason-3', values: annualValues({ 2024: 82, 2025: 103.2 }) },
       { id: 'sentinel-6mf', name: 'Sentinel-6MF', values: annualValues({ 2025: 103.95 }) },
     ],
   },
