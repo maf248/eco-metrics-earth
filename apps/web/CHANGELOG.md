@@ -1,3 +1,9 @@
+## [2.25.0](https://github.com/maf248/eco-metrics-earth/compare/web-v2.24.1...web-v2.25.0) (2026-11-29)
+
+### Features
+
+* add the endangered species page with red list, lpi and country data ([574bf48](https://github.com/maf248/eco-metrics-earth/commit/574bf48b50e673b64d639bfd6732fc2d95d0a329))
+
 ## [2.24.1](https://github.com/maf248/eco-metrics-earth/compare/web-v2.24.0...web-v2.24.1) (2026-11-28)
 
 ### Bug Fixes

@@ -1,6 +1,6 @@
 {
   "name": "web",
-  "version": "2.24.1",
+  "version": "2.25.0",
   "private": true,
   "dependencies": {
     "@sentry/nextjs": "11.11.0",
