@@ -1,3 +1,9 @@
+## [2.22.0](https://github.com/maf248/eco-metrics-earth/compare/api-v2.21.0...api-v2.22.0) (2026-11-29)
+
+### Features
+
+* **api:** report provider failures hidden by snapshots to sentry ([d84c5b6](https://github.com/maf248/eco-metrics-earth/commit/d84c5b64e055e52d73fd2f18249c6288efbed015))
+
 ## [2.21.0](https://github.com/maf248/eco-metrics-earth/compare/api-v2.20.0...api-v2.21.0) (2026-11-29)
 
 ### Features
