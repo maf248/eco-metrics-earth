@@ -29,8 +29,8 @@ const PROVIDER_ERROR_BODY = {
   status: 502,
 };
 
-const GBIF_URL = 'api.gbif.org';
-const WORLD_BANK_URL = 'api.worldbank.org';
+const GBIF_URL = 'api.gbif.org/v1/';
+const WORLD_BANK_URL = 'api.worldbank.org/v2/';
 const OWID_CHART_URL = '/grapher/';
 
 describe('GET /api/v1/endangered-species healthy providers', () => {
