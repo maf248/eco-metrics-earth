@@ -15,6 +15,8 @@ export type SkeletonBlock =
         label: string;
         value: string;
         lines: readonly string[];
+        /** The note on the method of the figure, when it has one. */
+        note?: string;
         /** The source line under the figure, when it has one. */
         source?: string;
       }[];
@@ -137,6 +139,7 @@ export const CATEGORY_SKELETONS: Partial<Record<EcoCategory, readonly SkeletonBl
             '+0.76 °C vs the 1991–2020 average, ocean between 60°S–60°N, on 22 Nov 2026',
             'Daily record since 1979: 21.11 °C on 24 Aug 2026',
           ],
+          note: 'The anomaly compares the day with the average of the same calendar day.',
           source: 'Source: Copernicus Climate Pulse',
         },
         {
@@ -146,12 +149,14 @@ export const CATEGORY_SKELETONS: Partial<Record<EcoCategory, readonly SkeletonBl
             'World sea surface temperature in 2025, vs the 1861–1890 average',
             'Warmest year: 2024 (+1.21 °C)',
           ],
+          note: 'Annual average, against the pre-industrial reference period of this dataset.',
           source: 'Source: Met Office Hadley Centre, via Our World in Data',
         },
         {
           label: 'Sea level rise',
           value: '+10 cm',
-          lines: ['Global mean sea level, Dec 1992 to Feb 2025', 'Trend: 3.11 mm/year'],
+          lines: ['Global mean sea level, 1993 average to 2024 average', 'Trend: 3.11 mm/year'],
+          note: 'First and last complete years of satellite data, annual signal removed. Trend note: no glacial isostatic adjustment correction.',
           source: 'Source: NOAA Laboratory for Satellite Altimetry',
         },
         {
@@ -161,8 +166,12 @@ export const CATEGORY_SKELETONS: Partial<Record<EcoCategory, readonly SkeletonBl
             'More acidic at Hawaii, 1989–2024',
             'pH fell from 8.11 to 8.04 (yearly averages)',
           ],
+          note: 'Change in hydrogen ion concentration, which the pH scale measures logarithmically.',
           source: 'Source: Hawaii Ocean Time-series, via Our World in Data',
         },
+      ],
+      notes: [
+        'The two temperature anomalies are not directly comparable: the daily one covers one day of the ocean between 60°S–60°N against the 1991–2020 average, and the annual one a whole year of the world’s ocean against the earlier 1861–1890 average.',
       ],
     },
     {

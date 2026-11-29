@@ -3,6 +3,7 @@ import { createHash } from 'crypto';
 import { Logger } from '@nestjs/common';
 
 import { ProviderDataError, ProviderError } from '../../../src/common/errors/provider-error';
+import { ProviderFallbackReporter } from '../../../src/common/sentry/provider-fallback-reporter';
 import {
   ProviderSnapshotService,
   SNAPSHOT_EMPTY_READ_TTL_MS,
@@ -37,13 +38,17 @@ function failing(error: Error = new ProviderError('provider down')): jest.Mock<P
 describe('ProviderSnapshotService', () => {
   let store: StubSnapshotStore;
   let service: ProviderSnapshotService;
+  let reporter: ProviderFallbackReporter;
+  let reportSpy: jest.SpyInstance;
   let warnSpy: jest.SpyInstance;
 
   beforeEach(() => {
     jest.useFakeTimers({ now: NOW });
     warnSpy = jest.spyOn(Logger.prototype, 'warn').mockImplementation(() => undefined);
     store = new StubSnapshotStore();
-    service = new ProviderSnapshotService(store);
+    reporter = new ProviderFallbackReporter();
+    reportSpy = jest.spyOn(reporter, 'report').mockResolvedValue(undefined);
+    service = new ProviderSnapshotService(store, reporter);
   });
 
   afterEach(() => {
@@ -69,6 +74,44 @@ describe('ProviderSnapshotService', () => {
         expect(store.calls).toEqual([]);
       },
     );
+  });
+
+  describe('reporting a failure hidden by a snapshot', () => {
+    it('should report the key, the error and the age of a stored snapshot, and keep the warning', async () => {
+      store.seed('cat', { fetchedAt: hoursAgo(240), contentHash: 'x', payload: PAYLOAD });
+      const error = new ProviderDataError('unusable');
+
+      const result = await service.resolve('cat', failing(error));
+
+      expect(result.stale).toBe(true);
+      expect(reportSpy).toHaveBeenCalledTimes(1);
+      expect(reportSpy).toHaveBeenCalledWith('cat', error, hoursAgo(240));
+      expect(warnSpy).toHaveBeenCalledWith(expect.stringContaining('serving the snapshot'));
+    });
+
+    it('should report a failure hidden by the in-memory snapshot', async () => {
+      await service.resolve('cat', succeeding(PAYLOAD));
+      expect(reportSpy).not.toHaveBeenCalled();
+      const error = new ProviderError('provider down');
+
+      await service.resolve('cat', failing(error));
+
+      expect(reportSpy).toHaveBeenCalledWith('cat', error, NOW.toISOString());
+    });
+
+    it('should not report an error it rethrows', async () => {
+      await expect(service.resolve('cat', failing())).rejects.toThrow('provider down');
+
+      expect(reportSpy).not.toHaveBeenCalled();
+    });
+
+    it('should not report a programming error', async () => {
+      await service.resolve('cat', succeeding(PAYLOAD));
+
+      await expect(service.resolve('cat', failing(new Error('bug')))).rejects.toThrow('bug');
+
+      expect(reportSpy).not.toHaveBeenCalled();
+    });
   });
 
   describe('a successful provider fetch', () => {

@@ -91,7 +91,7 @@ describe('AllExceptionsFilter Sentry capture', () => {
     expect(response.status).toHaveBeenCalledWith(status);
   });
 
-  it('should capture a ProviderError with a fixed fingerprint and level warning', async () => {
+  it('should capture a ProviderError with a fixed fingerprint and level error', async () => {
     const error = new ProviderDataError('No World entity');
 
     await filter.catch(error, host);
@@ -101,7 +101,7 @@ describe('AllExceptionsFilter Sentry capture', () => {
       error,
       expect.objectContaining({
         fingerprint: ['provider-unavailable'],
-        level: 'warning',
+        level: 'error',
         tags: { status: '502' },
       }),
     );

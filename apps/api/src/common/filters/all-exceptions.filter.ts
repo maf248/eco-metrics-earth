@@ -10,6 +10,7 @@ import * as Sentry from '@sentry/nestjs';
 import { Request, Response } from 'express';
 
 import { ProviderError } from '../errors/provider-error';
+import { SENTRY_FLUSH_TIMEOUT_MS } from '../sentry/sentry-flush';
 import {
   DEFAULT_GROUP_WINDOW_MS,
   PROVIDER_GROUP_WINDOW_MS,
@@ -18,7 +19,6 @@ import {
 
 const PROVIDER_ERROR_MESSAGE = 'Data provider unavailable or returned invalid data';
 const PROVIDER_EVENT_GROUP = 'provider-unavailable';
-const SENTRY_FLUSH_TIMEOUT_MS = 2000;
 
 /** Describes an error and its `cause` chain as `Name: message` entries, outermost first. */
 function describeCauseChain(error: unknown): string[] {
@@ -51,8 +51,9 @@ function describeException(exception: unknown): string {
  * provider URLs and internals never leak; other non-HttpExceptions (unexpected
  * runtime errors) are treated as 500.
  *
- * It is also the single Sentry capture point: every 5xx outcome (never a 4xx) is reported once,
- * throttled per event group, after the Cloud Logging entry is written.
+ * It is also the single Sentry capture point of 5xx outcomes (never a 4xx): each is reported once,
+ * throttled per event group, after the Cloud Logging entry is written. A provider failure hidden by
+ * a snapshot is a `200` and is reported by `ProviderFallbackReporter` instead.
  */
 @Catch()
 export class AllExceptionsFilter implements ExceptionFilter {
@@ -142,7 +143,8 @@ export class AllExceptionsFilter implements ExceptionFilter {
         }
         Sentry.captureException(exception, {
           fingerprint: [PROVIDER_EVENT_GROUP],
-          level: 'warning',
+          // Sentry only emails for high priority issues, and `warning` is medium priority.
+          level: 'error',
           tags: { status: String(status) },
         });
       } else {

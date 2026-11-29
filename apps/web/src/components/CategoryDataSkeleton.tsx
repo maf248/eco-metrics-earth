@@ -64,7 +64,7 @@ function FigureGrid({
         </p>
       )}
       <ul className="grid sm:grid-cols-2 sm:gap-8">
-        {figures.map(({ label, value, lines, source }) => (
+        {figures.map(({ label, value, lines, note, source }) => (
           <li
             key={label}
             className="border-t border-line-divider py-6 first:border-t-0 first:pt-0 last:pb-0 sm:border-t-0 sm:py-0"
@@ -82,6 +82,11 @@ function FigureGrid({
                 </p>
               ))}
             </div>
+            {note && (
+              <p className="mt-2 text-xs">
+                <Bars>{note}</Bars>
+              </p>
+            )}
             {source && (
               <p className="mt-2 text-xs">
                 <Bars>{source}</Bars>

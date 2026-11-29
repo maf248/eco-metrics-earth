@@ -5,12 +5,12 @@ import {
   deriveWarmingFigure,
   formatDayMonthYear,
   formatMonthYear,
-  formatShortMonthYear,
   formatTemperature,
 } from '@/lib/oceanHealthKeyFigures';
 import type { OceanSstAnomalyRegion, OceanSstDailyPoint } from '@eco-metrics/shared';
 
 import {
+  monthlyDates,
   OCEAN_PH_FIXTURE,
   OCEAN_SEA_LEVEL_FIXTURE,
   OCEAN_SST_ANOMALY_FIXTURE,
@@ -44,12 +44,6 @@ describe('formatMonthYear', () => {
   it('should write the month and the year in UTC', () => {
     expect(formatMonthYear('2025-02-15')).toBe('February 2025');
     expect(formatMonthYear('2025-03-01')).toBe('March 2025');
-  });
-});
-
-describe('formatShortMonthYear', () => {
-  it('should write the short month and the year in UTC', () => {
-    expect(formatShortMonthYear('1992-12-17')).toBe('Dec 1992');
   });
 });
 
@@ -118,44 +112,89 @@ describe('deriveWarmingFigure', () => {
 });
 
 describe('deriveSeaLevelRise', () => {
-  it('should measure from the earliest to the latest observation of any mission', () => {
-    const rise = deriveSeaLevelRise(OCEAN_SEA_LEVEL_FIXTURE);
+  const mission = (dates: string[], values: number[]) => ({ id: 'a', name: 'A', dates, values });
+  const fullYear = (year: number, value: number) =>
+    mission(monthlyDates(year), Array<number>(12).fill(value));
 
-    expect(rise.first).toEqual({
-      date: '1992-12-17',
-      dateText: '17 Dec 1992',
-      monthText: 'Dec 1992',
+  it('should measure between the averages of the first and last complete years', () => {
+    // 82 − (−19) = 101 mm; December 1992 and January–February 2025 are partly covered years.
+    expect(deriveSeaLevelRise(OCEAN_SEA_LEVEL_FIXTURE)).toEqual({
+      firstYear: 1993,
+      lastYear: 2024,
+      changeMm: 101,
+      changeCmText: '+10',
     });
-    expect(rise.latest).toEqual({
-      date: '2025-02-15',
-      dateText: '15 Feb 2025',
-      monthText: 'Feb 2025',
-    });
-    // 104.8 − (−19.33) = 124.13 mm.
-    expect(rise.changeMm).toBe(124);
-    expect(rise.changeCmText).toBe('+12');
-    expect(rise.years).toBe(32);
   });
 
-  it('should use the mission listed last on a shared latest date', () => {
+  it('should not move with an outlier at either end of the record', () => {
+    const [first, ...rest] = OCEAN_SEA_LEVEL_FIXTURE.missions;
+    const missions = [
+      { ...first, values: [-500, ...first.values.slice(1)] },
+      ...rest.slice(0, -1),
+      { ...rest[rest.length - 1], values: [103.1, 900] },
+    ];
+
+    expect(deriveSeaLevelRise({ missions })).toEqual(deriveSeaLevelRise(OCEAN_SEA_LEVEL_FIXTURE));
+  });
+
+  it('should give every month the same weight, whatever the number of observations', () => {
     const rise = deriveSeaLevelRise({
       missions: [
-        { id: 'a', name: 'A', dates: ['2000-01-01', '2001-01-01'], values: [0, 10] },
-        { id: 'b', name: 'B', dates: ['2000-06-01', '2001-01-01'], values: [5, 12] },
+        fullYear(2000, 0),
+        // Two more observations in January than in the other months.
+        mission(['2010-01-05', '2010-01-25'], [12, 24]),
+        fullYear(2010, 0),
       ],
     });
 
-    expect(rise.changeMm).toBe(12);
-    expect(rise.years).toBe(1);
+    // January averages (12 + 24 + 0) / 3 = 12, and the year 12 / 12 = 1.
+    expect(rise?.changeMm).toBe(1);
+  });
+
+  it('should complete a year with the months of several missions', () => {
+    const dates = monthlyDates(2010);
+    const rise = deriveSeaLevelRise({
+      missions: [
+        fullYear(2000, 0),
+        mission(dates.slice(0, 5), Array<number>(5).fill(40)),
+        mission(dates.slice(5), Array<number>(7).fill(40)),
+      ],
+    });
+
+    expect(rise).toMatchObject({ firstYear: 2000, lastYear: 2010, changeMm: 40 });
+  });
+
+  it('should ignore a year that misses one month', () => {
+    const rise = deriveSeaLevelRise({
+      missions: [
+        fullYear(2000, 0),
+        fullYear(2009, 30),
+        mission(monthlyDates(2010).slice(1), Array<number>(11).fill(60)),
+      ],
+    });
+
+    expect(rise?.lastYear).toBe(2009);
+  });
+
+  it('should find the years whatever the order of the missions', () => {
+    const rise = deriveSeaLevelRise({ missions: [fullYear(2010, 30), fullYear(2000, 0)] });
+
+    expect(rise).toMatchObject({ firstYear: 2000, lastYear: 2010, changeMm: 30 });
   });
 
   it('should sign a fall with the real minus sign', () => {
-    const rise = deriveSeaLevelRise({
-      missions: [{ id: 'a', name: 'A', dates: ['2000-01-01', '2010-01-01'], values: [30, 0] }],
-    });
+    const rise = deriveSeaLevelRise({ missions: [fullYear(2000, 30), fullYear(2010, 0)] });
 
-    expect(rise.changeMm).toBe(-30);
-    expect(rise.changeCmText).toBe('−3');
+    expect(rise?.changeMm).toBe(-30);
+    expect(rise?.changeCmText).toBe('−3');
+  });
+
+  it('should return undefined with fewer than two complete years', () => {
+    expect(deriveSeaLevelRise({ missions: [] })).toBeUndefined();
+    expect(
+      deriveSeaLevelRise({ missions: [mission(['2000-01-01', '2010-01-01'], [0, 30])] }),
+    ).toBeUndefined();
+    expect(deriveSeaLevelRise({ missions: [fullYear(2000, 0)] })).toBeUndefined();
   });
 });
 

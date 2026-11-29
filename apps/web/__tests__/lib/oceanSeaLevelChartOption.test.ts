@@ -43,9 +43,10 @@ describe('buildOceanSeaLevelOption', () => {
   it('should pair each date with its value and draw no symbols', () => {
     const [first] = build().series;
 
-    expect(first.data).toEqual([
+    expect(first.data).toHaveLength(13);
+    expect(first.data.slice(0, 2)).toEqual([
       ['1992-12-17', -19.33],
-      ['1993-01-15', -24.03],
+      ['1993-01-15', -19],
     ]);
     expect(build().series.every(({ showSymbol }) => !showSymbol)).toBe(true);
   });

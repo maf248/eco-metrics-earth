@@ -163,7 +163,7 @@ A section SHALL draw one line per source for the selected depth on a shared year
 
 ### Requirement: Global mean sea level per satellite mission
 
-A section SHALL draw one line per mission, each with its own palette color, a legend and a time axis, with the trend, the rise from the first to the latest observation and the data end date shown as text.
+A section SHALL draw one line per mission, each with its own palette color, a legend and a time axis, with the trend, the rise between the averages of the first and the last complete years and the data end date shown as text. A year SHALL be complete when it has at least one observation of any mission in each of its 12 months, and its average SHALL be the mean of its 12 monthly means.
 
 #### Scenario: One line per mission
 
@@ -185,9 +185,21 @@ A section SHALL draw one line per mission, each with its own palette color, a le
 
 #### Scenario: Rise over the record
 
-- **GIVEN** the earliest observation is −19.33 mm on 1992-12-17 and the latest is 83.6 mm on 2025-02-15
+- **GIVEN** 1993 is the first complete year, with an average of −19.26 mm, and 2024 the last one, with 81.89 mm, and the record also covers part of 1992 and of 2025
 - **WHEN** the section renders
-- **THEN** under the trend it says that from the first measurement (17 Dec 1992) to the latest (15 Feb 2025) the global mean sea level rose 103 mm, about 10 cm, in 32 years
+- **THEN** under the trend it says that from the 1993 average to the 2024 average, the first and last complete years of the record, the global mean sea level rose 101 mm, about 10 cm
+
+#### Scenario: A single odd observation does not set the rise
+
+- **GIVEN** the first or the latest observation of the record is an outlier in an incomplete year
+- **WHEN** the rise is derived
+- **THEN** it does not change
+
+#### Scenario: Fewer than two complete years
+
+- **GIVEN** the record has no complete year, or only one
+- **WHEN** the section renders
+- **THEN** no rise sentence is shown and the trend, the chart and the end note are
 
 ### Requirement: Ocean pH at Hawaii with an explanatory note
 
@@ -425,10 +437,10 @@ After the daily SST figure the panel SHALL show, as server-rendered text derived
 
 #### Scenario: Sea level rise
 
-- **GIVEN** the earliest observation is −19.33 mm on 1992-12-17 and the latest is 83.6 mm on 2025-02-15
+- **GIVEN** 1993 is the first complete year, with an average of −19.26 mm, and 2024 the last one, with 81.89 mm
 - **WHEN** the key figures render
-- **THEN** the figure shows `+10 cm` (the change rounded to whole centimetres), Dec 1992 to Feb 2025, and the published trend
-- **AND** when two missions observed on the latest date, the value of the mission listed last in the payload is used
+- **THEN** the figure shows `+10 cm` (the change rounded to whole centimetres), the 1993 average to the 2024 average, and the published trend
+- **AND** with fewer than two complete years the sea level figure is left out
 
 #### Scenario: Ocean acidity
 
@@ -462,3 +474,44 @@ The panel SHALL sit between the intro and the daily chart and show one figure pe
 
 - **WHEN** the page renders
 - **THEN** the intro is one sentence listing the daily sea surface temperature and the ocean's annual warming, stored heat, sea level and pH
+
+### Requirement: Each key figure states its method
+
+Every figure of the key figures panel SHALL carry a one-line note on how it is calculated, as server-rendered text between its lines and its source.
+
+#### Scenario: One note per figure
+
+- **GIVEN** the four sections have data
+- **WHEN** the key figures render
+- **THEN** the daily figure says its anomaly compares the day with the average of the same calendar day
+- **AND** the warming figure says it is an annual average against the pre-industrial reference period of the dataset
+- **AND** the sea level figure says it uses the first and last complete years of satellite data with the annual signal removed
+- **AND** the acidity figure says it is the change in hydrogen ion concentration
+
+#### Scenario: Note of the trend comes from the payload
+
+- **GIVEN** `trend.note` is `no glacial isostatic adjustment correction`
+- **WHEN** the sea level figure renders
+- **THEN** its note contains that text
+
+### Requirement: The panel explains why its two temperature anomalies differ
+
+When the daily and the annual figures are both shown and the daily reference period starts after the annual one ends, one line under the figures SHALL say that the two anomalies are not directly comparable and name the area, the time span and the reference period of each, with the daily area and both periods taken from the payloads.
+
+#### Scenario: Both anomalies are shown
+
+- **GIVEN** a daily baseline of 1991–2020 and an annual baseline of 1861–1890
+- **WHEN** the key figures render
+- **THEN** the line says the daily anomaly covers one day between 60°S–60°N against 1991–2020, and the annual one a whole year of the world's ocean against 1861–1890
+
+#### Scenario: Only one anomaly is shown
+
+- **GIVEN** the daily or the annual section has no data
+- **WHEN** the key figures render
+- **THEN** the line is not shown
+
+#### Scenario: Reference periods do not follow each other
+
+- **GIVEN** both sections use the same baseline
+- **WHEN** the key figures render
+- **THEN** the line is not shown

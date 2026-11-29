@@ -12,7 +12,7 @@ const PAGE_URL = '/ocean-health/';
  * The Copernicus fixture ends on 30 Jun 2025 (20.720 °C, anomaly +0.368) and its highest value is
  * 21.091 °C, reached on 1 and on 20 Mar 2024 (a tie names the most recent date), so the record is not in
  * the latest year. The other figures come from the OWID and NOAA fixtures: World anomaly +1.10 °C in
- * 2025 (warmest 2024, +1.21 °C), sea level from −19.33 mm (Dec 1992) to 83.6 mm (Feb 2025), and a
+ * 2025 (warmest 2024, +1.21 °C), sea level averages of −19.26 mm (1993) and 81.89 mm (2024), and a
  * yearly pH of 8.109 (1989) and 8.042 (2024), 17% more hydrogen ions.
  */
 const FIGURES = {
@@ -20,14 +20,32 @@ const FIGURES = {
     /20\.72\s°C/,
     /\+0\.37\s°C vs the 1991–2020 average, ocean between 60°S–60°N, on 30 Jun 2025/,
     /Daily record since 2022: 21\.09\s°C on 20 Mar 2024/,
+    /average of the same calendar day/,
   ],
-  'ocean-key-figure-warming': [/\+1\.10\s°C/, /in 2025/, /Warmest year: 2024 \(\+1\.21\s°C\)/],
-  'ocean-key-figure-sea-level': [/\+10\scm/, /Dec 1992 to Feb 2025/, /Trend: 3\.11\smm\/year/],
-  'ocean-key-figure-acidity': [/\+17%/, /More acidic at Hawaii, 1989–2024/],
+  'ocean-key-figure-warming': [
+    /\+1\.10\s°C/,
+    /in 2025/,
+    /Warmest year: 2024 \(\+1\.21\s°C\)/,
+    /pre-industrial reference period/,
+  ],
+  'ocean-key-figure-sea-level': [
+    /\+10\scm/,
+    /1993 average to 2024 average/,
+    /Trend: 3\.11\smm\/year/,
+    /annual signal removed/,
+  ],
+  'ocean-key-figure-acidity': [
+    /\+17%/,
+    /More acidic at Hawaii, 1989–2024/,
+    /hydrogen ion concentration/,
+  ],
 } as const;
 
 /** Every headline figure and its text, in the server-rendered panel. */
 async function expectKeyFigures(page: Page): Promise<void> {
+  await expect(page.getByTestId('ocean-key-figures-baselines')).toContainText(
+    /not directly comparable: .*1991–2020 average.*1861–1890 average/,
+  );
   for (const [testId, texts] of Object.entries(FIGURES)) {
     for (const text of texts) {
       await expect(page.getByTestId(testId)).toContainText(text);
@@ -256,7 +274,7 @@ test.describe('Ocean Health page', () => {
         '3.11 mm/year (no glacial isostatic adjustment correction)',
       );
       await expect(seaLevel.getByTestId('ocean-sea-level-rise')).toContainText(
-        /from the first measurement \(17 Dec 1992\) to the latest \(16 Feb 2025\), the global mean sea level rose 103\smm, about 10\scm, in 32 years\./i,
+        /from the 1993 average to the 2024 average, the first and last complete years of the record, the global mean sea level rose 101\smm, about 10\scm\./i,
       );
       const origin = seaLevel.getByTestId('ocean-sea-level-origin');
       await expect(origin).toContainText(

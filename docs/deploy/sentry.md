@@ -12,9 +12,9 @@ The click paths below are those of the Sentry UI at the time of writing. If a la
 
 ## What is sent and what is not
 
-- Sent: API 5xx (one capture per event group per window, see below), provider outages (one grouped `provider-unavailable` issue), web server render errors (through Next's `onRequestError`) and client render errors (`error.tsx`, `global-error.tsx`).
+- Sent: API 5xx (one capture per event group per window, see below), provider failures (a `provider-fallback` issue per snapshot key, or the grouped `provider-unavailable` issue; see [Provider alerts](#3-provider-alerts)), web server render errors (through Next's `onRequestError`) and client render errors (`error.tsx`, `global-error.tsx`).
 - Never sent: any 4xx, handled `provider-unavailable` pages on the web (they do not throw), errors whose Next `digest` shows the server already reported them, `ResizeObserver` noise and browser-extension scripts.
-- `AllExceptionsFilter` is the only API capture point. It throttles in memory: `provider-unavailable` once per 6 hours per instance, any other `name: message` once per 5 minutes.
+- `AllExceptionsFilter` is the only API capture point of 5xx, and `ProviderFallbackReporter` the only one of a provider failure hidden by a snapshot (a `200`). Both throttle in memory: `provider-unavailable` and each `provider-fallback` key once per 6 hours per instance, any other `name: message` once per 5 minutes.
 
 ## Variables and secrets
 
@@ -51,31 +51,46 @@ Per project, under **Monitors → Alerts**. All email the owner (the only member
 
 "Escalates" is Sentry's own spike detection, so no fixed event-count rule is needed. An environment only appears in the filter after the project receives its first event in it: set the api rules to `production` after its first production event.
 
-## 3. Privacy: do not store IP addresses
+## 3. Provider alerts
+
+| Issue                             | When                                                                     | What the page shows                                      |
+| --------------------------------- | ------------------------------------------------------------------------ | -------------------------------------------------------- |
+| `provider-fallback`, one per key  | A provider failed or sent unusable data and a stored snapshot was served | The last good data, with a stale notice as it gets older |
+| `provider-unavailable`, one issue | A provider failed and there was no snapshot (`502`)                      | The unavailable state                                    |
+
+The tag `snapshotKey` of a `provider-fallback` event names the category or section. Both use level `error` because Sentry derives the priority from the level (`error` is high, `warning` is medium) and only a new high priority issue triggers the email rule above.
+
+The failure is detected when the API tries to refresh the data, so it can lag by as long as the provider cache lasts (by default up to a week, for NOAA LSA). A provider that feeds several sections opens one issue for each.
+
+When one arrives, read the error of the event (a status, a timeout or unusable data) and call `GET /api/v1/health/dependencies` of the API with the `X-Internal-Api-Key` header to see whether the provider answers now. If it does, the failure was temporary, or one of its files is missing or changed format. After it recovers, **resolve the issue**: an open one emails again only if Sentry sees it escalate, while a resolved one emails as soon as it regresses.
+
+Both API services report to `eco-metrics-api`, so a provider failure also emails from development until its rules are set to `production` (see [Alert rules](#2-alert-rules)).
+
+## 4. Privacy: do not store IP addresses
 
 In **Settings → Security & Privacy** (organization level) turn on **Prevent Storing of IP Addresses**. Without it Sentry records the browser IP from the ingest request, even with `sendDefaultPii: false`. It applies to every project.
 
-## 4. Quota guards
+## 5. Quota guards
 
 - **Client-key rate limit** (the daily backstop): **Settings → Projects → project → Client Keys (DSN) → Configure → Rate limit**, set to **80 events per 1 day** in both projects. Even a flood the app-side throttle does not collapse cannot burn the monthly quota.
 - **Inbound filters** and **spike protection**: leave on (**Settings → Projects → project → Inbound Filters**; spike protection is on by default).
 - **Quota check**: **Stats** in the organization menu shows the monthly usage.
 
-## 5. Uptime monitor
+## 6. Uptime monitor
 
 The Developer plan allows one monitor: **Monitors → Uptime → Add Uptime Monitor**, project `eco-metrics-web`, environment `production`, URL `https://eco-metrics.earth/`, `GET`, every 1 minute, timeout 10 s, default assertions (status 200 to 299), assigned to the owner. An issue opens after 3 failed checks and resolves after 1 success.
 
 Why the web: a fully down site produces no errors, so only an uptime check can see it. An API outage already surfaces as web server errors (BFF reads that throw) and as API 5xx events, and the API liveness endpoint is free of provider calls so it would add little signal.
 
-## 6. Stack traces
+## 7. Stack traces
 
 - **Web**: with `SENTRY_AUTH_TOKEN` set, the Vercel build uploads source maps for the release and deletes them from `.next`, so they are never served. Without a token the plugin is disabled and the build still succeeds.
 - **API**: the image starts Node with `--enable-source-maps` (Dockerfile `CMD`), so `Error.stack` shows TypeScript paths from the `main.js.map` shipped in the image. This applies to Sentry and also to the stack in the Cloud Logging entry that Error Reporting groups on. There is no upload and the API needs no token.
 
-## 7. Verify end to end
+## 8. Verify end to end
 
 - **Web**: on the production page, open the browser console and run `setTimeout(() => { throw new Error('sentry-verify') })`. The error appears in `eco-metrics-web` with environment `production` (an ad blocker may block the client request). Its stack shows `<anonymous>` because the code came from the console; errors from the app's own code show mapped source files. Resolve the test issue afterwards.
-- **API**: force a provider failure on the dev service; it appears once as `provider-unavailable` in `eco-metrics-api` with environment `development`, and the stack shows `.ts` paths (also in Cloud Logging).
+- **API**: force a provider failure on the dev service; it appears once as `provider-fallback` (with a stored snapshot) or `provider-unavailable` (without one) in `eco-metrics-api` with environment `development`, and the stack shows `.ts` paths (also in Cloud Logging).
 - `/api/v1/health` must still answer `ok` with Sentry enabled.
 
 ## Roll back

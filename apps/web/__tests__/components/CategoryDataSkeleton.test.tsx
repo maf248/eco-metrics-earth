@@ -56,6 +56,9 @@ describe('CategoryDataSkeleton', () => {
     expect(container.querySelectorAll('li')).toHaveLength(4);
     expect(container.querySelectorAll('[data-testid="chart-skeleton"]')).toHaveLength(1);
     expect(container.textContent).toContain('Daily sea surface temperature since 1979');
+    // The method note of a figure and the note under the figures are reserved too.
+    expect(container.textContent).toContain('the average of the same calendar day');
+    expect(container.textContent).toContain('The two temperature anomalies');
   });
 
   it('should repeat the deforestation layout: explorer, change card with map, legend and ranking, cause card', () => {

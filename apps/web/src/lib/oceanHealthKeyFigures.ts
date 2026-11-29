@@ -32,15 +32,7 @@ const monthFormatter = new Intl.DateTimeFormat(LOCALE, {
   timeZone: 'UTC',
 });
 
-const shortMonthFormatter = new Intl.DateTimeFormat(LOCALE, {
-  month: 'short',
-  year: 'numeric',
-  timeZone: 'UTC',
-});
-
-const DAY_MS = 24 * 60 * 60 * 1000;
-/** Mean length of a calendar year in days, for "in N years". */
-const DAYS_PER_YEAR = 365.25;
+const MONTHS_PER_YEAR = 12;
 /** The World entity of the annual anomaly payload. */
 const WORLD_CODE = 'OWID_WRL';
 
@@ -62,11 +54,6 @@ export function formatDayMonthYear(isoDate: string): string {
 /** An ISO calendar date as its month and year, in UTC: `February 2025`. */
 export function formatMonthYear(isoDate: string): string {
   return monthFormatter.format(utc(isoDate));
-}
-
-/** An ISO calendar date as its short month and year, in UTC: `Feb 2025`. */
-export function formatShortMonthYear(isoDate: string): string {
-  return shortMonthFormatter.format(utc(isoDate));
 }
 
 /** A dated value ready to print. */
@@ -147,46 +134,66 @@ export function deriveWarmingFigure(
 }
 
 export interface SeaLevelRise {
-  first: DatedText & { monthText: string };
-  latest: DatedText & { monthText: string };
-  /** Latest minus first observation, whole millimetres. */
+  /** The first and the last complete calendar years of the record. */
+  firstYear: number;
+  lastYear: number;
+  /** Average of the last year minus average of the first one, whole millimetres. */
   changeMm: number;
   /** The same change in whole centimetres, signed: `+10`. */
   changeCmText: string;
-  /** Whole years between the two observations. */
-  years: number;
+}
+
+const average = (values: number[]): number =>
+  values.reduce((sum, value) => sum + value, 0) / values.length;
+
+/**
+ * The average sea level of every complete calendar year, in order. A year is complete when some
+ * mission observed each of its 12 months, and its average is the mean of its monthly means, so a
+ * month with more observations (or with two missions) does not weigh more than the others.
+ */
+function completeYearAverages(
+  missions: OceanSeaLevelData['missions'],
+): { year: number; value: number }[] {
+  const valuesByMonth = new Map<string, number[]>();
+  for (const { dates, values } of missions) {
+    dates.forEach((date, index) => {
+      const month = date.slice(0, 7);
+      valuesByMonth.set(month, [...(valuesByMonth.get(month) ?? []), values[index]]);
+    });
+  }
+
+  const monthlyMeansByYear = new Map<number, number[]>();
+  for (const [month, values] of valuesByMonth) {
+    const year = yearOf(month);
+    monthlyMeansByYear.set(year, [...(monthlyMeansByYear.get(year) ?? []), average(values)]);
+  }
+
+  return [...monthlyMeansByYear]
+    .filter(([, monthlyMeans]) => monthlyMeans.length === MONTHS_PER_YEAR)
+    .map(([year, monthlyMeans]) => ({ year, value: average(monthlyMeans) }))
+    .sort((a, b) => a.year - b.year);
 }
 
 /**
- * The change in global mean sea level from the earliest to the latest observation of any
- * mission. On a shared earliest date the mission listed first wins; on a shared latest date, the
- * one listed last (the newest mission).
+ * The change in global mean sea level between the averages of the first and the last complete
+ * years of the record, so that no single observation sets it. `undefined` without two of them.
  */
 export function deriveSeaLevelRise({
   missions,
-}: Pick<OceanSeaLevelData, 'missions'>): SeaLevelRise {
-  const firsts = missions.map(({ dates, values }) => ({ date: dates[0], value: values[0] }));
-  const lasts = missions.map(({ dates, values }) => ({
-    date: dates[dates.length - 1],
-    value: values[values.length - 1],
-  }));
-  const first = firsts.reduce((best, entry) => (entry.date < best.date ? entry : best));
-  const latest = lasts.reduce((best, entry) => (entry.date >= best.date ? entry : best));
+}: Pick<OceanSeaLevelData, 'missions'>): SeaLevelRise | undefined {
+  const years = completeYearAverages(missions);
+  if (years.length < 2) {
+    return undefined;
+  }
 
-  const changeMm = Math.round(latest.value - first.value);
-  const dated = ({ date }: { date: string }) => ({
-    date,
-    dateText: formatDayMonthYear(date),
-    monthText: formatShortMonthYear(date),
-  });
+  const first = years[0];
+  const last = years[years.length - 1];
+  const changeMm = Math.round(last.value - first.value);
   return {
-    first: dated(first),
-    latest: dated(latest),
+    firstYear: first.year,
+    lastYear: last.year,
     changeMm,
     changeCmText: formatSignedWhole(Math.round(changeMm / 10)),
-    years: Math.round(
-      (utc(latest.date).getTime() - utc(first.date).getTime()) / DAY_MS / DAYS_PER_YEAR,
-    ),
   };
 }
 

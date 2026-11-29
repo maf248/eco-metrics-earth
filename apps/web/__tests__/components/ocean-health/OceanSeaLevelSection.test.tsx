@@ -3,7 +3,7 @@ import { render, screen, within } from '@testing-library/react';
 import { OceanSeaLevelSection } from '@/components/ocean-health/OceanSeaLevelSection';
 import type { OceanSeaLevelData } from '@eco-metrics/shared';
 
-import { NOAA_LSA_META, OCEAN_SEA_LEVEL_FIXTURE } from '../../fixtures/oceanHealth';
+import { monthlyDates, NOAA_LSA_META, OCEAN_SEA_LEVEL_FIXTURE } from '../../fixtures/oceanHealth';
 
 const chartOptions: { series: { name: string }[] }[] = [];
 
@@ -40,26 +40,43 @@ describe('OceanSeaLevelSection', () => {
     );
   });
 
-  it('should state the rise from the first to the latest observation under the trend', () => {
+  it('should state the rise between the first and last complete years under the trend', () => {
     renderSection();
 
     const rise = screen.getByTestId('ocean-sea-level-rise');
     expect(rise.textContent?.replace(/\u00a0/g, ' ')).toBe(
-      'From the first measurement (17 Dec 1992) to the latest (15 Feb 2025), the global mean sea ' +
-        'level rose 124 mm, about 12 cm, in 32 years.',
+      'From the 1993 average to the 2024 average, the first and last complete years of the ' +
+        'record, the global mean sea level rose 101 mm, about 10 cm.',
     );
     const trend = screen.getByTestId('ocean-sea-level-trend');
     expect(trend.compareDocumentPosition(rise) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
-  it('should say the sea level fell when the latest observation is lower', () => {
+  it('should say the sea level fell when the last complete year is lower', () => {
+    const year = (value: number) => Array<number>(12).fill(value);
     renderSection({
-      missions: [{ id: 'a', name: 'A', dates: ['2000-01-01', '2010-01-01'], values: [30, 0] }],
+      missions: [
+        {
+          id: 'a',
+          name: 'A',
+          dates: [...monthlyDates(2000), ...monthlyDates(2010)],
+          values: [...year(30), ...year(0)],
+        },
+      ],
     });
 
     expect(screen.getByTestId('ocean-sea-level-rise')).toHaveTextContent(
-      /fell 30\smm, about 3\scm, in 10 years/,
+      /fell 30\smm, about 3\scm\./,
     );
+  });
+
+  it('should leave out only the rise without two complete years', () => {
+    renderSection({ missions: OCEAN_SEA_LEVEL_FIXTURE.missions.slice(0, 1) });
+
+    expect(screen.queryByTestId('ocean-sea-level-rise')).not.toBeInTheDocument();
+    expect(screen.getByTestId('ocean-sea-level-trend')).toBeInTheDocument();
+    expect(screen.getByTestId('ocean-sea-level-end-note')).toBeInTheDocument();
+    expect(screen.getByTestId('chart-stub')).toBeInTheDocument();
   });
 
   it('should say the file is not current and name the month the data end', () => {

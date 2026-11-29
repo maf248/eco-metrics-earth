@@ -2,6 +2,7 @@ import { Logger, Module } from '@nestjs/common';
 
 import { AppConfigModule } from '../../config/app-config.module';
 import { AppConfigService } from '../../config/app-config.service';
+import { ProviderFallbackReporter } from '../sentry/provider-fallback-reporter';
 
 import { DisabledSnapshotStore } from './disabled-snapshot-store';
 import { GcsSnapshotStore } from './gcs-snapshot-store';
@@ -26,6 +27,7 @@ export function createSnapshotStore(appConfig: AppConfigService): SnapshotStore 
   imports: [AppConfigModule],
   providers: [
     { provide: SNAPSHOT_STORE, inject: [AppConfigService], useFactory: createSnapshotStore },
+    { provide: ProviderFallbackReporter, useFactory: () => new ProviderFallbackReporter() },
     ProviderSnapshotService,
   ],
   exports: [ProviderSnapshotService],
