@@ -128,12 +128,12 @@ describe('CategoryPage', () => {
     expect(screen.getByText('CO2 Emissions')).toBeTruthy();
   });
 
-  it('should display the correct title for endangered-species', async () => {
+  it('should display the correct title for reforestation', async () => {
     const element = await CategoryPage({
-      params: Promise.resolve({ category: 'endangered-species' }),
+      params: Promise.resolve({ category: 'reforestation' }),
     });
     render(element);
-    expect(screen.getByText('Endangered Species')).toBeTruthy();
+    expect(screen.getByText('Reforestation')).toBeTruthy();
   });
 
   it('should display the correct title for global-temperature', async () => {
@@ -415,7 +415,7 @@ describe('generateStaticParams', () => {
 
   it('should return every category except the ones with a registry entry', async () => {
     const params = await generateStaticParams();
-    expect(params).toHaveLength(5);
+    expect(params).toHaveLength(4);
     expect(params).not.toContainEqual({ category: ECO_CATEGORIES.WATER_FOOTPRINT });
     expect(params).not.toContainEqual({ category: ECO_CATEGORIES.CO2_EMISSIONS });
     expect(params).not.toContainEqual({ category: ECO_CATEGORIES.GLOBAL_TEMPERATURE });
@@ -423,7 +423,7 @@ describe('generateStaticParams', () => {
     expect(params).not.toContainEqual({ category: ECO_CATEGORIES.WASTE_RECYCLING });
     expect(params).not.toContainEqual({ category: ECO_CATEGORIES.DEFORESTATION });
     expect(params).not.toContainEqual({ category: ECO_CATEGORIES.OCEAN_HEALTH });
-    expect(params).not.toContainEqual({ category: ECO_CATEGORIES.DEFORESTATION });
+    expect(params).not.toContainEqual({ category: ECO_CATEGORIES.ENDANGERED_SPECIES });
   });
 
   it('should never be empty, because the route needs one param to pre-render without the BFF', async () => {
@@ -455,9 +455,9 @@ describe('CategoryPage snapshots', () => {
     expect(asFragment()).toMatchSnapshot();
   });
 
-  it('should match snapshot for endangered-species', async () => {
+  it('should match snapshot for reforestation', async () => {
     const element = await CategoryPage({
-      params: Promise.resolve({ category: 'endangered-species' }),
+      params: Promise.resolve({ category: 'reforestation' }),
     });
     const { asFragment } = render(element);
     expect(asFragment()).toMatchSnapshot();

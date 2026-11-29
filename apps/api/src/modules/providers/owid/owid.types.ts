@@ -64,3 +64,24 @@ export interface OwidDatedSeries {
   /** Ascending by date. */
   rows: OwidDatedRow[];
 }
+
+export interface OwidGrapherNamedSeriesOptions {
+  /** Which tab of the chart to request (see {@link OwidGrapherSeriesOptions.tab}). */
+  tab?: OwidGrapherTab;
+  /**
+   * Entity names exactly as the chart spells them, in the order they are returned. Used for
+   * charts where some entities have no OWID code (for example regional aggregates).
+   */
+  entities: string[];
+  /** Value columns to return, by short name. At least one. */
+  columns: string[];
+}
+
+/** One entity of a name-addressed chart: its ascending years and one array per requested column. */
+export interface OwidNamedSeries {
+  entityName: string;
+  /** Ascending, one entry per row of the entity. */
+  years: number[];
+  /** By requested column; each array has one `number | null` per year (blank cell = `null`). */
+  values: Record<string, (number | null)[]>;
+}

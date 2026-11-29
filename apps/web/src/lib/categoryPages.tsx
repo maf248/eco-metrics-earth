@@ -6,6 +6,10 @@ import {
   DeforestationContent,
   type DeforestationPayloads,
 } from '@/components/deforestation/DeforestationContent';
+import {
+  EndangeredSpeciesContent,
+  type EndangeredSpeciesPayloads,
+} from '@/components/endangered-species/EndangeredSpeciesContent';
 import { EnergySourcesContent } from '@/components/energy-sources/EnergySourcesContent';
 import { GlobalTemperatureContent } from '@/components/global-temperature/GlobalTemperatureContent';
 import {
@@ -23,6 +27,7 @@ import { WaterFootprintContent } from '@/components/water-footprint/WaterFootpri
 import { DEGRADED_REVALIDATE_SECONDS, type ProviderPayloadResult } from '@/lib/bffFetch';
 import { getCo2Emissions } from '@/lib/co2Emissions';
 import { getForestArea, getTreeCoverLoss } from '@/lib/deforestation';
+import { getLivingPlanetIndex, getRedList, getThreatenedByCountry } from '@/lib/endangeredSpecies';
 import { getEnergySources } from '@/lib/energySources';
 import { getGlobalTemperature } from '@/lib/globalTemperature';
 import {
@@ -240,6 +245,10 @@ const OWID_PROVIDER_NAME = 'Our World in Data';
 const COPERNICUS_CLIMATE_PULSE_PROVIDER_NAME = 'Copernicus Climate Pulse';
 /** Mirrors `NOAA_LSA_PUBLISHER.provider` in the API. */
 const NOAA_LSA_PROVIDER_NAME = 'NOAA Laboratory for Satellite Altimetry';
+/** Mirrors `GBIF_PUBLISHER.provider` in the API. */
+const GBIF_PROVIDER_NAME = 'GBIF';
+/** Mirrors `WORLD_BANK_PUBLISHER.provider` in the API. */
+const WORLD_BANK_PROVIDER_NAME = 'World Bank Open Data';
 
 /**
  * Categories with live data. A category absent here renders the "coming soon"
@@ -321,6 +330,23 @@ export const CATEGORY_PAGES: Partial<Record<EcoCategory, CategoryPageDefinition>
       </div>
     ),
   }),
+  // Three providers, one section each; the three GBIF blocks of the page share the first.
+  [ECO_CATEGORIES.ENDANGERED_SPECIES]:
+    defineSectionedProviderCategoryPage<EndangeredSpeciesPayloads>({
+      sections: {
+        redList: { provider: { name: GBIF_PROVIDER_NAME }, load: getRedList },
+        livingPlanetIndex: { provider: { name: OWID_PROVIDER_NAME }, load: getLivingPlanetIndex },
+        threatenedByCountry: {
+          provider: { name: WORLD_BANK_PROVIDER_NAME },
+          load: getThreatenedByCountry,
+        },
+      },
+      Content: ({ states }) => (
+        <div className="mt-8 w-full flex justify-center">
+          <EndangeredSpeciesContent states={states} />
+        </div>
+      ),
+    }),
   [ECO_CATEGORIES.ENERGY_SOURCES]: defineProviderCategoryPage({
     provider: { name: OWID_PROVIDER_NAME },
     load: getEnergySources,

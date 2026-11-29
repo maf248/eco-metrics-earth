@@ -230,6 +230,109 @@ describe('respondWithFixture', () => {
     expect(filled).toEqual([1, 4, 5]);
   });
 
+  it('should serve the GBIF dataset record and the overall search for a query without taxon keys', () => {
+    const dataset = respond('/gbif/dataset/19491596-35ae-4a91-9a98-85cf505f1bd3');
+    const overall = respond(
+      '/gbif/species/search?datasetKey=19491596-35ae-4a91-9a98-85cf505f1bd3&rank=SPECIES&limit=0&facet=threat',
+    );
+
+    expect(dataset.status).toBe(200);
+    expect(JSON.parse(dataset.body)).toMatchObject({ doi: '10.15468/0qnb58' });
+    expect(overall.contentType).toBe('application/json');
+    expect(JSON.parse(overall.body)).toMatchObject({ count: 175909 });
+  });
+
+  it('should choose the GBIF search file by the sorted highertaxonKey values', () => {
+    const base = '/gbif/species/search?rank=SPECIES&limit=0&facet=threat';
+    const mammals = respond(`${base}&highertaxonKey=342421406`);
+    const fishes = respond(
+      `${base}&highertaxonKey=342422531&highertaxonKey=342414438&highertaxonKey=342421497&highertaxonKey=342414232&highertaxonKey=342414159`,
+    );
+    const fishesInAnotherOrder = respond(
+      `${base}&highertaxonKey=342414159&highertaxonKey=342414232&highertaxonKey=342414438&highertaxonKey=342421497&highertaxonKey=342422531`,
+    );
+
+    expect(JSON.parse(mammals.body)).toMatchObject({ count: 6054 });
+    expect(JSON.parse(fishes.body)).toMatchObject({ count: 29371 });
+    expect(fishesInAnotherOrder.body).toBe(fishes.body);
+  });
+
+  it('should answer 404 for a GBIF search with an unknown set of taxon keys', () => {
+    expect(respond('/gbif/species/search?highertaxonKey=1').status).toBe(404);
+    expect(respond('/gbif/species/search?highertaxonKey=342421406&highertaxonKey=1').status).toBe(
+      404,
+    );
+  });
+
+  it('should serve the four World Bank indicator files, trimmed, with aggregates and a missing value', () => {
+    const files = {
+      'EN.MAM.THRD.NO': 'mammals',
+      'EN.BIR.THRD.NO': 'birds',
+      'EN.FSH.THRD.NO': 'fish',
+      'EN.HPT.THRD.NO': 'plants',
+    };
+
+    for (const id of Object.keys(files)) {
+      const { status, body } = respond(
+        `/world-bank/country/all/indicator/${id}?format=json&per_page=500&date=2022`,
+      );
+      const [meta, rows] = JSON.parse(body) as [
+        { lastupdated: string },
+        { countryiso3code: string; date: string; value: number | null }[],
+      ];
+
+      expect(status).toBe(200);
+      expect(meta.lastupdated).toBe('2026-11-11');
+      expect(rows.length).toBeLessThan(60);
+      expect(rows.every((row) => row.date === '2022')).toBe(true);
+      expect(rows.map((row) => row.countryiso3code)).toEqual(
+        expect.arrayContaining(['USA', 'BRA', 'WLD', 'EUU', 'XKX']),
+      );
+    }
+    const fish = JSON.parse(respond('/world-bank/country/all/indicator/EN.FSH.THRD.NO').body) as [
+      unknown,
+      { countryiso3code: string; value: number | null }[],
+    ];
+    expect(fish[1].find((row) => row.countryiso3code === 'TUV')?.value).toBeNull();
+  });
+
+  it('should serve the World Bank health probe record', () => {
+    const { status, body } = respond('/world-bank/country/WLD?format=json');
+
+    expect(status).toBe(200);
+    expect(JSON.parse(body)).toBeInstanceOf(Array);
+  });
+
+  it('should serve the Living Planet Index CSV with six entities and codeless regions', () => {
+    const { status, contentType, body } = respond(
+      '/grapher/global-living-planet-index.csv?v=1&csvType=filtered&country=World~Africa',
+    );
+
+    expect(status).toBe(200);
+    expect(contentType).toContain('text/csv');
+    expect(body.split('\n')[0]).toBe('entity,code,year,lpi_final,ci_high,ci_low');
+    for (const name of [
+      'World',
+      'Africa',
+      'Asia and Pacific',
+      'Europe and Central Asia',
+      'Latin America and the Caribbean',
+      'North America',
+    ]) {
+      expect(body).toContain(`${name},`);
+    }
+    expect(body).toContain('Asia and Pacific,,1970,');
+  });
+
+  it('should serve the Living Planet Index indicator metadata with its origin', () => {
+    const { status, body } = respond('/v1/indicators/1324884.metadata.json');
+
+    expect(status).toBe(200);
+    const metadata = JSON.parse(body) as Record<string, unknown>;
+    expect(metadata.updatedAt).toBeTruthy();
+    expect(metadata.origins).toBeTruthy();
+  });
+
   it('should answer 404 for anything else', () => {
     expect(respond('/grapher/unknown.csv').status).toBe(404);
   });

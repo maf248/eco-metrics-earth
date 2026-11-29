@@ -239,6 +239,53 @@ describe('envValidationSchema', () => {
     });
   });
 
+  describe('GBIF and World Bank settings', () => {
+    it('should apply the defaults when nothing is set', () => {
+      const { error, value } = validate({});
+
+      expect(error).toBeUndefined();
+      expect(value.GBIF_BASE_URL).toBe('https://api.gbif.org/v1');
+      expect(value.GBIF_CACHE_TTL_SECONDS).toBe(86400);
+      expect(value.WORLD_BANK_BASE_URL).toBe('https://api.worldbank.org/v2');
+      expect(value.WORLD_BANK_CACHE_TTL_SECONDS).toBe(604800);
+    });
+
+    it.each(['GBIF_BASE_URL', 'WORLD_BANK_BASE_URL'])(
+      'should reject a trailing slash in %s with the shared message',
+      (name) => {
+        const { error } = validate({ [name]: 'https://example.com/v1/' });
+
+        expect(error?.message).toContain(name);
+        expect(error?.message).toContain('must not end with a trailing slash');
+      },
+    );
+
+    it.each(['GBIF_BASE_URL', 'WORLD_BANK_BASE_URL'])(
+      'should reject a value that is not a URI in %s',
+      (name) => {
+        expect(validate({ [name]: 'not-a-url' }).error?.message).toContain(name);
+      },
+    );
+
+    it.each([
+      ['GBIF_CACHE_TTL_SECONDS', 60],
+      ['GBIF_CACHE_TTL_SECONDS', 604801],
+      ['WORLD_BANK_CACHE_TTL_SECONDS', 60],
+      ['WORLD_BANK_CACHE_TTL_SECONDS', 2592001],
+    ])('should reject %s = %d as out of bounds', (name, ttl) => {
+      expect(validate({ [name]: ttl }).error?.message).toContain(name);
+    });
+
+    it.each([
+      ['GBIF_CACHE_TTL_SECONDS', 3600],
+      ['GBIF_CACHE_TTL_SECONDS', 604800],
+      ['WORLD_BANK_CACHE_TTL_SECONDS', 3600],
+      ['WORLD_BANK_CACHE_TTL_SECONDS', 2592000],
+    ])('should accept %s = %d at the bound', (name, ttl) => {
+      expect(validate({ [name]: ttl }).error).toBeUndefined();
+    });
+  });
+
   describe('OWID_CACHE_TTL_SECONDS', () => {
     it('should default to 86400 when absent', () => {
       const { error, value } = validate({});

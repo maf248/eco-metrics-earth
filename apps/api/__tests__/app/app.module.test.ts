@@ -58,17 +58,20 @@ describe('AppModule', () => {
     ]);
     expect(catalog.providers.map(({ id, categories }) => ({ id, categories }))).toEqual([
       { id: 'copernicus-climate-pulse', categories: ['ocean-health'] },
+      { id: 'gbif', categories: ['endangered-species'] },
       { id: 'noaa-lsa', categories: ['ocean-health'] },
       {
         id: 'owid',
         categories: [
           'co2-emissions',
           'deforestation',
+          'endangered-species',
           'energy-sources',
           'global-temperature',
           'ocean-health',
         ],
       },
+      { id: 'world-bank', categories: ['endangered-species'] },
     ]);
   });
 

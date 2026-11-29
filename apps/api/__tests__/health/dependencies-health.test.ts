@@ -77,9 +77,12 @@ describe('GET /health/dependencies', () => {
       'owid',
       'copernicus-climate-pulse',
       'noaa-lsa',
+      'gbif',
+      'world-bank',
     ]);
-    expect(response.body.info['copernicus-climate-pulse'].status).toBe('up');
-    expect(response.body.info['noaa-lsa'].status).toBe('up');
+    for (const key of Object.keys(response.body.info)) {
+      expect(response.body.info[key].status).toBe('up');
+    }
   });
 
   it('should answer 503 naming only the provider that is down', async () => {
@@ -94,10 +97,32 @@ describe('GET /health/dependencies', () => {
     expect(Object.keys(response.body.error)).toEqual(['noaa-lsa']);
     expect(response.body.error['noaa-lsa'].status).toBe('down');
     expect(response.body.info.owid.status).toBe('up');
-    expect(response.body.info['copernicus-climate-pulse'].status).toBe('up');
+    expect(Object.keys(response.body.info)).toEqual([
+      'owid',
+      'copernicus-climate-pulse',
+      'gbif',
+      'world-bank',
+    ]);
   });
 
-  it('should probe the two CSV providers with HEAD, a 3 second timeout and the API User-Agent', async () => {
+  it.each([
+    ['gbif', 'api.gbif.org/v1/dataset/19491596-35ae-4a91-9a98-85cf505f1bd3'],
+    ['world-bank', 'api.worldbank.org/v2/country/WLD?format=json'],
+  ])('should answer 503 naming only %s when its probe fails', async (key, urlPart) => {
+    responder = ({ url }) =>
+      url.includes(urlPart)
+        ? throwError(() => axiosError('connect ECONNREFUSED'))
+        : of({ status: 200, data: {} });
+
+    const response = await supertest(app.getHttpServer()).get('/health/dependencies');
+
+    expect(response.status).toBe(503);
+    expect(Object.keys(response.body.error)).toEqual([key]);
+    expect(response.body.error[key].status).toBe('down');
+    expect(Object.keys(response.body.info)).toHaveLength(4);
+  });
+
+  it('should probe the file and API providers with HEAD, a 3 second timeout and the API User-Agent', async () => {
     responder = () => of({ status: 200, data: {} });
 
     await supertest(app.getHttpServer()).get('/health/dependencies');
@@ -119,6 +144,22 @@ describe('GET /health/dependencies', () => {
         headers,
       }),
     );
+    expect(request).toHaveBeenCalledWith(
+      expect.objectContaining({
+        method: 'HEAD',
+        url: 'https://api.gbif.org/v1/dataset/19491596-35ae-4a91-9a98-85cf505f1bd3',
+        timeout: 3000,
+        headers,
+      }),
+    );
+    expect(request).toHaveBeenCalledWith(
+      expect.objectContaining({
+        method: 'HEAD',
+        url: 'https://api.worldbank.org/v2/country/WLD?format=json',
+        timeout: 3000,
+        headers,
+      }),
+    );
   });
 
   it('should answer 503 with the Terminus body on a connection error', async () => {
@@ -130,7 +171,7 @@ describe('GET /health/dependencies', () => {
     expect(response.body.status).toBe('error');
     expect(response.body.error.owid.status).toBe('down');
     expect(response.body.details.owid.status).toBe('down');
-    expect(Object.keys(response.body.error)).toHaveLength(3);
+    expect(Object.keys(response.body.error)).toHaveLength(5);
     expect(response.body).not.toHaveProperty('success');
   });
 
@@ -149,7 +190,7 @@ describe('GET /health/dependencies', () => {
 
     await supertest(app.getHttpServer()).get('/health/dependencies');
 
-    expect(request).toHaveBeenCalledTimes(3);
+    expect(request).toHaveBeenCalledTimes(5);
     expect(request).toHaveBeenCalledWith(
       expect.objectContaining({
         url: 'https://ourworldindata.org/grapher/co-emissions-per-capita.metadata.json',
@@ -172,7 +213,7 @@ describe('GET /health/dependencies', () => {
     });
   });
 
-  it('should document all three provider keys in the Swagger example of the dependencies route', () => {
+  it('should document all five provider keys in the Swagger example of the dependencies route', () => {
     const document = SwaggerModule.createDocument(app, new DocumentBuilder().build());
     const path = Object.keys(document.paths).find((key) => key.endsWith('/health/dependencies'));
     const ok = path ? document.paths[path]?.get?.responses?.['200'] : undefined;
@@ -182,6 +223,8 @@ describe('GET /health/dependencies', () => {
     expect(example).toContain('"owid"');
     expect(example).toContain('"copernicus-climate-pulse"');
     expect(example).toContain('"noaa-lsa"');
+    expect(example).toContain('"gbif"');
+    expect(example).toContain('"world-bank"');
   });
 });
 
@@ -340,6 +383,6 @@ describe('GET /health/dependencies behind the global InternalKeyGuard', () => {
       .set('X-Internal-Api-Key', SECRET);
 
     expect(response.status).toBe(200);
-    expect(request).toHaveBeenCalledTimes(3);
+    expect(request).toHaveBeenCalledTimes(5);
   });
 });

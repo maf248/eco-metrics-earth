@@ -14,6 +14,7 @@ import { HealthModule } from '../health/health.module';
 import { Co2EmissionsModule } from '../modules/co2-emissions/co2-emissions.module';
 import { DataSourcesModule } from '../modules/data-sources/data-sources.module';
 import { DeforestationModule } from '../modules/deforestation/deforestation.module';
+import { EndangeredSpeciesModule } from '../modules/endangered-species/endangered-species.module';
 import { EnergySourcesModule } from '../modules/energy-sources/energy-sources.module';
 import { GlobalTemperatureModule } from '../modules/global-temperature/global-temperature.module';
 import { OceanHealthModule } from '../modules/ocean-health/ocean-health.module';
@@ -49,6 +50,7 @@ import { WaterFootprintModule } from '../modules/water-footprint/water-footprint
     EnergySourcesModule,
     OceanHealthModule,
     DeforestationModule,
+    EndangeredSpeciesModule,
     DataSourcesModule,
     FallbackModule,
   ],

@@ -77,6 +77,7 @@ test.describe('Category page metadata', () => {
       'global-temperature',
       'deforestation',
       'ocean-health',
+      'endangered-species',
       'energy-sources',
       'waste-recycling',
     ] as const) {
@@ -238,6 +239,7 @@ test.describe('Robots meta', () => {
     '/co2-emissions/',
     '/ocean-health/',
     '/deforestation/',
+    '/endangered-species/',
     '/data-sources/',
     '/privacy/',
   ]) {
@@ -306,6 +308,11 @@ test.describe('Complete HTML on direct visits', () => {
     { path: '/waste-recycling/', heading: 'Waste &amp; Recycling', content: 'application/ld+json' },
     { path: '/ocean-health/', heading: 'Ocean Health', content: 'application/ld+json' },
     { path: '/deforestation/', heading: 'Deforestation', content: 'application/ld+json' },
+    {
+      path: '/endangered-species/',
+      heading: 'Endangered Species',
+      content: 'application/ld+json',
+    },
     { path: '/air-quality/', heading: 'Air Quality', content: 'coming soon' },
   ]) {
     test(`should deliver ${path} complete and visible without JavaScript`, async ({ request }) => {

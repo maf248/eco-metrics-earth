@@ -1,0 +1,22 @@
+{
+  "offset": 0,
+  "limit": 0,
+  "endOfRecords": false,
+  "count": 14531,
+  "results": [],
+  "facets": [
+    {
+      "field": "THREAT",
+      "counts": [
+        { "name": "LEAST_CONCERN", "count": 7177 },
+        { "name": "DATA_DEFICIENT", "count": 3516 },
+        { "name": "ENDANGERED", "count": 1185 },
+        { "name": "VULNERABLE", "count": 1086 },
+        { "name": "NEAR_THREATENED", "count": 961 },
+        { "name": "CRITICALLY_ENDANGERED", "count": 544 },
+        { "name": "EXTINCT", "count": 58 },
+        { "name": "EXTINCT_IN_THE_WILD", "count": 1 }
+      ]
+    }
+  ]
+}

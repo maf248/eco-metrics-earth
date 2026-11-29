@@ -59,6 +59,23 @@ export type {
   TreeCoverLossDriverId,
   TreeCoverLossEntity,
 } from './lib/deforestation';
+export {
+  IUCN_CATEGORY_CODES,
+  SPECIES_GROUP_IDS,
+  THREATENED_GROUP_IDS,
+} from './lib/endangered-species';
+export type {
+  IucnCategoryCode,
+  IucnCategoryCounts,
+  LivingPlanetIndexData,
+  LivingPlanetIndexRegion,
+  RedListData,
+  RedListGroup,
+  SpeciesGroupId,
+  ThreatenedByCountryData,
+  ThreatenedCountry,
+  ThreatenedGroupId,
+} from './lib/endangered-species';
 export { ENERGY_SOURCE_IDS, RENEWABLE_SOURCE_IDS } from './lib/energy-sources';
 export type { EnergySourceId, EnergySourcesData, EnergySourcesEntity } from './lib/energy-sources';
 export type {

@@ -4,8 +4,10 @@ import { HealthCheckResult, HealthCheckService } from '@nestjs/terminus';
 import type { Response } from 'express';
 
 import { CopernicusClimatePulseHealthIndicator } from './copernicus-climate-pulse.health-indicator';
+import { GbifHealthIndicator } from './gbif.health-indicator';
 import { NoaaLsaHealthIndicator } from './noaa-lsa.health-indicator';
 import { OwidHealthIndicator } from './owid.health-indicator';
+import { WorldBankHealthIndicator } from './world-bank.health-indicator';
 
 /**
  * Reachability of external providers. Separate from the liveness probe
@@ -20,6 +22,8 @@ export class DependenciesHealthController {
     private readonly owid: OwidHealthIndicator,
     private readonly copernicusClimatePulse: CopernicusClimatePulseHealthIndicator,
     private readonly noaaLsa: NoaaLsaHealthIndicator,
+    private readonly gbif: GbifHealthIndicator,
+    private readonly worldBank: WorldBankHealthIndicator,
   ) {}
 
   @Get('dependencies')
@@ -39,12 +43,16 @@ export class DependenciesHealthController {
           owid: { status: 'up' },
           'copernicus-climate-pulse': { status: 'up' },
           'noaa-lsa': { status: 'up' },
+          gbif: { status: 'up' },
+          'world-bank': { status: 'up' },
         },
         error: {},
         details: {
           owid: { status: 'up' },
           'copernicus-climate-pulse': { status: 'up' },
           'noaa-lsa': { status: 'up' },
+          gbif: { status: 'up' },
+          'world-bank': { status: 'up' },
         },
       },
     },
@@ -56,6 +64,8 @@ export class DependenciesHealthController {
         () => this.owid.check(),
         () => this.copernicusClimatePulse.check(),
         () => this.noaaLsa.check(),
+        () => this.gbif.check(),
+        () => this.worldBank.check(),
       ]);
     } catch (error) {
       // Terminus signals failure with a ServiceUnavailableException whose response is the

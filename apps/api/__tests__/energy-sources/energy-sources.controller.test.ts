@@ -182,6 +182,8 @@ describe('GET /api/v1/energy-sources', () => {
       'owid',
       'copernicus-climate-pulse',
       'noaa-lsa',
+      'gbif',
+      'world-bank',
     ]);
   });
 

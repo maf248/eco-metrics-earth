@@ -9,6 +9,7 @@ import { waitForUrl } from './readiness.ts';
 import {
   E2E_API_SENTRY_ENV,
   E2E_COPERNICUS_CLIMATE_PULSE_BASE_URL,
+  E2E_GBIF_BASE_URL,
   E2E_INTERNAL_API_KEY,
   E2E_NOAA_LSA_BASE_URL,
   E2E_OWID_API_BASE_URL,
@@ -17,6 +18,7 @@ import {
   E2E_OWID_FIXTURE_READY_URL,
   E2E_TRUST_PROXY_HOPS,
   E2E_WEB_SENTRY_ENV,
+  E2E_WORLD_BANK_BASE_URL,
 } from './utils/api-env.ts';
 import { startOwidFixtureServer } from './utils/owid-fixture-server.ts';
 
@@ -377,6 +379,8 @@ async function startApi(manager: ServerManager): Promise<void> {
     OWID_API_BASE_URL: E2E_OWID_API_BASE_URL,
     COPERNICUS_CLIMATE_PULSE_BASE_URL: E2E_COPERNICUS_CLIMATE_PULSE_BASE_URL,
     NOAA_LSA_BASE_URL: E2E_NOAA_LSA_BASE_URL,
+    GBIF_BASE_URL: E2E_GBIF_BASE_URL,
+    WORLD_BANK_BASE_URL: E2E_WORLD_BANK_BASE_URL,
     // NODE_ENV is unset here, so the API would log every request at debug through pino-pretty.
     LOG_LEVEL: 'warn',
     ...E2E_API_SENTRY_ENV,

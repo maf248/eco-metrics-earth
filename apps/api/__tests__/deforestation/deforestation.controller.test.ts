@@ -129,6 +129,8 @@ describe('GET /api/v1/deforestation', () => {
       'owid',
       'copernicus-climate-pulse',
       'noaa-lsa',
+      'gbif',
+      'world-bank',
     ]);
   });
 

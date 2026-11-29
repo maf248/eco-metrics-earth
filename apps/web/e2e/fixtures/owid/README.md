@@ -56,3 +56,15 @@ Facts the E2E spec relies on: the key figures read "a net 203 million hectares" 
 listed after the ranked ones when sorting by percentage; Brazil has the largest net loss
 (-132,357 thousand ha, -21.4%) and Burkina Faso the largest percentage loss (-61.0%); Ireland has a
 blank hard commodities value in 2024 and a blank shifting cultivation value in every year.
+
+## Living Planet Index
+
+Captured once by hand on 28 Nov 2026 and committed unedited (the same files as under
+`apps/api/__tests__/endangered-species/fixtures/`). They are never refreshed inside a test.
+
+- `living-planet-index.csv`: `https://ourworldindata.org/grapher/global-living-planet-index.csv?v=1&csvType=filtered&useColumnShortNames=true&tab=chart&country=World~Africa~Asia and Pacific~Europe and Central Asia~Latin America and the Caribbean~North America`
+  (names URL-encoded). Six entities, 1970-2022, columns `lpi_final`, `ci_high` and `ci_low`. Asia and
+  Pacific, Europe and Central Asia and Latin America and the Caribbean have an empty `code` column, as
+  returned. The query string is ignored by the fixture server.
+- `indicator-1324884-metadata.json`: `https://api.ourworldindata.org/v1/indicators/1324884.metadata.json`
+  (`updatedAt` 2026-10-08).

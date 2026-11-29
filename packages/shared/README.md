@@ -90,6 +90,22 @@ interface ForestAreaEntity extends CountryEntity {
 type TreeCoverLossEntity = CountryEntity & Record<TreeCoverLossDriverId, (number | null)[]>;
 ```
 
+### `RedListData` / `LivingPlanetIndexData` / `ThreatenedByCountryData`
+
+Wire types of the three endangered species endpoints (`GET /api/v1/endangered-species/red-list`,
+`/living-planet-index` and `/threatened-by-country`). The payloads carry reported counts and
+estimates only: no total and no percentage is served. `IUCN_CATEGORY_CODES` (`LC`, `NT`, `VU`, `EN`,
+`CR`, `EW`, `EX`, `DD`), `SPECIES_GROUP_IDS` (eight taxonomic groups) and `THREATENED_GROUP_IDS`
+(`mammals`, `birds`, `fish`, `plants`) fix the order of the entries. A category count is always a
+number (`0` when empty); a Living Planet Index year without a value and a country group the provider
+does not report are `null`, never zero.
+
+```typescript
+type IucnCategoryCounts = Record<IucnCategoryCode, number>;
+
+type ThreatenedCountry = { code: string; name: string } & Record<ThreatenedGroupId, number | null>;
+```
+
 ### `MetricPoint` / `MetricSeries`
 
 Time-series shape used by provider clients and BFF endpoints. A `MetricSeries` groups one or

@@ -12,6 +12,7 @@ const LIVE = [
   ECO_CATEGORIES.WASTE_RECYCLING,
   ECO_CATEGORIES.OCEAN_HEALTH,
   ECO_CATEGORIES.DEFORESTATION,
+  ECO_CATEGORIES.ENDANGERED_SPECIES,
 ];
 const PLACEHOLDERS = CATEGORIES.filter((slug) => !LIVE.some((live) => live === slug));
 
@@ -29,8 +30,8 @@ describe('CATEGORY_DESCRIPTIONS', () => {
     expect(values).not.toContain(SITE_DESCRIPTION);
   });
 
-  it('should have exactly 5 honest placeholders', () => {
-    expect(PLACEHOLDERS).toHaveLength(5);
+  it('should have exactly 4 honest placeholders', () => {
+    expect(PLACEHOLDERS).toHaveLength(4);
   });
 
   it('should describe the live CO2 emissions content', () => {
@@ -95,6 +96,22 @@ describe('CATEGORY_DESCRIPTIONS', () => {
     }
   });
 
+  it('should describe the live endangered species content', () => {
+    const description = CATEGORY_DESCRIPTIONS['endangered-species'];
+
+    expect(description).not.toMatch(/coming/);
+    for (const term of [
+      'IUCN Red List',
+      'Living Planet Index',
+      'threatened species by country',
+      'GBIF',
+      'Our World in Data',
+      'World Bank',
+    ]) {
+      expect(description).toContain(term);
+    }
+  });
+
   it.each(PLACEHOLDERS)('should state that the data is coming for placeholder %s', (slug) => {
     expect(CATEGORY_DESCRIPTIONS[slug]).toMatch(/coming soon|coming to eco-metrics earth/);
   });
@@ -109,6 +126,7 @@ describe('getCategoryMetadataTitle', () => {
     ['waste-recycling', 'Waste Generation & Recycling by Country'],
     ['ocean-health', 'Ocean Health: Sea Temperature, Sea Level & pH'],
     ['deforestation', 'Forest Area & Tree Cover Loss by Country'],
+    ['endangered-species', 'Endangered Species: IUCN Red List by Group & Country'],
   ] as const)('should return the keyword-bearing override for %s', (slug, title) => {
     expect(getCategoryMetadataTitle(slug)).toBe(title);
   });

@@ -11,6 +11,8 @@ import { OwidClientError, OwidInvalidParameterError, OwidParseError } from './ow
 import type {
   OwidDatedSeries,
   OwidGrapherDatedSeriesOptions,
+  OwidGrapherNamedSeriesOptions,
+  OwidNamedSeries,
   OwidGrapherSeriesOptions,
   OwidIndicatorData,
   OwidIndicatorMetadata,
@@ -19,15 +21,21 @@ import type {
 } from './owid.types';
 import {
   type GrapherDatedTable,
+  type GrapherNamedTable,
   type GrapherTable,
   parseGrapherDatedTable,
+  parseGrapherNamedTable,
   parseGrapherTable,
   selectDatedColumns,
   selectGrapherColumn,
+  selectNamedSeries,
 } from './parseGrapherCsv';
 
 const SLUG_PATTERN = /^[a-z0-9-]+$/;
 const COUNTRY_CODE_PATTERN = /^[A-Z0-9_]+$/;
+// Entity names as charts spell them: letters, digits, spaces, hyphens, apostrophes and periods.
+// `~` separates the names in the request and is never allowed inside one.
+const ENTITY_NAME_PATTERN = /^[\p{L}\p{N}][\p{L}\p{N} '.-]*$/u;
 const GRAPHER_TABS: readonly OwidGrapherTab[] = ['chart', 'map', 'table'];
 
 function validateSlug(slug: string): void {
@@ -67,6 +75,34 @@ function validateCountryCodes(country: string[] | undefined): void {
         `Invalid country code "${String(code)}". Codes must match the OWID entity code format.`,
       );
     }
+  }
+}
+
+function validateEntityNames(entities: string[]): void {
+  if (!Array.isArray(entities) || entities.length === 0) {
+    throw new OwidInvalidParameterError(
+      'Invalid entities option: must be a non-empty array of entity names.',
+    );
+  }
+
+  for (const name of entities) {
+    if (typeof name !== 'string' || !ENTITY_NAME_PATTERN.test(name) || name.endsWith(' ')) {
+      throw new OwidInvalidParameterError(
+        `Invalid entity name "${String(name)}". Names may only hold letters, digits, spaces, hyphens, apostrophes and periods.`,
+      );
+    }
+  }
+
+  if (new Set(entities).size !== entities.length) {
+    throw new OwidInvalidParameterError('Invalid entities option: names must not repeat.');
+  }
+}
+
+function validateColumns(columns: string[]): void {
+  if (!Array.isArray(columns) || columns.length === 0) {
+    throw new OwidInvalidParameterError(
+      'Invalid columns option: must be a non-empty array of column short names.',
+    );
   }
 }
 
@@ -399,6 +435,44 @@ export class OwidClient {
         parseGrapherDatedTable(await this.httpClient.getText(url)),
       );
       return selectDatedColumns(table, options.columns);
+    } catch (error) {
+      if (error instanceof OwidClientError) {
+        throw error.withContext(`OWID chart "${slug}"`);
+      }
+      throw error;
+    }
+  }
+
+  /**
+   * Reads a chart whose entities are addressed by name (some have no OWID code, such as the
+   * regions of the Living Planet Index): one entry per requested name, in that order, with its
+   * ascending years and one `number | null` array per requested column. Cached under its own
+   * namespace; the cached table keeps every column.
+   */
+  async getGrapherNamedSeries(
+    slug: string,
+    options: OwidGrapherNamedSeriesOptions,
+  ): Promise<OwidNamedSeries[]> {
+    validateSlug(slug);
+    validateTab(options.tab);
+    validateEntityNames(options.entities);
+    validateColumns(options.columns);
+
+    const country = options.entities.join('~');
+    const tab = options.tab ? `:tab=${options.tab}` : '';
+    const key = `owid:grapher-named:${slug}:e=${country}${tab}`;
+    const params = ['v=1', 'csvType=filtered', 'useColumnShortNames=true'];
+    if (options.tab) {
+      params.push(`tab=${options.tab}`);
+    }
+    params.push(`country=${options.entities.map(encodeURIComponent).join('~')}`);
+    const url = `${this.appConfig.owidGrapherBaseUrl}/${slug}.csv?${params.join('&')}`;
+
+    try {
+      const table = await this.cache.wrap<GrapherNamedTable>(key, async () =>
+        parseGrapherNamedTable(await this.httpClient.getText(url)),
+      );
+      return selectNamedSeries(table, options.entities, options.columns);
     } catch (error) {
       if (error instanceof OwidClientError) {
         throw error.withContext(`OWID chart "${slug}"`);

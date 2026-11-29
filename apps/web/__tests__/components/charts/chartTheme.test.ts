@@ -6,6 +6,7 @@ import {
 import {
   CHART_COLOR_TOKENS,
   CHART_ENERGY_TOKENS,
+  CHART_IUCN_TOKENS,
   CHART_TREE_COVER_LOSS_TOKENS,
 } from '../../../src/components/charts/chartTokens';
 
@@ -209,6 +210,16 @@ describe('chart theme adapter', () => {
       'rgba(227, 73, 72, 1)',
       'rgba(0, 196, 198, 1)',
     ]);
+  });
+
+  it('should resolve the eight IUCN category tokens in order for the iucnCategory palette', () => {
+    const theme = buildChartTheme(undefined, 'iucnCategory');
+
+    expect(CHART_IUCN_TOKENS).toHaveLength(8);
+    expect(theme.color).toHaveLength(8);
+    expect(theme.color[0]).toBe('rgba(237, 217, 125, 1)');
+    expect(theme.color[7]).toBe('rgba(158, 158, 158, 1)');
+    expect(new Set(theme.color).size).toBe(8);
   });
 
   it('should leave axes, tooltip, legend and reference line unchanged by the palette', () => {

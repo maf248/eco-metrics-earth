@@ -198,6 +198,8 @@ describe('GET /api/v1/global-temperature', () => {
       'owid',
       'copernicus-climate-pulse',
       'noaa-lsa',
+      'gbif',
+      'world-bank',
     ]);
   });
 
@@ -313,6 +315,7 @@ describe('GET /api/v1/global-temperature global series', () => {
       ['School of Ocean & Earth Science & Technology', ['ocean-health']],
       ['United States Environmental Protection Agency', ['ocean-health']],
       ['World Resources Institute and Google DeepMind (Global Forest Watch)', ['deforestation']],
+      ['World Wildlife Fund and Zoological Society of London', ['endangered-species']],
     ]);
     const era5 = owid.origins[0];
     expect(era5.notice).toBe('Contains modified Copernicus Climate Change Service information');

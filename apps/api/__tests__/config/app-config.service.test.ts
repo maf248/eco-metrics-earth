@@ -156,12 +156,16 @@ describe('AppConfigService', () => {
     });
   });
 
-  describe('Copernicus Climate Pulse and NOAA LSA getters', () => {
+  describe('provider getters (Copernicus, NOAA LSA, GBIF, World Bank)', () => {
     it.each([
       ['copernicusClimatePulseBaseUrl', 'COPERNICUS_CLIMATE_PULSE_BASE_URL', 'https://a.example/s'],
       ['copernicusClimatePulseCacheTtlSeconds', 'COPERNICUS_CLIMATE_PULSE_CACHE_TTL_SECONDS', 120],
       ['noaaLsaBaseUrl', 'NOAA_LSA_BASE_URL', 'https://b.example/slr'],
       ['noaaLsaCacheTtlSeconds', 'NOAA_LSA_CACHE_TTL_SECONDS', 7200],
+      ['gbifBaseUrl', 'GBIF_BASE_URL', 'https://c.example/v1'],
+      ['gbifCacheTtlSeconds', 'GBIF_CACHE_TTL_SECONDS', 7200],
+      ['worldBankBaseUrl', 'WORLD_BANK_BASE_URL', 'https://d.example/v2'],
+      ['worldBankCacheTtlSeconds', 'WORLD_BANK_CACHE_TTL_SECONDS', 7200],
     ] as const)('should return %s from %s', (getter, name, value) => {
       const service = buildService({ [name]: value });
 
@@ -173,6 +177,10 @@ describe('AppConfigService', () => {
       ['copernicusClimatePulseCacheTtlSeconds', 'COPERNICUS_CLIMATE_PULSE_CACHE_TTL_SECONDS'],
       ['noaaLsaBaseUrl', 'NOAA_LSA_BASE_URL'],
       ['noaaLsaCacheTtlSeconds', 'NOAA_LSA_CACHE_TTL_SECONDS'],
+      ['gbifBaseUrl', 'GBIF_BASE_URL'],
+      ['gbifCacheTtlSeconds', 'GBIF_CACHE_TTL_SECONDS'],
+      ['worldBankBaseUrl', 'WORLD_BANK_BASE_URL'],
+      ['worldBankCacheTtlSeconds', 'WORLD_BANK_CACHE_TTL_SECONDS'],
     ] as const)('should throw when %s is not in config', (getter, name) => {
       const service = buildService({});
 

@@ -4,12 +4,16 @@ import { join } from 'path';
 const API_ROOT = join(__dirname, '..', '..');
 const REPO_ROOT = join(API_ROOT, '..', '..');
 
-/** The four variables of the Copernicus Climate Pulse and NOAA LSA clients, with their defaults. */
+/** The variables of the Copernicus Climate Pulse, NOAA LSA, GBIF and World Bank clients, with their defaults. */
 const DOCUMENTED_VARIABLES = [
   ['COPERNICUS_CLIMATE_PULSE_BASE_URL', 'https://sites.ecmwf.int/data/climatepulse/data/series'],
   ['COPERNICUS_CLIMATE_PULSE_CACHE_TTL_SECONDS', '21600'],
   ['NOAA_LSA_BASE_URL', 'https://www.star.nesdis.noaa.gov/socd/lsa/SeaLevelRise/slr'],
   ['NOAA_LSA_CACHE_TTL_SECONDS', '604800'],
+  ['GBIF_BASE_URL', 'https://api.gbif.org/v1'],
+  ['GBIF_CACHE_TTL_SECONDS', '86400'],
+  ['WORLD_BANK_BASE_URL', 'https://api.worldbank.org/v2'],
+  ['WORLD_BANK_CACHE_TTL_SECONDS', '604800'],
 ] as const;
 
 const DOCUMENTS = {
@@ -18,7 +22,7 @@ const DOCUMENTS = {
   'README.md': join(REPO_ROOT, 'README.md'),
 } as const;
 
-describe('documentation of the ocean health provider variables', () => {
+describe('documentation of the provider variables', () => {
   it.each(Object.keys(DOCUMENTS) as (keyof typeof DOCUMENTS)[])(
     'should document every variable with its default in %s',
     (document) => {
