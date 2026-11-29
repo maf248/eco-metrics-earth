@@ -1,3 +1,13 @@
+## [2.26.0](https://github.com/maf248/eco-metrics-earth/compare/web-v2.25.0...web-v2.26.0) (2026-11-29)
+
+### Features
+
+* **web:** explain the ocean health key figures ([9e925c3](https://github.com/maf248/eco-metrics-earth/commit/9e925c359457b34239a92b79c260fc06f5db56d0))
+
+### Bug Fixes
+
+* **web:** measure sea level rise between yearly averages ([2576456](https://github.com/maf248/eco-metrics-earth/commit/2576456a30071c1cd8d04f9ec50d2981f2ce55c9))
+
 ## [2.25.0](https://github.com/maf248/eco-metrics-earth/compare/web-v2.24.1...web-v2.25.0) (2026-11-29)
 
 ### Features
