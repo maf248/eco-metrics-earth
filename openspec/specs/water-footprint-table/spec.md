@@ -228,7 +228,7 @@ The null-handling behavior SHALL be defensive: the `WaterFootprintProduct` contr
 
 ### Requirement: Water type surfaced per product
 
-Every product row and card SHALL display its measurement scope, rendered from `waterFootprintWaterTypeLabels[product.waterType]` (`'Blue water'`, `'Green + blue + grey'`, `'Life cycle (on-site)'`, `'Life cycle (total)'`). On desktop this is a "Water type" column; on mobile it is its own line in the card. The column SHALL NOT be sortable — name and water footprint remain the only sort keys.
+Every product row and card SHALL display its measurement scope, rendered from `waterFootprintWaterTypeLabels[product.waterType]` (`'Blue water'`, `'Green + blue'`, `'Green + blue + grey'`, `'Life cycle (on-site)'`, `'Life cycle (total)'`). On desktop this is a "Water type" column; on mobile it is its own line in the card. The column SHALL NOT be sortable — name and water footprint remain the only sort keys.
 
 #### Scenario: Water type on desktop
 

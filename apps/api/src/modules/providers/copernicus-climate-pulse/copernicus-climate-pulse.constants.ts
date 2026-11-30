@@ -11,7 +11,7 @@ import type { DataSourceOrigin } from '@eco-metrics/shared';
 export const ERA5_ORIGIN: DataSourceOrigin = {
   producer: 'Copernicus Climate Change Service (C3S)',
   title: 'ERA5 monthly averaged data on single levels from 1940 to present',
-  url: 'https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels-monthly-means',
+  url: 'https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels-monthly-means?tab=overview',
   license: { name: 'CC BY 4.0', url: 'https://creativecommons.org/licenses/by/4.0/' },
   notice: 'Contains modified Copernicus Climate Change Service information',
   citation:

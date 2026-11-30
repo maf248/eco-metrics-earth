@@ -114,7 +114,8 @@ export const HADSST_ORIGIN: DataSourceOrigin = {
 
 /**
  * Upstream producers of the ocean heat content series. The licenses are the ones OWID
- * records in the indicator metadata (`origins[].license`).
+ * records in the indicator metadata (`origins[].license`); the EPA page is the official archived
+ * copy, since the live one was removed.
  */
 export const OCEAN_HEAT_NOAA_ORIGIN: DataSourceOrigin = {
   producer: 'NOAA National Centers for Environmental Information',
@@ -122,7 +123,7 @@ export const OCEAN_HEAT_NOAA_ORIGIN: DataSourceOrigin = {
   url: 'https://www.ncei.noaa.gov/products/ocean-heat-salt-sea-level',
   license: {
     name: 'CC BY 4.0',
-    url: 'https://www.ncei.noaa.gov/sites/g/files/anmtlf171/files/2023-12/NCEI%20PD-10-2-02%20-%20Open%20Data%20Policy%20Signed.pdf',
+    url: 'https://creativecommons.org/licenses/by/4.0/',
   },
   notice: 'NOAA National Centers for Environmental Information, Heat Content Basin Time Series',
   citation:
@@ -135,7 +136,7 @@ export const OCEAN_HEAT_NOAA_ORIGIN: DataSourceOrigin = {
 export const OCEAN_HEAT_EPA_ORIGIN: DataSourceOrigin = {
   producer: 'United States Environmental Protection Agency',
   title: 'Climate Change Indicators: Ocean Heat',
-  url: 'https://www.epa.gov/climate-indicators/climate-change-indicators-ocean-heat',
+  url: 'https://19january2025snapshot.epa.gov/climate-indicators/climate-change-indicators-ocean-heat/index.html',
   license: { name: 'Public domain', url: 'https://edg.epa.gov/epa_data_license.html' },
   notice: 'EPA, Climate Change Indicators: Ocean Heat (2021), based on various sources',
   citation:
@@ -144,15 +145,21 @@ export const OCEAN_HEAT_EPA_ORIGIN: DataSourceOrigin = {
     'Advances 3(3):e1601545) and MRI/JMA',
 };
 
-/** Upstream producer of the ocean pH series (license as recorded by OWID). */
+/**
+ * Upstream producer of the ocean pH series. Its data page offers free and open access, names no
+ * license and asks for the notice below.
+ */
 export const HOT_ORIGIN: DataSourceOrigin = {
   producer: 'School of Ocean & Earth Science & Technology',
   title: 'Hawaii Ocean Time-series',
   url: 'https://hahana.soest.hawaii.edu/hot/',
-  license: { name: 'Public domain', url: 'https://hahana.soest.hawaii.edu/hot/dataaccess.html' },
+  license: {
+    name: 'Free and open access',
+    url: 'https://hahana.soest.hawaii.edu/hot/dataaccess.html',
+  },
   notice:
-    'Hawaii Ocean Time-series (HOT), School of Ocean and Earth Science and Technology, ' +
-    "University of Hawai'i at Manoa",
+    'This publication is based upon Hawaii Ocean Time-series observations supported by the ' +
+    'U.S. National Science Foundation under Award #2241005',
   citation:
     'Dore et al. (2009), Physical and biogeochemical modulation of ocean acidification in the ' +
     'central North Pacific, Proc Natl Acad Sci USA 106:12235-12240',

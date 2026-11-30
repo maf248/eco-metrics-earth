@@ -48,6 +48,29 @@ describe('CountryExplorer', () => {
     expect(screen.getByTestId('selected')).toHaveTextContent('Argentina');
   });
 
+  it('should follow the code of a caller that owns the selection', () => {
+    const onCodeChange = jest.fn();
+    render(
+      <CountryExplorer
+        heading="Explore things"
+        intro={<p>Intro</p>}
+        entities={entities}
+        code="USA"
+        onCodeChange={onCodeChange}
+      >
+        {(entity) => <p data-testid="selected">{entity.name}</p>}
+      </CountryExplorer>,
+    );
+    const input = screen.getByRole('combobox', { name: 'Country' });
+
+    expect(screen.getByText('Intro')).toBeInTheDocument();
+    expect(screen.getByTestId('selected')).toHaveTextContent('United States');
+    fireEvent.change(input, { target: { value: 'arg' } });
+    fireEvent.keyDown(input, { key: 'Enter' });
+    expect(onCodeChange).toHaveBeenCalledWith('ARG');
+    expect(screen.getByTestId('selected')).toHaveTextContent('United States');
+  });
+
   it('should render the controls slot on the same row as the combobox', () => {
     renderExplorer(entities, <div data-testid="controls">toggle</div>);
 

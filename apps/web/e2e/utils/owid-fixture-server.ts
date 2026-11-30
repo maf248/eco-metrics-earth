@@ -95,6 +95,22 @@ export const OWID_FIXTURE_ROUTES: Readonly<Record<string, FixtureRoute>> = {
     file: 'owid/indicator-1357137-metadata.json',
     contentType: 'application/json',
   },
+  '/grapher/outdoor-air-pollution-exposure.csv': {
+    file: 'owid/outdoor-air-pollution-exposure.csv',
+    contentType: 'text/csv; charset=utf-8',
+  },
+  '/grapher/long-run-air-pollution.csv': {
+    file: 'owid/long-run-air-pollution.csv',
+    contentType: 'text/csv; charset=utf-8',
+  },
+  '/v1/indicators/1229362.metadata.json': {
+    file: 'owid/indicator-1229362-metadata.json',
+    contentType: 'application/json',
+  },
+  '/v1/indicators/1013701.metadata.json': {
+    file: 'owid/indicator-1013701-metadata.json',
+    contentType: 'application/json',
+  },
   '/grapher/forest-area-km.csv': {
     file: 'owid/forest-area-km.csv',
     contentType: 'text/csv; charset=utf-8',

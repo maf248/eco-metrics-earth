@@ -1,4 +1,5 @@
 import { formatShare } from '@/lib/formatNumber';
+import type { TextSegment } from '@/lib/textSegments';
 import { WORLD_ENTITY_CODE } from '@eco-metrics/shared';
 import type { ForestAreaData } from '@eco-metrics/shared';
 
@@ -11,19 +12,8 @@ import type { ForestAreaData } from '@eco-metrics/shared';
 export const MEXICO_CLAUSE_MIN_MHA = 180;
 export const MEXICO_CLAUSE_MAX_MHA = 215;
 
-/** A piece of the sentence; `strong` pieces are the figures, wrapped in `<strong>`. */
-export interface TextSegment {
-  text: string;
-  strong?: boolean;
-}
-
 const MILLION = 1_000_000;
 const integerFormatter = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 });
-
-/** The plain text of a sentence made of segments. */
-export function segmentsText(segments: readonly TextSegment[]): string {
-  return segments.map(({ text }) => text).join('');
-}
 
 /**
  * The key figures sentence, derived from the World entity of the forest area payload: the net

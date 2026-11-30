@@ -140,15 +140,23 @@ export const CHART_DIVERGENT_TOKENS = [
 ] as const;
 
 /**
- * Which ramp a choropleth uses: `heat` (yellow to dark red; more is worse or a neutral
- * quantity), `good` (greens; more is better) or `divergent` (loss to gain around zero).
+ * Classes of a measure with a guideline: one green class that meets it, then the five heat steps
+ * above it. Existing tokens only; validated in docs/design-system.md (Guideline).
  */
-export type ChartRamp = 'heat' | 'good' | 'divergent';
+export const CHART_GUIDELINE_TOKENS = ['chart-seq-good-2', ...CHART_SEQUENTIAL_TOKENS] as const;
+
+/**
+ * Which ramp a choropleth uses: `heat` (yellow to dark red; more is worse or a neutral
+ * quantity), `good` (greens; more is better), `divergent` (loss to gain around zero) or
+ * `guideline` (green up to a guideline, heat above it).
+ */
+export type ChartRamp = 'heat' | 'good' | 'divergent' | 'guideline';
 
 export const CHART_RAMP_TOKENS: Record<ChartRamp, readonly string[]> = {
   heat: CHART_SEQUENTIAL_TOKENS,
   good: CHART_SEQUENTIAL_GOOD_TOKENS,
   divergent: CHART_DIVERGENT_TOKENS,
+  guideline: CHART_GUIDELINE_TOKENS,
 };
 
 /** Fill of a map region without a value. Declared as `--chart-no-data` in `globals.css`. */

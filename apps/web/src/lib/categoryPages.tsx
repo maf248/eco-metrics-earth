@@ -1,6 +1,10 @@
 import { cacheLife } from 'next/cache';
 import type { ComponentType } from 'react';
 
+import {
+  AirQualityContent,
+  type AirQualityPayloads,
+} from '@/components/air-quality/AirQualityContent';
 import { Co2EmissionsContent } from '@/components/co2-emissions/Co2EmissionsContent';
 import {
   DeforestationContent,
@@ -24,6 +28,13 @@ import {
 } from '@/components/ProviderBackedContent';
 import { WasteRecyclingContent } from '@/components/waste-recycling/WasteRecyclingContent';
 import { WaterFootprintContent } from '@/components/water-footprint/WaterFootprintContent';
+import {
+  getAirEmissions,
+  getLifeExpectancy,
+  getPm25,
+  getPm25Exposure,
+  getPm25Sources,
+} from '@/lib/airQuality';
 import { DEGRADED_REVALIDATE_SECONDS, type ProviderPayloadResult } from '@/lib/bffFetch';
 import { getCo2Emissions } from '@/lib/co2Emissions';
 import { getForestArea, getTreeCoverLoss } from '@/lib/deforestation';
@@ -249,6 +260,10 @@ const NOAA_LSA_PROVIDER_NAME = 'NOAA Laboratory for Satellite Altimetry';
 const GBIF_PROVIDER_NAME = 'GBIF';
 /** Mirrors `WORLD_BANK_PUBLISHER.provider` in the API. */
 const WORLD_BANK_PROVIDER_NAME = 'World Bank Open Data';
+/** Mirror the publishers of the API's static air quality datasets. */
+const AQLI_PROVIDER_NAME = 'Energy Policy Institute at the University of Chicago';
+const SATPM_PROVIDER_NAME = 'SatPM, Washington University in St. Louis';
+const PM25_SOURCES_PROVIDER_NAME = 'McDuffie et al. 2021, Nature Communications';
 
 /**
  * Categories with live data. A category absent here renders the "coming soon"
@@ -315,6 +330,21 @@ export const CATEGORY_PAGES: Partial<Record<EcoCategory, CategoryPageDefinition>
     Content: ({ states }) => (
       <div className="mt-8 w-full flex justify-center">
         <OceanHealthContent states={states} />
+      </div>
+    ),
+  }),
+  // Two live sections and three static datasets, which the API bundles and are always fresh.
+  [ECO_CATEGORIES.AIR_QUALITY]: defineSectionedProviderCategoryPage<AirQualityPayloads>({
+    sections: {
+      pm25: { provider: { name: OWID_PROVIDER_NAME }, load: getPm25 },
+      emissions: { provider: { name: OWID_PROVIDER_NAME }, load: getAirEmissions },
+      lifeExpectancy: { provider: { name: AQLI_PROVIDER_NAME }, load: getLifeExpectancy },
+      exposure: { provider: { name: SATPM_PROVIDER_NAME }, load: getPm25Exposure },
+      sources: { provider: { name: PM25_SOURCES_PROVIDER_NAME }, load: getPm25Sources },
+    },
+    Content: ({ states }) => (
+      <div className="mt-8 w-full flex justify-center">
+        <AirQualityContent states={states} />
       </div>
     ),
   }),

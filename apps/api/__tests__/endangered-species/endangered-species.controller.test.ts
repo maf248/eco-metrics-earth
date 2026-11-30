@@ -142,6 +142,7 @@ describe('GET /api/v1/endangered-species healthy providers', () => {
       'North America',
     ]);
     expect(data.startYear).toBe(1970);
+    expect(data.origin.license.name).toBe('CC BY-SA 4.0');
     expect(data.endYear).toBe(2022);
     expect(data.baseYear).toBe(1970);
     for (const region of data.regions) {

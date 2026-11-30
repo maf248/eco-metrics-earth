@@ -16,7 +16,7 @@ export const CATEGORY_DESCRIPTIONS: Record<EcoCategory, string> = {
   'global-temperature':
     "Global temperature by country since 1940: how far each year's surface temperature is from the 1991–2020 average. Data from Our World in Data.",
   'air-quality':
-    'Air quality data is coming soon: pollutant levels such as PM2.5 and ozone, and how clean the air is in cities around the world.',
+    'Air pollution by country since 1998: PM2.5 against the WHO guideline, years of life lost, who improved and where it comes from. Data from SatPM and AQLI.',
   'waste-recycling':
     'Municipal waste by country: how much each generates per person, how much is recycled, composted or dumped, and projections to 2050. Data from the World Bank.',
   'endangered-species':
@@ -43,6 +43,7 @@ export const CATEGORY_DESCRIPTIONS: Record<EcoCategory, string> = {
  * labels and must stay short (e.g. `Water Footprint`).
  */
 const METADATA_TITLE_OVERRIDES: Partial<Record<EcoCategory, string>> = {
+  'air-quality': 'Air Pollution by Country (PM2.5)',
   'waste-recycling': 'Waste Generation & Recycling by Country',
   'co2-emissions': 'CO2 Emissions by Country',
   'global-temperature': 'Global Temperature Anomalies by Country',

@@ -1,0 +1,3492 @@
+{
+  "lastUpdated": "2021-06-14",
+  "retrieved": "2026-11-30",
+  "year": 2017,
+  "entities": [
+    {
+      "code": "OWID_WRL",
+      "iso2": null,
+      "name": "World",
+      "shares": {
+        "homes": 19.2,
+        "windblownDust": 16.1,
+        "industry": 11.7,
+        "energy": 10.2,
+        "otherDust": 9.3,
+        "agriculture": 8.3,
+        "transport": 7.6,
+        "waste": 4.8,
+        "fires": 4.1,
+        "other": 8.7
+      }
+    },
+    {
+      "code": "AFG",
+      "iso2": "AF",
+      "name": "Afghanistan",
+      "shares": {
+        "homes": 7.5,
+        "windblownDust": 51.8,
+        "industry": 4.9,
+        "energy": 11.6,
+        "otherDust": 5.1,
+        "agriculture": 5.2,
+        "transport": 6.4,
+        "waste": 3.9,
+        "fires": 0.5,
+        "other": 2.9
+      }
+    },
+    {
+      "code": "ALB",
+      "iso2": "AL",
+      "name": "Albania",
+      "shares": {
+        "homes": 11.9,
+        "windblownDust": 20.7,
+        "industry": 5.6,
+        "energy": 14.1,
+        "otherDust": 7.1,
+        "agriculture": 12.8,
+        "transport": 9,
+        "waste": 2.8,
+        "fires": 4.1,
+        "other": 12.1
+      }
+    },
+    {
+      "code": "DZA",
+      "iso2": "DZ",
+      "name": "Algeria",
+      "shares": {
+        "homes": 3,
+        "windblownDust": 30.9,
+        "industry": 4.1,
+        "energy": 4.6,
+        "otherDust": 13.1,
+        "agriculture": 4.6,
+        "transport": 23.2,
+        "waste": 4.7,
+        "fires": 2.9,
+        "other": 9
+      }
+    },
+    {
+      "code": "ASM",
+      "iso2": "AS",
+      "name": "American Samoa",
+      "shares": {
+        "homes": 0.4,
+        "windblownDust": 0.7,
+        "industry": 0.2,
+        "energy": 0.4,
+        "otherDust": 0.1,
+        "agriculture": 0.2,
+        "transport": 2.8,
+        "waste": 0.4,
+        "fires": 0.4,
+        "other": 94.3
+      }
+    },
+    {
+      "code": "AND",
+      "iso2": "AD",
+      "name": "Andorra",
+      "shares": {
+        "homes": 9.6,
+        "windblownDust": 15.4,
+        "industry": 7.4,
+        "energy": 6.7,
+        "otherDust": 6.2,
+        "agriculture": 16.3,
+        "transport": 16.9,
+        "waste": 0.8,
+        "fires": 5.2,
+        "other": 15.5
+      }
+    },
+    {
+      "code": "AGO",
+      "iso2": "AO",
+      "name": "Angola",
+      "shares": {
+        "homes": 5.2,
+        "windblownDust": 4,
+        "industry": 5.8,
+        "energy": 3.8,
+        "otherDust": 1.7,
+        "agriculture": 0.3,
+        "transport": 2,
+        "waste": 0.9,
+        "fires": 68.7,
+        "other": 7.6
+      }
+    },
+    {
+      "code": "ATG",
+      "iso2": "AG",
+      "name": "Antigua and Barbuda",
+      "shares": {
+        "homes": 14.8,
+        "windblownDust": 13.1,
+        "industry": 1.4,
+        "energy": 4.3,
+        "otherDust": 1.3,
+        "agriculture": 1.2,
+        "transport": 8,
+        "waste": 2.6,
+        "fires": 3.4,
+        "other": 50
+      }
+    },
+    {
+      "code": "ARG",
+      "iso2": "AR",
+      "name": "Argentina",
+      "shares": {
+        "homes": 5.4,
+        "windblownDust": 13.2,
+        "industry": 11.3,
+        "energy": 5.3,
+        "otherDust": 4.5,
+        "agriculture": 5.7,
+        "transport": 10.2,
+        "waste": 2.8,
+        "fires": 13.8,
+        "other": 27.8
+      }
+    },
+    {
+      "code": "ARM",
+      "iso2": "AM",
+      "name": "Armenia",
+      "shares": {
+        "homes": 6.4,
+        "windblownDust": 35.7,
+        "industry": 9.5,
+        "energy": 9.8,
+        "otherDust": 6.3,
+        "agriculture": 12.8,
+        "transport": 9.5,
+        "waste": 2.2,
+        "fires": 1.8,
+        "other": 6.1
+      }
+    },
+    {
+      "code": "AUS",
+      "iso2": "AU",
+      "name": "Australia",
+      "shares": {
+        "homes": 2.8,
+        "windblownDust": 16.6,
+        "industry": 7.6,
+        "energy": 9.2,
+        "otherDust": 2.9,
+        "agriculture": 8.8,
+        "transport": 7.4,
+        "waste": 0.4,
+        "fires": 13.4,
+        "other": 31
+      }
+    },
+    {
+      "code": "AUT",
+      "iso2": "AT",
+      "name": "Austria",
+      "shares": {
+        "homes": 17.9,
+        "windblownDust": 6.8,
+        "industry": 9.7,
+        "energy": 13.5,
+        "otherDust": 5.6,
+        "agriculture": 20.7,
+        "transport": 14.4,
+        "waste": 0.5,
+        "fires": 0.8,
+        "other": 10.4
+      }
+    },
+    {
+      "code": "AZE",
+      "iso2": "AZ",
+      "name": "Azerbaijan",
+      "shares": {
+        "homes": 8.1,
+        "windblownDust": 49.1,
+        "industry": 5.6,
+        "energy": 8.6,
+        "otherDust": 5,
+        "agriculture": 8,
+        "transport": 7.6,
+        "waste": 2.4,
+        "fires": 1.6,
+        "other": 4.1
+      }
+    },
+    {
+      "code": "BHS",
+      "iso2": "BS",
+      "name": "Bahamas",
+      "shares": {
+        "homes": 5,
+        "windblownDust": 4.9,
+        "industry": 6.1,
+        "energy": 8.6,
+        "otherDust": 1.5,
+        "agriculture": 1.4,
+        "transport": 19.5,
+        "waste": 2.4,
+        "fires": 5,
+        "other": 45.6
+      }
+    },
+    {
+      "code": "BHR",
+      "iso2": "BH",
+      "name": "Bahrain",
+      "shares": {
+        "homes": 0.6,
+        "windblownDust": 55.7,
+        "industry": 6.1,
+        "energy": 24,
+        "otherDust": 1.3,
+        "agriculture": 2.9,
+        "transport": 7,
+        "waste": 1.1,
+        "fires": 0,
+        "other": 1.2
+      }
+    },
+    {
+      "code": "BGD",
+      "iso2": "BD",
+      "name": "Bangladesh",
+      "shares": {
+        "homes": 28.2,
+        "windblownDust": 1.5,
+        "industry": 12.3,
+        "energy": 12.4,
+        "otherDust": 9,
+        "agriculture": 11.8,
+        "transport": 8.9,
+        "waste": 6.1,
+        "fires": 0.8,
+        "other": 8.9
+      }
+    },
+    {
+      "code": "BRB",
+      "iso2": "BB",
+      "name": "Barbados",
+      "shares": {
+        "homes": 0.9,
+        "windblownDust": 72.4,
+        "industry": 0.2,
+        "energy": 0.5,
+        "otherDust": 0.5,
+        "agriculture": 0.1,
+        "transport": 2.3,
+        "waste": 0.4,
+        "fires": 1.8,
+        "other": 20.8
+      }
+    },
+    {
+      "code": "BLR",
+      "iso2": "BY",
+      "name": "Belarus",
+      "shares": {
+        "homes": 12,
+        "windblownDust": 6.7,
+        "industry": 7.1,
+        "energy": 17.4,
+        "otherDust": 9.9,
+        "agriculture": 21.2,
+        "transport": 10.4,
+        "waste": 1.5,
+        "fires": 1.4,
+        "other": 12.5
+      }
+    },
+    {
+      "code": "BEL",
+      "iso2": "BE",
+      "name": "Belgium",
+      "shares": {
+        "homes": 9.2,
+        "windblownDust": 4.9,
+        "industry": 9.4,
+        "energy": 11.5,
+        "otherDust": 5,
+        "agriculture": 29.2,
+        "transport": 16.1,
+        "waste": 0.4,
+        "fires": 0.7,
+        "other": 13.3
+      }
+    },
+    {
+      "code": "BLZ",
+      "iso2": "BZ",
+      "name": "Belize",
+      "shares": {
+        "homes": 6.8,
+        "windblownDust": 2.4,
+        "industry": 4.6,
+        "energy": 6,
+        "otherDust": 2,
+        "agriculture": 1.5,
+        "transport": 12.2,
+        "waste": 2.8,
+        "fires": 18.5,
+        "other": 43.3
+      }
+    },
+    {
+      "code": "BEN",
+      "iso2": "BJ",
+      "name": "Benin",
+      "shares": {
+        "homes": 9.4,
+        "windblownDust": 68.6,
+        "industry": 1.4,
+        "energy": 2,
+        "otherDust": 1.9,
+        "agriculture": 0.1,
+        "transport": 4.1,
+        "waste": 0.9,
+        "fires": 7.8,
+        "other": 3.5
+      }
+    },
+    {
+      "code": "BMU",
+      "iso2": "BM",
+      "name": "Bermuda",
+      "shares": {
+        "homes": 4.1,
+        "windblownDust": 4.7,
+        "industry": 4.1,
+        "energy": 6,
+        "otherDust": 1.5,
+        "agriculture": 0.8,
+        "transport": 15.9,
+        "waste": 1.4,
+        "fires": 4.1,
+        "other": 57.4
+      }
+    },
+    {
+      "code": "BTN",
+      "iso2": "BT",
+      "name": "Bhutan",
+      "shares": {
+        "homes": 32.8,
+        "windblownDust": 3.6,
+        "industry": 13.9,
+        "energy": 8.2,
+        "otherDust": 10.6,
+        "agriculture": 10.2,
+        "transport": 5.4,
+        "waste": 3.8,
+        "fires": 3.7,
+        "other": 7.6
+      }
+    },
+    {
+      "code": "BOL",
+      "iso2": "BO",
+      "name": "Bolivia",
+      "shares": {
+        "homes": 2.2,
+        "windblownDust": 7.8,
+        "industry": 12.8,
+        "energy": 0.9,
+        "otherDust": 3,
+        "agriculture": 2.5,
+        "transport": 3.1,
+        "waste": 1.2,
+        "fires": 37.6,
+        "other": 29
+      }
+    },
+    {
+      "code": "BIH",
+      "iso2": "BA",
+      "name": "Bosnia and Herzegovina",
+      "shares": {
+        "homes": 17.8,
+        "windblownDust": 11.4,
+        "industry": 4.6,
+        "energy": 22,
+        "otherDust": 4.9,
+        "agriculture": 16,
+        "transport": 8.1,
+        "waste": 2.4,
+        "fires": 3,
+        "other": 9.9
+      }
+    },
+    {
+      "code": "BWA",
+      "iso2": "BW",
+      "name": "Botswana",
+      "shares": {
+        "homes": 13,
+        "windblownDust": 9.2,
+        "industry": 7.1,
+        "energy": 22.6,
+        "otherDust": 5.8,
+        "agriculture": 3.4,
+        "transport": 7,
+        "waste": 2.7,
+        "fires": 17.7,
+        "other": 11.6
+      }
+    },
+    {
+      "code": "BRA",
+      "iso2": "BR",
+      "name": "Brazil",
+      "shares": {
+        "homes": 4.3,
+        "windblownDust": 4.9,
+        "industry": 27.4,
+        "energy": 5.6,
+        "otherDust": 7.7,
+        "agriculture": 4.2,
+        "transport": 8.5,
+        "waste": 2.6,
+        "fires": 11.3,
+        "other": 23.5
+      }
+    },
+    {
+      "code": "BRN",
+      "iso2": "BN",
+      "name": "Brunei",
+      "shares": {
+        "homes": 10.7,
+        "windblownDust": 1,
+        "industry": 4.9,
+        "energy": 8.2,
+        "otherDust": 11.9,
+        "agriculture": 2.9,
+        "transport": 15.8,
+        "waste": 3.4,
+        "fires": 4.6,
+        "other": 36.6
+      }
+    },
+    {
+      "code": "BGR",
+      "iso2": "BG",
+      "name": "Bulgaria",
+      "shares": {
+        "homes": 17.6,
+        "windblownDust": 14,
+        "industry": 7,
+        "energy": 17,
+        "otherDust": 8,
+        "agriculture": 12.7,
+        "transport": 7.2,
+        "waste": 2,
+        "fires": 4.2,
+        "other": 10.3
+      }
+    },
+    {
+      "code": "BFA",
+      "iso2": "BF",
+      "name": "Burkina Faso",
+      "shares": {
+        "homes": 3.8,
+        "windblownDust": 86.2,
+        "industry": 0.5,
+        "energy": 1,
+        "otherDust": 0.9,
+        "agriculture": 0,
+        "transport": 1.8,
+        "waste": 0.5,
+        "fires": 2.8,
+        "other": 2.5
+      }
+    },
+    {
+      "code": "BDI",
+      "iso2": "BI",
+      "name": "Burundi",
+      "shares": {
+        "homes": 30.1,
+        "windblownDust": 7.2,
+        "industry": 2.7,
+        "energy": 2.8,
+        "otherDust": 5.6,
+        "agriculture": 0.1,
+        "transport": 3.4,
+        "waste": 3,
+        "fires": 33.9,
+        "other": 11
+      }
+    },
+    {
+      "code": "KHM",
+      "iso2": "KH",
+      "name": "Cambodia",
+      "shares": {
+        "homes": 27.9,
+        "windblownDust": 2.6,
+        "industry": 5.7,
+        "energy": 6.9,
+        "otherDust": 10,
+        "agriculture": 1.3,
+        "transport": 6.4,
+        "waste": 5.4,
+        "fires": 23.5,
+        "other": 10.3
+      }
+    },
+    {
+      "code": "CMR",
+      "iso2": "CM",
+      "name": "Cameroon",
+      "shares": {
+        "homes": 8.5,
+        "windblownDust": 58.9,
+        "industry": 1.2,
+        "energy": 2.2,
+        "otherDust": 2.4,
+        "agriculture": 0.1,
+        "transport": 1.9,
+        "waste": 1.1,
+        "fires": 17.2,
+        "other": 6.6
+      }
+    },
+    {
+      "code": "CAN",
+      "iso2": "CA",
+      "name": "Canada",
+      "shares": {
+        "homes": 14.9,
+        "windblownDust": 0.9,
+        "industry": 10.8,
+        "energy": 10.6,
+        "otherDust": 3.1,
+        "agriculture": 12,
+        "transport": 12.1,
+        "waste": 1.3,
+        "fires": 18.9,
+        "other": 15.6
+      }
+    },
+    {
+      "code": "CPV",
+      "iso2": "CV",
+      "name": "Cape Verde",
+      "shares": {
+        "homes": 0.3,
+        "windblownDust": 93.4,
+        "industry": 0.1,
+        "energy": 0.2,
+        "otherDust": 0.2,
+        "agriculture": 0.1,
+        "transport": 1.1,
+        "waste": 0.1,
+        "fires": 0.3,
+        "other": 4
+      }
+    },
+    {
+      "code": "CAF",
+      "iso2": "CF",
+      "name": "Central African Republic",
+      "shares": {
+        "homes": 3.7,
+        "windblownDust": 37.9,
+        "industry": 1,
+        "energy": 2,
+        "otherDust": 1.5,
+        "agriculture": 0.5,
+        "transport": 1.3,
+        "waste": 0.7,
+        "fires": 42.8,
+        "other": 8.5
+      }
+    },
+    {
+      "code": "TCD",
+      "iso2": "TD",
+      "name": "Chad",
+      "shares": {
+        "homes": 2.4,
+        "windblownDust": 80.5,
+        "industry": 1,
+        "energy": 2.2,
+        "otherDust": 1.1,
+        "agriculture": 0.2,
+        "transport": 1.5,
+        "waste": 0.6,
+        "fires": 7.2,
+        "other": 3.3
+      }
+    },
+    {
+      "code": "CHL",
+      "iso2": "CL",
+      "name": "Chile",
+      "shares": {
+        "homes": 11.6,
+        "windblownDust": 3.2,
+        "industry": 11.9,
+        "energy": 6.6,
+        "otherDust": 4.3,
+        "agriculture": 5.8,
+        "transport": 6.4,
+        "waste": 2.5,
+        "fires": 32.1,
+        "other": 15.9
+      }
+    },
+    {
+      "code": "CHN",
+      "iso2": "CN",
+      "name": "China",
+      "shares": {
+        "homes": 18,
+        "windblownDust": 9.2,
+        "industry": 14.3,
+        "energy": 9.5,
+        "otherDust": 12.8,
+        "agriculture": 11,
+        "transport": 7.9,
+        "waste": 8.9,
+        "fires": 1.4,
+        "other": 7.1
+      }
+    },
+    {
+      "code": "COL",
+      "iso2": "CO",
+      "name": "Colombia",
+      "shares": {
+        "homes": 11.4,
+        "windblownDust": 23.2,
+        "industry": 17,
+        "energy": 4.6,
+        "otherDust": 4.2,
+        "agriculture": 2.7,
+        "transport": 10.1,
+        "waste": 3.6,
+        "fires": 6.7,
+        "other": 16.6
+      }
+    },
+    {
+      "code": "COM",
+      "iso2": "KM",
+      "name": "Comoros",
+      "shares": {
+        "homes": 7.7,
+        "windblownDust": 12.2,
+        "industry": 1.9,
+        "energy": 3.9,
+        "otherDust": 2.8,
+        "agriculture": 0.4,
+        "transport": 5.2,
+        "waste": 2.1,
+        "fires": 18.4,
+        "other": 45.4
+      }
+    },
+    {
+      "code": "COG",
+      "iso2": "CG",
+      "name": "Congo",
+      "shares": {
+        "homes": 7.8,
+        "windblownDust": 15.3,
+        "industry": 4.6,
+        "energy": 2.5,
+        "otherDust": 2.3,
+        "agriculture": 0.1,
+        "transport": 2.5,
+        "waste": 0.8,
+        "fires": 51.9,
+        "other": 12.2
+      }
+    },
+    {
+      "code": "COK",
+      "iso2": "CK",
+      "name": "Cook Islands",
+      "shares": {
+        "homes": 0.2,
+        "windblownDust": 2.8,
+        "industry": 0.2,
+        "energy": 0.5,
+        "otherDust": 0.1,
+        "agriculture": 0.1,
+        "transport": 3,
+        "waste": 0.1,
+        "fires": 0.8,
+        "other": 92.1
+      }
+    },
+    {
+      "code": "CRI",
+      "iso2": "CR",
+      "name": "Costa Rica",
+      "shares": {
+        "homes": 4.7,
+        "windblownDust": 26.8,
+        "industry": 5.7,
+        "energy": 3,
+        "otherDust": 2,
+        "agriculture": 6.2,
+        "transport": 11.1,
+        "waste": 3.8,
+        "fires": 2.8,
+        "other": 33.9
+      }
+    },
+    {
+      "code": "CIV",
+      "iso2": "CI",
+      "name": "Cote d'Ivoire",
+      "shares": {
+        "homes": 6.5,
+        "windblownDust": 69.3,
+        "industry": 0.6,
+        "energy": 1.8,
+        "otherDust": 1.7,
+        "agriculture": 0.1,
+        "transport": 2.8,
+        "waste": 0.7,
+        "fires": 10.9,
+        "other": 5.7
+      }
+    },
+    {
+      "code": "HRV",
+      "iso2": "HR",
+      "name": "Croatia",
+      "shares": {
+        "homes": 25.5,
+        "windblownDust": 8.9,
+        "industry": 6.1,
+        "energy": 13.6,
+        "otherDust": 5.3,
+        "agriculture": 15.4,
+        "transport": 12.2,
+        "waste": 1,
+        "fires": 2.3,
+        "other": 9.6
+      }
+    },
+    {
+      "code": "CUB",
+      "iso2": "CU",
+      "name": "Cuba",
+      "shares": {
+        "homes": 5.3,
+        "windblownDust": 3.5,
+        "industry": 20.2,
+        "energy": 11.1,
+        "otherDust": 2.5,
+        "agriculture": 2.2,
+        "transport": 13.4,
+        "waste": 3.5,
+        "fires": 6.7,
+        "other": 31.5
+      }
+    },
+    {
+      "code": "CYP",
+      "iso2": "CY",
+      "name": "Cyprus",
+      "shares": {
+        "homes": 3.7,
+        "windblownDust": 35.8,
+        "industry": 6.7,
+        "energy": 19.9,
+        "otherDust": 6.6,
+        "agriculture": 7.8,
+        "transport": 7.3,
+        "waste": 1.6,
+        "fires": 0.8,
+        "other": 9.9
+      }
+    },
+    {
+      "code": "CZE",
+      "iso2": "CZ",
+      "name": "Czechia",
+      "shares": {
+        "homes": 21.5,
+        "windblownDust": 5,
+        "industry": 7.5,
+        "energy": 15.7,
+        "otherDust": 5.4,
+        "agriculture": 23.3,
+        "transport": 10.9,
+        "waste": 0.5,
+        "fires": 0.7,
+        "other": 9.7
+      }
+    },
+    {
+      "code": "COD",
+      "iso2": "CD",
+      "name": "Democratic Republic of Congo",
+      "shares": {
+        "homes": 11.7,
+        "windblownDust": 10.6,
+        "industry": 4.4,
+        "energy": 1.8,
+        "otherDust": 2.7,
+        "agriculture": 0.2,
+        "transport": 1.5,
+        "waste": 1.2,
+        "fires": 55.9,
+        "other": 10
+      }
+    },
+    {
+      "code": "DNK",
+      "iso2": "DK",
+      "name": "Denmark",
+      "shares": {
+        "homes": 11.2,
+        "windblownDust": 5.7,
+        "industry": 6.5,
+        "energy": 10.3,
+        "otherDust": 4.4,
+        "agriculture": 26.1,
+        "transport": 19.2,
+        "waste": 0.5,
+        "fires": 0.7,
+        "other": 15.4
+      }
+    },
+    {
+      "code": "DJI",
+      "iso2": "DJ",
+      "name": "Djibouti",
+      "shares": {
+        "homes": 4.2,
+        "windblownDust": 60.9,
+        "industry": 5.6,
+        "energy": 12.2,
+        "otherDust": 2.3,
+        "agriculture": 2.2,
+        "transport": 5.2,
+        "waste": 1.7,
+        "fires": 0.4,
+        "other": 5.4
+      }
+    },
+    {
+      "code": "DMA",
+      "iso2": "DM",
+      "name": "Dominica",
+      "shares": {
+        "homes": 15.7,
+        "windblownDust": 11.8,
+        "industry": 1.6,
+        "energy": 4.7,
+        "otherDust": 1.2,
+        "agriculture": 1.3,
+        "transport": 7.7,
+        "waste": 2.8,
+        "fires": 3,
+        "other": 50.2
+      }
+    },
+    {
+      "code": "DOM",
+      "iso2": "DO",
+      "name": "Dominican Republic",
+      "shares": {
+        "homes": 13.1,
+        "windblownDust": 6,
+        "industry": 8.3,
+        "energy": 11.8,
+        "otherDust": 1.6,
+        "agriculture": 4.1,
+        "transport": 11.7,
+        "waste": 7.3,
+        "fires": 1.9,
+        "other": 34.1
+      }
+    },
+    {
+      "code": "TLS",
+      "iso2": "TL",
+      "name": "East Timor",
+      "shares": {
+        "homes": 8.9,
+        "windblownDust": 15.7,
+        "industry": 2,
+        "energy": 1,
+        "otherDust": 2.2,
+        "agriculture": 2.2,
+        "transport": 10.8,
+        "waste": 1.3,
+        "fires": 21.3,
+        "other": 34.6
+      }
+    },
+    {
+      "code": "ECU",
+      "iso2": "EC",
+      "name": "Ecuador",
+      "shares": {
+        "homes": 4.3,
+        "windblownDust": 8.6,
+        "industry": 9,
+        "energy": 11.9,
+        "otherDust": 3.7,
+        "agriculture": 8.7,
+        "transport": 20,
+        "waste": 4.8,
+        "fires": 7.9,
+        "other": 21.1
+      }
+    },
+    {
+      "code": "EGY",
+      "iso2": "EG",
+      "name": "Egypt",
+      "shares": {
+        "homes": 4,
+        "windblownDust": 42,
+        "industry": 5.3,
+        "energy": 11.7,
+        "otherDust": 11.8,
+        "agriculture": 5.6,
+        "transport": 8.2,
+        "waste": 5.8,
+        "fires": 0.4,
+        "other": 5.3
+      }
+    },
+    {
+      "code": "SLV",
+      "iso2": "SV",
+      "name": "El Salvador",
+      "shares": {
+        "homes": 29.2,
+        "windblownDust": 10.7,
+        "industry": 4.4,
+        "energy": 13.9,
+        "otherDust": 2.1,
+        "agriculture": 5.6,
+        "transport": 7.6,
+        "waste": 6,
+        "fires": 4.5,
+        "other": 16
+      }
+    },
+    {
+      "code": "GNQ",
+      "iso2": "GQ",
+      "name": "Equatorial Guinea",
+      "shares": {
+        "homes": 8.3,
+        "windblownDust": 44.1,
+        "industry": 4.5,
+        "energy": 3.1,
+        "otherDust": 3.2,
+        "agriculture": 0,
+        "transport": 2.3,
+        "waste": 0.9,
+        "fires": 23.3,
+        "other": 10.3
+      }
+    },
+    {
+      "code": "ERI",
+      "iso2": "ER",
+      "name": "Eritrea",
+      "shares": {
+        "homes": 4.3,
+        "windblownDust": 64.6,
+        "industry": 4.9,
+        "energy": 10.4,
+        "otherDust": 2.4,
+        "agriculture": 1.9,
+        "transport": 4.4,
+        "waste": 1.6,
+        "fires": 0.6,
+        "other": 4.9
+      }
+    },
+    {
+      "code": "EST",
+      "iso2": "EE",
+      "name": "Estonia",
+      "shares": {
+        "homes": 18.5,
+        "windblownDust": 9.3,
+        "industry": 7.5,
+        "energy": 17.1,
+        "otherDust": 11.3,
+        "agriculture": 12.5,
+        "transport": 8.2,
+        "waste": 1.1,
+        "fires": 0.9,
+        "other": 13.7
+      }
+    },
+    {
+      "code": "SWZ",
+      "iso2": "SZ",
+      "name": "Eswatini",
+      "shares": {
+        "homes": 12.6,
+        "windblownDust": 4.9,
+        "industry": 4.4,
+        "energy": 34.1,
+        "otherDust": 4.1,
+        "agriculture": 6.5,
+        "transport": 5.9,
+        "waste": 3.9,
+        "fires": 10.9,
+        "other": 12.8
+      }
+    },
+    {
+      "code": "ETH",
+      "iso2": "ET",
+      "name": "Ethiopia",
+      "shares": {
+        "homes": 22,
+        "windblownDust": 38.3,
+        "industry": 4.5,
+        "energy": 10.1,
+        "otherDust": 4.2,
+        "agriculture": 0.9,
+        "transport": 3.9,
+        "waste": 1.9,
+        "fires": 5.3,
+        "other": 8.8
+      }
+    },
+    {
+      "code": "FJI",
+      "iso2": "FJ",
+      "name": "Fiji",
+      "shares": {
+        "homes": 2,
+        "windblownDust": 3.6,
+        "industry": 1.2,
+        "energy": 2.4,
+        "otherDust": 0.1,
+        "agriculture": 1.9,
+        "transport": 2.8,
+        "waste": 2,
+        "fires": 1.2,
+        "other": 82.6
+      }
+    },
+    {
+      "code": "FIN",
+      "iso2": "FI",
+      "name": "Finland",
+      "shares": {
+        "homes": 15.6,
+        "windblownDust": 12,
+        "industry": 10.8,
+        "energy": 12.2,
+        "otherDust": 12.1,
+        "agriculture": 11.8,
+        "transport": 7.9,
+        "waste": 0.9,
+        "fires": 1,
+        "other": 15.7
+      }
+    },
+    {
+      "code": "FRA",
+      "iso2": "FR",
+      "name": "France",
+      "shares": {
+        "homes": 14.6,
+        "windblownDust": 7.5,
+        "industry": 8.4,
+        "energy": 6.8,
+        "otherDust": 5.5,
+        "agriculture": 21.4,
+        "transport": 18.3,
+        "waste": 0.7,
+        "fires": 2,
+        "other": 14.8
+      }
+    },
+    {
+      "code": "GAB",
+      "iso2": "GA",
+      "name": "Gabon",
+      "shares": {
+        "homes": 6,
+        "windblownDust": 23.4,
+        "industry": 10.3,
+        "energy": 2,
+        "otherDust": 3.1,
+        "agriculture": 0,
+        "transport": 1.9,
+        "waste": 0.5,
+        "fires": 39.1,
+        "other": 13.6
+      }
+    },
+    {
+      "code": "GMB",
+      "iso2": "GM",
+      "name": "Gambia",
+      "shares": {
+        "homes": 1.5,
+        "windblownDust": 89.4,
+        "industry": 0.3,
+        "energy": 0.8,
+        "otherDust": 0.5,
+        "agriculture": 0.1,
+        "transport": 1.4,
+        "waste": 0.4,
+        "fires": 3.2,
+        "other": 2.5
+      }
+    },
+    {
+      "code": "GEO",
+      "iso2": "GE",
+      "name": "Georgia",
+      "shares": {
+        "homes": 9.3,
+        "windblownDust": 38.2,
+        "industry": 7.3,
+        "energy": 9,
+        "otherDust": 6.6,
+        "agriculture": 8.4,
+        "transport": 8,
+        "waste": 2.8,
+        "fires": 3.6,
+        "other": 6.6
+      }
+    },
+    {
+      "code": "DEU",
+      "iso2": "DE",
+      "name": "Germany",
+      "shares": {
+        "homes": 10.3,
+        "windblownDust": 4.6,
+        "industry": 10.4,
+        "energy": 12.8,
+        "otherDust": 4.6,
+        "agriculture": 28.5,
+        "transport": 15.9,
+        "waste": 0.3,
+        "fires": 0.7,
+        "other": 11.8
+      }
+    },
+    {
+      "code": "GHA",
+      "iso2": "GH",
+      "name": "Ghana",
+      "shares": {
+        "homes": 6.6,
+        "windblownDust": 67.6,
+        "industry": 1.2,
+        "energy": 2.2,
+        "otherDust": 2.2,
+        "agriculture": 0.1,
+        "transport": 3.4,
+        "waste": 0.7,
+        "fires": 11.4,
+        "other": 4.5
+      }
+    },
+    {
+      "code": "GRC",
+      "iso2": "GR",
+      "name": "Greece",
+      "shares": {
+        "homes": 9.7,
+        "windblownDust": 25.2,
+        "industry": 6.5,
+        "energy": 18,
+        "otherDust": 6.4,
+        "agriculture": 9.8,
+        "transport": 8.3,
+        "waste": 1.2,
+        "fires": 3.1,
+        "other": 11.9
+      }
+    },
+    {
+      "code": "GRL",
+      "iso2": "GL",
+      "name": "Greenland",
+      "shares": {
+        "homes": 2.2,
+        "windblownDust": 8.9,
+        "industry": 3.3,
+        "energy": 6.3,
+        "otherDust": 2.7,
+        "agriculture": 13.1,
+        "transport": 19.1,
+        "waste": 1,
+        "fires": 20.3,
+        "other": 23.2
+      }
+    },
+    {
+      "code": "GRD",
+      "iso2": "GD",
+      "name": "Grenada",
+      "shares": {
+        "homes": 1,
+        "windblownDust": 70.8,
+        "industry": 0.2,
+        "energy": 0.5,
+        "otherDust": 0.5,
+        "agriculture": 0.1,
+        "transport": 2.8,
+        "waste": 0.4,
+        "fires": 2,
+        "other": 21.7
+      }
+    },
+    {
+      "code": "GUM",
+      "iso2": "GU",
+      "name": "Guam",
+      "shares": {
+        "homes": 1.9,
+        "windblownDust": 1.7,
+        "industry": 0.7,
+        "energy": 0.6,
+        "otherDust": 1.9,
+        "agriculture": 0,
+        "transport": 7.9,
+        "waste": 0.3,
+        "fires": 0.6,
+        "other": 84.2
+      }
+    },
+    {
+      "code": "GTM",
+      "iso2": "GT",
+      "name": "Guatemala",
+      "shares": {
+        "homes": 46.2,
+        "windblownDust": 1.8,
+        "industry": 4.3,
+        "energy": 6.7,
+        "otherDust": 1.9,
+        "agriculture": 3.1,
+        "transport": 6.4,
+        "waste": 6.8,
+        "fires": 7.2,
+        "other": 15.6
+      }
+    },
+    {
+      "code": "GIN",
+      "iso2": "GN",
+      "name": "Guinea",
+      "shares": {
+        "homes": 3.6,
+        "windblownDust": 76.5,
+        "industry": 0.4,
+        "energy": 0.9,
+        "otherDust": 0.7,
+        "agriculture": 0.1,
+        "transport": 1.5,
+        "waste": 0.5,
+        "fires": 11.8,
+        "other": 3.9
+      }
+    },
+    {
+      "code": "GNB",
+      "iso2": "GW",
+      "name": "Guinea-Bissau",
+      "shares": {
+        "homes": 2.3,
+        "windblownDust": 85.1,
+        "industry": 0.3,
+        "energy": 0.8,
+        "otherDust": 0.5,
+        "agriculture": 0.1,
+        "transport": 1.4,
+        "waste": 0.4,
+        "fires": 6,
+        "other": 3.2
+      }
+    },
+    {
+      "code": "GUY",
+      "iso2": "GY",
+      "name": "Guyana",
+      "shares": {
+        "homes": 1.7,
+        "windblownDust": 68.3,
+        "industry": 0.4,
+        "energy": 0.6,
+        "otherDust": 0.8,
+        "agriculture": 0.1,
+        "transport": 1.9,
+        "waste": 1.1,
+        "fires": 4.9,
+        "other": 20.1
+      }
+    },
+    {
+      "code": "HTI",
+      "iso2": "HT",
+      "name": "Haiti",
+      "shares": {
+        "homes": 34.1,
+        "windblownDust": 3.2,
+        "industry": 4.3,
+        "energy": 14.8,
+        "otherDust": 1.3,
+        "agriculture": 3.2,
+        "transport": 9.5,
+        "waste": 8.1,
+        "fires": 1.5,
+        "other": 20
+      }
+    },
+    {
+      "code": "HND",
+      "iso2": "HN",
+      "name": "Honduras",
+      "shares": {
+        "homes": 23,
+        "windblownDust": 7.8,
+        "industry": 5.2,
+        "energy": 9.6,
+        "otherDust": 2.1,
+        "agriculture": 4.3,
+        "transport": 10.7,
+        "waste": 5.3,
+        "fires": 7.4,
+        "other": 24.5
+      }
+    },
+    {
+      "code": "HUN",
+      "iso2": "HU",
+      "name": "Hungary",
+      "shares": {
+        "homes": 25.6,
+        "windblownDust": 7.7,
+        "industry": 6.3,
+        "energy": 15.6,
+        "otherDust": 6.8,
+        "agriculture": 16.1,
+        "transport": 10.3,
+        "waste": 0.9,
+        "fires": 1.1,
+        "other": 9.6
+      }
+    },
+    {
+      "code": "ISL",
+      "iso2": "IS",
+      "name": "Iceland",
+      "shares": {
+        "homes": 1.4,
+        "windblownDust": 20.7,
+        "industry": 6.5,
+        "energy": 1,
+        "otherDust": 2.4,
+        "agriculture": 13.6,
+        "transport": 9.6,
+        "waste": 0.2,
+        "fires": 2.3,
+        "other": 42.1
+      }
+    },
+    {
+      "code": "IND",
+      "iso2": "IN",
+      "name": "India",
+      "shares": {
+        "homes": 25.7,
+        "windblownDust": 3.4,
+        "industry": 14.8,
+        "energy": 12.5,
+        "otherDust": 11.5,
+        "agriculture": 9.4,
+        "transport": 7.4,
+        "waste": 4.2,
+        "fires": 2,
+        "other": 9.3
+      }
+    },
+    {
+      "code": "IDN",
+      "iso2": "ID",
+      "name": "Indonesia",
+      "shares": {
+        "homes": 33.1,
+        "windblownDust": 2.4,
+        "industry": 9.5,
+        "energy": 9.8,
+        "otherDust": 4.7,
+        "agriculture": 6.6,
+        "transport": 13.4,
+        "waste": 3.2,
+        "fires": 4.2,
+        "other": 13.1
+      }
+    },
+    {
+      "code": "IRN",
+      "iso2": "IR",
+      "name": "Iran",
+      "shares": {
+        "homes": 1.5,
+        "windblownDust": 52.9,
+        "industry": 5.6,
+        "energy": 11.5,
+        "otherDust": 3.8,
+        "agriculture": 8.1,
+        "transport": 11.4,
+        "waste": 2.6,
+        "fires": 0.7,
+        "other": 1.9
+      }
+    },
+    {
+      "code": "IRQ",
+      "iso2": "IQ",
+      "name": "Iraq",
+      "shares": {
+        "homes": 1.2,
+        "windblownDust": 56.6,
+        "industry": 4.3,
+        "energy": 14.5,
+        "otherDust": 4.3,
+        "agriculture": 5.1,
+        "transport": 9.4,
+        "waste": 3.8,
+        "fires": 0.4,
+        "other": 0.4
+      }
+    },
+    {
+      "code": "IRL",
+      "iso2": "IE",
+      "name": "Ireland",
+      "shares": {
+        "homes": 5,
+        "windblownDust": 11.5,
+        "industry": 4.2,
+        "energy": 4.1,
+        "otherDust": 2.1,
+        "agriculture": 25.6,
+        "transport": 24,
+        "waste": 0.3,
+        "fires": 1.1,
+        "other": 22.2
+      }
+    },
+    {
+      "code": "ISR",
+      "iso2": "IL",
+      "name": "Israel",
+      "shares": {
+        "homes": 2.3,
+        "windblownDust": 38.1,
+        "industry": 5.6,
+        "energy": 19.9,
+        "otherDust": 5.2,
+        "agriculture": 9.9,
+        "transport": 8.6,
+        "waste": 3.8,
+        "fires": 0.4,
+        "other": 6.1
+      }
+    },
+    {
+      "code": "ITA",
+      "iso2": "IT",
+      "name": "Italy",
+      "shares": {
+        "homes": 18.6,
+        "windblownDust": 10.7,
+        "industry": 5.5,
+        "energy": 8.7,
+        "otherDust": 4.8,
+        "agriculture": 18.4,
+        "transport": 17.3,
+        "waste": 1,
+        "fires": 2.5,
+        "other": 12.4
+      }
+    },
+    {
+      "code": "JAM",
+      "iso2": "JM",
+      "name": "Jamaica",
+      "shares": {
+        "homes": 14.3,
+        "windblownDust": 4.4,
+        "industry": 7.5,
+        "energy": 16.3,
+        "otherDust": 1.5,
+        "agriculture": 2.6,
+        "transport": 14.6,
+        "waste": 4.5,
+        "fires": 2.1,
+        "other": 32.1
+      }
+    },
+    {
+      "code": "JPN",
+      "iso2": "JP",
+      "name": "Japan",
+      "shares": {
+        "homes": 8.7,
+        "windblownDust": 7.9,
+        "industry": 13.9,
+        "energy": 10.3,
+        "otherDust": 9.5,
+        "agriculture": 19.5,
+        "transport": 11.8,
+        "waste": 3.7,
+        "fires": 3.5,
+        "other": 11.4
+      }
+    },
+    {
+      "code": "JOR",
+      "iso2": "JO",
+      "name": "Jordan",
+      "shares": {
+        "homes": 2,
+        "windblownDust": 44,
+        "industry": 5.4,
+        "energy": 18.3,
+        "otherDust": 4.6,
+        "agriculture": 8.9,
+        "transport": 8,
+        "waste": 3.4,
+        "fires": 0.3,
+        "other": 5.2
+      }
+    },
+    {
+      "code": "KAZ",
+      "iso2": "KZ",
+      "name": "Kazakhstan",
+      "shares": {
+        "homes": 4.9,
+        "windblownDust": 43.2,
+        "industry": 9,
+        "energy": 10.3,
+        "otherDust": 5.7,
+        "agriculture": 4.5,
+        "transport": 5.6,
+        "waste": 4.3,
+        "fires": 4.8,
+        "other": 7.7
+      }
+    },
+    {
+      "code": "KEN",
+      "iso2": "KE",
+      "name": "Kenya",
+      "shares": {
+        "homes": 26.7,
+        "windblownDust": 25.1,
+        "industry": 4.6,
+        "energy": 7.9,
+        "otherDust": 7,
+        "agriculture": 0.2,
+        "transport": 6.6,
+        "waste": 2.1,
+        "fires": 6.3,
+        "other": 13.4
+      }
+    },
+    {
+      "code": "KIR",
+      "iso2": "KI",
+      "name": "Kiribati",
+      "shares": {
+        "homes": 0.5,
+        "windblownDust": 2,
+        "industry": 0.1,
+        "energy": 0.2,
+        "otherDust": 0.4,
+        "agriculture": 0,
+        "transport": 2.5,
+        "waste": 0.1,
+        "fires": 0.9,
+        "other": 93.1
+      }
+    },
+    {
+      "code": "KWT",
+      "iso2": "KW",
+      "name": "Kuwait",
+      "shares": {
+        "homes": 0.6,
+        "windblownDust": 66.2,
+        "industry": 3.9,
+        "energy": 16.7,
+        "otherDust": 1.6,
+        "agriculture": 3.5,
+        "transport": 6.3,
+        "waste": 2.2,
+        "fires": 0.2,
+        "other": 0
+      }
+    },
+    {
+      "code": "KGZ",
+      "iso2": "KG",
+      "name": "Kyrgyzstan",
+      "shares": {
+        "homes": 11.5,
+        "windblownDust": 41.7,
+        "industry": 7.8,
+        "energy": 11.6,
+        "otherDust": 2.9,
+        "agriculture": 3.9,
+        "transport": 6.9,
+        "waste": 7.8,
+        "fires": 1.6,
+        "other": 4.5
+      }
+    },
+    {
+      "code": "LAO",
+      "iso2": "LA",
+      "name": "Laos",
+      "shares": {
+        "homes": 19.9,
+        "windblownDust": 4.9,
+        "industry": 11.1,
+        "energy": 8.3,
+        "otherDust": 13.1,
+        "agriculture": 4.9,
+        "transport": 7.3,
+        "waste": 5.8,
+        "fires": 14.4,
+        "other": 10.2
+      }
+    },
+    {
+      "code": "LVA",
+      "iso2": "LV",
+      "name": "Latvia",
+      "shares": {
+        "homes": 19.7,
+        "windblownDust": 7.8,
+        "industry": 6.4,
+        "energy": 16.7,
+        "otherDust": 8.1,
+        "agriculture": 15.3,
+        "transport": 9.9,
+        "waste": 1.7,
+        "fires": 0.9,
+        "other": 13.5
+      }
+    },
+    {
+      "code": "LBN",
+      "iso2": "LB",
+      "name": "Lebanon",
+      "shares": {
+        "homes": 2.5,
+        "windblownDust": 39.3,
+        "industry": 5.6,
+        "energy": 20.8,
+        "otherDust": 4.9,
+        "agriculture": 8.7,
+        "transport": 7.2,
+        "waste": 3.9,
+        "fires": 0.4,
+        "other": 6.6
+      }
+    },
+    {
+      "code": "LSO",
+      "iso2": "LS",
+      "name": "Lesotho",
+      "shares": {
+        "homes": 16.6,
+        "windblownDust": 12.8,
+        "industry": 6.9,
+        "energy": 17.3,
+        "otherDust": 5.6,
+        "agriculture": 5.5,
+        "transport": 8.2,
+        "waste": 3.8,
+        "fires": 12,
+        "other": 11.2
+      }
+    },
+    {
+      "code": "LBR",
+      "iso2": "LR",
+      "name": "Liberia",
+      "shares": {
+        "homes": 5.2,
+        "windblownDust": 69.7,
+        "industry": 0.5,
+        "energy": 1.1,
+        "otherDust": 1.1,
+        "agriculture": 0.1,
+        "transport": 2.5,
+        "waste": 0.7,
+        "fires": 12.9,
+        "other": 6.3
+      }
+    },
+    {
+      "code": "LBY",
+      "iso2": "LY",
+      "name": "Libya",
+      "shares": {
+        "homes": 2.5,
+        "windblownDust": 77.4,
+        "industry": 1.3,
+        "energy": 3.3,
+        "otherDust": 1.9,
+        "agriculture": 1.5,
+        "transport": 4.4,
+        "waste": 0.6,
+        "fires": 0.8,
+        "other": 6.4
+      }
+    },
+    {
+      "code": "LTU",
+      "iso2": "LT",
+      "name": "Lithuania",
+      "shares": {
+        "homes": 15.5,
+        "windblownDust": 5.8,
+        "industry": 5.4,
+        "energy": 22.3,
+        "otherDust": 7.5,
+        "agriculture": 18.8,
+        "transport": 10.7,
+        "waste": 1.4,
+        "fires": 0.9,
+        "other": 11.8
+      }
+    },
+    {
+      "code": "LUX",
+      "iso2": "LU",
+      "name": "Luxembourg",
+      "shares": {
+        "homes": 8.8,
+        "windblownDust": 5.7,
+        "industry": 10.6,
+        "energy": 8.9,
+        "otherDust": 5.9,
+        "agriculture": 29,
+        "transport": 17.9,
+        "waste": 0.4,
+        "fires": 0.7,
+        "other": 12.2
+      }
+    },
+    {
+      "code": "MDG",
+      "iso2": "MG",
+      "name": "Madagascar",
+      "shares": {
+        "homes": 8.8,
+        "windblownDust": 3.5,
+        "industry": 4.2,
+        "energy": 4.1,
+        "otherDust": 3.8,
+        "agriculture": 0.4,
+        "transport": 3.7,
+        "waste": 3.4,
+        "fires": 31.7,
+        "other": 36.5
+      }
+    },
+    {
+      "code": "MWI",
+      "iso2": "MW",
+      "name": "Malawi",
+      "shares": {
+        "homes": 10.1,
+        "windblownDust": 4.2,
+        "industry": 2.4,
+        "energy": 3.7,
+        "otherDust": 3,
+        "agriculture": 0.7,
+        "transport": 2.7,
+        "waste": 1.9,
+        "fires": 58.1,
+        "other": 13.1
+      }
+    },
+    {
+      "code": "MYS",
+      "iso2": "MY",
+      "name": "Malaysia",
+      "shares": {
+        "homes": 14.2,
+        "windblownDust": 0.9,
+        "industry": 4.9,
+        "energy": 12.1,
+        "otherDust": 16.8,
+        "agriculture": 3.3,
+        "transport": 19.5,
+        "waste": 5.8,
+        "fires": 4.5,
+        "other": 17.9
+      }
+    },
+    {
+      "code": "MDV",
+      "iso2": "MV",
+      "name": "Maldives",
+      "shares": {
+        "homes": 19.8,
+        "windblownDust": 7.5,
+        "industry": 10.7,
+        "energy": 11.7,
+        "otherDust": 12.1,
+        "agriculture": 2.6,
+        "transport": 10.6,
+        "waste": 3.4,
+        "fires": 4.4,
+        "other": 17.2
+      }
+    },
+    {
+      "code": "MLI",
+      "iso2": "ML",
+      "name": "Mali",
+      "shares": {
+        "homes": 2.4,
+        "windblownDust": 89,
+        "industry": 0.4,
+        "energy": 0.8,
+        "otherDust": 0.6,
+        "agriculture": 0,
+        "transport": 1.2,
+        "waste": 0.4,
+        "fires": 2.7,
+        "other": 2.4
+      }
+    },
+    {
+      "code": "MLT",
+      "iso2": "MT",
+      "name": "Malta",
+      "shares": {
+        "homes": 6.3,
+        "windblownDust": 39.1,
+        "industry": 3.3,
+        "energy": 7,
+        "otherDust": 4.6,
+        "agriculture": 5.8,
+        "transport": 12.9,
+        "waste": 1,
+        "fires": 2.5,
+        "other": 17.5
+      }
+    },
+    {
+      "code": "MHL",
+      "iso2": "MH",
+      "name": "Marshall Islands",
+      "shares": {
+        "homes": 0.6,
+        "windblownDust": 1,
+        "industry": 0.2,
+        "energy": 0.4,
+        "otherDust": 0.5,
+        "agriculture": 0,
+        "transport": 1.6,
+        "waste": 0.1,
+        "fires": 0.5,
+        "other": 95.1
+      }
+    },
+    {
+      "code": "MRT",
+      "iso2": "MR",
+      "name": "Mauritania",
+      "shares": {
+        "homes": 0.6,
+        "windblownDust": 95.6,
+        "industry": 0.2,
+        "energy": 0.3,
+        "otherDust": 0.2,
+        "agriculture": 0,
+        "transport": 0.7,
+        "waste": 0.1,
+        "fires": 0.7,
+        "other": 1.4
+      }
+    },
+    {
+      "code": "MUS",
+      "iso2": "MU",
+      "name": "Mauritius",
+      "shares": {
+        "homes": 0.9,
+        "windblownDust": 3.3,
+        "industry": 1.1,
+        "energy": 7.4,
+        "otherDust": 1.6,
+        "agriculture": 0.8,
+        "transport": 6.8,
+        "waste": 1.7,
+        "fires": 1.7,
+        "other": 75
+      }
+    },
+    {
+      "code": "MEX",
+      "iso2": "MX",
+      "name": "Mexico",
+      "shares": {
+        "homes": 14.8,
+        "windblownDust": 2.7,
+        "industry": 9.7,
+        "energy": 16,
+        "otherDust": 4.3,
+        "agriculture": 8.5,
+        "transport": 14.1,
+        "waste": 5.3,
+        "fires": 10.8,
+        "other": 13.9
+      }
+    },
+    {
+      "code": "FSM",
+      "iso2": "FM",
+      "name": "Micronesia (country)",
+      "shares": {
+        "homes": 0.7,
+        "windblownDust": 0.8,
+        "industry": 0.2,
+        "energy": 0.5,
+        "otherDust": 0.4,
+        "agriculture": 0,
+        "transport": 1.9,
+        "waste": 0.2,
+        "fires": 0.5,
+        "other": 94.9
+      }
+    },
+    {
+      "code": "MDA",
+      "iso2": "MD",
+      "name": "Moldova",
+      "shares": {
+        "homes": 19.1,
+        "windblownDust": 9.4,
+        "industry": 5.5,
+        "energy": 15.4,
+        "otherDust": 11.8,
+        "agriculture": 14.2,
+        "transport": 8.7,
+        "waste": 2.8,
+        "fires": 3.5,
+        "other": 9.6
+      }
+    },
+    {
+      "code": "MCO",
+      "iso2": "MC",
+      "name": "Monaco",
+      "shares": {
+        "homes": 16.3,
+        "windblownDust": 5.9,
+        "industry": 5.8,
+        "energy": 6.5,
+        "otherDust": 4.3,
+        "agriculture": 23.5,
+        "transport": 22.9,
+        "waste": 1,
+        "fires": 2.3,
+        "other": 11.4
+      }
+    },
+    {
+      "code": "MNG",
+      "iso2": "MN",
+      "name": "Mongolia",
+      "shares": {
+        "homes": 10.2,
+        "windblownDust": 17.8,
+        "industry": 10,
+        "energy": 15.2,
+        "otherDust": 6.2,
+        "agriculture": 13.1,
+        "transport": 4.8,
+        "waste": 3,
+        "fires": 11.2,
+        "other": 8.6
+      }
+    },
+    {
+      "code": "MNE",
+      "iso2": "ME",
+      "name": "Montenegro",
+      "shares": {
+        "homes": 14.8,
+        "windblownDust": 20.4,
+        "industry": 3.8,
+        "energy": 17.1,
+        "otherDust": 6.5,
+        "agriculture": 10.5,
+        "transport": 6.4,
+        "waste": 3.6,
+        "fires": 6.5,
+        "other": 10.5
+      }
+    },
+    {
+      "code": "MAR",
+      "iso2": "MA",
+      "name": "Morocco",
+      "shares": {
+        "homes": 2.7,
+        "windblownDust": 66.3,
+        "industry": 2.8,
+        "energy": 3.4,
+        "otherDust": 3.3,
+        "agriculture": 3.4,
+        "transport": 9,
+        "waste": 2,
+        "fires": 0.7,
+        "other": 6.3
+      }
+    },
+    {
+      "code": "MOZ",
+      "iso2": "MZ",
+      "name": "Mozambique",
+      "shares": {
+        "homes": 9.2,
+        "windblownDust": 5.2,
+        "industry": 2.6,
+        "energy": 8.3,
+        "otherDust": 3.1,
+        "agriculture": 0.9,
+        "transport": 4.3,
+        "waste": 1.6,
+        "fires": 44.4,
+        "other": 20.7
+      }
+    },
+    {
+      "code": "MMR",
+      "iso2": "MM",
+      "name": "Myanmar",
+      "shares": {
+        "homes": 30.6,
+        "windblownDust": 4.7,
+        "industry": 10.4,
+        "energy": 10.3,
+        "otherDust": 9.2,
+        "agriculture": 3.6,
+        "transport": 6.2,
+        "waste": 4,
+        "fires": 10.3,
+        "other": 10.7
+      }
+    },
+    {
+      "code": "NAM",
+      "iso2": "NA",
+      "name": "Namibia",
+      "shares": {
+        "homes": 6.1,
+        "windblownDust": 15.8,
+        "industry": 9,
+        "energy": 8.4,
+        "otherDust": 2.7,
+        "agriculture": 1.1,
+        "transport": 3.3,
+        "waste": 0.9,
+        "fires": 42.9,
+        "other": 9.8
+      }
+    },
+    {
+      "code": "NRU",
+      "iso2": "NR",
+      "name": "Nauru",
+      "shares": {
+        "homes": 0.4,
+        "windblownDust": 1,
+        "industry": 0.1,
+        "energy": 0.3,
+        "otherDust": 0.2,
+        "agriculture": 0,
+        "transport": 1.4,
+        "waste": 0.1,
+        "fires": 0.5,
+        "other": 95.7
+      }
+    },
+    {
+      "code": "NPL",
+      "iso2": "NP",
+      "name": "Nepal",
+      "shares": {
+        "homes": 39,
+        "windblownDust": 3,
+        "industry": 12.8,
+        "energy": 7.7,
+        "otherDust": 7.6,
+        "agriculture": 9.2,
+        "transport": 6.4,
+        "waste": 3.1,
+        "fires": 3.5,
+        "other": 7.8
+      }
+    },
+    {
+      "code": "NLD",
+      "iso2": "NL",
+      "name": "Netherlands",
+      "shares": {
+        "homes": 8.1,
+        "windblownDust": 5.1,
+        "industry": 8.8,
+        "energy": 10.8,
+        "otherDust": 4.9,
+        "agriculture": 29.3,
+        "transport": 17.8,
+        "waste": 0.4,
+        "fires": 0.7,
+        "other": 14.3
+      }
+    },
+    {
+      "code": "NZL",
+      "iso2": "NZ",
+      "name": "New Zealand",
+      "shares": {
+        "homes": 1.7,
+        "windblownDust": 5.8,
+        "industry": 6.7,
+        "energy": 1.7,
+        "otherDust": 1,
+        "agriculture": 12.5,
+        "transport": 11,
+        "waste": 0.3,
+        "fires": 3.1,
+        "other": 56.2
+      }
+    },
+    {
+      "code": "NIC",
+      "iso2": "NI",
+      "name": "Nicaragua",
+      "shares": {
+        "homes": 11.5,
+        "windblownDust": 25.5,
+        "industry": 2.2,
+        "energy": 7.4,
+        "otherDust": 1.5,
+        "agriculture": 5,
+        "transport": 8.3,
+        "waste": 3.2,
+        "fires": 3.6,
+        "other": 31.7
+      }
+    },
+    {
+      "code": "NER",
+      "iso2": "NE",
+      "name": "Niger",
+      "shares": {
+        "homes": 3.1,
+        "windblownDust": 90.9,
+        "industry": 0.4,
+        "energy": 0.9,
+        "otherDust": 0.7,
+        "agriculture": 0.1,
+        "transport": 1.3,
+        "waste": 0.4,
+        "fires": 0.8,
+        "other": 1.4
+      }
+    },
+    {
+      "code": "NGA",
+      "iso2": "NG",
+      "name": "Nigeria",
+      "shares": {
+        "homes": 10.9,
+        "windblownDust": 70.6,
+        "industry": 1.3,
+        "energy": 1.9,
+        "otherDust": 2.2,
+        "agriculture": 0.1,
+        "transport": 2.7,
+        "waste": 1.1,
+        "fires": 6,
+        "other": 3.2
+      }
+    },
+    {
+      "code": "NIU",
+      "iso2": "NU",
+      "name": "Niue",
+      "shares": {
+        "homes": 0.2,
+        "windblownDust": 2.3,
+        "industry": 0.1,
+        "energy": 0.4,
+        "otherDust": 0.1,
+        "agriculture": 0,
+        "transport": 3,
+        "waste": 0.1,
+        "fires": 0.7,
+        "other": 93
+      }
+    },
+    {
+      "code": "PRK",
+      "iso2": "KP",
+      "name": "North Korea",
+      "shares": {
+        "homes": 11.2,
+        "windblownDust": 5.8,
+        "industry": 19.3,
+        "energy": 12,
+        "otherDust": 10.4,
+        "agriculture": 16.7,
+        "transport": 8.8,
+        "waste": 6.5,
+        "fires": 2,
+        "other": 7.1
+      }
+    },
+    {
+      "code": "MKD",
+      "iso2": "MK",
+      "name": "North Macedonia",
+      "shares": {
+        "homes": 14.4,
+        "windblownDust": 15.1,
+        "industry": 5,
+        "energy": 20.8,
+        "otherDust": 8.6,
+        "agriculture": 13.2,
+        "transport": 5.7,
+        "waste": 2.7,
+        "fires": 3.5,
+        "other": 10.7
+      }
+    },
+    {
+      "code": "MNP",
+      "iso2": "MP",
+      "name": "Northern Mariana Islands",
+      "shares": {
+        "homes": 2.4,
+        "windblownDust": 2.1,
+        "industry": 1.1,
+        "energy": 0.9,
+        "otherDust": 2.5,
+        "agriculture": 0.1,
+        "transport": 7.3,
+        "waste": 0.4,
+        "fires": 0.8,
+        "other": 82.5
+      }
+    },
+    {
+      "code": "NOR",
+      "iso2": "NO",
+      "name": "Norway",
+      "shares": {
+        "homes": 10.8,
+        "windblownDust": 18,
+        "industry": 9.3,
+        "energy": 6.6,
+        "otherDust": 10.6,
+        "agriculture": 10.2,
+        "transport": 10.8,
+        "waste": 0.6,
+        "fires": 1.6,
+        "other": 21.5
+      }
+    },
+    {
+      "code": "OMN",
+      "iso2": "OM",
+      "name": "Oman",
+      "shares": {
+        "homes": 1.6,
+        "windblownDust": 73.5,
+        "industry": 5.2,
+        "energy": 9.4,
+        "otherDust": 1.3,
+        "agriculture": 1.7,
+        "transport": 4.5,
+        "waste": 0.7,
+        "fires": 0.1,
+        "other": 2.1
+      }
+    },
+    {
+      "code": "PAK",
+      "iso2": "PK",
+      "name": "Pakistan",
+      "shares": {
+        "homes": 28,
+        "windblownDust": 13,
+        "industry": 11.6,
+        "energy": 8.5,
+        "otherDust": 8.6,
+        "agriculture": 8.5,
+        "transport": 10,
+        "waste": 5.3,
+        "fires": 1.6,
+        "other": 4.9
+      }
+    },
+    {
+      "code": "PLW",
+      "iso2": "PW",
+      "name": "Palau",
+      "shares": {
+        "homes": 18,
+        "windblownDust": 1.3,
+        "industry": 3.1,
+        "energy": 5.6,
+        "otherDust": 6.4,
+        "agriculture": 0.4,
+        "transport": 15.8,
+        "waste": 1.9,
+        "fires": 4,
+        "other": 43.5
+      }
+    },
+    {
+      "code": "PSE",
+      "iso2": "PS",
+      "name": "Palestine",
+      "shares": {
+        "homes": 2.2,
+        "windblownDust": 38.9,
+        "industry": 5.5,
+        "energy": 19.1,
+        "otherDust": 5.6,
+        "agriculture": 9.8,
+        "transport": 8.6,
+        "waste": 3.9,
+        "fires": 0.4,
+        "other": 5.9
+      }
+    },
+    {
+      "code": "PAN",
+      "iso2": "PA",
+      "name": "Panama",
+      "shares": {
+        "homes": 3.8,
+        "windblownDust": 35,
+        "industry": 2.8,
+        "energy": 3.7,
+        "otherDust": 1.3,
+        "agriculture": 3.6,
+        "transport": 14.2,
+        "waste": 2.3,
+        "fires": 2.2,
+        "other": 31.2
+      }
+    },
+    {
+      "code": "PNG",
+      "iso2": "PG",
+      "name": "Papua New Guinea",
+      "shares": {
+        "homes": 8.7,
+        "windblownDust": 2.6,
+        "industry": 0.9,
+        "energy": 2,
+        "otherDust": 0.7,
+        "agriculture": 0.6,
+        "transport": 5.6,
+        "waste": 6.4,
+        "fires": 18.1,
+        "other": 54.4
+      }
+    },
+    {
+      "code": "PRY",
+      "iso2": "PY",
+      "name": "Paraguay",
+      "shares": {
+        "homes": 8.4,
+        "windblownDust": 3,
+        "industry": 14,
+        "energy": 3.3,
+        "otherDust": 5.5,
+        "agriculture": 1.4,
+        "transport": 7.9,
+        "waste": 1.6,
+        "fires": 31.2,
+        "other": 23.6
+      }
+    },
+    {
+      "code": "PER",
+      "iso2": "PE",
+      "name": "Peru",
+      "shares": {
+        "homes": 8.5,
+        "windblownDust": 4.7,
+        "industry": 30.6,
+        "energy": 2.2,
+        "otherDust": 2.6,
+        "agriculture": 8.7,
+        "transport": 7.5,
+        "waste": 4.1,
+        "fires": 9.6,
+        "other": 21.3
+      }
+    },
+    {
+      "code": "PHL",
+      "iso2": "PH",
+      "name": "Philippines",
+      "shares": {
+        "homes": 16.1,
+        "windblownDust": 1.4,
+        "industry": 17.1,
+        "energy": 9.8,
+        "otherDust": 13.6,
+        "agriculture": 3.4,
+        "transport": 7.9,
+        "waste": 5.5,
+        "fires": 1.8,
+        "other": 23.3
+      }
+    },
+    {
+      "code": "POL",
+      "iso2": "PL",
+      "name": "Poland",
+      "shares": {
+        "homes": 18.4,
+        "windblownDust": 4.5,
+        "industry": 6.9,
+        "energy": 14.9,
+        "otherDust": 7,
+        "agriculture": 24.6,
+        "transport": 10.8,
+        "waste": 0.9,
+        "fires": 0.6,
+        "other": 11.1
+      }
+    },
+    {
+      "code": "PRT",
+      "iso2": "PT",
+      "name": "Portugal",
+      "shares": {
+        "homes": 7.2,
+        "windblownDust": 8.6,
+        "industry": 7.3,
+        "energy": 5.6,
+        "otherDust": 5.6,
+        "agriculture": 14.2,
+        "transport": 20.1,
+        "waste": 0.7,
+        "fires": 16.6,
+        "other": 14.1
+      }
+    },
+    {
+      "code": "PRI",
+      "iso2": "PR",
+      "name": "Puerto Rico",
+      "shares": {
+        "homes": 11,
+        "windblownDust": 11.8,
+        "industry": 1.9,
+        "energy": 3.6,
+        "otherDust": 1.2,
+        "agriculture": 2.4,
+        "transport": 8.9,
+        "waste": 3.3,
+        "fires": 3.1,
+        "other": 52.7
+      }
+    },
+    {
+      "code": "QAT",
+      "iso2": "QA",
+      "name": "Qatar",
+      "shares": {
+        "homes": 0.6,
+        "windblownDust": 58.8,
+        "industry": 5.8,
+        "energy": 21.9,
+        "otherDust": 1.3,
+        "agriculture": 2.8,
+        "transport": 6.5,
+        "waste": 1,
+        "fires": 0,
+        "other": 1.2
+      }
+    },
+    {
+      "code": "ROU",
+      "iso2": "RO",
+      "name": "Romania",
+      "shares": {
+        "homes": 24,
+        "windblownDust": 11.3,
+        "industry": 6.3,
+        "energy": 16,
+        "otherDust": 8.1,
+        "agriculture": 12.8,
+        "transport": 8,
+        "waste": 1.8,
+        "fires": 2.7,
+        "other": 8.9
+      }
+    },
+    {
+      "code": "RUS",
+      "iso2": "RU",
+      "name": "Russia",
+      "shares": {
+        "homes": 9.3,
+        "windblownDust": 14.5,
+        "industry": 7.2,
+        "energy": 14.9,
+        "otherDust": 15.9,
+        "agriculture": 9,
+        "transport": 6.3,
+        "waste": 3.6,
+        "fires": 6.6,
+        "other": 12.6
+      }
+    },
+    {
+      "code": "RWA",
+      "iso2": "RW",
+      "name": "Rwanda",
+      "shares": {
+        "homes": 35,
+        "windblownDust": 7.5,
+        "industry": 3.4,
+        "energy": 3.2,
+        "otherDust": 6.9,
+        "agriculture": 0.2,
+        "transport": 3.8,
+        "waste": 3.9,
+        "fires": 24,
+        "other": 12
+      }
+    },
+    {
+      "code": "KNA",
+      "iso2": "KN",
+      "name": "Saint Kitts and Nevis",
+      "shares": {
+        "homes": 14.1,
+        "windblownDust": 12.8,
+        "industry": 1.5,
+        "energy": 4.4,
+        "otherDust": 1.3,
+        "agriculture": 1.4,
+        "transport": 8.3,
+        "waste": 2.9,
+        "fires": 3.4,
+        "other": 49.8
+      }
+    },
+    {
+      "code": "LCA",
+      "iso2": "LC",
+      "name": "Saint Lucia",
+      "shares": {
+        "homes": 0.9,
+        "windblownDust": 69.8,
+        "industry": 0.3,
+        "energy": 0.9,
+        "otherDust": 0.5,
+        "agriculture": 0.1,
+        "transport": 2.6,
+        "waste": 0.5,
+        "fires": 1.6,
+        "other": 22.8
+      }
+    },
+    {
+      "code": "VCT",
+      "iso2": "VC",
+      "name": "Saint Vincent and the Grenadines",
+      "shares": {
+        "homes": 0.9,
+        "windblownDust": 70.1,
+        "industry": 0.3,
+        "energy": 0.7,
+        "otherDust": 0.5,
+        "agriculture": 0.1,
+        "transport": 2.7,
+        "waste": 0.5,
+        "fires": 1.7,
+        "other": 22.5
+      }
+    },
+    {
+      "code": "WSM",
+      "iso2": "WS",
+      "name": "Samoa",
+      "shares": {
+        "homes": 0.6,
+        "windblownDust": 0.7,
+        "industry": 0.2,
+        "energy": 0.5,
+        "otherDust": 0.1,
+        "agriculture": 0.3,
+        "transport": 2.8,
+        "waste": 0.7,
+        "fires": 0.4,
+        "other": 93.6
+      }
+    },
+    {
+      "code": "SMR",
+      "iso2": "SM",
+      "name": "San Marino",
+      "shares": {
+        "homes": 15.5,
+        "windblownDust": 11.3,
+        "industry": 5.9,
+        "energy": 9.4,
+        "otherDust": 5.2,
+        "agriculture": 20.6,
+        "transport": 18.5,
+        "waste": 1,
+        "fires": 1.7,
+        "other": 10.8
+      }
+    },
+    {
+      "code": "STP",
+      "iso2": "ST",
+      "name": "Sao Tome and Principe",
+      "shares": {
+        "homes": 5.3,
+        "windblownDust": 36.8,
+        "industry": 2.3,
+        "energy": 1.8,
+        "otherDust": 2,
+        "agriculture": 0,
+        "transport": 2.1,
+        "waste": 0.5,
+        "fires": 36.6,
+        "other": 12.3
+      }
+    },
+    {
+      "code": "SAU",
+      "iso2": "SA",
+      "name": "Saudi Arabia",
+      "shares": {
+        "homes": 1.1,
+        "windblownDust": 63.7,
+        "industry": 7.2,
+        "energy": 15.4,
+        "otherDust": 1.6,
+        "agriculture": 2.7,
+        "transport": 5.7,
+        "waste": 1.3,
+        "fires": 0.2,
+        "other": 1.2
+      }
+    },
+    {
+      "code": "SEN",
+      "iso2": "SN",
+      "name": "Senegal",
+      "shares": {
+        "homes": 1.1,
+        "windblownDust": 91.7,
+        "industry": 0.3,
+        "energy": 0.7,
+        "otherDust": 0.4,
+        "agriculture": 0.1,
+        "transport": 1.1,
+        "waste": 0.3,
+        "fires": 2.2,
+        "other": 2.2
+      }
+    },
+    {
+      "code": "SRB",
+      "iso2": "RS",
+      "name": "Serbia",
+      "shares": {
+        "homes": 19.3,
+        "windblownDust": 12.6,
+        "industry": 4.8,
+        "energy": 22.8,
+        "otherDust": 6.2,
+        "agriculture": 10.9,
+        "transport": 5.9,
+        "waste": 3.9,
+        "fires": 3.1,
+        "other": 10.5
+      }
+    },
+    {
+      "code": "SYC",
+      "iso2": "SC",
+      "name": "Seychelles",
+      "shares": {
+        "homes": 10,
+        "windblownDust": 12.9,
+        "industry": 4,
+        "energy": 4.1,
+        "otherDust": 7.2,
+        "agriculture": 0.2,
+        "transport": 5.6,
+        "waste": 1.5,
+        "fires": 1.1,
+        "other": 53.3
+      }
+    },
+    {
+      "code": "SLE",
+      "iso2": "SL",
+      "name": "Sierra Leone",
+      "shares": {
+        "homes": 4.6,
+        "windblownDust": 72.2,
+        "industry": 0.5,
+        "energy": 1,
+        "otherDust": 0.9,
+        "agriculture": 0.1,
+        "transport": 1.9,
+        "waste": 0.6,
+        "fires": 13,
+        "other": 5.1
+      }
+    },
+    {
+      "code": "SGP",
+      "iso2": "SG",
+      "name": "Singapore",
+      "shares": {
+        "homes": 12.3,
+        "windblownDust": 0.4,
+        "industry": 5,
+        "energy": 26.2,
+        "otherDust": 7.1,
+        "agriculture": 4.2,
+        "transport": 21.6,
+        "waste": 5.9,
+        "fires": 2.7,
+        "other": 14.5
+      }
+    },
+    {
+      "code": "SVK",
+      "iso2": "SK",
+      "name": "Slovakia",
+      "shares": {
+        "homes": 20.9,
+        "windblownDust": 7.1,
+        "industry": 7.2,
+        "energy": 15.5,
+        "otherDust": 7.6,
+        "agriculture": 20.1,
+        "transport": 9.8,
+        "waste": 0.8,
+        "fires": 1.1,
+        "other": 10.1
+      }
+    },
+    {
+      "code": "SVN",
+      "iso2": "SI",
+      "name": "Slovenia",
+      "shares": {
+        "homes": 23.8,
+        "windblownDust": 8,
+        "industry": 7.5,
+        "energy": 11,
+        "otherDust": 5.2,
+        "agriculture": 17.4,
+        "transport": 15.3,
+        "waste": 0.5,
+        "fires": 1.8,
+        "other": 9.5
+      }
+    },
+    {
+      "code": "SLB",
+      "iso2": "SB",
+      "name": "Solomon Islands",
+      "shares": {
+        "homes": 1.5,
+        "windblownDust": 1.6,
+        "industry": 0.4,
+        "energy": 1.3,
+        "otherDust": 0.1,
+        "agriculture": 0.2,
+        "transport": 3.9,
+        "waste": 0.5,
+        "fires": 1,
+        "other": 89.6
+      }
+    },
+    {
+      "code": "SOM",
+      "iso2": "SO",
+      "name": "Somalia",
+      "shares": {
+        "homes": 5.9,
+        "windblownDust": 61,
+        "industry": 3.7,
+        "energy": 6.1,
+        "otherDust": 3.4,
+        "agriculture": 0.8,
+        "transport": 3.6,
+        "waste": 1.1,
+        "fires": 1,
+        "other": 13.5
+      }
+    },
+    {
+      "code": "ZAF",
+      "iso2": "ZA",
+      "name": "South Africa",
+      "shares": {
+        "homes": 16,
+        "windblownDust": 8.5,
+        "industry": 6.8,
+        "energy": 22.5,
+        "otherDust": 7.5,
+        "agriculture": 5.5,
+        "transport": 7.4,
+        "waste": 3.9,
+        "fires": 9.3,
+        "other": 12.5
+      }
+    },
+    {
+      "code": "KOR",
+      "iso2": "KR",
+      "name": "South Korea",
+      "shares": {
+        "homes": 10,
+        "windblownDust": 5.5,
+        "industry": 18.6,
+        "energy": 11.5,
+        "otherDust": 9.6,
+        "agriculture": 18.5,
+        "transport": 11.7,
+        "waste": 4.7,
+        "fires": 1.8,
+        "other": 8.3
+      }
+    },
+    {
+      "code": "SSD",
+      "iso2": "SS",
+      "name": "South Sudan",
+      "shares": {
+        "homes": 7.9,
+        "windblownDust": 42,
+        "industry": 1.8,
+        "energy": 4.3,
+        "otherDust": 2.6,
+        "agriculture": 0.3,
+        "transport": 2.7,
+        "waste": 1,
+        "fires": 28.9,
+        "other": 8.7
+      }
+    },
+    {
+      "code": "ESP",
+      "iso2": "ES",
+      "name": "Spain",
+      "shares": {
+        "homes": 9.4,
+        "windblownDust": 16.9,
+        "industry": 10,
+        "energy": 7.6,
+        "otherDust": 5,
+        "agriculture": 13.5,
+        "transport": 17.8,
+        "waste": 0.9,
+        "fires": 4.2,
+        "other": 14.6
+      }
+    },
+    {
+      "code": "LKA",
+      "iso2": "LK",
+      "name": "Sri Lanka",
+      "shares": {
+        "homes": 20.8,
+        "windblownDust": 4.8,
+        "industry": 19.1,
+        "energy": 9.5,
+        "otherDust": 7,
+        "agriculture": 2.4,
+        "transport": 8.6,
+        "waste": 18.3,
+        "fires": 1.5,
+        "other": 8.4
+      }
+    },
+    {
+      "code": "SDN",
+      "iso2": "SD",
+      "name": "Sudan",
+      "shares": {
+        "homes": 2.5,
+        "windblownDust": 78,
+        "industry": 2.6,
+        "energy": 5.5,
+        "otherDust": 2.1,
+        "agriculture": 0.7,
+        "transport": 2.9,
+        "waste": 1.1,
+        "fires": 1.5,
+        "other": 3.4
+      }
+    },
+    {
+      "code": "SUR",
+      "iso2": "SR",
+      "name": "Suriname",
+      "shares": {
+        "homes": 1.5,
+        "windblownDust": 70.9,
+        "industry": 0.4,
+        "energy": 0.6,
+        "otherDust": 0.6,
+        "agriculture": 0,
+        "transport": 1.7,
+        "waste": 0.5,
+        "fires": 5.3,
+        "other": 18.6
+      }
+    },
+    {
+      "code": "SWE",
+      "iso2": "SE",
+      "name": "Sweden",
+      "shares": {
+        "homes": 11.7,
+        "windblownDust": 10.5,
+        "industry": 9.6,
+        "energy": 12.4,
+        "otherDust": 9.2,
+        "agriculture": 16.2,
+        "transport": 12.3,
+        "waste": 0.8,
+        "fires": 1.2,
+        "other": 16
+      }
+    },
+    {
+      "code": "CHE",
+      "iso2": "CH",
+      "name": "Switzerland",
+      "shares": {
+        "homes": 14.6,
+        "windblownDust": 6.2,
+        "industry": 9.7,
+        "energy": 9.3,
+        "otherDust": 5.8,
+        "agriculture": 20.1,
+        "transport": 17.8,
+        "waste": 0.7,
+        "fires": 1.1,
+        "other": 14.4
+      }
+    },
+    {
+      "code": "SYR",
+      "iso2": "SY",
+      "name": "Syria",
+      "shares": {
+        "homes": 2.8,
+        "windblownDust": 38.9,
+        "industry": 5.9,
+        "energy": 17.4,
+        "otherDust": 6.9,
+        "agriculture": 8.9,
+        "transport": 7.8,
+        "waste": 4.5,
+        "fires": 0.7,
+        "other": 6.2
+      }
+    },
+    {
+      "code": "TWN",
+      "iso2": "TW",
+      "name": "Taiwan",
+      "shares": {
+        "homes": 11.2,
+        "windblownDust": 6.5,
+        "industry": 13.4,
+        "energy": 16.7,
+        "otherDust": 13.2,
+        "agriculture": 11.5,
+        "transport": 13.4,
+        "waste": 4,
+        "fires": 1.5,
+        "other": 8.9
+      }
+    },
+    {
+      "code": "TJK",
+      "iso2": "TJ",
+      "name": "Tajikistan",
+      "shares": {
+        "homes": 24.6,
+        "windblownDust": 37.9,
+        "industry": 4.7,
+        "energy": 10.5,
+        "otherDust": 2.5,
+        "agriculture": 3.6,
+        "transport": 4.8,
+        "waste": 7.1,
+        "fires": 0.5,
+        "other": 3.8
+      }
+    },
+    {
+      "code": "TZA",
+      "iso2": "TZ",
+      "name": "Tanzania",
+      "shares": {
+        "homes": 20.2,
+        "windblownDust": 15,
+        "industry": 4.4,
+        "energy": 4.8,
+        "otherDust": 5.2,
+        "agriculture": 0.2,
+        "transport": 3.7,
+        "waste": 1.6,
+        "fires": 27.8,
+        "other": 17.3
+      }
+    },
+    {
+      "code": "THA",
+      "iso2": "TH",
+      "name": "Thailand",
+      "shares": {
+        "homes": 14.7,
+        "windblownDust": 3.2,
+        "industry": 20.2,
+        "energy": 15.4,
+        "otherDust": 11.3,
+        "agriculture": 2.7,
+        "transport": 10,
+        "waste": 6,
+        "fires": 7.5,
+        "other": 9
+      }
+    },
+    {
+      "code": "TGO",
+      "iso2": "TG",
+      "name": "Togo",
+      "shares": {
+        "homes": 8.5,
+        "windblownDust": 67.8,
+        "industry": 1.4,
+        "energy": 2.1,
+        "otherDust": 1.9,
+        "agriculture": 0.1,
+        "transport": 3.8,
+        "waste": 0.8,
+        "fires": 9.8,
+        "other": 3.7
+      }
+    },
+    {
+      "code": "TKL",
+      "iso2": "TK",
+      "name": "Tokelau",
+      "shares": {
+        "homes": 0.2,
+        "windblownDust": 0.9,
+        "industry": 0.1,
+        "energy": 0.3,
+        "otherDust": 0.1,
+        "agriculture": 0,
+        "transport": 2.3,
+        "waste": 0.1,
+        "fires": 0.4,
+        "other": 95.5
+      }
+    },
+    {
+      "code": "TON",
+      "iso2": "TO",
+      "name": "Tonga",
+      "shares": {
+        "homes": 0.3,
+        "windblownDust": 3.5,
+        "industry": 0.3,
+        "energy": 0.7,
+        "otherDust": 0.1,
+        "agriculture": 0.2,
+        "transport": 2.9,
+        "waste": 0.1,
+        "fires": 1,
+        "other": 90.8
+      }
+    },
+    {
+      "code": "TTO",
+      "iso2": "TT",
+      "name": "Trinidad and Tobago",
+      "shares": {
+        "homes": 1.1,
+        "windblownDust": 69.5,
+        "industry": 0.3,
+        "energy": 0.7,
+        "otherDust": 0.6,
+        "agriculture": 0.1,
+        "transport": 3.1,
+        "waste": 1.4,
+        "fires": 3.8,
+        "other": 19.3
+      }
+    },
+    {
+      "code": "TUN",
+      "iso2": "TN",
+      "name": "Tunisia",
+      "shares": {
+        "homes": 6.5,
+        "windblownDust": 33,
+        "industry": 4.4,
+        "energy": 5.6,
+        "otherDust": 16.4,
+        "agriculture": 3.8,
+        "transport": 15,
+        "waste": 2.8,
+        "fires": 1.5,
+        "other": 11
+      }
+    },
+    {
+      "code": "TUR",
+      "iso2": "TR",
+      "name": "Turkey",
+      "shares": {
+        "homes": 6.4,
+        "windblownDust": 21.9,
+        "industry": 8.2,
+        "energy": 17.9,
+        "otherDust": 7.9,
+        "agriculture": 15.3,
+        "transport": 9,
+        "waste": 2.6,
+        "fires": 1.4,
+        "other": 9.5
+      }
+    },
+    {
+      "code": "TKM",
+      "iso2": "TM",
+      "name": "Turkmenistan",
+      "shares": {
+        "homes": 2.3,
+        "windblownDust": 70.2,
+        "industry": 4.1,
+        "energy": 6.6,
+        "otherDust": 2.3,
+        "agriculture": 4.2,
+        "transport": 5.3,
+        "waste": 2.1,
+        "fires": 1.1,
+        "other": 1.7
+      }
+    },
+    {
+      "code": "TUV",
+      "iso2": "TV",
+      "name": "Tuvalu",
+      "shares": {
+        "homes": 0.3,
+        "windblownDust": 1,
+        "industry": 0.1,
+        "energy": 0.2,
+        "otherDust": 0.2,
+        "agriculture": 0,
+        "transport": 1.5,
+        "waste": 0.1,
+        "fires": 0.4,
+        "other": 96.1
+      }
+    },
+    {
+      "code": "UGA",
+      "iso2": "UG",
+      "name": "Uganda",
+      "shares": {
+        "homes": 29.9,
+        "windblownDust": 16.2,
+        "industry": 2.8,
+        "energy": 5.1,
+        "otherDust": 5.5,
+        "agriculture": 0.2,
+        "transport": 4.6,
+        "waste": 2.1,
+        "fires": 22.2,
+        "other": 11.6
+      }
+    },
+    {
+      "code": "UKR",
+      "iso2": "UA",
+      "name": "Ukraine",
+      "shares": {
+        "homes": 11.2,
+        "windblownDust": 10.7,
+        "industry": 5.7,
+        "energy": 18.5,
+        "otherDust": 13.5,
+        "agriculture": 14.8,
+        "transport": 7.9,
+        "waste": 2.8,
+        "fires": 4.1,
+        "other": 10.8
+      }
+    },
+    {
+      "code": "ARE",
+      "iso2": "AE",
+      "name": "United Arab Emirates",
+      "shares": {
+        "homes": 0.8,
+        "windblownDust": 65,
+        "industry": 6.9,
+        "energy": 15.3,
+        "otherDust": 1.4,
+        "agriculture": 2.8,
+        "transport": 5.8,
+        "waste": 0.8,
+        "fires": 0.1,
+        "other": 1.1
+      }
+    },
+    {
+      "code": "GBR",
+      "iso2": "GB",
+      "name": "United Kingdom",
+      "shares": {
+        "homes": 8.7,
+        "windblownDust": 8.2,
+        "industry": 7.9,
+        "energy": 8.6,
+        "otherDust": 4.3,
+        "agriculture": 26.6,
+        "transport": 16.7,
+        "waste": 1.5,
+        "fires": 0.8,
+        "other": 16.6
+      }
+    },
+    {
+      "code": "USA",
+      "iso2": "US",
+      "name": "United States",
+      "shares": {
+        "homes": 8.5,
+        "windblownDust": 2.4,
+        "industry": 11.1,
+        "energy": 11.9,
+        "otherDust": 2.7,
+        "agriculture": 10,
+        "transport": 16.8,
+        "waste": 3.1,
+        "fires": 12.9,
+        "other": 20.5
+      }
+    },
+    {
+      "code": "VIR",
+      "iso2": "VI",
+      "name": "United States Virgin Islands",
+      "shares": {
+        "homes": 12.2,
+        "windblownDust": 12.5,
+        "industry": 1.3,
+        "energy": 3.9,
+        "otherDust": 1.3,
+        "agriculture": 1,
+        "transport": 8.8,
+        "waste": 2.6,
+        "fires": 3.3,
+        "other": 53
+      }
+    },
+    {
+      "code": "URY",
+      "iso2": "UY",
+      "name": "Uruguay",
+      "shares": {
+        "homes": 6.2,
+        "windblownDust": 7.2,
+        "industry": 18.7,
+        "energy": 7.3,
+        "otherDust": 5.6,
+        "agriculture": 7.5,
+        "transport": 12.2,
+        "waste": 2.2,
+        "fires": 7.4,
+        "other": 25.6
+      }
+    },
+    {
+      "code": "UZB",
+      "iso2": "UZ",
+      "name": "Uzbekistan",
+      "shares": {
+        "homes": 8.9,
+        "windblownDust": 46.5,
+        "industry": 6.9,
+        "energy": 12.1,
+        "otherDust": 3.4,
+        "agriculture": 3.6,
+        "transport": 5.3,
+        "waste": 8.5,
+        "fires": 1.2,
+        "other": 3.8
+      }
+    },
+    {
+      "code": "VUT",
+      "iso2": "VU",
+      "name": "Vanuatu",
+      "shares": {
+        "homes": 0.7,
+        "windblownDust": 4,
+        "industry": 0.7,
+        "energy": 1.6,
+        "otherDust": 0.1,
+        "agriculture": 0.9,
+        "transport": 3.5,
+        "waste": 0.6,
+        "fires": 2,
+        "other": 85.8
+      }
+    },
+    {
+      "code": "VEN",
+      "iso2": "VE",
+      "name": "Venezuela",
+      "shares": {
+        "homes": 1.9,
+        "windblownDust": 49.3,
+        "industry": 5,
+        "energy": 4.1,
+        "otherDust": 2.2,
+        "agriculture": 2.5,
+        "transport": 8.3,
+        "waste": 3.2,
+        "fires": 6.5,
+        "other": 16.9
+      }
+    },
+    {
+      "code": "VNM",
+      "iso2": "VN",
+      "name": "Vietnam",
+      "shares": {
+        "homes": 37,
+        "windblownDust": 2.8,
+        "industry": 9.5,
+        "energy": 6.3,
+        "otherDust": 10.2,
+        "agriculture": 4.3,
+        "transport": 7.2,
+        "waste": 8.1,
+        "fires": 4.2,
+        "other": 10.5
+      }
+    },
+    {
+      "code": "YEM",
+      "iso2": "YE",
+      "name": "Yemen",
+      "shares": {
+        "homes": 2.2,
+        "windblownDust": 63.2,
+        "industry": 5.8,
+        "energy": 13.2,
+        "otherDust": 2.1,
+        "agriculture": 2.2,
+        "transport": 5.1,
+        "waste": 2.2,
+        "fires": 0.3,
+        "other": 3.8
+      }
+    },
+    {
+      "code": "ZMB",
+      "iso2": "ZM",
+      "name": "Zambia",
+      "shares": {
+        "homes": 9.9,
+        "windblownDust": 3.7,
+        "industry": 11,
+        "energy": 4.3,
+        "otherDust": 2.4,
+        "agriculture": 0.8,
+        "transport": 2.1,
+        "waste": 1.5,
+        "fires": 55.8,
+        "other": 8.7
+      }
+    },
+    {
+      "code": "ZWE",
+      "iso2": "ZW",
+      "name": "Zimbabwe",
+      "shares": {
+        "homes": 15.5,
+        "windblownDust": 4.2,
+        "industry": 4.6,
+        "energy": 9.9,
+        "otherDust": 6.1,
+        "agriculture": 1.1,
+        "transport": 5,
+        "waste": 1.7,
+        "fires": 38.3,
+        "other": 13.6
+      }
+    }
+  ]
+}

@@ -49,8 +49,14 @@ describe('AppModule', () => {
 
     const catalog = await module.get(DataSourcesService).getCatalog();
 
-    expect(catalog.datasets.map(({ id }) => id)).toEqual(['waste-recycling', 'water-footprint']);
-    expect(catalog.datasets[0].publications).toEqual([
+    expect(catalog.datasets.map(({ id }) => id)).toEqual([
+      'air-quality-exposure',
+      'air-quality-life-expectancy',
+      'air-quality-sources',
+      'waste-recycling',
+      'water-footprint',
+    ]);
+    expect(catalog.datasets[3].publications).toEqual([
       expect.objectContaining({
         publishedYear: 2026,
         license: { name: 'CC BY 4.0', url: 'https://creativecommons.org/licenses/by/4.0/' },
@@ -63,6 +69,7 @@ describe('AppModule', () => {
       {
         id: 'owid',
         categories: [
+          'air-quality',
           'co2-emissions',
           'deforestation',
           'endangered-species',

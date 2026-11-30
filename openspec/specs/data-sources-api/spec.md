@@ -88,7 +88,7 @@ The water-footprint dataset SHALL contribute one `dataset` source with `id: 'wat
 - **GIVEN** the real dataset where 37 rows cite the same Poore & Nemecek (2018) URL
 - **WHEN** the dataset contribution is built
 - **THEN** that citation appears exactly once with `entryCount: 37` and `publishedYear: 2018`
-- **AND** the sum of all `entryCount` equals the number of dataset rows (60) and there are 15 publications
+- **AND** the sum of all `entryCount` equals the number of dataset rows (60) and there are 17 publications
 
 #### Scenario: Same citation with different URLs stays separate
 

@@ -38,7 +38,7 @@ export default defineConfig({
      * A category page, not `/`: polling it makes `next dev` compile the `[category]` route before
      * the first test, so a shard's first client navigation to a category does not wait for it.
      */
-    url: 'http://localhost:3000/air-quality/',
+    url: 'http://localhost:3000/reforestation/',
     reuseExistingServer: !process.env.CI,
     cwd: workspaceRoot,
     timeout: 180_000,

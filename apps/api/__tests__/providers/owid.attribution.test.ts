@@ -16,6 +16,7 @@ const PUBLISHERS_FILE = join('apps', 'api', 'src', 'common', 'publishers', 'publ
 // Upstream origins name their own licenses (the producer's CC BY 4.0), and a static dataset
 // without a republisher declares its own; these are the only other files allowed to spell it out.
 const ORIGIN_DECLARATIONS = [
+  join('apps', 'api', 'src', 'modules', 'air-quality', 'air-quality.constants.ts'),
   join('apps', 'api', 'src', 'modules', 'co2-emissions', 'co2-emissions.constants.ts'),
   join('apps', 'api', 'src', 'modules', 'deforestation', 'deforestation.constants.ts'),
   join('apps', 'api', 'src', 'modules', 'endangered-species', 'endangered-species.constants.ts'),

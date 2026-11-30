@@ -5,6 +5,7 @@ import { Logger } from '@nestjs/common';
 import { ProviderDataError, ProviderError } from '../../../src/common/errors/provider-error';
 import { ProviderFallbackReporter } from '../../../src/common/sentry/provider-fallback-reporter';
 import {
+  PROVIDER_LOAD_TIMEOUT_MS,
   ProviderSnapshotService,
   SNAPSHOT_EMPTY_READ_TTL_MS,
   SNAPSHOT_FAILED_READ_RETRY_MS,
@@ -111,6 +112,71 @@ describe('ProviderSnapshotService', () => {
       await expect(service.resolve('cat', failing(new Error('bug')))).rejects.toThrow('bug');
 
       expect(reportSpy).not.toHaveBeenCalled();
+    });
+  });
+
+  describe('the total time limit of a load', () => {
+    const hung = () => new Promise<never>(() => undefined);
+
+    it('should serve and report the stored snapshot when the load hangs', async () => {
+      store.seed('cat', { fetchedAt: hoursAgo(240), contentHash: 'x', payload: PAYLOAD });
+
+      const resolving = service.resolve('cat', hung);
+      await jest.advanceTimersByTimeAsync(PROVIDER_LOAD_TIMEOUT_MS - 1);
+      expect(reportSpy).not.toHaveBeenCalled();
+      await jest.advanceTimersByTimeAsync(1);
+
+      await expect(resolving).resolves.toEqual({
+        payload: PAYLOAD,
+        fetchedAt: hoursAgo(240),
+        stale: true,
+      });
+      expect(reportSpy).toHaveBeenCalledWith('cat', expect.any(ProviderError), hoursAgo(240));
+    });
+
+    it('should throw a provider error when the load hangs and nothing is stored', async () => {
+      const outcome = service.resolve('cat', hung).catch((error: unknown) => error);
+      await jest.advanceTimersByTimeAsync(PROVIDER_LOAD_TIMEOUT_MS);
+
+      const error = await outcome;
+      expect(error).toBeInstanceOf(ProviderError);
+      expect((error as Error).message).toBe('Provider load timed out after 7000 ms');
+    });
+
+    it('should return a load that ends just before the limit as fresh, and leave no timer', async () => {
+      const resolving = service.resolve(
+        'cat',
+        () =>
+          new Promise((resolve) => {
+            setTimeout(() => resolve(PAYLOAD), PROVIDER_LOAD_TIMEOUT_MS - 1);
+          }),
+      );
+      await jest.advanceTimersByTimeAsync(PROVIDER_LOAD_TIMEOUT_MS - 1);
+
+      expect((await resolving).stale).toBe(false);
+      expect(jest.getTimerCount()).toBe(0);
+    });
+
+    it('should ignore a load that fails after the limit', async () => {
+      const unhandled = jest.fn();
+      process.on('unhandledRejection', unhandled);
+      store.seed('cat', { fetchedAt: hoursAgo(240), contentHash: 'x', payload: PAYLOAD });
+
+      const resolving = service.resolve(
+        'cat',
+        () =>
+          new Promise<never>((_, reject) => {
+            setTimeout(() => reject(new ProviderError('late')), PROVIDER_LOAD_TIMEOUT_MS * 2);
+          }),
+      );
+      await jest.advanceTimersByTimeAsync(PROVIDER_LOAD_TIMEOUT_MS * 2);
+      expect((await resolving).stale).toBe(true);
+      jest.useRealTimers();
+      await new Promise((resolve) => setImmediate(resolve));
+      process.off('unhandledRejection', unhandled);
+
+      expect(unhandled).not.toHaveBeenCalled();
+      expect(reportSpy).toHaveBeenCalledTimes(1);
     });
   });
 

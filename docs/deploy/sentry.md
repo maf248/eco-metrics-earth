@@ -43,13 +43,13 @@ The deploy sets `SENTRY_ENVIRONMENT` to the deploy target (`production` for `eco
 
 Per project, under **Monitors → Alerts**. All email the owner (the only member).
 
-| Rule                                                            | Project           | Trigger                                           | Environment                 | Throttle   |
-| --------------------------------------------------------------- | ----------------- | ------------------------------------------------- | --------------------------- | ---------- |
-| `Send a notification for high priority issues` (Sentry default) | each              | Sentry marks a new issue as high priority         | web: `production`; api: all | none       |
-| `Escalation or regression (web)`                                | `eco-metrics-web` | An issue escalates, or a resolved issue regresses | `production`                | 30 minutes |
-| `Escalation or regression (api)`                                | `eco-metrics-api` | An issue escalates, or a resolved issue regresses | all                         | 30 minutes |
+| Rule                                                            | Project           | Trigger                                           | Environment  | Throttle   |
+| --------------------------------------------------------------- | ----------------- | ------------------------------------------------- | ------------ | ---------- |
+| `Send a notification for high priority issues` (Sentry default) | each              | Sentry marks a new issue as high priority         | `production` | none       |
+| `Escalation or regression (web)`                                | `eco-metrics-web` | An issue escalates, or a resolved issue regresses | `production` | 30 minutes |
+| `Escalation or regression (api)`                                | `eco-metrics-api` | An issue escalates, or a resolved issue regresses | `production` | 30 minutes |
 
-"Escalates" is Sentry's own spike detection, so no fixed event-count rule is needed. An environment only appears in the filter after the project receives its first event in it: set the api rules to `production` after its first production event.
+"Escalates" is Sentry's own spike detection, so no fixed event-count rule is needed. An environment only appears in the filter after the project receives its first event in it.
 
 ## 3. Provider alerts
 
@@ -64,7 +64,7 @@ The failure is detected when the API tries to refresh the data, so it can lag by
 
 When one arrives, read the error of the event (a status, a timeout or unusable data) and call `GET /api/v1/health/dependencies` of the API with the `X-Internal-Api-Key` header to see whether the provider answers now. If it does, the failure was temporary, or one of its files is missing or changed format. After it recovers, **resolve the issue**: an open one emails again only if Sentry sees it escalate, while a resolved one emails as soon as it regresses.
 
-Both API services report to `eco-metrics-api`, so a provider failure also emails from development until its rules are set to `production` (see [Alert rules](#2-alert-rules)).
+Both API services report to `eco-metrics-api`: development failures show up there too, but its rules only email for `production`.
 
 ## 4. Privacy: do not store IP addresses
 

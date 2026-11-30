@@ -124,7 +124,7 @@
     "category": "Food & Beverages",
     "waterFootprintLiters": 140,
     "unit": "per cup",
-    "waterType": "green-blue-grey",
+    "waterType": "green-blue",
     "source": "Chapagain & Hoekstra (2007), Ecological Economics 64(1):109-118",
     "sourceUrl": "https://doi.org/10.1016/j.ecolecon.2007.02.022",
     "methodology": "Standard 125 ml cup from 7 g of roasted coffee at an average virtual-water content of 20.4 m3/kg roasted coffee; almost entirely green water at the farm. Coexists with the Coffee entry (25.9 L/kg, blue water, Poore & Nemecek) - the pair illustrates why the waterType discriminator exists."
@@ -206,7 +206,7 @@
     "unit": "per bar",
     "waterType": "green-blue-grey",
     "source": "Friends of the Earth / Trucost (2015), Mind Your Step: The land and water footprints of everyday products",
-    "sourceUrl": "https://www.twosides.info/wp-content/uploads/2018/05/mind-your-step-report-76803.pdf",
+    "sourceUrl": "https://web.archive.org/web/20230811003558/https://www.twosides.info/wp-content/uploads/2018/05/mind-your-step-report-76803.pdf",
     "methodology": "Supply-chain water footprint of a 100 g bar of milk chocolate: 50 L blue + 1,350 L green + 30 L grey. Cocoa is the largest contributor, followed by sugar and milk powder. Coexists with the Dark Chocolate entry (540.6 L/kg, blue water, Poore & Nemecek) - different product, different scope."
   },
   {
@@ -390,14 +390,14 @@
     "methodology": "Freshwater withdrawals per kg of final product. Based on ~38,700 farms in 119 countries."
   },
   {
-    "product": "Cotton (lint)",
+    "product": "Cotton (seed cotton)",
     "category": "Textiles",
     "waterFootprintLiters": 4030,
     "unit": "per kg",
     "waterType": "green-blue-grey",
-    "source": "Mekonnen & Hoekstra (2011), Hydrology and Earth System Sciences",
-    "sourceUrl": "https://waterfootprint.org/en/resources/waterstat/",
-    "methodology": "Blue and green water footprint of cotton lint."
+    "source": "Mekonnen & Hoekstra (2011), Hydrology and Earth System Sciences 15:1577-1600",
+    "sourceUrl": "https://doi.org/10.5194/hess-15-1577-2011",
+    "methodology": "Global average for seed cotton, the raw cotton before ginning: 2,282 L green + 1,306 L blue + 440 L grey, rounded. Cotton lint, the cleaned fiber, takes 9,113 L/kg in the same study."
   },
   {
     "product": "Cotton t-shirt (250g)",
@@ -406,7 +406,7 @@
     "unit": "per unit",
     "waterType": "green-blue-grey",
     "source": "Chapagain, Hoekstra, Savenije & Gautam (2006), The water footprint of cotton consumption, Value of Water Research Report 18, UNESCO-IHE",
-    "sourceUrl": "https://www.waterfootprint.org/Reports/Report18.pdf",
+    "sourceUrl": "https://www.waterfootprint.org/resources/Report18.pdf",
     "methodology": "Water footprint of a 250 g cotton t-shirt (Table 4.4): 1,230 L blue + 1,110 L green + 380 L grey dilution water. Peer-reviewed version: Ecological Economics 60(1):186-203."
   },
   {
@@ -416,8 +416,8 @@
     "unit": "per pair",
     "waterType": "green-blue-grey",
     "source": "Chapagain, Hoekstra, Savenije & Gautam (2006), The water footprint of cotton consumption, Value of Water Research Report 18, UNESCO-IHE",
-    "sourceUrl": "https://www.waterfootprint.org/Reports/Report18.pdf",
-    "methodology": "Water footprint of one pair of jeans at the study's standard weight of 1,000 g (Table 4.4): 4,900 L blue + 4,450 L green + 1,500 L grey dilution water. Replaces an earlier 8,000 L figure that no cited source reported."
+    "sourceUrl": "https://www.waterfootprint.org/resources/Report18.pdf",
+    "methodology": "Water footprint of one pair of jeans at the study's standard weight of 1,000 g (Table 4.4): 4,900 L blue + 4,450 L green + 1,500 L grey dilution water."
   },
   {
     "product": "Leather (bovine)",
@@ -425,19 +425,19 @@
     "waterFootprintLiters": 17100,
     "unit": "per kg",
     "waterType": "green-blue-grey",
-    "source": "Mekonnen & Hoekstra (2011), Hydrology and Earth System Sciences",
-    "sourceUrl": "https://waterfootprint.org/en/resources/waterstat/",
-    "methodology": "Water footprint of bovine leather."
+    "source": "Mekonnen & Hoekstra (2010), The green, blue and grey water footprint of farm animals and animal products, Value of Water Research Report 48, UNESCO-IHE",
+    "sourceUrl": "https://www.waterfootprint.org/resources/Report-48-WaterFootprint-AnimalProducts-Vol1.pdf",
+    "methodology": "Global average for leather from beef cattle: 15,900 L green + 680 L blue + 500 L grey, rounded."
   },
   {
     "product": "Pair of leather shoes",
     "category": "Textiles",
     "waterFootprintLiters": 8000,
     "unit": "per pair",
-    "waterType": "green-blue-grey",
-    "source": "Mekonnen & Hoekstra (2011), Hydrology and Earth System Sciences",
-    "sourceUrl": "https://waterfootprint.org/en/resources/waterstat/",
-    "methodology": "Estimated from bovine leather water footprint per kg."
+    "waterType": "green-blue",
+    "source": "Chapagain & Hoekstra (2004), Water footprints of nations, Value of Water Research Report 16, UNESCO-IHE",
+    "sourceUrl": "https://www.waterfootprint.org/resources/Report16Vol1.pdf",
+    "methodology": "Global average for one pair of bovine leather shoes (Table 4.2). The study does not count grey water (pollution)."
   },
   {
     "product": "Microchip (2g)",
@@ -456,7 +456,7 @@
     "unit": "per unit",
     "waterType": "green-blue-grey",
     "source": "Friends of the Earth / Trucost (2015), Mind Your Step: The land and water footprints of everyday products",
-    "sourceUrl": "https://www.twosides.info/wp-content/uploads/2018/05/mind-your-step-report-76803.pdf",
+    "sourceUrl": "https://web.archive.org/web/20230811003558/https://www.twosides.info/wp-content/uploads/2018/05/mind-your-step-report-76803.pdf",
     "methodology": "Supply-chain water footprint of a generic smartphone: ~29% blue, ~11% green, ~60% grey (grey dominated by chemicals in glues and lubricants). Report by Helen Burley, footprint modelling by Trucost."
   },
   {
@@ -494,10 +494,10 @@
     "category": "Manufactured",
     "waterFootprintLiters": 10,
     "unit": "per unit",
-    "waterType": "green-blue-grey",
-    "source": "Mekonnen & Hoekstra (2011), Hydrology and Earth System Sciences",
-    "sourceUrl": "https://waterfootprint.org/en/resources/waterstat/",
-    "methodology": "Water footprint of paper (pulp and paper sector)."
+    "waterType": "green-blue",
+    "source": "Chapagain & Hoekstra (2004), Water footprints of nations, Value of Water Research Report 16, UNESCO-IHE",
+    "sourceUrl": "https://www.waterfootprint.org/resources/Report16Vol1.pdf",
+    "methodology": "Global average for one sheet of 80 g/m2 paper (Table 4.2). The study does not count grey water (pollution)."
   },
   {
     "product": "AI text prompt (Gemini, median)",

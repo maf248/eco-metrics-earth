@@ -27,6 +27,30 @@ describe('YearSlider', () => {
     expect(onChange).toHaveBeenCalledWith(1999);
   });
 
+  it('should have no button without playback', () => {
+    renderSlider(1950, 2024);
+    expect(screen.queryByRole('button')).not.toBeInTheDocument();
+  });
+
+  it.each([
+    [false, 'Play the years'],
+    [true, 'Pause'],
+  ])('should offer a button named by what it does (playing: %s)', (playing, name) => {
+    const onToggle = jest.fn();
+    render(
+      <YearSlider
+        min={1950}
+        max={2024}
+        value={2000}
+        onChange={jest.fn()}
+        label="Year"
+        playback={{ playing, onToggle }}
+      />,
+    );
+    fireEvent.click(screen.getByRole('button', { name }));
+    expect(onToggle).toHaveBeenCalledTimes(1);
+  });
+
   it.each([
     [1950, 2024, ['1950', '1980', '2000', '2024']],
     [1750, 2024, ['1750', '1800', '1850', '1900', '1950', '2024']],

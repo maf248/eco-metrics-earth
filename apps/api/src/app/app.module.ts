@@ -11,6 +11,7 @@ import { AppConfigModule } from '../config/app-config.module';
 import { AppConfigService } from '../config/app-config.service';
 import { envValidationSchema } from '../config/env-validation.schema';
 import { HealthModule } from '../health/health.module';
+import { AirQualityModule } from '../modules/air-quality/air-quality.module';
 import { Co2EmissionsModule } from '../modules/co2-emissions/co2-emissions.module';
 import { DataSourcesModule } from '../modules/data-sources/data-sources.module';
 import { DeforestationModule } from '../modules/deforestation/deforestation.module';
@@ -51,6 +52,7 @@ import { WaterFootprintModule } from '../modules/water-footprint/water-footprint
     OceanHealthModule,
     DeforestationModule,
     EndangeredSpeciesModule,
+    AirQualityModule,
     DataSourcesModule,
     FallbackModule,
   ],

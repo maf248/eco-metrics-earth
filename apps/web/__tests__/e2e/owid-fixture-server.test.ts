@@ -175,6 +175,32 @@ describe('respondWithFixture', () => {
     }
   });
 
+  it('should serve the air quality charts in the real format, with World and the edge entities', () => {
+    const pm25 = respond(
+      '/grapher/outdoor-air-pollution-exposure.csv?v=1&csvType=filtered&tab=chart',
+    );
+    const emissions = respond('/grapher/long-run-air-pollution.csv?tab=chart');
+
+    expect(pm25.body.split('\n')[0]).toBe('entity,code,year,population_weighted_pm25');
+    expect(emissions.body.split('\n')[0]).toContain('emissions__pollutant_so2__sector_all_sectors');
+    expect(pm25.body).toContain('World,OWID_WRL,2024,29.901594');
+    for (const code of ['OWID_AFR', 'OWID_EU27', 'ISL', 'REU']) {
+      expect(pm25.body).toContain(`,${code},2024,`);
+    }
+    expect(emissions.body).toContain(',OWID_EU27,2022,');
+  });
+
+  it('should serve the air quality indicator metadata with the dataset identity', () => {
+    for (const id of [1229362, 1013701]) {
+      const { status, body } = respond(`/v1/indicators/${id}.metadata.json`);
+
+      expect(status).toBe(200);
+      const metadata = JSON.parse(body) as Record<string, unknown>;
+      expect(metadata.datasetName).toBeTruthy();
+      expect(metadata.updatedAt).toBeTruthy();
+    }
+  });
+
   it('should serve the deforestation charts in the real format, with World and the edge entities', () => {
     const area = respond('/grapher/forest-area-km.csv?v=1&csvType=filtered&tab=chart');
     const share = respond('/grapher/forest-area-as-share-of-land-area.csv?tab=chart');

@@ -67,7 +67,7 @@ test.describe('Bottom navigation bar on mobile', { tag: '@smoke' }, () => {
     await page.goto('/');
 
     const cp = categoryPage('air-quality');
-    const link = page.getByRole('link', { name: 'Air Quality' });
+    const link = page.getByRole('link', { name: 'Air Quality', exact: true });
     await link.click();
     await expect(page).toHaveURL(cp.url);
   });
@@ -76,9 +76,9 @@ test.describe('Bottom navigation bar on mobile', { tag: '@smoke' }, () => {
     await page.setViewportSize(MOBILE_VIEWPORT);
     await page.goto('/');
 
-    await page.getByRole('link', { name: 'Air Quality' }).click();
+    await page.getByRole('link', { name: 'Air Quality', exact: true }).click();
 
-    const activeLink = page.getByRole('link', { name: 'Air Quality' });
+    const activeLink = page.getByRole('link', { name: 'Air Quality', exact: true });
     await expect(activeLink).toHaveAttribute('aria-current', 'page');
   });
 

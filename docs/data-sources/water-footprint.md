@@ -111,7 +111,8 @@ Tracks the water consumed to produce everyday goods — food, textiles, technolo
 ### 5. Water Footprint Network — WaterStat
 
 - **URL:** https://www.waterfootprint.org/resources-explained/ — publications & datasets: https://www.waterfootprint.org/publications/
-- **License:** ⚠️ Non-commercial only (to verify) — datasets are free for research and education; WFN collates externally published sources and does not own all copyrights. Review per-dataset terms before commercial use.
+- **License:** ⚠️ No commercial terms stated (checked 30 Nov 2026): WFN says it only collates published sources and does not own their copyrights, and the Value of Water reports are "all rights reserved". Decision: cite single figures with their publication, never copy tables or datasets. Cotton comes from an article under CC BY 3.0.
+- **In use:** seed cotton (Mekonnen & Hoekstra 2011, https://doi.org/10.5194/hess-15-1577-2011, Table 3: 4,029 L/kg, stored as 4,030; cotton lint is 9,113), bovine leather (Mekonnen & Hoekstra 2010, Report 48: 17,100 L/kg), and leather shoes and an A4 sheet (Chapagain & Hoekstra 2004, Report 16, Table 4.2: 8,000 and 10 L). Values were checked in the publications on 30 Nov 2026. Report 16 counts no grey water, so these two entries are `green-blue`.
 - **Model:** Free downloads (Excel, PDF). No API.
 - **Data type:** Static datasets (Mekonnen & Hoekstra studies, 1996–2005 baseline).
 - **Data:** WaterStat: green/blue/grey water footprint of crops and derived products, animal products, national water footprints, international virtual water flows, water scarcity and pollution levels. Covers non-food products (cotton, leather, paper) absent from Poore & Nemecek.
@@ -201,27 +202,27 @@ Three sources, each reporting water per unit of computing work. They disagree by
 
 ### 9. Friends of the Earth / Trucost (2015) — Consumer product footprints
 
-- **URL:** https://www.twosides.info/wp-content/uploads/2018/05/mind-your-step-report-76803.pdf — mirror of _Mind Your Step: The land and water footprints of everyday products_ by Helen Burley, with footprint modelling by Trucost (Friends of the Earth England, 2015).
+- **URL:** https://web.archive.org/web/20230811003558/https://www.twosides.info/wp-content/uploads/2018/05/mind-your-step-report-76803.pdf — archived copy (Two Sides removed its mirror; checked 30 Nov 2026) of _Mind Your Step: The land and water footprints of everyday products_ by Helen Burley, with footprint modelling by Trucost (Friends of the Earth England, 2015).
 - **License:** ⚠️ Citation per data point — report is freely downloadable; individual data points can be cited with attribution.
 - **Model:** Static PDF. No API.
 - **Data type:** One supply-chain water footprint per consumer product.
 - **Data:** Generic smartphone (~12,760 L, ~29% blue / ~11% green / ~60% grey); 100 g milk chocolate bar (1,430 L: 50 blue + 1,350 green + 30 grey). Both entries declare `green-blue-grey` and disclose cocoa/sugar/milk-powder contributions for chocolate.
 - **Caveat:** The report is a campaign document, but the Trucost modelling methodology is documented and the figures are citable per-unit values where no better primary source exists.
 
-| Field            | Details                    |
-| ---------------- | -------------------------- |
-| Base URL         | https://www.twosides.info/ |
-| Auth             | None                       |
-| Free tier        | Yes                        |
-| Rate limit       | N/A                        |
-| Update frequency | Static (2015 report)       |
-| Format           | PDF                        |
+| Field            | Details                  |
+| ---------------- | ------------------------ |
+| Base URL         | https://web.archive.org/ |
+| Auth             | None                     |
+| Free tier        | Yes                      |
+| Rate limit       | N/A                      |
+| Update frequency | Static (2015 report)     |
+| Format           | PDF                      |
 
 ---
 
 ### 10. Chapagain, Hoekstra, Savenije & Gautam (2006) — Cotton garments
 
-- **URL:** https://www.waterfootprint.org/Reports/Report18.pdf — _The water footprint of cotton consumption_, Value of Water Research Report 18, UNESCO-IHE.
+- **URL:** https://www.waterfootprint.org/resources/Report18.pdf — _The water footprint of cotton consumption_, Value of Water Research Report 18, UNESCO-IHE.
 - **License:** ⚠️ Research/education — Water Footprint Network publications are free for research and education; review per-dataset terms before commercial use.
 - **Model:** Static PDF report. No API.
 - **Data type:** One green + blue + grey water footprint per garment.
@@ -245,7 +246,7 @@ Three sources, each reporting water per unit of computing work. They disagree by
 - **License:** ⚠️ Citation per data point — journal article; individual data points can be cited with attribution.
 - **Model:** Static, peer-reviewed article. No API.
 - **Data type:** Virtual-water content per unit of roasted coffee.
-- **Data:** Standard 125 ml cup from 7 g roasted coffee = 140 L, almost entirely green water at the farm. This coexists with the Poore & Nemecek `Coffee` entry (25.9 L/kg, blue water) to illustrate why the `waterType` discriminator exists.
+- **Data:** Standard 125 ml cup from 7 g roasted coffee = 140 L, almost entirely green water at the farm. Pollution is not counted (checked in Report 14, the 2003 version of the study), so the entry is `green-blue`. This coexists with the Poore & Nemecek `Coffee` entry (25.9 L/kg, blue water) to illustrate why the `waterType` discriminator exists.
 
 | Field            | Details                                        |
 | ---------------- | ---------------------------------------------- |
@@ -343,6 +344,6 @@ Researched Sep 2026, deferred to follow-up changes — recorded here so the work
 - AQUASTAT country data arrives in ~5-year questionnaire cycles and is carried forward in between, so series look "stepped" (flat segments with identical values). Don't interpret those plateaus as real stability; consider showing only years with actual updates.
 - The water-stress chart was renamed upstream: any saved URL using `water-stress-indicator` must switch to `freshwater-withdrawals-as-a-share-of-internal-resources` (the Postman OWID collection was already updated).
 - Water Footprint Network data is research/education oriented — for the commercial product dataset prefer OWID Poore & Nemecek (CC BY) and cite the primary study per entry, as specified in `docs/planning/water-footprint.md`.
-- **Water type is part of the contract.** Every dataset entry declares a `waterType` (`blue`, `green-blue-grey`, `lifecycle-onsite`, `lifecycle-total`). A value without its measurement scope is not usable: Poore & Nemecek publishes blue water only, Mekonnen & Hoekstra publishes green + blue + grey, and LCA sources differ on whether electricity-embodied water is counted. Beef is ~1,451 L/kg on the P&N basis and ~15,400 L/kg on the M&H basis — the same product, a 10× difference, entirely from scope. Never sort or compare across water types without surfacing the type.
+- **Water type is part of the contract.** Every dataset entry declares a `waterType` (`blue`, `green-blue`, `green-blue-grey`, `lifecycle-onsite`, `lifecycle-total`). A value without its measurement scope is not usable: Poore & Nemecek publishes blue water only, Mekonnen & Hoekstra publishes green + blue + grey, and LCA sources differ on whether electricity-embodied water is counted. Beef is ~1,451 L/kg on the P&N basis and ~15,400 L/kg on the M&H basis — the same product, a 10× difference, entirely from scope. Never sort or compare across water types without surfacing the type.
 - **Citation rule.** A `source` must name a retrievable publication, and a `sourceUrl` must resolve to it. An organisation name alone (`"Water Footprint Network (various)"`) is not a citation. A source must not be cited for a figure it does not report. Where no primary source supports a per-unit figure, drop the entry rather than publish an unverifiable number.
-- **Product dataset strategy** (per `docs/planning/water-footprint.md`): ✅ Phases 1–6 complete. A static JSON dataset of 60 products across 7 categories (Food & Beverages 39, Textiles 5, Technology 2, Manufactured 4, Digital & Computing 5, Vehicles 3, Energy & Extractives 2) is compiled in `apps/api/src/modules/water-footprint/data/water-footprint.json` and served through `GET /api/v1/water-footprint/products?category=`. Valid category slugs: `food-beverages`, `textiles`, `technology`, `manufactured`, `digital-computing`, `vehicles`, `energy-extractives`. All entries are commercial-safe (CC BY or citable from open-access papers), declare a `waterType`, and carry `source`, `sourceUrl` and `methodology` fields.
+- **Product dataset strategy** (per `docs/planning/water-footprint.md`): ✅ Phases 1–6 complete. A static JSON dataset of 60 products across 7 categories (Food & Beverages 39, Textiles 5, Technology 2, Manufactured 4, Digital & Computing 5, Vehicles 3, Energy & Extractives 2) is compiled in `apps/api/src/modules/water-footprint/data/water-footprint.json` and served through `GET /api/v1/water-footprint/products?category=`. Valid category slugs: `food-beverages`, `textiles`, `technology`, `manufactured`, `digital-computing`, `vehicles`, `energy-extractives`. Entries are CC BY or single figures cited from their publication (see section 5 for the Value of Water reports); all declare a `waterType`, and carry `source`, `sourceUrl` and `methodology` fields.

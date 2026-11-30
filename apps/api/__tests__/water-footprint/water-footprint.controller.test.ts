@@ -24,14 +24,14 @@ describe('WaterFootprintController', () => {
         'Freshwater withdrawals per kg of final product. Based on ~38,700 farms in 119 countries.',
     },
     {
-      product: 'Cotton (lint)',
+      product: 'Cotton (seed cotton)',
       category: 'Textiles',
       waterFootprintLiters: 4030,
       unit: 'per kg',
       waterType: 'green-blue-grey',
       source: 'Mekonnen & Hoekstra (2011), Hydrology and Earth System Sciences',
-      sourceUrl: 'https://waterfootprint.org/en/resources/waterstat/',
-      methodology: 'Blue and green water footprint of cotton lint.',
+      sourceUrl: 'https://doi.org/10.5194/hess-15-1577-2011',
+      methodology: 'Global average for seed cotton.',
     },
     {
       product: 'Portland cement (CEM I)',

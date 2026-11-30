@@ -71,8 +71,9 @@ jest.mock('next/cache', () => ({ cacheLife: jest.fn() }));
 jest.mock('@/lib/sectionFailureReporter', () => ({ reportSectionFailure: jest.fn() }));
 
 describe('CATEGORY_PAGES', () => {
-  it('should register exactly the eight categories with live data', () => {
+  it('should register exactly the nine categories with live data', () => {
     expect(Object.keys(CATEGORY_PAGES).sort()).toEqual([
+      'air-quality',
       'co2-emissions',
       'deforestation',
       'endangered-species',
@@ -780,7 +781,7 @@ describe('loadCategoryData', () => {
   });
 
   it('should resolve to nothing for a category without an entry', async () => {
-    await expect(loadCategoryData('air-quality')).resolves.toBeUndefined();
+    await expect(loadCategoryData('reforestation')).resolves.toBeUndefined();
   });
 
   it('should keep the 30-day expire for healthy and degraded renders', async () => {
@@ -937,6 +938,6 @@ describe('getCategoryLastModified', () => {
   });
 
   it('should resolve to undefined for a category without an entry', async () => {
-    await expect(getCategoryLastModified('air-quality')).resolves.toBeUndefined();
+    await expect(getCategoryLastModified('reforestation')).resolves.toBeUndefined();
   });
 });

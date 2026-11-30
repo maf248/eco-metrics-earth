@@ -30,10 +30,10 @@ export function WaterFootprintContent({ products }: WaterFootprintContentProps) 
       </p>
       <p className="mb-6 text-center text-sm text-fg-muted">
         Entries are measured on different bases — see the &ldquo;Water type&rdquo; column.
-        Blue-water values count freshwater withdrawals only, green + blue + grey values also count
-        rainwater and the water needed to dilute pollution, and life-cycle values differ by whether
-        they include the water embodied in electricity. Values of different water types are not
-        directly comparable.
+        Blue-water values count freshwater withdrawals only, green + blue values also count
+        rainwater, green + blue + grey values add the water needed to dilute pollution, and
+        life-cycle values differ by whether they include the water embodied in electricity. Values
+        of different water types are not directly comparable.
       </p>
 
       {products.length === 0 && (

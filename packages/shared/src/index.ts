@@ -90,3 +90,26 @@ export type {
   WasteTreatmentGroup,
   WasteWorldGeneration,
 } from './lib/waste-recycling';
+export {
+  AIR_POLLUTANT_IDS,
+  EU27_ENTITY_CODE,
+  EXTREME_PM25,
+  PM25_SOURCE_IDS,
+  WHO_PM25_GUIDELINE,
+} from './lib/air-quality';
+export type {
+  AirEmissionsData,
+  AirEmissionsEntity,
+  AirPollutant,
+  AirPollutantId,
+  AirQualityPublication,
+  LifeExpectancyData,
+  LifeExpectancyEntity,
+  Pm25Data,
+  Pm25Entity,
+  Pm25ExposureData,
+  Pm25Source,
+  Pm25SourceId,
+  Pm25SourcesData,
+  Pm25SourcesEntity,
+} from './lib/air-quality';

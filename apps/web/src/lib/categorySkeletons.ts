@@ -1,3 +1,10 @@
+import {
+  AIR_CLASS_LABELS,
+  AIR_MEASURE_NOTES,
+  AIR_POLLUTION_TITLE,
+  AIR_QUALITY_INTRO,
+  PM25_EXPLANATION,
+} from '@/lib/airPollution';
 import { WASTE_INTRO } from '@/lib/wasteCopy';
 import { ECO_CATEGORIES } from '@eco-metrics/shared';
 import type { EcoCategory } from '@eco-metrics/shared';
@@ -5,7 +12,7 @@ import type { EcoCategory } from '@eco-metrics/shared';
 /** The text of a block is sample copy, drawn as bars: it wraps like the real text at any width. */
 export type SkeletonBlock =
   | { kind: 'intro'; text: string; note?: string }
-  | { kind: 'keyFigures'; lead: string; details: readonly string[] }
+  | { kind: 'keyFigures'; lead: string; details: readonly string[]; note?: string }
   /** A grid of headline figures: a label, a large value, short lines and a source each. */
   | {
       kind: 'figureGrid';
@@ -39,7 +46,13 @@ export type SkeletonBlock =
       title: string;
       /** Card heading above the map title, when the card has one. */
       heading?: string;
+      /** Text under the map title, when the card has one. */
+      subtitle?: string;
       hasMeasureToggle?: boolean;
+      /** Rows of the measure toggle below `sm`; two when omitted. */
+      toggleRows?: 1 | 2;
+      /** Whether a year slider separates the title from the map. */
+      hasYearSlider?: boolean;
       /** Legend class labels, drawn as swatches under the map, when the map has a legend. */
       legendLabels?: readonly string[];
       /** Whether a collapsed "View data table" disclosure closes the card. */
@@ -65,6 +78,32 @@ export type SkeletonBlock =
  * the client. A category absent here is a placeholder: it has no data region and no skeleton.
  */
 export const CATEGORY_SKELETONS: Partial<Record<EcoCategory, readonly SkeletonBlock[]>> = {
+  [ECO_CATEGORIES.AIR_QUALITY]: [
+    {
+      kind: 'intro',
+      text: AIR_QUALITY_INTRO,
+    },
+    {
+      kind: 'keyFigures',
+      lead: 'Dirty air takes 1.9 years off the average life.',
+      details: [
+        'In 2024, 99.5% of people breathed air above the level recommended by the World Health Organization (WHO). Only a few of the 242 places met it, and all of them are islands.',
+        'There is progress: the air the average person breathes is 17% cleaner than at its worst, in 2015.',
+      ],
+      note: PM25_EXPLANATION,
+    },
+    {
+      kind: 'map',
+      heading: AIR_POLLUTION_TITLE,
+      title: 'Fine particles in the air (PM2.5), 2024',
+      subtitle: AIR_MEASURE_NOTES.pm25,
+      hasMeasureToggle: true,
+      toggleRows: 1,
+      hasYearSlider: true,
+      legendLabels: [...AIR_CLASS_LABELS.pm25, 'No data'],
+      hasTableDisclosure: true,
+    },
+  ],
   [ECO_CATEGORIES.WASTE_RECYCLING]: [
     { kind: 'intro', text: WASTE_INTRO },
     {
@@ -81,7 +120,7 @@ export const CATEGORY_SKELETONS: Partial<Record<EcoCategory, readonly SkeletonBl
     {
       kind: 'intro',
       text: 'Compare the water footprint of everyday products — from food and textiles to technology, manufactured goods and computing.',
-      note: 'Entries are measured on different bases — see the “Water type” column. Blue-water values count freshwater withdrawals only, green + blue + grey values also count rainwater and the water needed to dilute pollution, and life-cycle values differ by whether they include the water embodied in electricity. Values of different water types are not directly comparable.',
+      note: 'Entries are measured on different bases — see the “Water type” column. Blue-water values count freshwater withdrawals only, green + blue values also count rainwater, green + blue + grey values add the water needed to dilute pollution, and life-cycle values differ by whether they include the water embodied in electricity. Values of different water types are not directly comparable.',
     },
     {
       kind: 'productList',

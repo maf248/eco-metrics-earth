@@ -26,7 +26,7 @@ describe('WasteRecyclingModule', () => {
       provider: 'World Bank',
       license: 'CC BY 4.0',
       sourceUrl:
-        'https://datacatalog.worldbank.org/search/dataset/0039597/What-a-Waste-Global-Database',
+        'https://datacatalog.worldbank.org/search/dataset/0039597/what-a-waste-global-database',
       lastUpdated: '2026-03-11',
     });
   });

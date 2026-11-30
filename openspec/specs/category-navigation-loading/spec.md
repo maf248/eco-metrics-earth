@@ -25,7 +25,7 @@ A direct request for a category page SHALL return HTML whose visible document al
 
 #### Scenario: Placeholder page
 
-- **WHEN** `/air-quality/` is requested without executing JavaScript
+- **WHEN** `/reforestation/` is requested without executing JavaScript
 - **THEN** the `<h1>` and the "coming soon" text are present outside any hidden element
 
 #### Scenario: Source order follows reading order
@@ -39,7 +39,7 @@ On a client navigation to a category, from any route, the icon and `<h1>` of the
 
 #### Scenario: Slow data does not delay the header
 
-- **GIVEN** a user on `/air-quality/` and a destination whose data takes seconds to arrive
+- **GIVEN** a user on `/reforestation/` and a destination whose data takes seconds to arrive
 - **WHEN** the user follows the link to `/co2-emissions/`
 - **THEN** the "CO2 Emissions" heading and its icon are shown before the data arrives
 

@@ -17,6 +17,7 @@ const EXPECTED_CATEGORIES: WaterFootprintCategory[] = [
 
 const EXPECTED_WATER_TYPES: WaterFootprintWaterType[] = [
   'blue',
+  'green-blue',
   'green-blue-grey',
   'lifecycle-onsite',
   'lifecycle-total',
@@ -67,6 +68,7 @@ describe('waterFootprintWaterTypeLabels', () => {
   it('should keep the expected human-readable labels', () => {
     expect(waterFootprintWaterTypeLabels).toEqual({
       blue: 'Blue water',
+      'green-blue': 'Green + blue',
       'green-blue-grey': 'Green + blue + grey',
       'lifecycle-onsite': 'Life cycle (on-site)',
       'lifecycle-total': 'Life cycle (total)',

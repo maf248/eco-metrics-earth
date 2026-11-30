@@ -408,3 +408,41 @@ When `resolve` serves a snapshot because `load()` threw a `ProviderError`, it SH
 
 - **WHEN** `load` succeeds, or throws a plain `Error`
 - **THEN** the reporter is not called
+
+### Requirement: A provider load has a total time limit
+
+`resolve` SHALL wait at most 7 seconds for `load()`, whatever number of requests and retries it makes, and SHALL then treat it as failed with a `ProviderError`, so that a snapshot normally reaches the web before its 10 second read timeout (a bucket that is slow at the same time can exceed it). It SHALL NOT change the outcome of a load that ends within the limit, and a load that ends after it SHALL NOT cause an unhandled rejection.
+
+#### Scenario: Hung provider with a snapshot
+
+- **GIVEN** `load` never settles and the store holds a snapshot
+- **WHEN** 7 seconds pass
+- **THEN** the snapshot is returned with `stale: true` and the failure is reported
+
+#### Scenario: Hung provider without a snapshot
+
+- **GIVEN** `load` never settles and nothing is stored
+- **WHEN** 7 seconds pass
+- **THEN** a `ProviderError` that names the limit is thrown
+
+#### Scenario: Slow load within the limit
+
+- **GIVEN** `load` resolves just before 7 seconds
+- **WHEN** `resolve` runs
+- **THEN** the fresh payload is returned with `stale: false`
+
+#### Scenario: Load fails after the limit
+
+- **GIVEN** a snapshot was served because the limit passed
+- **WHEN** `load` rejects later
+- **THEN** the rejection is handled and nothing else is reported
+
+### Requirement: Each live air quality section keeps its own snapshot
+
+The PM2.5 and emissions services SHALL use their own fixed snapshot keys, `air-quality-pm25` and `air-quality-emissions`, under the existing write policy. The static air quality endpoints SHALL use none.
+
+#### Scenario: Stale snapshot per section
+
+- **GIVEN** a snapshot stored for `air-quality-pm25` and that chart failing
+- **WHEN** both endpoints are requested
+- **THEN** PM2.5 answers `200` with `meta.stale: true` and emissions answer fresh

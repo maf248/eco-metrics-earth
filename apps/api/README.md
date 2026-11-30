@@ -42,6 +42,7 @@ src/
 │   ├── app-config.module.ts  # @Global module that provides and exports AppConfigService
 │   └── app-config.service.ts # Typed wrapper over @nestjs/config
 ├── modules/
+│   ├── air-quality/          # AirQualityModule — two OWID-backed endpoints (PM2.5 and emissions, each with its own snapshot) and three bundled datasets (years of life lost from AQLI, population above PM2.5 thresholds from SatPM, sources of PM2.5 from McDuffie et al. 2021)
 │   ├── co2-emissions/        # Co2EmissionsModule — OWID-backed endpoint (service, controller, constants)
 │   ├── deforestation/        # DeforestationModule — two endpoints, one per source (forest area from FAO FRA 2025, tree cover loss by cause from Global Forest Watch), both through OWID, each with its own snapshot and origin credit
 │   ├── endangered-species/   # EndangeredSpeciesModule — three endpoints, one per provider (Red List counts from GBIF, Living Planet Index from OWID, threatened species by country from the World Bank), each with its own snapshot and origin credit
@@ -117,6 +118,11 @@ appConfig.internalApiKey; // INTERNAL_API_KEY (undefined when unset or empty)
 | ------ | -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------- |
 | `GET`  | `/api/v1/health`                                   | Liveness check                                                                                                                                                                                                                                                                                                                                   | `{ status: 'ok' }`                                  |
 | `GET`  | `/api/v1/health/dependencies`                      | Provider reachability check (Terminus). Not the `ApiResponse` envelope; `GET /health` stays liveness-only                                                                                                                                                                                                                                        | `{ status, info, error, details }` — `200` or `503` |
+| `GET`  | `/api/v1/air-quality/pm25`                         | Yearly population-weighted PM2.5 (µg/m³) of every place and the World since 1998, year-aligned; SatPM in `data.origin` (OWID)                                                                                                                                                                                                                    | `ApiResponse<Pm25Data>`                             |
+| `GET`  | `/api/v1/air-quality/emissions`                    | Yearly emissions of SO₂, NOₓ, black carbon and NH₃ (thousand tonnes) of every place, the European Union and the World since 1950; CEDS in `data.origin` (OWID)                                                                                                                                                                                   | `ApiResponse<AirEmissionsData>`                     |
+| `GET`  | `/api/v1/air-quality/life-expectancy`              | Years of life lost to human-made PM2.5 and population of 240 places and the World since 1998 (AQLI, bundled static dataset)                                                                                                                                                                                                                      | `ApiResponse<LifeExpectancyData>`                   |
+| `GET`  | `/api/v1/air-quality/exposure`                     | Share of the world population above 5 and 35 µg/m³ of PM2.5 since 1998 (SatPM, bundled static dataset)                                                                                                                                                                                                                                           | `ApiResponse<Pm25ExposureData>`                     |
+| `GET`  | `/api/v1/air-quality/sources`                      | Share of PM2.5 by ten groups of sources in 204 countries and the World, 2017 (McDuffie et al. 2021, bundled static dataset)                                                                                                                                                                                                                      | `ApiResponse<Pm25SourcesData>`                      |
 | `GET`  | `/api/v1/co2-emissions`                            | Annual CO2 emissions since 1950 (total in Mt, per capita in t) for every country plus World, year-aligned arrays; provider failures answer `200` with `meta.stale: true` from the stored snapshot, or `502` without one                                                                                                                          | `ApiResponse<Co2EmissionsData>`                     |
 | `GET`  | `/api/v1/deforestation/forest-area`                | Forest area (hectares) and as a share of land area for every country and the World, 1990 to the latest FAO year, year-aligned; FAO Global Forest Resources Assessment 2025 in `data.origin` (OWID)                                                                                                                                               |
 | `GET`  | `/api/v1/deforestation/tree-cover-loss`            | Tree cover loss (hectares per year) by seven dominant causes for every country and the World since 2001, `null` = no value; WRI and Google DeepMind in `data.origin` (OWID, Global Forest Watch)                                                                                                                                                 |
@@ -241,6 +247,18 @@ See [AGENTS.md — Adding a new eco-category module](../../AGENTS.md#adding-a-ne
 1. Create `src/modules/<category>/` with `<category>.module.ts`, `<category>.controller.ts`, `<category>.service.ts`
 2. Import the new module in `AppModule`
 3. Write unit tests in `__tests__/<category>/`
+
+## Regenerating the air quality datasets
+
+`src/modules/air-quality/data/*.json` are generated from four downloaded files that are not committed (AQLI, SatPM and
+McDuffie et al. 2021, all CC BY 4.0, plus the OWID place names):
+
+```bash
+npm run data:air-quality -- <folder> --retrieved YYYY-MM-DD
+```
+
+A monthly workflow (`.github/workflows/air-quality-data-check.yml`) opens an issue when a source changes. The files, their
+URLs and the steps are in [Updating the datasets](../../docs/data-sources/air-quality.md#updating-the-datasets).
 
 ## Regenerating the waste dataset
 

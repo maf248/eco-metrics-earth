@@ -24,6 +24,7 @@ export const CATEGORY_SLUGS: EcoCategory[] = Object.values(ECO_CATEGORIES);
 /** The categories with live data, in navigation order, mirroring `LIVE_CATEGORIES`. */
 export const LIVE_CATEGORY_SLUGS: EcoCategory[] = [
   'waste-recycling',
+  'air-quality',
   'endangered-species',
   'global-temperature',
   'deforestation',
@@ -62,7 +63,9 @@ export const privacyPage = {
 /** Per-category meta descriptions: a placeholder category and the live data pages. */
 export const CATEGORY_DESCRIPTION_SAMPLES = {
   'air-quality':
-    'Air quality data is coming soon: pollutant levels such as PM2.5 and ozone, and how clean the air is in cities around the world.',
+    'Air pollution by country since 1998: PM2.5 against the WHO guideline, years of life lost, who improved and where it comes from. Data from SatPM and AQLI.',
+  reforestation:
+    'Reforestation data is coming to eco-metrics earth: how much forest is being restored or planted, and where it is happening.',
   'co2-emissions':
     'CO2 emissions by country since 1950: a world map and ranking of emissions per person, and yearly totals for every country. Data from Our World in Data.',
   'global-temperature':
@@ -84,6 +87,7 @@ export const CATEGORY_DESCRIPTION_SAMPLES = {
  * `METADATA_TITLE_OVERRIDES` in apps/web/src/lib/categoryMetadata.ts.
  */
 export const CATEGORY_METADATA_TITLES = {
+  'air-quality': 'Air Pollution by Country (PM2.5)',
   'co2-emissions': 'CO2 Emissions by Country',
   deforestation: 'Forest Area & Tree Cover Loss by Country',
   'endangered-species': 'Endangered Species: IUCN Red List by Group & Country',
