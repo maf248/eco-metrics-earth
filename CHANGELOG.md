@@ -1,3 +1,14 @@
+## [2.31.0](https://github.com/maf248/eco-metrics-earth/compare/v2.30.0...v2.31.0) (2026-11-30)
+
+### Features
+
+* **air-quality:** add the air quality category ([f379ea9](https://github.com/maf248/eco-metrics-earth/commit/f379ea97a4c6c4749ecff0b62718debc3e4c6f2e))
+
+### Bug Fixes
+
+* **api:** limit the total load time of a provider ([5b460b3](https://github.com/maf248/eco-metrics-earth/commit/5b460b3a5e520583d15735cb23980efd4a5c73a3))
+* correct data licenses, citations and source links ([a9af288](https://github.com/maf248/eco-metrics-earth/commit/a9af28811651875c429dbf70c56faeb82bdde6ae))
+
 ## [2.30.0](https://github.com/maf248/eco-metrics-earth/compare/v2.29.0...v2.30.0) (2026-11-29)
 
 ### Features
