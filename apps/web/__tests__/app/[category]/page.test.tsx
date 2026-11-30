@@ -108,15 +108,15 @@ jest.mock('next/navigation', () => ({
 
 describe('CategoryPage', () => {
   it('should render an h1 heading', async () => {
-    const element = await CategoryPage({ params: Promise.resolve({ category: 'air-quality' }) });
+    const element = await CategoryPage({ params: Promise.resolve({ category: 'reforestation' }) });
     render(element);
     expect(screen.getByRole('heading', { level: 1 })).toBeTruthy();
   });
 
-  it('should display the correct title for air-quality', async () => {
-    const element = await CategoryPage({ params: Promise.resolve({ category: 'air-quality' }) });
+  it('should display the correct title for reforestation', async () => {
+    const element = await CategoryPage({ params: Promise.resolve({ category: 'reforestation' }) });
     render(element);
-    expect(screen.getByText('Air Quality')).toBeTruthy();
+    expect(screen.getByText('Reforestation')).toBeTruthy();
   });
 
   it('should display the correct title for co2-emissions', async () => {
@@ -195,7 +195,7 @@ describe('CategoryPage', () => {
   });
 
   it('should leave the <main> landmark to the root layout', async () => {
-    const element = await CategoryPage({ params: Promise.resolve({ category: 'air-quality' }) });
+    const element = await CategoryPage({ params: Promise.resolve({ category: 'reforestation' }) });
     const { container } = render(element);
     expect(container.querySelector('main')).toBeNull();
   });
@@ -204,17 +204,17 @@ describe('CategoryPage', () => {
 describe('generateMetadata', () => {
   it('should return a title with the human-readable category name', async () => {
     const metadata = await generateMetadata({
-      params: Promise.resolve({ category: 'air-quality' }),
+      params: Promise.resolve({ category: 'reforestation' }),
     });
-    expect(metadata.title).toBe('Air Quality');
+    expect(metadata.title).toBe('Reforestation');
   });
 
   it('should mark a placeholder category as noindex, follow', async () => {
     const metadata = await generateMetadata({
-      params: Promise.resolve({ category: 'air-quality' }),
+      params: Promise.resolve({ category: 'reforestation' }),
     });
     expect(metadata.robots).toEqual({ index: false, follow: true });
-    expect(metadata.alternates?.canonical).toMatch(/\/air-quality\/$/);
+    expect(metadata.alternates?.canonical).toMatch(/\/reforestation\/$/);
   });
 
   it('should leave a category with live data indexable', async () => {
@@ -226,11 +226,11 @@ describe('generateMetadata', () => {
 
   it('should return the description from the category map', async () => {
     const metadata = await generateMetadata({
-      params: Promise.resolve({ category: 'air-quality' }),
+      params: Promise.resolve({ category: 'reforestation' }),
     });
-    expect(metadata.description).toBe(CATEGORY_DESCRIPTIONS['air-quality']);
-    expect(metadata.openGraph?.description).toBe(CATEGORY_DESCRIPTIONS['air-quality']);
-    expect(metadata.twitter?.description).toBe(CATEGORY_DESCRIPTIONS['air-quality']);
+    expect(metadata.description).toBe(CATEGORY_DESCRIPTIONS['reforestation']);
+    expect(metadata.openGraph?.description).toBe(CATEGORY_DESCRIPTIONS['reforestation']);
+    expect(metadata.twitter?.description).toBe(CATEGORY_DESCRIPTIONS['reforestation']);
   });
 
   it('should return the keyword-bearing title and map description for water-footprint', async () => {
@@ -302,32 +302,32 @@ describe('generateMetadata', () => {
     }
   });
 
-  it('should include a canonical URL with trailing slash for air-quality', async () => {
+  it('should include a canonical URL with trailing slash for reforestation', async () => {
     const metadata = await generateMetadata({
-      params: Promise.resolve({ category: 'air-quality' }),
+      params: Promise.resolve({ category: 'reforestation' }),
     });
     const canonical = metadata.alternates?.canonical as string;
-    expect(canonical).toMatch(/\/air-quality\/$/);
+    expect(canonical).toMatch(/\/reforestation\/$/);
   });
 
-  it('should include openGraph title matching the page title for air-quality', async () => {
+  it('should include openGraph title matching the page title for reforestation', async () => {
     const metadata = await generateMetadata({
-      params: Promise.resolve({ category: 'air-quality' }),
+      params: Promise.resolve({ category: 'reforestation' }),
     });
-    expect(metadata.openGraph?.title).toBe('Air Quality');
+    expect(metadata.openGraph?.title).toBe('Reforestation');
   });
 
-  it('should include openGraph url matching the canonical URL for air-quality', async () => {
+  it('should include openGraph url matching the canonical URL for reforestation', async () => {
     const metadata = await generateMetadata({
-      params: Promise.resolve({ category: 'air-quality' }),
+      params: Promise.resolve({ category: 'reforestation' }),
     });
     const canonical = metadata.alternates?.canonical as string;
     expect(metadata.openGraph?.url).toBe(canonical);
   });
 
-  it('should keep the shared openGraph fields and social card for air-quality', async () => {
+  it('should keep the shared openGraph fields and social card for reforestation', async () => {
     const metadata = await generateMetadata({
-      params: Promise.resolve({ category: 'air-quality' }),
+      params: Promise.resolve({ category: 'reforestation' }),
     });
     const openGraph = metadata.openGraph as { type?: string; images?: unknown };
     expect(openGraph.type).toBe('website');
@@ -335,15 +335,15 @@ describe('generateMetadata', () => {
     expect(openGraph.images).toEqual([
       {
         ...OG_IMAGE,
-        url: '/air-quality/og-image.png',
-        alt: 'eco-metrics earth | Air Quality',
+        url: '/reforestation/og-image.png',
+        alt: 'eco-metrics earth | Reforestation',
       },
     ]);
   });
 
-  it('should use the summary_large_image twitter card for air-quality', async () => {
+  it('should use the summary_large_image twitter card for reforestation', async () => {
     const metadata = await generateMetadata({
-      params: Promise.resolve({ category: 'air-quality' }),
+      params: Promise.resolve({ category: 'reforestation' }),
     });
     expect((metadata.twitter as { card?: string }).card).toBe('summary_large_image');
   });
@@ -391,8 +391,8 @@ describe('notFound behavior', () => {
 });
 
 describe('CategoryPage — placeholder without a registry entry', () => {
-  it('should call no registered loader for air-quality', async () => {
-    await CategoryPage({ params: Promise.resolve({ category: 'air-quality' }) });
+  it('should call no registered loader for reforestation', async () => {
+    await CategoryPage({ params: Promise.resolve({ category: 'reforestation' }) });
 
     expect(getWasteRecycling).not.toHaveBeenCalled();
     expect(getCo2Emissions).not.toHaveBeenCalled();
@@ -415,7 +415,7 @@ describe('generateStaticParams', () => {
 
   it('should return every category except the ones with a registry entry', async () => {
     const params = await generateStaticParams();
-    expect(params).toHaveLength(4);
+    expect(params).toHaveLength(3);
     expect(params).not.toContainEqual({ category: ECO_CATEGORIES.WATER_FOOTPRINT });
     expect(params).not.toContainEqual({ category: ECO_CATEGORIES.CO2_EMISSIONS });
     expect(params).not.toContainEqual({ category: ECO_CATEGORIES.GLOBAL_TEMPERATURE });
@@ -423,6 +423,7 @@ describe('generateStaticParams', () => {
     expect(params).not.toContainEqual({ category: ECO_CATEGORIES.WASTE_RECYCLING });
     expect(params).not.toContainEqual({ category: ECO_CATEGORIES.DEFORESTATION });
     expect(params).not.toContainEqual({ category: ECO_CATEGORIES.OCEAN_HEALTH });
+    expect(params).not.toContainEqual({ category: ECO_CATEGORIES.AIR_QUALITY });
     expect(params).not.toContainEqual({ category: ECO_CATEGORIES.ENDANGERED_SPECIES });
   });
 
@@ -433,7 +434,7 @@ describe('generateStaticParams', () => {
 
 describe('CategoryPage — layout', () => {
   it('should render the content with top-anchored layout (justify-start)', async () => {
-    const element = await CategoryPage({ params: Promise.resolve({ category: 'air-quality' }) });
+    const element = await CategoryPage({ params: Promise.resolve({ category: 'reforestation' }) });
     const { container } = render(element);
     const content = container.firstElementChild;
     expect(content?.className).toContain('justify-start');
@@ -441,7 +442,7 @@ describe('CategoryPage — layout', () => {
   });
 
   it('should clear the mobile header with pt-header top padding', async () => {
-    const element = await CategoryPage({ params: Promise.resolve({ category: 'air-quality' }) });
+    const element = await CategoryPage({ params: Promise.resolve({ category: 'reforestation' }) });
     const { container } = render(element);
     const content = container.firstElementChild;
     expect(content?.className).toContain('pt-header');
@@ -449,8 +450,8 @@ describe('CategoryPage — layout', () => {
 });
 
 describe('CategoryPage snapshots', () => {
-  it('should match snapshot for air-quality', async () => {
-    const element = await CategoryPage({ params: Promise.resolve({ category: 'air-quality' }) });
+  it('should match snapshot for reforestation', async () => {
+    const element = await CategoryPage({ params: Promise.resolve({ category: 'reforestation' }) });
     const { asFragment } = render(element);
     expect(asFragment()).toMatchSnapshot();
   });
@@ -477,10 +478,10 @@ describe('CategoryPage — water-footprint branch', () => {
   });
 
   it('should keep the coming-soon placeholder for non-water-footprint categories', async () => {
-    const element = await CategoryPage({ params: Promise.resolve({ category: 'air-quality' }) });
+    const element = await CategoryPage({ params: Promise.resolve({ category: 'reforestation' }) });
     render(element);
 
-    expect(screen.getByText('Air Quality metrics — coming soon.')).toBeInTheDocument();
+    expect(screen.getByText('Reforestation metrics — coming soon.')).toBeInTheDocument();
     expect(screen.queryByRole('table')).not.toBeInTheDocument();
   });
 
@@ -502,7 +503,7 @@ describe('CategoryPage — water-footprint branch', () => {
   it('should not call the helper for non-water-footprint categories', async () => {
     jest.mocked(getWaterFootprintProducts).mockClear();
 
-    await CategoryPage({ params: Promise.resolve({ category: 'air-quality' }) });
+    await CategoryPage({ params: Promise.resolve({ category: 'reforestation' }) });
 
     expect(getWaterFootprintProducts).not.toHaveBeenCalled();
   });
@@ -536,7 +537,7 @@ describe('CategoryPage — co2-emissions branch', () => {
   it('should not load CO2 data for other categories', async () => {
     jest.mocked(getCo2Emissions).mockClear();
 
-    await CategoryPage({ params: Promise.resolve({ category: 'air-quality' }) });
+    await CategoryPage({ params: Promise.resolve({ category: 'reforestation' }) });
 
     expect(getCo2Emissions).not.toHaveBeenCalled();
   });
@@ -570,7 +571,7 @@ describe('CategoryPage — global-temperature branch', () => {
   it('should not load temperature data for other categories', async () => {
     jest.mocked(getGlobalTemperature).mockClear();
 
-    await CategoryPage({ params: Promise.resolve({ category: 'air-quality' }) });
+    await CategoryPage({ params: Promise.resolve({ category: 'reforestation' }) });
 
     expect(getGlobalTemperature).not.toHaveBeenCalled();
   });
@@ -610,7 +611,7 @@ describe('CategoryPage — energy-sources branch', () => {
   it('should not load energy data for other categories', async () => {
     jest.mocked(getEnergySources).mockClear();
 
-    await CategoryPage({ params: Promise.resolve({ category: 'air-quality' }) });
+    await CategoryPage({ params: Promise.resolve({ category: 'reforestation' }) });
 
     expect(getEnergySources).not.toHaveBeenCalled();
   });

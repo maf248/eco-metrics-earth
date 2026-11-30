@@ -115,7 +115,7 @@ A Client Component `LazyEChart` SHALL import `EChart` on demand, on the client o
 
 #### Scenario: Other routes do not load ECharts
 
-- **WHEN** the production build output of a placeholder category route (e.g. `/air-quality/`) is inspected
+- **WHEN** the production build output of a placeholder category route (e.g. `/reforestation/`) is inspected
 - **THEN** it references no chunk that contains `echarts`
 
 ### Requirement: Mobile-safe, accessible option defaults
@@ -485,3 +485,27 @@ An option builder SHALL be able to draw stacked bars: one `bar` series per entit
 
 - **WHEN** the chart theme is built with the palette `treeCoverLoss`
 - **THEN** its series colors are the seven resolved tokens in the order of `CHART_TREE_COVER_LOSS_TOKENS`
+
+### Requirement: A guideline ramp is selectable
+
+`CHART_RAMP_TOKENS` SHALL include a `guideline` ramp of six existing tokens: `chart-seq-good-2` followed by `chart-seq-1` to `chart-seq-5`, for a quantity whose first class meets a recommended level. It SHALL declare no new token, and the map legend SHALL read the same tokens. Its colour-vision validation SHALL be recorded in the design system.
+
+#### Scenario: Six classes
+
+- **WHEN** the theme is built with the `guideline` ramp
+- **THEN** the visual map has six colours, the first one green
+
+### Requirement: A year slider can be played
+
+`YearSlider` SHALL accept an optional playback control (state and toggle) rendered as a labelled 44 px button beside it, and `useYearPlayback` SHALL advance the year at a fixed interval while playing, clear its timer when it stops or unmounts and never start by itself. A slider without playback SHALL be unchanged.
+
+#### Scenario: No playback
+
+- **WHEN** `YearSlider` renders without the control
+- **THEN** its markup is the same as before
+
+#### Scenario: Unmount while playing
+
+- **GIVEN** playback running
+- **WHEN** the component unmounts
+- **THEN** the timer is cleared

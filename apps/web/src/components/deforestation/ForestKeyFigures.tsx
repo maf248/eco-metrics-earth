@@ -1,3 +1,4 @@
+import { SegmentedText } from '@/components/SegmentedText';
 import { buildForestKeyFigures } from '@/lib/deforestationKeyFigures';
 import type { ForestAreaData } from '@eco-metrics/shared';
 
@@ -21,15 +22,7 @@ export function ForestKeyFigures({ data }: ForestKeyFiguresProps) {
       data-testid="forest-key-figures"
       className="text-xl leading-relaxed text-fg-body sm:text-2xl"
     >
-      {segments.map(({ text, strong }) =>
-        strong ? (
-          <strong key={text} className="whitespace-nowrap font-bold text-fg">
-            {text}
-          </strong>
-        ) : (
-          text
-        ),
-      )}
+      <SegmentedText segments={segments} />
     </p>
   );
 }

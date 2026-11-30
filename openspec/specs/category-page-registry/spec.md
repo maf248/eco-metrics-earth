@@ -18,7 +18,7 @@ Dispatch category pages with live data through a registry, so new categories onl
 
 #### Scenario: Unregistered category renders the placeholder
 
-- **WHEN** the page renders a category with no entry (e.g. `air-quality`)
+- **WHEN** the page renders a category with no entry (e.g. `reforestation`)
 - **THEN** the "coming soon" placeholder is rendered and no `load` is called
 
 #### Scenario: Fetch failure propagates
@@ -30,7 +30,7 @@ Dispatch category pages with live data through a registry, so new categories onl
 #### Scenario: Water-footprint and CO2 are registered
 
 - **WHEN** `CATEGORY_PAGES` is inspected
-- **THEN** it has entries for exactly `water-footprint`, `co2-emissions`, `global-temperature`, `energy-sources`, `waste-recycling` and `ocean-health`
+- **THEN** it has entries for exactly `water-footprint`, `co2-emissions`, `global-temperature`, `energy-sources`, `waste-recycling`, `ocean-health`, `deforestation`, `endangered-species` and `air-quality`
 
 #### Scenario: Energy sources renders through the registry
 

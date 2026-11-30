@@ -25,12 +25,12 @@ All URLs SHALL end with a trailing slash.
 #### Scenario: Sitemap includes all category URLs
 
 - **WHEN** the sitemap function is called and awaited
-- **THEN** the result contains exactly one category entry per category with live data (currently 6: `waste-recycling`, `global-temperature`, `ocean-health`, `co2-emissions`, `energy-sources`, `water-footprint`)
+- **THEN** the result contains exactly one category entry per category with live data (currently 9: every category except `reforestation`, `glacier-melting` and `plastic-pollution`)
 
 #### Scenario: Sitemap excludes placeholder categories
 
 - **WHEN** the sitemap function is called and awaited
-- **THEN** no entry points to a category without live data (e.g. `/air-quality/`)
+- **THEN** no entry points to a category without live data (e.g. `/reforestation/`)
 
 #### Scenario: Category entries have correct priority and frequency
 

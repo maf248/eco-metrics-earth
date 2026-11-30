@@ -2,6 +2,8 @@
 
 import { useId } from 'react';
 
+import { FOCUS_RING_CLASS_NAME } from '@/lib/cardClassNames';
+
 interface YearSliderProps {
   min: number;
   max: number;
@@ -9,6 +11,8 @@ interface YearSliderProps {
   onChange: (year: number) => void;
   /** Accessible name of the range input. */
   label: string;
+  /** Adds a button that plays and pauses the years (`useYearPlayback`). */
+  playback?: { playing: boolean; onToggle: () => void };
 }
 
 /** Native thumbs are about 16 px wide; the bubble and ticks follow the thumb's center. */
@@ -35,14 +39,32 @@ function scaleYears(min: number, max: number): { year: number; labelled: boolean
   return ticks;
 }
 
+const PLAY_ICON_PATH = 'M4.5 2.5v11l9-5.5z';
+const PAUSE_ICON_PATH = 'M4 2.5h3v11H4zM9 2.5h3v11H9z';
+
+function PlaybackButton({ playing, onToggle }: NonNullable<YearSliderProps['playback']>) {
+  return (
+    <button
+      type="button"
+      onClick={onToggle}
+      aria-label={playing ? 'Pause' : 'Play the years'}
+      className={`mt-6 flex size-11 shrink-0 items-center justify-center rounded-full border border-line-strong bg-surface-raised text-fg hover:bg-hover ${FOCUS_RING_CLASS_NAME}`}
+    >
+      <svg aria-hidden="true" viewBox="0 0 16 16" className="size-4" fill="currentColor">
+        <path d={playing ? PAUSE_ICON_PATH : PLAY_ICON_PATH} />
+      </svg>
+    </button>
+  );
+}
+
 /**
  * A native range input (keyboard, touch and screen readers for free) with the selected year in
  * a bubble that rides the thumb and a small year scale below.
  */
-export function YearSlider({ min, max, value, onChange, label }: YearSliderProps) {
+export function YearSlider({ min, max, value, onChange, label, playback }: YearSliderProps) {
   const id = useId();
 
-  return (
+  const slider = (
     <div className="px-1 pt-9">
       <div className="relative">
         {/* Visual only: the range input already announces its value, and an `<output>` is a
@@ -81,5 +103,14 @@ export function YearSlider({ min, max, value, onChange, label }: YearSliderProps
         </div>
       </div>
     </div>
+  );
+
+  return playback ? (
+    <div className="flex gap-3">
+      <PlaybackButton {...playback} />
+      <div className="min-w-0 grow">{slider}</div>
+    </div>
+  ) : (
+    slider
   );
 }

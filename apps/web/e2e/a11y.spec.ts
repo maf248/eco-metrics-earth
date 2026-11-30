@@ -331,6 +331,58 @@ test.describe('Accessibility audit — deforestation page', () => {
   });
 });
 
+test.describe('Accessibility audit — air quality page', () => {
+  test.setTimeout(90_000);
+
+  const criticalAndSerious = (results: Awaited<ReturnType<typeof analyzeSettled>>) =>
+    results.violations.filter((v) => v.impact === 'critical' || v.impact === 'serious');
+
+  /** Scrolls every section into view so the lazy charts and the map are mounted. */
+  async function mountEverything(page: Page): Promise<void> {
+    for (const testId of [
+      'air-pollution-map',
+      'air-pollution-trend',
+      'air-emissions',
+      'pm25-sources',
+    ]) {
+      const section = page.getByTestId(testId);
+      await section.scrollIntoViewIfNeeded();
+      await expect(section.getByTestId('echart').first()).toBeVisible();
+    }
+  }
+
+  for (const theme of ['light', 'dark'] as const) {
+    test(`should have zero critical and serious violations in the ${theme} theme`, async ({
+      page,
+    }) => {
+      await page.addInitScript((value) => localStorage.setItem('eco-metrics-theme', value), theme);
+      await page.goto('/air-quality/');
+      await mountEverything(page);
+
+      expect(criticalAndSerious(await analyzeSettled(page))).toEqual([]);
+    });
+  }
+
+  test('should have zero critical and serious violations with every table open and a country selected', async ({
+    page,
+  }) => {
+    await page.goto('/air-quality/');
+    await mountEverything(page);
+    for (const summary of await page.getByText('View data table').all()) {
+      await summary.click();
+    }
+    const ranking = page.getByTestId('air-ranking-region');
+    await expect(ranking).toBeVisible();
+    await ranking.getByRole('button', { name: 'Argentina' }).click();
+    await expect(ranking.getByRole('button', { name: 'Argentina' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+
+    expect(criticalAndSerious(await analyzeSettled(page))).toEqual([]);
+  });
+});
+
 test.describe('Accessibility audit — endangered species page', () => {
   test.setTimeout(90_000);
 
@@ -436,7 +488,7 @@ test.describe('Skip-to-content link', { tag: '@smoke' }, () => {
   });
 
   test('should exist on category pages', async ({ page }) => {
-    const cp = categoryPage('air-quality');
+    const cp = categoryPage('reforestation');
     await page.goto(cp.url);
     const skipLink = page.locator(selectors.skipLink);
     await expect(skipLink).toBeVisible();
@@ -459,7 +511,7 @@ test.describe('Semantic landmarks', { tag: '@smoke' }, () => {
 
   const footerPages = [
     '/',
-    categoryPage('air-quality').url,
+    categoryPage('reforestation').url,
     dataSourcesPage.url,
     privacyPage.url,
     '/no-such-page/',

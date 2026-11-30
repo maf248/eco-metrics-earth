@@ -18,6 +18,7 @@
     "update-snapshots": "NX_NATIVE_COMMAND_RUNNER=false nx run-many --target=test --all -- --updateSnapshot",
     "e2e": "nx e2e web",
     "geo:world": "node scripts/generate-world-geometry.mjs",
+    "data:air-quality": "node scripts/generate-air-quality-data.mjs",
     "data:waste-recycling": "node scripts/generate-waste-recycling-data.mjs"
   },
   "private": true,

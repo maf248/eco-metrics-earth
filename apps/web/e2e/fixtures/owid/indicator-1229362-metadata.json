@@ -1,0 +1,245 @@
+{
+  "id": 1229362,
+  "name": "Outdoor air pollution exposure (population-weighted PM2.5)",
+  "unit": "µg/m³",
+  "shortUnit": "µg/m³",
+  "timespan": "1998-2024",
+  "descriptionShort": "Annual population-weighted average concentration of [fine particulate matter (PM2.5)](#dod:particulate_matter_pollution) in the air, measured in micrograms per cubic meter (µg/m³). Fine particulate matter (PM2.5) are particles with a diameter of 2.5 micrometers or less, which can pose significant health risks.",
+  "datasetName": "SatPM, Global Annual PM2.5 Concentration, country level",
+  "datasetVersion": "2026-04-22",
+  "updatedAt": "2026-08-12T12:20:55.000Z",
+  "origins": [
+    {
+      "id": 14971,
+      "title": "SatPM, Global Annual PM2.5 Concentration, country level",
+      "producer": "SatPM, Atmospheric Composition Analysis Group, Washington University in St. Louis",
+      "citationFull": "Aaron van Donkelaar, Melanie S. Hammer, Liam Bindle, Michael Brauer, Jeffery R. Brook, Michael J. Garay, N. Christina Hsu, Olga V. Kalashnikova, Ralph A. Kahn, Colin Lee, Robert C. Levy, Alexei Lyapustin, Andrew M. Sayer and Randall V. Martin (2021). Monthly Global Estimates of Fine Particulate Matter and Their Uncertainty Environmental Science & Technology, 2021, doi:10.1021/acs.est.1c05309",
+      "attributionShort": "SatPM",
+      "versionProducer": "v5-gl-06",
+      "urlMain": "https://www.satpm.org/v5-gl-06",
+      "urlDownload": "https://wustl.app.box.com/s/rmdycp2unfk9u4st883m7rvdi5i9ktxk",
+      "dateAccessed": "2026-04-22",
+      "datePublished": "2026",
+      "license": {
+        "url": "https://www.satpm.org/v5-gl-06",
+        "name": "CC BY 4.0"
+      }
+    }
+  ],
+  "dimensions": {
+    "years": {
+      "values": [
+        {
+          "id": 1998
+        },
+        {
+          "id": 1999
+        },
+        {
+          "id": 2000
+        },
+        {
+          "id": 2001
+        },
+        {
+          "id": 2002
+        },
+        {
+          "id": 2003
+        },
+        {
+          "id": 2004
+        },
+        {
+          "id": 2005
+        },
+        {
+          "id": 2006
+        },
+        {
+          "id": 2007
+        },
+        {
+          "id": 2008
+        },
+        {
+          "id": 2009
+        },
+        {
+          "id": 2010
+        },
+        {
+          "id": 2011
+        },
+        {
+          "id": 2012
+        },
+        {
+          "id": 2013
+        },
+        {
+          "id": 2014
+        },
+        {
+          "id": 2015
+        },
+        {
+          "id": 2016
+        },
+        {
+          "id": 2017
+        },
+        {
+          "id": 2018
+        },
+        {
+          "id": 2019
+        },
+        {
+          "id": 2020
+        },
+        {
+          "id": 2021
+        },
+        {
+          "id": 2022
+        },
+        {
+          "id": 2023
+        },
+        {
+          "id": 2024
+        }
+      ]
+    },
+    "entities": {
+      "values": [
+        {
+          "id": 273,
+          "name": "Africa",
+          "code": "OWID_AFR"
+        },
+        {
+          "id": 21,
+          "name": "Argentina",
+          "code": "ARG"
+        },
+        {
+          "id": 23,
+          "name": "Australia",
+          "code": "AUS"
+        },
+        {
+          "id": 28,
+          "name": "Bangladesh",
+          "code": "BGD"
+        },
+        {
+          "id": 37,
+          "name": "Brazil",
+          "code": "BRA"
+        },
+        {
+          "id": 171,
+          "name": "China",
+          "code": "CHN"
+        },
+        {
+          "id": 158,
+          "name": "Ethiopia",
+          "code": "ETH"
+        },
+        {
+          "id": 115117,
+          "name": "European Union (27)",
+          "code": "OWID_EU27"
+        },
+        {
+          "id": 6,
+          "name": "Germany",
+          "code": "DEU"
+        },
+        {
+          "id": 144,
+          "name": "Hong Kong",
+          "code": "HKG"
+        },
+        {
+          "id": 138,
+          "name": "Hungary",
+          "code": "HUN"
+        },
+        {
+          "id": 207,
+          "name": "Iceland",
+          "code": "ISL"
+        },
+        {
+          "id": 137,
+          "name": "India",
+          "code": "IND"
+        },
+        {
+          "id": 129,
+          "name": "Kenya",
+          "code": "KEN"
+        },
+        {
+          "id": 379,
+          "name": "Kosovo",
+          "code": "OWID_KOS"
+        },
+        {
+          "id": 118,
+          "name": "Madagascar",
+          "code": "MDG"
+        },
+        {
+          "id": 106,
+          "name": "New Zealand",
+          "code": "NZL"
+        },
+        {
+          "id": 99,
+          "name": "Papua New Guinea",
+          "code": "PNG"
+        },
+        {
+          "id": 11,
+          "name": "Poland",
+          "code": "POL"
+        },
+        {
+          "id": 226,
+          "name": "Qatar",
+          "code": "QAT"
+        },
+        {
+          "id": 245,
+          "name": "Reunion",
+          "code": "REU"
+        },
+        {
+          "id": 85,
+          "name": "Slovakia",
+          "code": "SVK"
+        },
+        {
+          "id": 1,
+          "name": "United Kingdom",
+          "code": "GBR"
+        },
+        {
+          "id": 13,
+          "name": "United States",
+          "code": "USA"
+        },
+        {
+          "id": 355,
+          "name": "World",
+          "code": "OWID_WRL"
+        }
+      ]
+    }
+  }
+}

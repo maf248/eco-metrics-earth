@@ -5,6 +5,8 @@ export interface RowDataColumn<R> {
   header: string;
   /** Text of the cell; `null` (a value the source does not have) shows an em dash. */
   format: (row: R) => string | null;
+  /** `text` for words, left-aligned; numbers, right-aligned, when omitted. */
+  kind?: 'text';
 }
 
 interface RowDataTableProps<R> {
@@ -27,6 +29,7 @@ interface RowDataTableProps<R> {
 }
 
 const EMPTY_CELL = '—';
+const ALIGNMENTS = { text: 'text-left', number: 'text-right' } as const;
 const MIN_WIDTH_CLASS_NAME = 'min-w-72';
 
 /**
@@ -59,8 +62,12 @@ export function RowDataTable<R>({
               <th scope="col" className="px-3 py-2 text-left font-semibold">
                 {rowHeaderLabel}
               </th>
-              {columns.map(({ header }) => (
-                <th key={header} scope="col" className="px-3 py-2 text-right font-semibold">
+              {columns.map(({ header, kind }) => (
+                <th
+                  key={header}
+                  scope="col"
+                  className={`px-3 py-2 font-semibold ${ALIGNMENTS[kind ?? 'number']}`}
+                >
                   {header}
                 </th>
               ))}
@@ -72,8 +79,11 @@ export function RowDataTable<R>({
                 <th scope="row" className="px-3 py-2 text-left font-medium text-fg">
                   {rowHeader(row)}
                 </th>
-                {columns.map(({ header, format }) => (
-                  <td key={header} className="px-3 py-2 text-right text-fg-body">
+                {columns.map(({ header, format, kind }) => (
+                  <td
+                    key={header}
+                    className={`px-3 py-2 text-fg-body ${ALIGNMENTS[kind ?? 'number']}`}
+                  >
                     {format(row) ?? EMPTY_CELL}
                   </td>
                 ))}

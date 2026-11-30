@@ -24,6 +24,8 @@ export const SUMMARY_MAX_LENGTH = 120;
  * to `LIVE_CATEGORIES`: shipping data for a category means adding its summary here.
  */
 export const LIVE_CATEGORY_SUMMARIES: Partial<Record<EcoCategory, string>> = {
+  [ECO_CATEGORIES.AIR_QUALITY]:
+    'How clean the air is in every country, the years of life it costs, and who is cleaning it up.',
   [ECO_CATEGORIES.WASTE_RECYCLING]:
     'How much waste each country generates, what is recycled, composted or dumped, and projections to 2050.',
   [ECO_CATEGORIES.GLOBAL_TEMPERATURE]:

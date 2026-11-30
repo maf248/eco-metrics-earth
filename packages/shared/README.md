@@ -73,6 +73,13 @@ interface WaterFootprintProduct {
 }
 ```
 
+### `Pm25Data` / `AirEmissionsData` / `LifeExpectancyData` / `Pm25ExposureData` / `Pm25SourcesData`
+
+Wire types of the five air quality endpoints (`GET /api/v1/air-quality/*`), with the WHO guideline
+(`WHO_PM25_GUIDELINE`), `EXTREME_PM25`, `AIR_POLLUTANT_IDS` and `PM25_SOURCE_IDS`. Series are
+year-aligned and `null` means no value. PM2.5 is in µg/m³, emissions in thousand tonnes, years lost in
+years per person and shares in percent.
+
 ### `ForestAreaData` / `TreeCoverLossData`
 
 Wire types of the deforestation endpoints (`GET /api/v1/deforestation/forest-area` and

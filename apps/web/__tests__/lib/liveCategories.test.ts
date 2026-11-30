@@ -14,7 +14,7 @@ describe('isLiveCategory', () => {
   });
 
   it('should be false for a placeholder category', () => {
-    expect(isLiveCategory('air-quality')).toBe(false);
+    expect(isLiveCategory('reforestation')).toBe(false);
   });
 });
 
@@ -22,6 +22,7 @@ describe('LIVE_CATEGORIES', () => {
   it('should list the categories with live data in navigation order', () => {
     expect(LIVE_CATEGORIES).toEqual([
       'waste-recycling',
+      'air-quality',
       'endangered-species',
       'global-temperature',
       'deforestation',

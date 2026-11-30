@@ -305,6 +305,11 @@ describe('GET /api/v1/global-temperature global series', () => {
       origin.categories,
     ]);
     expect(producers).toEqual([
+      [
+        'Atmospheric Composition Analysis Group, Washington University in St. Louis',
+        ['air-quality'],
+      ],
+      ['Community Emissions Data System (CEDS)', ['air-quality']],
       ['Copernicus Climate Change Service (C3S)', ['global-temperature']],
       ['Ember', ['energy-sources']],
       ['Food and Agriculture Organization of the United Nations', ['deforestation']],
@@ -317,7 +322,10 @@ describe('GET /api/v1/global-temperature global series', () => {
       ['World Resources Institute and Google DeepMind (Global Forest Watch)', ['deforestation']],
       ['World Wildlife Fund and Zoological Society of London', ['endangered-species']],
     ]);
-    const era5 = owid.origins[0];
+    const era5 = owid.origins.find(
+      ({ producer }: { producer: string }) =>
+        producer === 'Copernicus Climate Change Service (C3S)',
+    );
     expect(era5.notice).toBe('Contains modified Copernicus Climate Change Service information');
     expect(era5.license.name).toBe('CC BY 4.0');
   });

@@ -5,6 +5,7 @@ import { ECO_CATEGORIES, type EcoCategory } from '@eco-metrics/shared';
 
 const CATEGORIES: EcoCategory[] = Object.values(ECO_CATEGORIES);
 const LIVE = [
+  ECO_CATEGORIES.AIR_QUALITY,
   ECO_CATEGORIES.WATER_FOOTPRINT,
   ECO_CATEGORIES.CO2_EMISSIONS,
   ECO_CATEGORIES.GLOBAL_TEMPERATURE,
@@ -30,8 +31,8 @@ describe('CATEGORY_DESCRIPTIONS', () => {
     expect(values).not.toContain(SITE_DESCRIPTION);
   });
 
-  it('should have exactly 4 honest placeholders', () => {
-    expect(PLACEHOLDERS).toHaveLength(4);
+  it('should have exactly 3 honest placeholders', () => {
+    expect(PLACEHOLDERS).toHaveLength(3);
   });
 
   it('should describe the live CO2 emissions content', () => {
@@ -112,6 +113,12 @@ describe('CATEGORY_DESCRIPTIONS', () => {
     }
   });
 
+  it('should describe the live air quality content', () => {
+    expect(CATEGORY_DESCRIPTIONS['air-quality']).toBe(
+      'Air pollution by country since 1998: PM2.5 against the WHO guideline, years of life lost, who improved and where it comes from. Data from SatPM and AQLI.',
+    );
+  });
+
   it.each(PLACEHOLDERS)('should state that the data is coming for placeholder %s', (slug) => {
     expect(CATEGORY_DESCRIPTIONS[slug]).toMatch(/coming soon|coming to eco-metrics earth/);
   });
@@ -119,6 +126,7 @@ describe('CATEGORY_DESCRIPTIONS', () => {
 
 describe('getCategoryMetadataTitle', () => {
   it.each([
+    ['air-quality', 'Air Pollution by Country (PM2.5)'],
     ['water-footprint', 'Water Footprint of Food & Products'],
     ['co2-emissions', 'CO2 Emissions by Country'],
     ['global-temperature', 'Global Temperature Anomalies by Country'],

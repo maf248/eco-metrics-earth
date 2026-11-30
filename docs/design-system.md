@@ -182,6 +182,14 @@ A second five-class ramp for a share where **more is better** (the waste map's "
 - **No data** is the same neutral grey: ΔE×100 from `chart-seq-good-1` is 20.9 light / 64.2 dark.
 - **Waste map breaks** (fixed, not quantiles): recycled and recycled or composted < 10 / 10–25 / 25–40 / 40–60 / ≥ 60 %; uncollected < 1 / 1–5 / 5–15 / 15–30 / ≥ 30 %; kg per person per day < 0.4 / 0.4–0.7 / 0.7–1.0 / 1.0–1.5 / ≥ 1.5. A share the source does not report is no data, never 0.
 
+#### Guideline ramp (`chart-seq-good-2` + `chart-seq-1…5`)
+
+Six classes for a measure with a guideline: one green class that meets it, then the five heat steps above it (`CHART_GUIDELINE_TOKENS`, ramp `guideline`). It adds no token. Used by the air quality map.
+
+- **Separation of the green** (OKLab ΔE×100, normal / protan / deutan / tritan): from the nearest of the five heat steps 23.7 / 10.1 / 11.2 / 26.7 light and 18.7 / 9.8 / 12.9 / 21.4 dark (target 8); from no-data 28.8 / 23.1 / 26.4 / 28.5 light and 53 or more dark.
+- **Contrast of the green against the surface:** 11.87:1 dark. **Recorded exception:** 2.94:1 light, under the 3:1 non-text floor, like the lightest heat steps; the region outlines (`line-strong`), the legend and the ranking table, which carries every value as text, separate it.
+- **Breaks are the guideline's own.** PM2.5: ≤ 5 (WHO guideline), then its interim targets 10, 15, 25 and 35 µg/m³; a value on a cut belongs to the lower class. Years of life lost: exactly 0, then 0.5, 1, 2 and 3.
+
 ### Waste treatment and composition (light / dark)
 
 Two **semantic palettes made only of existing tokens** (no new CSS custom property): an ordered list of tokens per palette in `components/charts/chartTokens.ts` (`CHART_WASTE_TREATMENT_TOKENS`, `CHART_WASTE_COMPOSITION_TOKENS`), selected with the chart `palette` (`wasteTreatment`, `wasteComposition`). The order is the stacking order and part of the palette. The tokens were chosen by searching the existing chart and energy tokens for the assignment that keeps the semantic reading (green and teal for recovery, brown for incineration, blue and violet for landfills, amber and red for mismanagement, charcoal for what the source did not separate) and that has the best separation over **every pair of colors in the palette, not only the adjacent ones**, in both themes.
@@ -443,6 +451,19 @@ Conventions the endangered species page (`/endangered-species/`) established. It
 - **The total needs all four groups.** A country's total is the sum of mammals, birds, fish and plants and exists only when all four are reported; otherwise it is "No data" on the map and an em dash in the table, while the country still appears under the measures it has. The API never sends a total and the page shows no world total (the World Bank publishes none for 2022).
 - **Counts are not rates.** A note beside the map says a large or species-rich country has more threatened species and that the map does not rank countries as better or worse. Mammals exclude whales and porpoises; fish come from FishBase.
 - **Identity never relies on color alone.** Names, codes and values are in the legend table, the tooltips, the key figures and the tables; every chart but the donut has a collapsed "View data table" text equivalent.
+
+### Air quality page (PM2.5, its cost, emissions and sources)
+
+Conventions the air quality page (`/air-quality/`) established. Its only palette addition is the guideline ramp above.
+
+- **Plain words first.** The page opens with one hook ("Dirty air takes 1.9 years off the average life."), and a value always comes with what it means: multiples of the WHO guideline, months of life. The guideline is "recommended", never "safe", and entries are "places", not "countries", when they are counted.
+- **One selection for two cards.** `AirPollutionExplorer` owns the selected code; the map, its ranking and the country card show it, and the map links to the card ("See it over time"). World is the default and is not drawn on the map.
+- **Playback is opt-in.** `YearSlider` takes a `playback` prop (a 44 px button, `useYearPlayback`): 700 ms per year, never by itself, stops at the last year, when the slider moves and when the measure changes, and restarts from the first year when pressed at the last. The status message is silent while it plays.
+- **Comparison line.** The trend draws the place solid and the World dotted, and PM2.5 adds the guideline as a labelled dashed line; every axis starts at zero.
+- **Change lists state their threshold.** The falls and rises compare the first and last year among places with at least 5 million people, with both values and a signed percentage.
+- **Units follow the series.** Emissions are in million tonnes when the series reaches one million, else in thousand tonnes.
+- **Sources are sorted bars with the remainder last.** "Other and unexplained" always closes the list, whatever its share.
+- **A missing section drops only what it feeds.** Without years of life lost there are no toggles, cost sentence or change lists; without exposure its sentences go.
 
 ### Navigation and skeletons
 

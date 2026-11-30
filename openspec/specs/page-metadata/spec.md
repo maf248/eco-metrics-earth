@@ -106,8 +106,8 @@ Every page title that is composed with the site name SHALL use `|` (space, verti
 
 #### Scenario: Category page title uses the pipe
 
-- **WHEN** `/air-quality/` is requested
-- **THEN** `<title>` is `Air Quality | eco-metrics earth`
+- **WHEN** `/reforestation/` is requested
+- **THEN** `<title>` is `Reforestation | eco-metrics earth`
 
 ### Requirement: Single shared site description
 
@@ -125,16 +125,15 @@ The site description SHALL be defined once, as the string `Explore environmental
 
 ### Requirement: Category descriptions are unique and honest
 
-`apps/web/src/lib/categoryMetadata.ts` SHALL export a `Record<EcoCategory, string>` of meta descriptions, so a missing `EcoCategory` fails type-checking. Every description SHALL be 110-160 characters, SHALL be unique across categories, and SHALL differ from the site description. The 4 placeholder categories SHALL state that the data is coming ("is coming soon" or "is coming to eco-metrics earth") and SHALL NOT promise data that is not yet available. The placeholder descriptions are:
+`apps/web/src/lib/categoryMetadata.ts` SHALL export a `Record<EcoCategory, string>` of meta descriptions, so a missing `EcoCategory` fails type-checking. Every description SHALL be 110-160 characters, SHALL be unique across categories, and SHALL differ from the site description. The 3 placeholder categories SHALL state that the data is coming ("is coming soon" or "is coming to eco-metrics earth") and SHALL NOT promise data that is not yet available. The placeholder descriptions are:
 
-| Category            | Description                                                                                                                     |
-| ------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| `air-quality`       | Air quality data is coming soon: pollutant levels such as PM2.5 and ozone, and how clean the air is in cities around the world. |
-| `reforestation`     | Reforestation data is coming to eco-metrics earth: how much forest is being restored or planted, and where it is happening.     |
-| `glacier-melting`   | Glacier melting data is coming soon: how fast glaciers and ice sheets are losing mass, and what it means for sea level.         |
-| `plastic-pollution` | Plastic pollution data is coming to eco-metrics earth: how much plastic is produced, wasted and ends up in the ocean.           |
+| Category            | Description                                                                                                                 |
+| ------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `reforestation`     | Reforestation data is coming to eco-metrics earth: how much forest is being restored or planted, and where it is happening. |
+| `glacier-melting`   | Glacier melting data is coming soon: how fast glaciers and ice sheets are losing mass, and what it means for sea level.     |
+| `plastic-pollution` | Plastic pollution data is coming to eco-metrics earth: how much plastic is produced, wasted and ends up in the ocean.       |
 
-The water-footprint description is defined by the `water-footprint-page` capability, the co2-emissions description by the `co2-emissions-page` capability, the global-temperature description by the `global-temperature-page` capability, the energy-sources description by the `energy-sources-page` capability, the waste-recycling description by the `waste-recycling-page` capability, the ocean-health description by the `ocean-health-page` capability, the deforestation description by the `deforestation-page` capability: "Forest area by country since 1990, a map and ranking of forest change, and tree cover loss by cause. Data from FAO, Global Forest Watch and Our World in Data." and the endangered-species description here: "Endangered species: IUCN Red List counts by group, the Living Planet Index and threatened species by country. Data from GBIF, Our World in Data and World Bank." When a category ships real data, its change SHALL replace the placeholder description with one that describes the live content.
+The water-footprint description is defined by the `water-footprint-page` capability, the co2-emissions description by the `co2-emissions-page` capability, the global-temperature description by the `global-temperature-page` capability, the energy-sources description by the `energy-sources-page` capability, the waste-recycling description by the `waste-recycling-page` capability, the ocean-health description by the `ocean-health-page` capability, the deforestation description by the `deforestation-page` capability: "Forest area by country since 1990, a map and ranking of forest change, and tree cover loss by cause. Data from FAO, Global Forest Watch and Our World in Data." the endangered-species description here: "Endangered species: IUCN Red List counts by group, the Living Planet Index and threatened species by country. Data from GBIF, Our World in Data and World Bank." and the air-quality description here: "Air pollution by country since 1998: PM2.5 against the WHO guideline, years of life lost, who improved and where it comes from. Data from SatPM and AQLI." When a category ships real data, its change SHALL replace the placeholder description with one that describes the live content.
 
 #### Scenario: Length bounds
 
@@ -149,7 +148,7 @@ The water-footprint description is defined by the `water-footprint-page` capabil
 
 #### Scenario: Placeholder descriptions are honest
 
-- **WHEN** the unit test reads the description of each of the 4 categories without live data
+- **WHEN** the unit test reads the description of each of the 3 categories without live data
 - **THEN** each contains "coming soon" or "coming to eco-metrics earth"
 
 #### Scenario: Missing category fails type-checking
@@ -194,13 +193,23 @@ The water-footprint description is defined by the `water-footprint-page` capabil
 - **WHEN** the page title of `/endangered-species/` is read
 - **THEN** it is "Endangered Species: IUCN Red List by Group & Country | eco-metrics earth" and the `<h1>` remains "Endangered Species"
 
+#### Scenario: Air quality describes live content
+
+- **WHEN** the description of `air-quality` is read
+- **THEN** it does not contain "coming" and names PM2.5, the WHO guideline, years of life lost, SatPM and AQLI
+
+#### Scenario: Air quality title override
+
+- **WHEN** the page title of `/air-quality/` is read
+- **THEN** it is "Air Pollution by Country (PM2.5) | eco-metrics earth" and the `<h1>` remains "Air Quality"
+
 ### Requirement: Placeholder category pages are not indexed
 
 The metadata of a category page without live data SHALL declare `robots` as `noindex, follow`, so search engines skip the "coming soon" page but still follow its links. The metadata of a category page with live data SHALL NOT declare `noindex`. The rest of the placeholder's metadata (title, description, canonical, Open Graph, Twitter) SHALL stay as defined by "Category page metadata". When a category ships real data, its page becomes indexable with no further change.
 
 #### Scenario: Placeholder category is noindex, follow
 
-- **WHEN** `/air-quality/` is requested
+- **WHEN** `/reforestation/` is requested
 - **THEN** the HTML contains `<meta name="robots" content="noindex, follow">`
 - **AND** its canonical URL and description are still present
 

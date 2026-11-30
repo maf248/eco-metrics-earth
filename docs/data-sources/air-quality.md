@@ -1,142 +1,64 @@
 # Air Quality
 
-Tracks concentrations of atmospheric pollutants (PM2.5, PM10, NO₂, O₃, CO, SO₂) and air quality indices (AQI) at global, regional, and city level.
+What people breathe (fine particles, PM2.5), what it costs them, who improved, what worked and where it comes from. Every source in use is ✅ commercial/ads OK (CC BY 4.0) and was checked at its origin on 30 Nov 2026.
 
-## Providers
+## Sources in use
 
-### 1. Open-Meteo Air Quality API
+| Data                                        | Producer                                                                                         | Reached through                                                                      | Span      | License   |
+| ------------------------------------------- | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ | --------- | --------- |
+| PM2.5 by place (population-weighted)        | SatPM V5.GL.06, Atmospheric Composition Analysis Group, Washington University in St. Louis       | OWID chart `outdoor-air-pollution-exposure`, indicator 1229362 (live, with snapshot) | 1998–2024 | CC BY 4.0 |
+| Emissions of SO₂, NOₓ, black carbon and NH₃ | Community Emissions Data System (CEDS)                                                           | OWID chart `long-run-air-pollution`, indicator 1013701 (live, with snapshot)         | 1950–2022 | CC BY 4.0 |
+| Years of life lost by place                 | Air Quality Life Index (AQLI), Energy Policy Institute at the University of Chicago, Update 2025 | Bundled: `gadm0.zip` of `aqli-epic/aqli-update` on GitHub, column `llpp_who`         | 1998–2023 | CC BY 4.0 |
+| World population above 5 and 35 µg/m³       | SatPM V5.GL.06 region summaries                                                                  | Bundled: `GlobalPM25-V5GL06-Annual-1998-2024-wThresFrac.csv` on the SatPM bucket     | 1998–2024 | CC BY 4.0 |
+| Sources of PM2.5 by country                 | McDuffie et al. 2021, Nature Communications 12:3594, Supplementary Data 1                        | Bundled: Excel workbook                                                              | 2017      | CC BY 4.0 |
 
-- **URL:** `https://air-quality-api.open-meteo.com/v1/air-quality` — docs: https://open-meteo.com/en/docs/air-quality-api
-- **License:** ⚠️ Non-commercial only — CC BY 4.0 (data); free API tier is restricted to non-commercial use. Commercial use requires a paid plan.
-- **Model:** Free for non-commercial use.
-- **Data type:** Real-time + 5-day forecast + historical. JSON.
-- **Data:** PM2.5, PM10, O₃, NO₂, SO₂, CO, NH₃, pollen (alder, birch, grasses, ragweed, olive, mugwort), European and US AQI, dust, sulfur dioxide, carbon monoxide.
-- **API key:** Not required.
-- **CORS:** Enabled — can be called directly from the client.
-- **Limitations:** Recommended < 10,000 calls/day, < 5,000/hour, < 600/minute per IP. Commercial use requires a paid plan.
-- **Validated (May 2026):** Real-time air quality endpoints confirmed working.
+Nothing here is real time: the page shows yearly averages and says so.
 
-| Field            | Details                                                 |
-| ---------------- | ------------------------------------------------------- |
-| Base URL         | `https://air-quality-api.open-meteo.com/v1/air-quality` |
-| Auth             | None                                                    |
-| Free tier        | Yes (non-commercial)                                    |
-| Rate limit       | < 10,000 req/day, < 5,000/hour, < 600/min per IP        |
-| Update frequency | Hourly real-time + 5-day forecast                       |
-| Format           | JSON                                                    |
+### Why the AQLI 2025 release
 
----
+The AQLI repository also publishes 2026 files, but says they should not be treated as a finalized release until its report is published. The page uses the last finalized one; the monthly check reports when that changes.
 
-### 2. OpenAQ API v3
+### Computed by eco-metrics earth
 
-- **URL:** `https://api.openaq.org/v3` — docs: https://docs.openaq.org/
-- **License:** ⚠️ Non-commercial only — OpenAQ itself is open; commercial use is subject to the terms of the underlying data providers. Review before commercial deployment.
-- **Model:** Free (non-profit). REST + JSON.
-- **Data type:** Real-time and historical, aggregated from 100+ governmental and research sources worldwide.
-- **Data:** PM2.5, PM10, O₃, NO₂, SO₂, CO, BC (black carbon) by location, city, country; station metadata.
-- **API key:** Required (free; register at `explore.openaq.org`).
-- **CORS:** Not fully enabled — must use server-side calls.
-- **Limitations:** Rate limits: 60 req/min, ~2,000/hour. v1 and v2 were retired January 2025 — use v3 only.
+- World years of life lost: mean of `llpp_who` weighted by the population of the file (one value per place for every year).
+- World share above a threshold: mean of the regional shares weighted by the population of that year.
+- Source groups: the 20 columns of the workbook added into 10 groups; a row adds up to 99.5–100.4 because of the source's own rounding and is not rescaled. A small negative remainder in "other" becomes 0 (Kuwait then adds up to 101.2).
+- On the page: multiples of the WHO guideline, months of life, rankings and changes over time.
 
-| Field            | Details                                           |
-| ---------------- | ------------------------------------------------- |
-| Base URL         | `https://api.openaq.org/v3`                       |
-| Auth             | API key (free registration at explore.openaq.org) |
-| Free tier        | Yes                                               |
-| Rate limit       | 60 req/min, ~2,000 req/hour                       |
-| Update frequency | Near real-time                                    |
-| Format           | JSON                                              |
+### Known gaps
 
----
+- AQLI has no Hong Kong or Macao, so they have PM2.5 and no years of life lost.
+- AQLI counts only human-made PM2.5, while the SatPM map includes natural dust.
+- The sources study covers 204 countries and one year.
 
-### 3. EPA AirNow API
+## Updating the datasets
 
-- **URL:** https://docs.airnowapi.org/
-- **License:** ⚠️ Non-commercial only — US Government; ToS restricts commercial redistribution.
-- **Model:** Free (US Government).
-- **Data type:** Real-time (hourly observations) + forecasts. JSON, CSV, RSS, KML.
-- **Data:** AQI and concentrations of O₃, PM2.5, PM10, CO, SO₂, NO₂ for US, Canada, and Mexico (2,500+ stations; 500+ cities with forecast).
-- **API key:** Required (free registration).
-- **CORS:** Not specified — use server-side.
-- **Limitations:** 500 req/hour per service per API key. Coverage limited to North America.
+`.github/workflows/air-quality-data-check.yml` runs `scripts/check-air-quality-source.mjs` monthly and opens an issue when AQLI finalizes a release or SatPM revises or extends its file.
 
-| Field            | Details                         |
-| ---------------- | ------------------------------- |
-| Base URL         | `https://www.airnowapi.org/aq/` |
-| Auth             | API key (free registration)     |
-| Free tier        | Yes                             |
-| Rate limit       | 500 req/hour per service        |
-| Update frequency | Hourly                          |
-| Format           | JSON, CSV, RSS, KML             |
+1. Put these four files in one folder, outside the repository, with these names:
 
----
+   | Name                                 | Download                                                                                                                                                     |
+   | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+   | `aqli-gadm0.zip`                     | `https://raw.githubusercontent.com/aqli-epic/aqli-update/main/AQLI%20Annual%20Update%202025%20data/gadm0.zip`                                                |
+   | `satpm-thresholds.csv`               | `https://satpmdata.s3.amazonaws.com/V5GL06/RegionSummaries/GlobalPM25-V5GL06-Annual-1998-2024-wThresFrac.csv`                                                |
+   | `mcduffie-sectors.xlsx`              | `https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-021-23853-y/MediaObjects/41467_2021_23853_MOESM4_ESM.xlsx`                                   |
+   | `outdoor-air-pollution-exposure.csv` | `https://ourworldindata.org/grapher/outdoor-air-pollution-exposure.csv?v=1&csvType=full&useColumnShortNames=true` (names and codes of the places, no values) |
 
-### 4. EU Copernicus Atmosphere Monitoring Service (CAMS)
+2. From the repo root: `npm run data:air-quality -- <folder> --retrieved YYYY-MM-DD`. The same files and date always give the same bytes.
+3. Review the diff of `apps/api/src/modules/air-quality/data/`.
+4. Update `AIR_QUALITY_SOURCES` in `scripts/lib/air-quality-source.mjs` and the names and years in `apps/api/src/modules/air-quality/air-quality-datasets.constants.ts`.
+5. Run the tests and update the expectations tied to the data.
+6. Commit the datasets and the source identity together.
 
-- **URL:** https://atmosphere.copernicus.eu/ — Atmosphere Data Store: https://ads.atmosphere.copernicus.eu/
-- **License:** ✅ Commercial/ads OK — Copernicus License (commercial use OK with attribution).
-- **Model:** Free (EU programme).
-- **Data type:** Global and European forecasts (downloadable as netCDF/GRIB). Upstream data source that powers Open-Meteo Air Quality.
-- **Data:** Global atmospheric composition, European air quality (11 km), aerosols, ozone, CO, greenhouse gases.
-- **API key:** Required (CDS API key after free registration).
-- **CORS:** Not applicable — designed for batch downloads, not live frontend queries.
-- **Limitations:** Best suited for batch pipelines; not practical for real-time frontend requests.
+## Evaluated and not used
 
-| Field            | Details                                       |
-| ---------------- | --------------------------------------------- |
-| Base URL         | `https://ads.atmosphere.copernicus.eu/api/v2` |
-| Auth             | CDS API key (free registration)               |
-| Free tier        | Yes                                           |
-| Rate limit       | Queue-based (batch)                           |
-| Update frequency | Daily forecasts                               |
-| Format           | netCDF, GRIB                                  |
-
----
-
-### 5. OpenWeatherMap Air Pollution API
-
-- **URL:** `https://api.openweathermap.org/data/2.5/air_pollution`
-- **License:** ✅ Commercial/ads OK — ODbL; commercial and non-commercial use allowed. Attribution required: "Weather data © OpenWeather".
-- **Model:** Freemium with free tier.
-- **Data type:** Real-time, forecast, and historical. JSON.
-- **Data:** AQI, CO, NO, NO₂, O₃, SO₂, PM2.5, PM10, NH₃.
-- **API key:** Required.
-- **CORS:** Not specified — use server-side to protect key.
-- **Limitations:** Free tier: 60 req/min, 1,000,000 req/month.
-
-| Field            | Details                                                 |
-| ---------------- | ------------------------------------------------------- |
-| Base URL         | `https://api.openweathermap.org/data/2.5/air_pollution` |
-| Auth             | API key (free tier available)                           |
-| Free tier        | Yes                                                     |
-| Rate limit       | 60 req/min, 1,000,000 req/month (free tier)             |
-| Update frequency | Hourly                                                  |
-| Format           | JSON                                                    |
-
----
-
-## Available Metrics
-
-| Metric                                 | Providers                                  |
-| -------------------------------------- | ------------------------------------------ |
-| PM2.5                                  | Open-Meteo, OpenAQ, AirNow, OpenWeatherMap |
-| PM10                                   | Open-Meteo, OpenAQ, AirNow, OpenWeatherMap |
-| O₃ (Ozone)                             | Open-Meteo, OpenAQ, AirNow, OpenWeatherMap |
-| NO₂                                    | Open-Meteo, OpenAQ, AirNow, OpenWeatherMap |
-| SO₂                                    | Open-Meteo, OpenAQ, AirNow, OpenWeatherMap |
-| CO                                     | Open-Meteo, OpenAQ, AirNow, OpenWeatherMap |
-| NH₃                                    | Open-Meteo, OpenAQ                         |
-| AQI (US / EU index)                    | Open-Meteo, AirNow, OpenWeatherMap         |
-| Pollen (alder, birch, grass, ragweed…) | Open-Meteo                                 |
-| Black carbon (BC)                      | OpenAQ                                     |
-| Station metadata                       | OpenAQ                                     |
-| Global atmospheric composition         | CAMS                                       |
-
-## Integration Notes
-
-- **Recommended primary source:** Open-Meteo — no key, CORS enabled, JSON. Best for real-time + forecast.
-- **OpenAQ** adds station-level granularity and historical depth; requires server-side (key + no CORS).
-- **AirNow** is best for North America specifics; also server-side required.
-- **OpenWeatherMap** is a viable fallback; commercial use is allowed on the free tier under ODbL — attribution required.
-- **CAMS** is the upstream source powering Open-Meteo — use directly only for batch pipelines or 11 km European-grid resolution.
-- All APIs requiring a key **must be called from a Next.js Route Handler or Server Component** to avoid exposing credentials.
+| Source                                            | Why not                                                                                          |
+| ------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| IHME / Global Burden of Disease                   | ⚠️ Non-commercial: deaths from air pollution cannot be shown                                     |
+| WHO Ambient Air Quality Database                  | ⚠️ WHO data is CC BY-NC-SA; only the guideline values, which are cited, come from WHO            |
+| Open-Meteo Air Quality API                        | ⚠️ Non-commercial free tier                                                                      |
+| OpenAQ API v3                                     | ⚠️ Commercial use depends on each underlying provider; key required                              |
+| EPA AirNow API                                    | ⚠️ Terms restrict commercial redistribution; North America only                                  |
+| OpenWeatherMap Air Pollution API                  | ✅ ODbL, commercial OK with attribution, free key. The option if real-time data is added one day |
+| EU Copernicus Atmosphere Monitoring Service       | ✅ Commercial OK, but made for batch downloads (netCDF/GRIB)                                     |
+| CEDS carbon monoxide and organic compounds (OWID) | ✅ Same license; left out to keep the payload small and the page simple                          |

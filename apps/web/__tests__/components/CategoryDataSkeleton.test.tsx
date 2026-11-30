@@ -79,8 +79,22 @@ describe('CategoryDataSkeleton', () => {
     expect(region).toHaveTextContent('Tree cover loss by cause');
   });
 
+  it('should repeat the air quality layout: key figures and the map card', () => {
+    render(<CategoryDataSkeleton category="air-quality" />);
+
+    expect(CATEGORY_SKELETONS['air-quality']?.map(({ kind }) => kind)).toEqual([
+      'intro',
+      'keyFigures',
+      'map',
+    ]);
+    const region = screen.getByTestId('category-data-skeleton');
+    expect(region).toHaveTextContent('How clean is the air?');
+    expect(region).toHaveTextContent('Yearly average, in micrograms per cubic meter');
+    expect(region).toHaveTextContent('Meets guideline (≤ 5)');
+  });
+
   it('should render nothing for a category without live data', () => {
-    const { container } = render(<CategoryDataSkeleton category="air-quality" />);
+    const { container } = render(<CategoryDataSkeleton category="reforestation" />);
     expect(container).toBeEmptyDOMElement();
   });
 

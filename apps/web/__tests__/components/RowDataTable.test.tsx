@@ -96,4 +96,28 @@ describe('RowDataTable', () => {
     renderTable();
     expect(screen.queryByText(/Showing the most recent/)).not.toBeInTheDocument();
   });
+
+  it('should align words to the left and numbers to the right', () => {
+    render(
+      <RowDataTable
+        caption="Missions"
+        entityName="missions"
+        rowHeaderLabel="Date"
+        rowHeader={(row) => row.date}
+        rowKey={(row) => row.date}
+        rows={ROWS}
+        columns={[COLUMNS[0], { ...COLUMNS[1], kind: 'text' }]}
+      />,
+    );
+
+    expect(screen.getByRole('columnheader', { name: 'Value', hidden: true })).toHaveClass(
+      'text-right',
+    );
+    expect(screen.getByRole('columnheader', { name: 'Mission', hidden: true })).toHaveClass(
+      'text-left',
+    );
+    expect(screen.getAllByRole('cell', { name: 'Jason', hidden: true })[0]).toHaveClass(
+      'text-left',
+    );
+  });
 });

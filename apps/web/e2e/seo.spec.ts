@@ -10,8 +10,8 @@ import {
 
 test.describe('Trailing slash enforcement', () => {
   test('should add trailing slash when navigating without one', async ({ page }) => {
-    await page.goto('/air-quality');
-    await expect(page).toHaveURL('/air-quality/');
+    await page.goto('/reforestation');
+    await expect(page).toHaveURL('/reforestation/');
   });
 });
 
@@ -64,7 +64,7 @@ test.describe('Home page metadata', () => {
 
 test.describe('Category page metadata', () => {
   test('should have dynamic <title> template', async ({ page }) => {
-    const cp = categoryPage('air-quality');
+    const cp = categoryPage('reforestation');
     await page.goto(cp.url);
     await expect(page).toHaveTitle(cp.title);
   });
@@ -72,6 +72,7 @@ test.describe('Category page metadata', () => {
   test('should have a unique meta description per category', async ({ page }) => {
     const descriptions: string[] = [];
     for (const slug of [
+      'reforestation',
       'air-quality',
       'co2-emissions',
       'global-temperature',
@@ -90,10 +91,10 @@ test.describe('Category page metadata', () => {
   });
 
   test('should have canonical link with trailing slash', async ({ page }) => {
-    const cp = categoryPage('air-quality');
+    const cp = categoryPage('reforestation');
     await page.goto(cp.url);
     const canonical = page.locator('link[rel="canonical"]');
-    await expect(canonical).toHaveAttribute('href', /\/air-quality\/$/);
+    await expect(canonical).toHaveAttribute('href', /\/reforestation\/$/);
   });
 
   test('should have a canonical link with trailing slash on the privacy page', async ({ page }) => {
@@ -102,17 +103,17 @@ test.describe('Category page metadata', () => {
   });
 
   test('should have dynamic Open Graph tags on category page', async ({ page }) => {
-    const cp = categoryPage('air-quality');
+    const cp = categoryPage('reforestation');
     await page.goto(cp.url);
     await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', cp.heading);
     await expect(page.locator('meta[property="og:url"]')).toHaveAttribute(
       'content',
-      /\/air-quality\/$/,
+      /\/reforestation\/$/,
     );
   });
 
   test('should have dynamic Twitter tags on category page', async ({ page }) => {
-    const cp = categoryPage('air-quality');
+    const cp = categoryPage('reforestation');
     await page.goto(cp.url);
     await expect(page.locator('meta[name="twitter:title"]')).toHaveAttribute('content', cp.heading);
   });
@@ -122,8 +123,8 @@ const SOCIAL_CARD_PAGES = [
   { name: 'home page', url: homePage.url, card: 'http://localhost:3000/og-image.png' },
   {
     name: 'category page',
-    url: categoryPage('air-quality').url,
-    card: 'http://localhost:3000/air-quality/og-image.png',
+    url: categoryPage('reforestation').url,
+    card: 'http://localhost:3000/reforestation/og-image.png',
   },
 ];
 
@@ -159,7 +160,7 @@ test.describe('Social card metadata', () => {
   for (const path of [
     '/og-image.png',
     '/co2-emissions/og-image.png',
-    '/air-quality/og-image.png',
+    '/reforestation/og-image.png',
   ]) {
     test(`should serve ${path} as a PNG without a redirect`, async ({ request }) => {
       const response = await request.get(path, { maxRedirects: 0 });
@@ -229,7 +230,7 @@ test.describe('Sitemap.xml', () => {
 
 test.describe('Robots meta', () => {
   test('should mark a placeholder category as noindex, follow', async ({ request }) => {
-    const html = await (await request.get('/air-quality/')).text();
+    const html = await (await request.get('/reforestation/')).text();
     expect(html).toContain('name="robots" content="noindex, follow"');
     expect(html).toContain('rel="canonical"');
   });
@@ -237,6 +238,7 @@ test.describe('Robots meta', () => {
   for (const path of [
     '/',
     '/co2-emissions/',
+    '/air-quality/',
     '/ocean-health/',
     '/deforestation/',
     '/endangered-species/',
@@ -313,7 +315,8 @@ test.describe('Complete HTML on direct visits', () => {
       heading: 'Endangered Species',
       content: 'application/ld+json',
     },
-    { path: '/air-quality/', heading: 'Air Quality', content: 'coming soon' },
+    { path: '/air-quality/', heading: 'Air Quality', content: 'application/ld+json' },
+    { path: '/reforestation/', heading: 'Reforestation', content: 'coming soon' },
   ]) {
     test(`should deliver ${path} complete and visible without JavaScript`, async ({ request }) => {
       const html = await (await request.get(path)).text();

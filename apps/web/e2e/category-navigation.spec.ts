@@ -16,8 +16,8 @@ async function delayNavigationPayloads(page: Page): Promise<void> {
 }
 
 async function openFromPlaceholder(page: Page): Promise<void> {
-  await page.goto('/air-quality/');
-  await expect(page.getByRole('heading', { level: 1, name: 'Air Quality' })).toBeVisible();
+  await page.goto('/reforestation/');
+  await expect(page.getByRole('heading', { level: 1, name: 'Reforestation' })).toBeVisible();
   await delayNavigationPayloads(page);
 }
 
@@ -57,20 +57,20 @@ test.describe('Client navigation between categories', () => {
 
   test('shows no skeleton on the way to a placeholder category', async ({ page }) => {
     await openFromPlaceholder(page);
-    await navLink(page, 'Reforestation').click();
+    await navLink(page, 'Glacier Melting').click();
 
     const pending = page.getByTestId('pending-category');
-    await expect(pending.getByRole('heading', { level: 1, name: 'Reforestation' })).toBeVisible();
-    await expect(pending.getByText('Reforestation metrics — coming soon.')).toBeVisible();
+    await expect(pending.getByRole('heading', { level: 1, name: 'Glacier Melting' })).toBeVisible();
+    await expect(pending.getByText('Glacier Melting metrics — coming soon.')).toBeVisible();
     await expect(page.getByTestId('category-data-skeleton')).toHaveCount(0);
   });
 
   test('shows the progress bar only when the navigation is slow', async ({ page }) => {
     await openFromPlaceholder(page);
-    await navLink(page, 'Reforestation').click();
+    await navLink(page, 'Glacier Melting').click();
 
     await expect(page.getByTestId('navigation-progress')).toBeVisible();
-    await expect(page).toHaveURL(/\/reforestation\/$/);
+    await expect(page).toHaveURL(/\/glacier-melting\/$/);
     await expect(page.getByTestId('navigation-progress')).toHaveCount(0);
   });
 
@@ -89,8 +89,8 @@ test.describe('Client navigation between categories', () => {
     await page.goto('/co2-emissions/');
     await expect(page.getByTestId('echart').locator('svg').first()).toBeVisible();
 
-    await navLink(page, 'Air Quality').click();
-    await expect(page).toHaveURL(/\/air-quality\/$/);
+    await navLink(page, 'Reforestation').click();
+    await expect(page).toHaveURL(/\/reforestation\/$/);
     await expect(page.locator('main')).toHaveCount(1);
 
     await page.goBack();
@@ -122,7 +122,7 @@ test.describe('Client navigation between categories', () => {
   });
 
   for (const width of [360, 390, 430, 768, 1024, 1280]) {
-    for (const { name, slug, skeleton, content } of [
+    for (const { name, slug, skeleton, content, card } of [
       {
         name: 'CO2 Emissions',
         slug: 'co2-emissions',
@@ -134,6 +134,14 @@ test.describe('Client navigation between categories', () => {
         slug: 'global-temperature',
         skeleton: 'chart-skeleton',
         content: 'echart',
+      },
+      {
+        name: 'Air Quality',
+        slug: 'air-quality',
+        skeleton: 'chart-skeleton',
+        // The map is below the fold on phones, so its card may still hold the placeholder.
+        content: /^(echart|chart-skeleton)$/,
+        card: 'air-pollution-map',
       },
       {
         name: 'Deforestation',
@@ -175,18 +183,19 @@ test.describe('Client navigation between categories', () => {
         await expect(page).toHaveURL(new RegExp(`/${slug}/$`), { timeout: 30_000 });
         await expect(page.getByTestId('pending-category')).toHaveCount(0);
         // A chart arrives with its lazy chunk: allow for a cold dev server under parallel load.
-        await expect(page.getByTestId(content).first()).toBeVisible({ timeout: 20_000 });
+        const target = (card ? page.getByTestId(card) : page).getByTestId(content).first();
+        await expect(target).toBeVisible({ timeout: 20_000 });
 
-        const actual = await page.getByTestId(content).first().boundingBox();
-        expect(Math.abs((actual?.y ?? 0) - (expected?.y ?? 0))).toBeLessThanOrEqual(
-          SKELETON_DRIFT_PX,
-        );
+        // Polled: the placeholder has no box while the chart takes its place.
+        await expect
+          .poll(async () => Math.abs(((await target.boundingBox())?.y ?? 0) - (expected?.y ?? 0)))
+          .toBeLessThanOrEqual(SKELETON_DRIFT_PX);
       });
     }
   }
 
   test('gives the fixed navigation its own view transition group', async ({ page }) => {
-    await page.goto('/air-quality/');
+    await page.goto('/reforestation/');
     const name = await page
       .getByRole('navigation', { name: 'Main navigation' })
       .evaluate((nav) => getComputedStyle(nav).viewTransitionName);
@@ -198,7 +207,7 @@ test.describe('Client navigation between categories', () => {
     await openFromPlaceholder(page);
     await page.addStyleTag({ content: '::view-transition-group(*){animation-duration:2s}' });
 
-    await navLink(page, 'Reforestation').click();
+    await navLink(page, 'Glacier Melting').click();
 
     await expect
       .poll(() =>
@@ -240,15 +249,15 @@ test.describe('Client navigation between categories', () => {
     await expect(page.getByTestId('echart').first()).toBeVisible();
     await scrollTo(600);
 
-    await navLink(page, 'Air Quality').click();
-    await expect(page).toHaveURL(/\/air-quality\/$/, { timeout: 30_000 });
+    await navLink(page, 'Reforestation').click();
+    await expect(page).toHaveURL(/\/reforestation\/$/, { timeout: 30_000 });
     await page.goBack();
     await expect(page).toHaveURL(/\/energy-sources\/$/, { timeout: 30_000 });
     await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(600);
 
     await scrollTo(300);
     await page.goForward();
-    await expect(page).toHaveURL(/\/air-quality\/$/, { timeout: 30_000 });
+    await expect(page).toHaveURL(/\/reforestation\/$/, { timeout: 30_000 });
     await page.goBack();
     await expect(page).toHaveURL(/\/energy-sources\/$/, { timeout: 30_000 });
     await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(300);
@@ -262,7 +271,7 @@ test.describe('Client navigation between categories', () => {
       }
     });
 
-    await page.goto('/air-quality/', { waitUntil: 'networkidle' });
+    await page.goto('/reforestation/', { waitUntil: 'networkidle' });
 
     expect(payloads.filter((bytes) => bytes > 100_000)).toEqual([]);
   });

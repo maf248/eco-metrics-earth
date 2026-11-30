@@ -80,7 +80,7 @@ test.describe('Security headers on home page', () => {
 
 test.describe('Security headers on category pages', () => {
   test('should return all security headers on category page', async ({ page }) => {
-    const cp = categoryPage('air-quality');
+    const cp = categoryPage('reforestation');
     const response = await page.goto(cp.url);
     const headers = response?.headers() ?? {};
     assertSecurityHeaders(headers);

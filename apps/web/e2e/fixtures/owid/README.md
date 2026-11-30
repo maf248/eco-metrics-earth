@@ -24,6 +24,20 @@ never refreshed inside a test.
   (heat content 0-700 m), `1357158` (heat content 0-2000 m) and `1357137` (pH, monthly). The
   `origins[].license` objects are kept as returned.
 
+## Air quality
+
+The files of `apps/api/__tests__/air-quality/fixtures/`, whose README gives the URLs and the
+procedure: World, Africa, European Union (27), Kosovo and 21 countries and territories, with the
+real values.
+
+- `outdoor-air-pollution-exposure.csv` (1998-2024) and `long-run-air-pollution.csv` (1950-2022, four pollutants).
+- `indicator-1229362-metadata.json` (PM2.5) and `indicator-1013701-metadata.json` (sulfur dioxide).
+
+Facts the E2E spec relies on: 2 of the 22 places meet the guideline in 2024 (Iceland, Reunion);
+World PM2.5 is 17% below its 2015 peak; Hungary has the largest fall (-48%) and Papua New Guinea the
+largest rise (+175%); Qatar is the dirtiest. Years of life lost, exposure and sources come from the
+committed datasets of the API, not from fixtures.
+
 ## Deforestation
 
 Captured once by hand on 27 Nov 2026 from the exact URLs the API services build

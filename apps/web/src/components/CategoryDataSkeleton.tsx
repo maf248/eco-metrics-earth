@@ -36,7 +36,11 @@ function Intro({ text, note }: Readonly<{ text: string; note?: string }>) {
   );
 }
 
-function KeyFigures({ lead, details }: Readonly<{ lead: string; details: readonly string[] }>) {
+function KeyFigures({
+  lead,
+  details,
+  note,
+}: Readonly<Extract<SkeletonBlock, { kind: 'keyFigures' }>>) {
   return (
     <div className={KEY_FIGURES_CLASS_NAME}>
       <p className="text-xl leading-relaxed sm:text-2xl">
@@ -47,6 +51,11 @@ function KeyFigures({ lead, details }: Readonly<{ lead: string; details: readonl
           <Bars>{detail}</Bars>
         </p>
       ))}
+      {note && (
+        <p className="mt-3 text-sm">
+          <Bars>{note}</Bars>
+        </p>
+      )}
     </div>
   );
 }
@@ -159,7 +168,10 @@ function Explorer({
 function MapCard({
   title,
   heading,
+  subtitle,
   hasMeasureToggle,
+  toggleRows = 2,
+  hasYearSlider,
   legendLabels,
   hasTableDisclosure,
 }: Readonly<Extract<SkeletonBlock, { kind: 'map' }>>) {
@@ -173,11 +185,21 @@ function MapCard({
       <p className="text-base font-semibold leading-snug sm:text-lg">
         <Bars>{title}</Bars>
       </p>
+      {subtitle && (
+        <p className="mt-1 text-sm">
+          <Bars>{subtitle}</Bars>
+        </p>
+      )}
       {hasMeasureToggle && (
         <div className="mt-3">
-          <Control label="Measure" className="w-full sm:w-lg" box="h-25.5 sm:h-13.5" />
+          <Control
+            label="Measure"
+            className="w-full sm:w-lg"
+            box={toggleRows === 1 ? 'h-13.5' : 'h-25.5 sm:h-13.5'}
+          />
         </div>
       )}
+      {hasYearSlider && <div className={`mt-9 h-11.5 rounded-lg ${PULSE_CLASS_NAME}`} />}
       <div className={heading ? 'mt-2' : 'mt-3'}>
         <ChartSkeleton variant="map" />
       </div>

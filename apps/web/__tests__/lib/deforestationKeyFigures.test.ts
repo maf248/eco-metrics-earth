@@ -2,8 +2,8 @@ import {
   buildForestKeyFigures,
   MEXICO_CLAUSE_MAX_MHA,
   MEXICO_CLAUSE_MIN_MHA,
-  segmentsText,
 } from '@/lib/deforestationKeyFigures';
+import { segmentsText } from '@/lib/textSegments';
 import type { ForestAreaData } from '@eco-metrics/shared';
 
 import { FOREST_FIXTURE } from '../fixtures/deforestation';
