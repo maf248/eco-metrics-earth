@@ -1,7 +1,7 @@
 ---
 name: reviewer
 description: Reviews completed code changes before PR submission. Checks spec compliance, code quality, and project conventions from AGENTS.md. Use after implementation is complete.
-model: haiku
+model: opus
 tools: [Read, Grep, Glob, Bash, Task, TodoWrite]
 ---
 

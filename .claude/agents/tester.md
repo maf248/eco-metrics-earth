@@ -1,7 +1,7 @@
 ---
 name: tester
 description: Writes and updates tests. Verifies implementation against OpenSpec scenarios. Use after coder completes implementation tasks.
-model: haiku
+model: sonnet
 ---
 
 # SDD Tester Agent
