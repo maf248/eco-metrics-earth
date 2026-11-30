@@ -7,6 +7,12 @@ import { ProviderFallbackReporter } from '../sentry/provider-fallback-reporter';
 
 import { SNAPSHOT_STORE, type SnapshotStore } from './snapshot-store';
 
+/**
+ * Total time a load may take, with all its requests and retries. The web gives up on a read after
+ * 10 s, which leaves 3 s for the snapshot read and the Sentry flush (a slow bucket can exceed it).
+ */
+export const PROVIDER_LOAD_TIMEOUT_MS = 7_000;
+
 /** A stored snapshot is rewritten at most this often when its content did not change. */
 export const SNAPSHOT_REFRESH_INTERVAL_MS = 24 * 60 * 60 * 1000;
 
@@ -58,10 +64,11 @@ function describeError(error: unknown): string {
 /**
  * The only thing a provider-backed category needs to survive a provider outage:
  * `resolve(key, load)` runs the category's assembly and serves its result, or,
- * when the provider fails, the last good payload (in memory first, then the
- * store), and reports that the provider failed. It decides when the store is written (content changed or older than
- * 24 h) so the bucket stays inside the free tier, and no store failure ever
- * changes the outcome of a successful load.
+ * when the provider fails or takes too long, the last good payload (in memory
+ * first, then the store), and reports that the provider failed. It decides when
+ * the store is written (content changed or older than 24 h) so the bucket stays
+ * inside the free tier, and no store failure ever changes the outcome of a
+ * successful load.
  */
 @Injectable()
 export class ProviderSnapshotService {
@@ -92,7 +99,12 @@ export class ProviderSnapshotService {
 
     let payload: T;
     try {
-      payload = await load();
+      // A load that ends after the limit is not aborted: it still fills the provider cache.
+      payload = await this.withTimeout(
+        load(),
+        PROVIDER_LOAD_TIMEOUT_MS,
+        new ProviderError(`Provider load timed out after ${PROVIDER_LOAD_TIMEOUT_MS} ms`),
+      );
     } catch (error) {
       // A plain Error is a bug, not an outage: it must stay a 500 and never be masked.
       if (!(error instanceof ProviderError)) {
@@ -206,14 +218,15 @@ export class ProviderSnapshotService {
     }
   }
 
-  private async withTimeout<T>(promise: Promise<T>): Promise<T> {
+  private async withTimeout<T>(
+    promise: Promise<T>,
+    timeoutMs = SNAPSHOT_STORE_TIMEOUT_MS,
+    timeoutError = new Error(`timed out after ${timeoutMs} ms`),
+  ): Promise<T> {
     let timer: NodeJS.Timeout | undefined;
     try {
       const timeout = new Promise<never>((_, reject) => {
-        timer = setTimeout(
-          () => reject(new Error(`timed out after ${SNAPSHOT_STORE_TIMEOUT_MS} ms`)),
-          SNAPSHOT_STORE_TIMEOUT_MS,
-        );
+        timer = setTimeout(() => reject(timeoutError), timeoutMs);
       });
 
       return await Promise.race([promise, timeout]);

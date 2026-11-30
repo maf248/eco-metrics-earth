@@ -130,10 +130,6 @@ Lista de hallazgos del análisis de repositorio, ordenados por prioridad (más c
 
 - **I01.** Sin tests de accesibilidad unitarios con `jest-axe`. Los tests E2E con `@axe-core/playwright` ya auditan todas las páginas (a11y.spec.ts), lo que cubre el 80% del valor. La integración a nivel componente unitario es deseable pero no prioritaria — solo suma valor si crece mucho la cantidad de componentes.
 
-### 🟡 Resiliencia
-
-- **I17.** Proveedor colgado (no responde, en vez de dar error): la API puede tardar unos 31 s antes de servir el snapshot (3 intentos de 10 s más las esperas) y la web corta a los 10 s por intento, así que el snapshot puede no llegar. Detectado leyendo el código, falta reproducirlo. Acotar el tiempo total de los intentos para que el snapshot salga antes de ese corte. Requiere spec.
-
 ### 🟢 CI/CD
 
 - **I09.** Analizar GitHub Environments (`production` / `development`) para el deploy de la API, disponibles gratis desde que el repo es público. Ventajas posibles: que GitHub restrinja el deploy a producción a `main`, aprobación manual opcional antes de producción, variables por entorno en vez del sufijo `_DEV` e historial de deploys en el repo. Solo evaluar; adoptarlo requiere spec.
