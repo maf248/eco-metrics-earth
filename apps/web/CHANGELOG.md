@@ -1,3 +1,9 @@
+## [2.27.0](https://github.com/maf248/eco-metrics-earth/compare/web-v2.26.0...web-v2.27.0) (2026-11-30)
+
+### Bug Fixes
+
+* correct data licenses, citations and source links ([a9af288](https://github.com/maf248/eco-metrics-earth/commit/a9af28811651875c429dbf70c56faeb82bdde6ae))
+
 ## [2.26.0](https://github.com/maf248/eco-metrics-earth/compare/web-v2.25.0...web-v2.26.0) (2026-11-29)
 
 ### Features
