@@ -377,7 +377,8 @@ interface MetricSeries {
 }
 
 // Water footprint (see packages/shared/src/lib/water-footprint.ts)
-type WaterFootprintWaterType = 'blue' | 'green-blue-grey' | 'lifecycle-onsite' | 'lifecycle-total';
+type WaterFootprintWaterType =
+  'blue' | 'green-blue' | 'green-blue-grey' | 'lifecycle-onsite' | 'lifecycle-total';
 
 interface WaterFootprintProduct {
   product: string;

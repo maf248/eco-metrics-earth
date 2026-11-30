@@ -35,12 +35,12 @@ The live page (`/ocean-health/`) uses three providers, one BFF endpoint each (`/
 - **Cadence:** Updated by OWID (annual series, one revision a year or so); the API caches 24 h.
 - **Charts used:**
 
-| Chart slug (`/grapher/…`)         | Indicator | Shows                                                                                     | Upstream producer and license                                                                     |
-| --------------------------------- | --------- | ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| `sea-surface-temperature-anomaly` | 1357160   | Annual SST anomaly vs 1861–1890, World, Northern and Southern Hemisphere, with 95% bounds | Met Office Hadley Centre, HadSST — Open Government Licence v3.0                                   |
-| `ocean-heat-content-upper`        | 1357159   | Ocean heat content 0–700 m, World, four sources (IAP, NOAA, MRI/JMA, CSIRO), 10²² J       | NOAA NCEI (CC BY 4.0) and the US EPA (public domain); IAP, MRI/JMA and CSIRO are named per series |
-| `ocean-heat-top-2000m`            | 1357158   | Ocean heat content 0–2000 m, World, three sources (NOAA, MRI/JMA, IAP), 10²² J            | Same as above                                                                                     |
-| `seawater-ph`                     | 1357137   | Ocean pH at Hawaii: monthly measurement and rolling yearly average                        | Hawaii Ocean Time-series, SOEST, University of Hawaii — public domain                             |
+| Chart slug (`/grapher/…`)         | Indicator | Shows                                                                                     | Upstream producer and license                                                                                                              |
+| --------------------------------- | --------- | ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| `sea-surface-temperature-anomaly` | 1357160   | Annual SST anomaly vs 1861–1890, World, Northern and Southern Hemisphere, with 95% bounds | Met Office Hadley Centre, HadSST — Open Government Licence v3.0                                                                            |
+| `ocean-heat-content-upper`        | 1357159   | Ocean heat content 0–700 m, World, four sources (IAP, NOAA, MRI/JMA, CSIRO), 10²² J       | NOAA NCEI (CC BY 4.0) and the US EPA (public domain); IAP, MRI/JMA and CSIRO are named per series                                          |
+| `ocean-heat-top-2000m`            | 1357158   | Ocean heat content 0–2000 m, World, three sources (NOAA, MRI/JMA, IAP), 10²² J            | Same as above                                                                                                                              |
+| `seawater-ph`                     | 1357137   | Ocean pH at Hawaii: monthly measurement and rolling yearly average                        | Hawaii Ocean Time-series, SOEST, University of Hawaii — free and open access, no license named; the notice its data page asks for is shown |
 
 - **Requesting:** all with `csvType=filtered&useColumnShortNames=true&tab=chart`; the anomaly needs `country=OWID_WRL~OWID_NH~OWID_SH` (the default request returns World only); the heat charts `country=OWID_WRL`; `seawater-ph` is date-indexed (`entity,day,…`, no `code`) with no `country` and no `time`.
 - **Limitations:**

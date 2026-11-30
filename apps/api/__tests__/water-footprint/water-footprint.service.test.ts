@@ -31,14 +31,14 @@ describe('WaterFootprintService', () => {
         'Freshwater withdrawals per kg of final product. Based on ~38,700 farms in 119 countries.',
     },
     {
-      product: 'Cotton (lint)',
+      product: 'Cotton (seed cotton)',
       category: 'Textiles',
       waterFootprintLiters: 4030,
       unit: 'per kg',
       waterType: 'green-blue-grey',
       source: 'Mekonnen & Hoekstra (2011), Hydrology and Earth System Sciences',
-      sourceUrl: 'https://waterfootprint.org/en/resources/waterstat/',
-      methodology: 'Blue and green water footprint of cotton lint.',
+      sourceUrl: 'https://doi.org/10.5194/hess-15-1577-2011',
+      methodology: 'Global average for seed cotton.',
     },
     {
       product: 'Bitcoin transaction',
@@ -187,7 +187,7 @@ describe('WaterFootprintService', () => {
 
       const construct = (): WaterFootprintService => new WaterFootprintService();
 
-      expect(construct).toThrow('"Cotton (lint)"');
+      expect(construct).toThrow('"Cotton (seed cotton)"');
       expect(construct).toThrow(`"${source}"`);
     });
 
@@ -196,7 +196,7 @@ describe('WaterFootprintService', () => {
 
       const construct = (): WaterFootprintService => new WaterFootprintService();
 
-      expect(construct).toThrow('"Cotton (lint)"');
+      expect(construct).toThrow('"Cotton (seed cotton)"');
       expect(construct).toThrow(`(source: "${row.source}")`);
     });
   });
@@ -239,7 +239,7 @@ describe('WaterFootprintService', () => {
           },
           {
             citation: 'Mekonnen & Hoekstra (2011), Hydrology and Earth System Sciences',
-            url: 'https://waterfootprint.org/en/resources/waterstat/',
+            url: 'https://doi.org/10.5194/hess-15-1577-2011',
             entryCount: 1,
             publishedYear: 2011,
           },

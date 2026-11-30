@@ -52,7 +52,7 @@ Only `rank=SPECIES` is counted, so subspecies and varieties never add to a numbe
 ### 2. Our World in Data — Living Planet Index
 
 - **Chart:** `https://ourworldindata.org/grapher/global-living-planet-index` (indicator `1324884`).
-- **Producer and license:** World Wildlife Fund (WWF) and Zoological Society of London (ZSL), "Living Planet Index", CC BY 4.0. Citation: "WWF (2026) Living Planet Report 2026 - The Science of Hope. WWF, Gland, Switzerland." The Living Planet Index is a WWF trademark: the page says its use does not imply endorsement by WWF or ZSL.
+- **Producer and license:** World Wildlife Fund (WWF) and Zoological Society of London (ZSL), "Living Planet Index". Their data policy (2026, point 3) forbids reproducing the Living Planet Database for financial gain but allows the published trends, which is what the page shows, under **CC BY-SA 4.0**; OWID's metadata says CC BY 4.0, so the stricter license is declared. Never integrate the database download. Policy: https://www.livingplanetindex.org/documents/LPI_Data_Use_Policy_2026.pdf (checked 30 Nov 2026). Citation: "WWF (2026) Living Planet Report 2026 - The Science of Hope. WWF, Gland, Switzerland." The Living Planet Index is a WWF trademark: the page says its use does not imply endorsement by WWF or ZSL.
 - **Data:** World and five regions (Africa, Asia and Pacific, Europe and Central Asia, Latin America and the Caribbean, North America), 1970-2022, 1970 = 1, with a confidence interval. The World was about 73% lower in 2022 (0.268).
 - **Quirk:** three of the five regions have no OWID entity code. The client method `getGrapherNamedSeries` requests the entities by name (`country=World~Africa~Asia and Pacific~...`, names joined by `~`) and keeps rows by name; the service fails the section when any of the six is missing or misaligned.
 - **Snapshot key:** `endangered-species-living-planet-index`. Update frequency: with each Living Planet Report (about every two years).
@@ -81,7 +81,7 @@ IUCN's general Red List Terms of Use forbid commercial use without written permi
 
 - **Residual risk:** a reading of the IUCN terms that overrides the dataset license. The project owner accepted it. It is mitigated by a license guard: the API reads the dataset record on every assembly and treats any license other than `http://creativecommons.org/licenses/by/4.0/legalcode` as a `ProviderDataError`, so if IUCN or GBIF relicense the dataset the section falls back to its last snapshot instead of publishing under a license that was not reviewed. Revisit if either changes its terms.
 - The same reasoning, with the same residual risk, applies to the World Bank series (declared CC BY 4.0 although the source is IUCN and UNEP-WCMC, and FishBase for fish).
-- The Living Planet Index is CC BY 4.0 by its producers' own metadata (WWF and ZSL).
+- The published Living Planet Index trends are CC BY-SA 4.0 by their producers' data policy (WWF and ZSL).
 
 ## Discarded sources
 

@@ -175,7 +175,7 @@ describe('WasteRecyclingService', () => {
       expect(source.publications).toEqual([
         {
           citation: expect.stringContaining('What a Waste 3.0'),
-          url: 'https://datacatalog.worldbank.org/search/dataset/0039597/What-a-Waste-Global-Database',
+          url: 'https://datacatalog.worldbank.org/search/dataset/0039597/what-a-waste-global-database',
           publishedYear: 2026,
           entryCount: 2,
           license: { name: 'CC BY 4.0', url: 'https://creativecommons.org/licenses/by/4.0/' },

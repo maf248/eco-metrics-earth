@@ -56,15 +56,15 @@ export const LIVING_PLANET_INDEX_UNIT = 'Index (1970 = 1)';
 export const LIVING_PLANET_INDEX_DECIMALS = 4;
 
 /**
- * Producer of the Living Planet Index (WWF and ZSL, license CC BY 4.0 in the OWID origin
- * metadata). "Living Planet Index" is a WWF trademark, so the disclaimer says its use implies no
- * endorsement.
+ * Producer of the Living Planet Index. The WWF and ZSL data policy allows its published trends
+ * under CC BY-SA 4.0 (OWID's metadata says CC BY 4.0). "Living Planet Index" is a WWF trademark,
+ * so the disclaimer says its use implies no endorsement.
  */
 export const LIVING_PLANET_INDEX_ORIGIN: DataSourceOrigin = {
   producer: 'World Wildlife Fund and Zoological Society of London',
   title: 'Living Planet Index',
-  url: 'http://stats.livingplanetindex.org/',
-  license: { name: 'CC BY 4.0', url: 'https://creativecommons.org/licenses/by/4.0/' },
+  url: 'https://www.livingplanetindex.org/latest_results',
+  license: { name: 'CC BY-SA 4.0', url: 'https://creativecommons.org/licenses/by-sa/4.0/' },
   notice: `Living Planet Index data: WWF and ZSL, via ${OWID_PUBLISHER.provider}.`,
   citation: 'WWF (2026) Living Planet Report 2026 - The Science of Hope. WWF, Gland, Switzerland.',
   disclaimer:

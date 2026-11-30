@@ -231,8 +231,8 @@ export const LIVING_PLANET_INDEX_FIXTURE: LivingPlanetIndexData = {
   origin: {
     producer: 'World Wildlife Fund and Zoological Society of London',
     title: 'Living Planet Index',
-    url: 'http://stats.livingplanetindex.org/',
-    license: { name: 'CC BY 4.0', url: 'https://creativecommons.org/licenses/by/4.0/' },
+    url: 'https://www.livingplanetindex.org/latest_results',
+    license: { name: 'CC BY-SA 4.0', url: 'https://creativecommons.org/licenses/by-sa/4.0/' },
     notice: 'Living Planet Index data: WWF and ZSL, via Our World in Data.',
     citation:
       'WWF (2026) Living Planet Report 2026 - The Science of Hope. WWF, Gland, Switzerland.',

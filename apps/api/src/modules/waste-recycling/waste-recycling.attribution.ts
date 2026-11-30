@@ -2,7 +2,7 @@ import type { DataSourceLicense } from '@eco-metrics/shared';
 
 /** Catalog page of the World Bank dataset. */
 export const WASTE_RECYCLING_SOURCE_URL =
-  'https://datacatalog.worldbank.org/search/dataset/0039597/What-a-Waste-Global-Database';
+  'https://datacatalog.worldbank.org/search/dataset/0039597/what-a-waste-global-database';
 
 export const WASTE_RECYCLING_PROVIDER = 'World Bank';
 

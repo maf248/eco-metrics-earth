@@ -57,6 +57,7 @@ type WaterFootprintCategory =
 // directly comparable — see docs/data-sources/water-footprint.md.
 type WaterFootprintWaterType =
   | 'blue' // freshwater withdrawals only
+  | 'green-blue' // rainwater + blue, pollution not counted
   | 'green-blue-grey' // rainwater + blue + dilution water for pollution
   | 'lifecycle-onsite' // LCA, direct water at the facility (scope 1)
   | 'lifecycle-total'; // LCA, on-site + water embodied in inputs and electricity

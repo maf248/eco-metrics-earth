@@ -20,6 +20,8 @@ export type WaterFootprintCategory =
  * water types are NOT directly comparable.
  *
  * - `blue` — surface and groundwater consumed (freshwater withdrawals only).
+ * - `green-blue` — rainwater (green) plus blue, for studies that do not count
+ *   pollution.
  * - `green-blue-grey` — total water footprint: rainwater (green) plus blue
  *   plus the water needed to dilute pollution to ambient standards (grey).
  * - `lifecycle-onsite` — life-cycle assessment counting direct water at the
@@ -28,13 +30,14 @@ export type WaterFootprintCategory =
  *   water embodied in inputs and in the electricity consumed (scope 1 + 2).
  */
 export type WaterFootprintWaterType =
-  'blue' | 'green-blue-grey' | 'lifecycle-onsite' | 'lifecycle-total';
+  'blue' | 'green-blue' | 'green-blue-grey' | 'lifecycle-onsite' | 'lifecycle-total';
 
 /**
  * Human-readable labels for each water type, for display in the UI.
  */
 export const waterFootprintWaterTypeLabels: Record<WaterFootprintWaterType, string> = {
   blue: 'Blue water',
+  'green-blue': 'Green + blue',
   'green-blue-grey': 'Green + blue + grey',
   'lifecycle-onsite': 'Life cycle (on-site)',
   'lifecycle-total': 'Life cycle (total)',

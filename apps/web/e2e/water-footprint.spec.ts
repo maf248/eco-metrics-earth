@@ -30,7 +30,7 @@ test.describe('Water Footprint page', () => {
       const html = await response.text();
 
       expect(html).toContain('Beef (beef herd)');
-      expect(html).toContain('Cotton (lint)');
+      expect(html).toContain('Cotton (seed cotton)');
     });
 
     test('should have the correct title and canonical URL', async ({ page }) => {

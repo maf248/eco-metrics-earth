@@ -50,7 +50,7 @@ export const NOAA_NCEI_ORIGIN: DataSourceOrigin = {
 export const EPA_ORIGIN: DataSourceOrigin = {
   producer: 'United States Environmental Protection Agency',
   title: 'Climate Change Indicators: Ocean Heat',
-  url: 'https://www.epa.gov/climate-indicators/climate-change-indicators-ocean-heat',
+  url: 'https://19january2025snapshot.epa.gov/climate-indicators/climate-change-indicators-ocean-heat/index.html',
   license: { name: 'Public domain', url: 'https://edg.epa.gov/epa_data_license.html' },
   notice: 'EPA, Climate Change Indicators: Ocean Heat (2021), based on various sources',
   citation: 'Series by NOAA, CSIRO, IAP and MRI/JMA',
@@ -72,8 +72,13 @@ export const HOT_ORIGIN: DataSourceOrigin = {
   producer: 'School of Ocean & Earth Science & Technology',
   title: 'Hawaii Ocean Time-series',
   url: 'https://hahana.soest.hawaii.edu/hot/',
-  license: { name: 'Public domain', url: 'https://hahana.soest.hawaii.edu/hot/dataaccess.html' },
-  notice: "Hawaii Ocean Time-series (HOT), University of Hawai'i at Manoa",
+  license: {
+    name: 'Free and open access',
+    url: 'https://hahana.soest.hawaii.edu/hot/dataaccess.html',
+  },
+  notice:
+    'This publication is based upon Hawaii Ocean Time-series observations supported by the ' +
+    'U.S. National Science Foundation under Award #2241005',
 };
 
 const point = (date: string, sst: number, climatology: number): OceanSstDailyPoint => ({

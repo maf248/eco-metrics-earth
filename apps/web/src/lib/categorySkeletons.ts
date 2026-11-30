@@ -120,7 +120,7 @@ export const CATEGORY_SKELETONS: Partial<Record<EcoCategory, readonly SkeletonBl
     {
       kind: 'intro',
       text: 'Compare the water footprint of everyday products — from food and textiles to technology, manufactured goods and computing.',
-      note: 'Entries are measured on different bases — see the “Water type” column. Blue-water values count freshwater withdrawals only, green + blue + grey values also count rainwater and the water needed to dilute pollution, and life-cycle values differ by whether they include the water embodied in electricity. Values of different water types are not directly comparable.',
+      note: 'Entries are measured on different bases — see the “Water type” column. Blue-water values count freshwater withdrawals only, green + blue values also count rainwater, green + blue + grey values add the water needed to dilute pollution, and life-cycle values differ by whether they include the water embodied in electricity. Values of different water types are not directly comparable.',
     },
     {
       kind: 'productList',

@@ -9,9 +9,19 @@ describe('WaterFootprintService over the real dataset', () => {
   const [contribution] = service.getDataSources();
   const dataset = contribution.source as StaticDataSource;
 
-  it('should derive 15 publications whose entry counts sum to the 60 rows', () => {
+  it('should tag as green-blue the entries whose study counts no grey water', () => {
+    const greenBlue = products.filter(({ waterType }) => waterType === 'green-blue');
+
+    expect(greenBlue.map(({ product }) => product)).toEqual([
+      'Cup of coffee (125 ml)',
+      'Pair of leather shoes',
+      'A4 sheet of paper',
+    ]);
+  });
+
+  it('should derive 17 publications whose entry counts sum to the 60 rows', () => {
     expect(products).toHaveLength(60);
-    expect(dataset.publications).toHaveLength(15);
+    expect(dataset.publications).toHaveLength(17);
     expect(dataset.publications.reduce((sum, { entryCount }) => sum + entryCount, 0)).toBe(60);
   });
 
