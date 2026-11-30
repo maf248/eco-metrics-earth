@@ -1,3 +1,10 @@
+## [2.23.0](https://github.com/maf248/eco-metrics-earth/compare/api-v2.22.0...api-v2.23.0) (2026-11-30)
+
+### Bug Fixes
+
+* **api:** limit the total load time of a provider ([5b460b3](https://github.com/maf248/eco-metrics-earth/commit/5b460b3a5e520583d15735cb23980efd4a5c73a3))
+* correct data licenses, citations and source links ([a9af288](https://github.com/maf248/eco-metrics-earth/commit/a9af28811651875c429dbf70c56faeb82bdde6ae))
+
 ## [2.22.0](https://github.com/maf248/eco-metrics-earth/compare/api-v2.21.0...api-v2.22.0) (2026-11-29)
 
 ### Features
