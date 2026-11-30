@@ -1,6 +1,10 @@
 import { expect, test } from '@playwright/test';
 
+import { apiHeaders } from './utils/api-env.ts';
 import { waterFootprintPage } from './utils/pages';
+import { structuredDataBlocks } from './utils/structuredData';
+
+const API_BASE_URL = process.env['API_BASE_URL'] || 'http://localhost:3001/api/v1';
 
 test.describe('Water Footprint page', () => {
   test.describe('Core render', () => {
@@ -31,6 +35,33 @@ test.describe('Water Footprint page', () => {
 
       expect(html).toContain('Beef (beef herd)');
       expect(html).toContain('Cotton (seed cotton)');
+    });
+
+    test('should declare one Dataset with a source per publication', async ({ request }) => {
+      const html = await (await request.get('/water-footprint/')).text();
+      const blocks = structuredDataBlocks(html, 'Dataset');
+
+      expect(blocks).toHaveLength(1);
+      expect(blocks[0].match(/"@type":"Dataset"/g)).toHaveLength(1);
+      const dataset = JSON.parse(blocks[0]);
+      expect(dataset.isBasedOn).toHaveLength(17);
+      const api = await request.get(`${API_BASE_URL}/water-footprint/products`, {
+        headers: apiHeaders(),
+      });
+      const { meta } = await api.json();
+      expect(dataset.dateModified).toBe(meta.source.lastUpdated);
+      for (const field of ['license', 'temporalCoverage', 'spatialCoverage']) {
+        expect(dataset).not.toHaveProperty(field);
+      }
+    });
+
+    test('should head the comparability note and the product list', async ({ page }) => {
+      await page.goto('/water-footprint/');
+
+      await expect(page.getByRole('main').getByRole('heading', { level: 2 })).toHaveText([
+        'How to compare these values',
+        'Water footprint by product',
+      ]);
     });
 
     test('should have the correct title and canonical URL', async ({ page }) => {
@@ -151,6 +182,9 @@ test.describe('Water Footprint page', () => {
       const note = dataSourcesLink.locator('xpath=..');
       await expect(note).toContainText(
         'Some values are republished by Our World in Data (CC BY 4.0)',
+      );
+      await expect(note).toContainText(
+        /Compiled by eco-metrics earth, updated \w{3} \d{1,2}, \d{4}\./,
       );
       await expect(dataSourcesLink).toHaveAttribute('href', '/data-sources/');
       const [tableBox, noteBox] = [await table.boundingBox(), await note.boundingBox()];

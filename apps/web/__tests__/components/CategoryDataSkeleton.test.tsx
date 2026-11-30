@@ -135,6 +135,8 @@ describe('CategoryDataSkeleton', () => {
     const region = screen.getByTestId('category-data-skeleton');
     expect(screen.queryByTestId('chart-skeleton')).not.toBeInTheDocument();
     expect(region.firstElementChild).toHaveClass('max-w-6xl');
+    expect(screen.getByText('How to compare these values')).toBeInTheDocument();
+    expect(screen.getByText('Water footprint by product')).toBeInTheDocument();
   });
 });
 

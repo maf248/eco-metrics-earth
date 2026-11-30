@@ -96,6 +96,18 @@ describe('buildDatasetJsonLd', () => {
     expect(jsonLd).not.toHaveProperty('license');
   });
 
+  it('should leave out the period and the place of data that has neither', () => {
+    const jsonLd = buildDatasetJsonLd({
+      meta: CO2_META,
+      pageUrl: 'https://eco-metrics.earth/thing/',
+      dataSourcesUrl: 'https://eco-metrics.earth/data-sources/',
+      fields: { ...fields, temporalCoverage: undefined, worldwide: false },
+    });
+
+    expect(jsonLd).not.toHaveProperty('temporalCoverage');
+    expect(jsonLd).not.toHaveProperty('spatialCoverage');
+  });
+
   it('should not declare a distribution', () => {
     expect(build()).not.toHaveProperty('distribution');
   });
@@ -113,6 +125,14 @@ describe('buildSourceWork', () => {
       '@type': 'CreativeWork',
       name: 'Upstream A',
       publisher: { '@type': 'Organization', name: 'Producer' },
+      url: 'https://example.org/a/',
+    });
+  });
+
+  it('should leave out an unknown publisher', () => {
+    expect(buildSourceWork({ name: 'Upstream A', url: 'https://example.org/a/' })).toEqual({
+      '@type': 'CreativeWork',
+      name: 'Upstream A',
       url: 'https://example.org/a/',
     });
   });

@@ -2,13 +2,13 @@
 
 ## Purpose
 
-Defines how the water-footprint API module stores and serves its static 60-product dataset: the dataset lives module-local (`apps/api/src/modules/water-footprint/data/water-footprint.json`) so the service's `join(__dirname, 'data/water-footprint.json')` resolution works in both the ts-jest and webpack execution contexts, the webpack asset copy places it at `dist/data/`, and module/app tests compile against the real file (no `fs` mocks). Also defines the product contract itself: every entry declares a `waterType` measurement scope, every citation names a retrievable publication, and the `Digital & Computing`, `Vehicles`, and `Energy & Extractives` categories cover water per unit of computing work, mobility, and resource extraction. Carries the unchanged Phase 2 contract too: the `GET /api/v1/water-footprint/products` endpoint, the `WaterFootprintService` API, and construction-time error handling.
+Defines how the water-footprint API module stores and serves its static 60-product dataset: the dataset lives module-local (`apps/api/src/modules/water-footprint/data/water-footprint.json`) so the service's `join(__dirname, 'data/water-footprint.json')` resolution works in both the ts-jest and webpack execution contexts, the webpack asset copy places it at `dist/data/`, and module/app tests compile against the real file (no `fs` mocks). Also defines the product contract itself: every entry declares a `waterType` measurement scope, every citation names a retrievable publication, and the `Digital & Computing`, `Vehicles`, and `Energy & Extractives` categories cover water per unit of computing work, mobility, and resource extraction. Also defines: the `GET /api/v1/water-footprint/products` endpoint, the `WaterFootprintService` API, and construction-time error handling.
 
 ## Requirements
 
 ### Requirement: Products endpoint with optional category filter
 
-`WaterFootprintController` (registered by `WaterFootprintModule`) SHALL expose `GET /api/v1/water-footprint/products` with an optional `category` query parameter. Valid values: `"food-beverages"`, `"textiles"`, `"technology"`, `"manufactured"`, `"digital-computing"`, `"vehicles"`, `"energy-extractives"` — mapped to `WaterFootprintCategory` via `waterFootprintCategorySlugMap`. Success responses SHALL use the `ApiResponse<WaterFootprintProduct[]>` shape (`{ success: true, data: [...], status: 200 }`); an invalid slug SHALL produce `400 Bad Request` with `success: false` and an error message listing the valid slugs. The endpoint SHALL be documented in Swagger under the `'Water Footprint'` tag (`@ApiOperation`, `@ApiQuery`, `@ApiOkResponse`, `@ApiBadRequestResponse`).
+`WaterFootprintController` (registered by `WaterFootprintModule`) SHALL expose `GET /api/v1/water-footprint/products` with an optional `category` query parameter. Valid values: `"food-beverages"`, `"textiles"`, `"technology"`, `"manufactured"`, `"digital-computing"`, `"vehicles"`, `"energy-extractives"` — mapped to `WaterFootprintCategory` via `waterFootprintCategorySlugMap`. Success responses SHALL use the `ApiResponse<WaterFootprintProduct[]>` shape with `meta` (`{ success: true, data: [...], status: 200, meta }`, see "Products response carries attribution"); an invalid slug SHALL produce `400 Bad Request` with `success: false` and an error message listing the valid slugs. The endpoint SHALL be documented in Swagger under the `'Water Footprint'` tag (`@ApiOperation`, `@ApiQuery`, `@ApiOkResponse`, `@ApiBadRequestResponse`).
 
 #### Scenario: All products
 
@@ -262,10 +262,25 @@ Every dataset row's `source` SHALL contain exactly one four-digit publication ye
 #### Scenario: Real dataset parses
 
 - **WHEN** the service is constructed over the real dataset
-- **THEN** every row has a parseable year and the 15 distinct citations resolve to a year
+- **THEN** every row has a parseable year and the 17 distinct citations resolve to a year
 
 #### Scenario: Unparseable citation fails construction
 
 - **GIVEN** a fixture dataset with a row whose `source` has no `(YYYY)`
 - **WHEN** the service is constructed
 - **THEN** it throws an `Error` naming that product and source
+
+### Requirement: Products response carries attribution
+
+Every successful response of the products endpoint SHALL carry `meta`, filtered or not. `meta.source` SHALL have `provider` `eco-metrics earth`, `sourceUrl` `https://eco-metrics.earth/`, `license` `Varies by source`, and `lastUpdated` with the date the data file last changed. `fetchedAt` SHALL be the same date, and `stale` SHALL be absent. Error responses SHALL NOT carry it.
+
+#### Scenario: Attribution on every response
+
+- **WHEN** the endpoint is requested without a filter, and with `?category=textiles`
+- **THEN** both responses carry the same `meta`
+
+#### Scenario: A data change forces a date review
+
+- **GIVEN** a unit test that records the SHA-256 of the data file next to its date
+- **WHEN** the file changes and the recorded hash does not
+- **THEN** the test fails and asks to update the date

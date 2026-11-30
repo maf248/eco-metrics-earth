@@ -1,6 +1,11 @@
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
 import { StaticDataSource } from '@eco-metrics/shared';
 
 import { OWID_PUBLISHER } from '../../src/modules/providers/owid/owid.attribution';
+import { WATER_FOOTPRINT_META } from '../../src/modules/water-footprint/water-footprint.attribution';
 import { WaterFootprintService } from '../../src/modules/water-footprint/water-footprint.service';
 
 describe('WaterFootprintService over the real dataset', () => {
@@ -8,6 +13,22 @@ describe('WaterFootprintService over the real dataset', () => {
   const products = service.getAllProducts();
   const [contribution] = service.getDataSources();
   const dataset = contribution.source as StaticDataSource;
+
+  // When this fails, the data changed: update the date in water-footprint.attribution.ts together
+  // with both values here.
+  it('should be dated by its last change', () => {
+    const file = readFileSync(
+      join(__dirname, '../../src/modules/water-footprint/data/water-footprint.json'),
+    );
+
+    expect({
+      sha256: createHash('sha256').update(file).digest('hex'),
+      lastUpdated: WATER_FOOTPRINT_META.source.lastUpdated,
+    }).toEqual({
+      sha256: '706d2d88d48a119c37ab71f31ad14af6120c6bbf0d566568339657ae3f1ea49b',
+      lastUpdated: '2026-11-30T00:00:00.000Z',
+    });
+  });
 
   it('should tag as green-blue the entries whose study counts no grey water', () => {
     const greenBlue = products.filter(({ waterType }) => waterType === 'green-blue');

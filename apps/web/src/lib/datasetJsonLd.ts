@@ -29,11 +29,18 @@ export function licenseUrl(license: string): string | undefined {
 /** schema.org `GeoShape` box ("south west north east") covering the whole Earth. */
 const WHOLE_EARTH_BOX = '-90 -180 90 180';
 
+const WORLD = {
+  '@type': 'Place',
+  name: 'World',
+  geo: { '@type': 'GeoShape', box: WHOLE_EARTH_BOX },
+};
+
 /** A source the page's data is derived from, published elsewhere. */
 export interface SourceWorkInput {
   name: string;
   url: string;
-  publisher: { name: string; url?: string };
+  /** Who publishes the source at `url`, when known. */
+  publisher?: { name: string; url?: string };
   version?: string;
   citation?: string;
   /** URL of the license of the source. */
@@ -62,7 +69,7 @@ export function buildSourceWork({
     ...(version === undefined ? {} : { version }),
     ...(citation === undefined ? {} : { citation }),
     ...(license === undefined ? {} : { license }),
-    publisher: { '@type': 'Organization', ...publisher },
+    ...(publisher === undefined ? {} : { publisher: { '@type': 'Organization', ...publisher } }),
     url,
   };
 }
@@ -108,8 +115,10 @@ export interface DatasetJsonLdFields {
   name: string;
   description: string;
   keywords: string[];
-  /** `startYear/endYear`. */
-  temporalCoverage: string;
+  /** `startYear/endYear`; omitted when the data has no period of its own. */
+  temporalCoverage?: string;
+  /** Whether the data covers the world, which is the default. */
+  worldwide?: boolean;
   variableMeasured: Record<string, unknown>[];
   /** The source(s) this dataset is derived from, built with `buildSourceWork`. */
   isBasedOn: SourceWork | SourceWork[];
@@ -166,12 +175,8 @@ function assembleDataset(
     publisher: buildPublisherReference(new URL(pageUrl).origin),
     isBasedOn: fields.isBasedOn,
     dateModified,
-    temporalCoverage: fields.temporalCoverage,
-    spatialCoverage: {
-      '@type': 'Place',
-      name: 'World',
-      geo: { '@type': 'GeoShape', box: WHOLE_EARTH_BOX },
-    },
+    ...(fields.temporalCoverage === undefined ? {} : { temporalCoverage: fields.temporalCoverage }),
+    ...(fields.worldwide === false ? {} : { spatialCoverage: WORLD }),
     variableMeasured: fields.variableMeasured,
     includedInDataCatalog: {
       '@type': 'DataCatalog',

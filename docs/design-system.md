@@ -348,7 +348,8 @@ Eight tokens for the IUCN Red List categories of the endangered species page, in
 
 - `SourceAttribution` is the single "<publisher link> (<license>)" fragment for any `DataSourcePublisher`-shaped value; callers add their own lead-in ("via", "Republished by", "Some values are republished by", or "Data:" on a future chart). Names and licenses always come from the API.
 - Live-provider dates on `/data-sources/` are formatted in UTC (`formatUtcDate`) and wrapped in `<time dateTime>`, so server and client render identically.
-- On a cited publication, "Republished by <SourceAttribution>" sits beneath the citation; per product, "via <SourceAttribution>"; under the water-footprint table, "Some values are republished by <SourceAttribution>. <All data sources link>". The citation itself is never replaced.
+- On a cited publication, "Republished by <SourceAttribution>" sits beneath the citation; per product, "via <SourceAttribution>"; under the water-footprint table, "Compiled by <provider>, updated <date>. Some values are republished by <SourceAttribution>. <All data sources link>" (the provider is this site, so it is plain text). The citation itself is never replaced.
+- The water footprint page has no cards: its two `<h2>` follow the alignment of the block they head (the comparability note is centered, the product list is left-aligned), and the loading skeleton draws both.
 - Links in running text are underlined (never color alone) and share `LINK_CLASS_NAME`: `text-accent`, `hover:text-accent-hover` and the focus-ring pattern.
 
 ## Visualization Heuristics

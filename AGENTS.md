@@ -316,7 +316,7 @@ eco-metrics-earth/
 2. Add `<category>.module.ts`, `<category>.controller.ts`, `<category>.service.ts`
 3. Import the new module into `AppModule`
 4. Write smoke test in `__tests__/<category>/<category>.controller.test.ts`
-5. If the module uses external data, decorate a provider with `@DataSourceContributor()` and implement `getDataSources()` to declare its sources — never in the web app or the shared package. Static datasets need no hand-kept dates: citations carry their publication year in parentheses, validated at construction.
+5. If the module uses external data, decorate a provider with `@DataSourceContributor()` and implement `getDataSources()` to declare its sources — never in the web app or the shared package. Citations of static datasets carry their publication year in parentheses, validated at construction. A dataset the site compiles itself (`water-footprint`) also keeps its own `lastUpdated` by hand (`water-footprint.attribution.ts`), and a test pins it to the SHA-256 of the data file, so a data change cannot ship without reviewing the date.
 
 ### Adding an OWID-backed category (end to end)
 

@@ -221,11 +221,10 @@ test.describe('Sitemap.xml', () => {
     const lastmod = (path: string) => entry(path)?.match(/<lastmod>([^<]+)<\/lastmod>/)?.[1];
     const today = new Date().toISOString().slice(0, 10);
 
-    // CO2 has a provider date; water footprint's data carries none, so its entry has no lastmod.
+    // CO2 has a provider date; water footprint's is the last change of its data file.
     expect(lastmod('/co2-emissions/')).toMatch(/^\d{4}-\d{2}-\d{2}/);
     expect(lastmod('/co2-emissions/')?.slice(0, 10)).not.toBe(today);
-    expect(entry('/water-footprint/')).toBeDefined();
-    expect(lastmod('/water-footprint/')).toBeUndefined();
+    expect(lastmod('/water-footprint/')).toMatch(/^\d{4}-\d{2}-\d{2}/);
   });
 });
 

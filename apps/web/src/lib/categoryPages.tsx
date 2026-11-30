@@ -51,7 +51,7 @@ import {
 import { evaluateFreshness, type FreshnessThresholds } from '@/lib/providerFreshness';
 import { reportSectionFailure } from '@/lib/sectionFailureReporter';
 import { getWasteRecycling } from '@/lib/wasteRecycling';
-import { getWaterFootprintProducts } from '@/lib/waterFootprint';
+import { getWaterFootprint } from '@/lib/waterFootprint';
 import { ECO_CATEGORIES } from '@eco-metrics/shared';
 import type { EcoCategory } from '@eco-metrics/shared';
 
@@ -281,10 +281,11 @@ export const CATEGORY_PAGES: Partial<Record<EcoCategory, CategoryPageDefinition>
     ),
   }),
   [ECO_CATEGORIES.WATER_FOOTPRINT]: defineCategoryPage({
-    load: getWaterFootprintProducts,
+    load: getWaterFootprint,
+    lastModified: ({ meta }) => meta?.source.lastUpdated,
     Content: ({ data }) => (
       <div className="mt-8 w-full flex justify-center">
-        <WaterFootprintContent products={data} />
+        <WaterFootprintContent data={data} />
       </div>
     ),
   }),

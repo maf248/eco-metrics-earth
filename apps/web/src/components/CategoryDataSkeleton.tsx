@@ -21,12 +21,17 @@ function Bars({ children }: Readonly<{ children: ReactNode }>) {
   );
 }
 
-function Intro({ text, note }: Readonly<{ text: string; note?: string }>) {
+function Intro({ text, note, noteHeading }: Readonly<Extract<SkeletonBlock, { kind: 'intro' }>>) {
   return (
     <>
       <p className={`text-center ${note ? 'mb-3' : 'mb-6'}`}>
         <Bars>{text}</Bars>
       </p>
+      {noteHeading && (
+        <p className="mb-2 mt-6 text-center text-xl font-semibold">
+          <Bars>{noteHeading}</Bars>
+        </p>
+      )}
       {note && (
         <p className="mb-6 text-center text-sm">
           <Bars>{note}</Bars>
@@ -251,9 +256,15 @@ function ChartCard({
   );
 }
 
-function ProductList({ status }: Readonly<{ status: string }>) {
+function ProductList({
+  heading,
+  status,
+}: Readonly<Extract<SkeletonBlock, { kind: 'productList' }>>) {
   return (
     <>
+      <p className="mb-4 text-xl font-semibold">
+        <Bars>{heading}</Bars>
+      </p>
       <div className="mb-6 flex flex-wrap gap-2">
         {PRODUCT_CHIPS.map((chip) => (
           <div key={chip}>

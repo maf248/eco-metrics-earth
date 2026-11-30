@@ -6,12 +6,19 @@ import {
   PM25_EXPLANATION,
 } from '@/lib/airPollution';
 import { WASTE_INTRO } from '@/lib/wasteCopy';
+import { WATER_FOOTPRINT_HEADINGS } from '@/lib/waterFootprintHeadings';
 import { ECO_CATEGORIES } from '@eco-metrics/shared';
 import type { EcoCategory } from '@eco-metrics/shared';
 
 /** The text of a block is sample copy, drawn as bars: it wraps like the real text at any width. */
 export type SkeletonBlock =
-  | { kind: 'intro'; text: string; note?: string }
+  | {
+      kind: 'intro';
+      text: string;
+      /** Heading of the note, when it has one. */
+      noteHeading?: string;
+      note?: string;
+    }
   | { kind: 'keyFigures'; lead: string; details: readonly string[]; note?: string }
   /** A grid of headline figures: a label, a large value, short lines and a source each. */
   | {
@@ -69,7 +76,7 @@ export type SkeletonBlock =
       /** Whether the card follows another card of the page, which sets it apart by a margin. */
       follows?: boolean;
     }
-  | { kind: 'productList'; status: string };
+  | { kind: 'productList'; heading: string; status: string };
 
 /**
  * The data region of each category with live data, top to bottom, down to the first chart or
@@ -120,10 +127,12 @@ export const CATEGORY_SKELETONS: Partial<Record<EcoCategory, readonly SkeletonBl
     {
       kind: 'intro',
       text: 'Compare the water footprint of everyday products — from food and textiles to technology, manufactured goods and computing.',
+      noteHeading: WATER_FOOTPRINT_HEADINGS.comparability,
       note: 'Entries are measured on different bases — see the “Water type” column. Blue-water values count freshwater withdrawals only, green + blue values also count rainwater, green + blue + grey values add the water needed to dilute pollution, and life-cycle values differ by whether they include the water embodied in electricity. Values of different water types are not directly comparable.',
     },
     {
       kind: 'productList',
+      heading: WATER_FOOTPRINT_HEADINGS.products,
       status: 'Showing 60 of 60 products — All categories, sorted by water footprint (high to low)',
     },
   ],
