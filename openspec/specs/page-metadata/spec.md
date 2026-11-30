@@ -11,7 +11,7 @@ Defines the page-level metadata, canonical URLs, and Open Graph fields for home 
 `apps/web/src/app/layout.tsx` SHALL export a `metadata` object of type `Metadata` that includes:
 
 - `openGraph.siteName` set to `"eco-metrics earth"`
-- `twitter.card` set to `"summary"`
+- `twitter.card` set to `"summary_large_image"`
 
 #### Scenario: Layout metadata contains site name
 
@@ -21,13 +21,13 @@ Defines the page-level metadata, canonical URLs, and Open Graph fields for home 
 #### Scenario: Layout metadata contains Twitter card type
 
 - **WHEN** Next.js renders any page using the root layout
-- **THEN** the resolved `twitter.card` is `"summary"`
+- **THEN** the resolved `twitter.card` is `"summary_large_image"`
 
 ### Requirement: Home page metadata
 
 `apps/web/src/app/page.tsx` SHALL export a `metadata` object of type `Metadata` that includes:
 
-- `title` set to `"eco-metrics earth | CO2, Climate, Energy & Water Data"` (53 characters, within 50-60), rendered as-is with no template suffix
+- `title` set to `"eco-metrics earth | Climate, Energy & Environmental Data"` (56 characters, within 50-60), rendered as-is with no template suffix
 - `description` set to the shared site description (110-160 characters)
 - `alternates.canonical` set to `siteUrl() + "/"`
 - `openGraph.title` matching the page `title`
@@ -51,7 +51,7 @@ The Open Graph and Twitter objects SHALL be built with `buildOpenGraph` and `bui
 #### Scenario: Home title and description
 
 - **WHEN** `/` is requested
-- **THEN** `<title>` is `eco-metrics earth | CO2, Climate, Energy & Water Data`
+- **THEN** `<title>` is `eco-metrics earth | Climate, Energy & Environmental Data`
 - **AND** its length is between 50 and 60 characters
 - **AND** `<meta name="description">` is the shared site description, 110-160 characters
 
@@ -111,7 +111,7 @@ Every page title that is composed with the site name SHALL use `|` (space, verti
 
 ### Requirement: Single shared site description
 
-The site description SHALL be defined once, as the string `Explore environmental data on CO2 emissions, global temperature, energy sources and water footprint. Open sources, free to use, built in the open.` (146 characters), exported from `apps/web/src/lib/socialMetadata.ts`. The root layout default `description`, the home page `description` and the social image tagline SHALL all use that constant.
+The site description SHALL be defined once, as the string `Explore open data on CO2, global temperature, energy, forests, oceans, air quality, endangered species, waste and water. Cited sources, free to use.` (148 characters), exported from `apps/web/src/lib/socialMetadata.ts`. The root layout default `description`, the home page `description` and the social image tagline SHALL all use that constant.
 
 #### Scenario: Layout default description
 
@@ -191,7 +191,7 @@ The water-footprint description is defined by the `water-footprint-page` capabil
 #### Scenario: Endangered species title override
 
 - **WHEN** the page title of `/endangered-species/` is read
-- **THEN** it is "Endangered Species: IUCN Red List by Group & Country | eco-metrics earth" and the `<h1>` remains "Endangered Species"
+- **THEN** it is "Endangered Species & IUCN Red List Data | eco-metrics earth" and the `<h1>` remains "Endangered Species"
 
 #### Scenario: Air quality describes live content
 
@@ -222,3 +222,12 @@ The metadata of a category page without live data SHALL declare `robots` as `noi
 
 - **WHEN** `/` or `/data-sources/` is requested
 - **THEN** the HTML contains no `robots` meta tag with `noindex`
+
+### Requirement: Category titles fit a search result
+
+The full `<title>` of every category page, with the ` | eco-metrics earth` suffix, SHALL be at most 60 characters.
+
+#### Scenario: Title length
+
+- **WHEN** the unit test iterates over every `EcoCategory`
+- **THEN** the title plus ` | eco-metrics earth` is at most 60 characters

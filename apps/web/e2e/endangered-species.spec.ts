@@ -6,6 +6,7 @@ import {
   CATEGORY_METADATA_TITLES,
   categoryPage,
 } from './utils/pages';
+import { structuredDataBlocks } from './utils/structuredData';
 
 const PAGE_URL = '/endangered-species/';
 const API_BASE_URL = process.env['API_BASE_URL'] || 'http://localhost:3001/api/v1';
@@ -465,15 +466,13 @@ test.describe('Endangered Species page', () => {
       request,
     }) => {
       const html = await (await request.get(PAGE_URL)).text();
-      const blocks = [
-        ...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g),
-      ];
+      const blocks = structuredDataBlocks(html, 'Dataset');
 
       expect(blocks).toHaveLength(1);
-      const dataset = JSON.parse(blocks[0][1]);
+      const dataset = JSON.parse(blocks[0]);
       expect(dataset['@type']).toBe('Dataset');
       expect(dataset.url).toMatch(/\/endangered-species\/$/);
-      expect(blocks[0][1].match(/"@type":"Dataset"/g)).toHaveLength(1);
+      expect(blocks[0].match(/"@type":"Dataset"/g)).toHaveLength(1);
       const sources = [dataset.isBasedOn].flat() as {
         '@type': string;
         publisher: { name: string };

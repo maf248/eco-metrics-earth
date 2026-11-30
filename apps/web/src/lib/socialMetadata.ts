@@ -9,7 +9,7 @@ export const SITE_NAME = 'eco-metrics earth';
 
 /** Single site description: layout default, home page and social card tagline. */
 export const SITE_DESCRIPTION =
-  'Explore environmental data on CO2 emissions, global temperature, energy sources and water footprint. Open sources, free to use, built in the open.';
+  'Explore open data on CO2, global temperature, energy, forests, oceans, air quality, endangered species, waste and water. Cited sources, free to use.';
 
 /**
  * Site-wide social card, served by `app/og-image.png/route.tsx`.
@@ -22,7 +22,7 @@ export const OG_IMAGE = {
   url: '/og-image.png',
   width: 1200,
   height: 630,
-  alt: 'eco-metrics earth | Environmental data on CO2, climate, energy and water',
+  alt: 'eco-metrics earth | Open data on climate, energy, nature, waste and water',
   type: 'image/png',
 } as const;
 
@@ -48,6 +48,7 @@ export function buildOpenGraph(fields: OpenGraph = {}): OpenGraph {
   return {
     type: 'website',
     siteName: SITE_NAME,
+    locale: 'en_US',
     images: [OG_IMAGE],
     ...fields,
   };

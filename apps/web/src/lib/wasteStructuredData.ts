@@ -1,4 +1,4 @@
-import { buildDatasetJsonLd, buildSourceWork } from '@/lib/datasetJsonLd';
+import { buildDatasetJsonLd, buildSourceWork, licenseUrl } from '@/lib/datasetJsonLd';
 import type { ApiResponseMeta, WasteRecyclingData } from '@eco-metrics/shared';
 
 interface StructuredDataInput {
@@ -19,7 +19,7 @@ export function buildWasteDatasetJsonLd({
   pageUrl,
   dataSourcesUrl,
 }: StructuredDataInput): Record<string, unknown> {
-  const { provider, sourceUrl } = meta.source;
+  const { provider, sourceUrl, license } = meta.source;
   const { title, citation } = data.dataset;
 
   return buildDatasetJsonLd({
@@ -70,6 +70,7 @@ export function buildWasteDatasetJsonLd({
       isBasedOn: buildSourceWork({
         name: title,
         citation,
+        license: licenseUrl(license),
         publisher: { name: provider, url: sourceUrl },
         url: sourceUrl,
       }),

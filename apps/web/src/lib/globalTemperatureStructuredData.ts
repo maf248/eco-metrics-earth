@@ -1,4 +1,4 @@
-import { buildDatasetJsonLd, buildSourceWork } from '@/lib/datasetJsonLd';
+import { buildDatasetJsonLd, buildOriginWork, buildProviderWork } from '@/lib/datasetJsonLd';
 import type { ApiResponseMeta, GlobalTemperatureData } from '@eco-metrics/shared';
 
 interface StructuredDataInput {
@@ -26,7 +26,7 @@ export function buildGlobalTemperatureDatasetJsonLd({
   // The union of both series: the long-run one starts earlier, the per-country one may end later.
   const startYear = Math.min(data.startYear, global.startYear);
   const endYear = Math.max(data.endYear, global.endYear);
-  const { provider, sourceUrl } = meta.source;
+  const { provider } = meta.source;
   const period = `${baseline.startYear}–${baseline.endYear}`;
   const preIndustrialPeriod = `${global.baseline.startYear}–${global.baseline.endYear}`;
 
@@ -68,22 +68,9 @@ export function buildGlobalTemperatureDatasetJsonLd({
         },
       ],
       isBasedOn: [
-        buildSourceWork({
-          name: dataset.name,
-          version: dataset.version,
-          publisher: { name: provider, url: sourceUrl },
-          url: sourceUrl,
-        }),
-        buildSourceWork({
-          name: origin.title,
-          publisher: { name: origin.producer },
-          url: origin.url,
-        }),
-        buildSourceWork({
-          name: global.origin.title,
-          publisher: { name: global.origin.producer },
-          url: global.origin.url,
-        }),
+        buildProviderWork(meta, dataset),
+        buildOriginWork(origin),
+        buildOriginWork(global.origin),
       ],
     },
   });

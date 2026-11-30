@@ -1,4 +1,5 @@
 import manifest from '@/app/manifest';
+import { SITE_DESCRIPTION } from '@/lib/socialMetadata';
 
 describe('manifest', () => {
   it('should have name "eco-metrics earth"', () => {
@@ -9,6 +10,12 @@ describe('manifest', () => {
   it('should have short_name "eco-metrics"', () => {
     const result = manifest();
     expect(result.short_name).toBe('eco-metrics');
+  });
+
+  it('should describe the site and have a stable id', () => {
+    const result = manifest();
+    expect(result.description).toBe(SITE_DESCRIPTION);
+    expect(result.id).toBe('/');
   });
 
   it('should have theme_color "#10b981"', () => {

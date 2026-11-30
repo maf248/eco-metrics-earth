@@ -7,6 +7,7 @@ import {
   LIVE_CATEGORY_SLUGS,
   CATEGORY_DESCRIPTION_SAMPLES,
 } from './utils/pages';
+import { structuredDataBlocks } from './utils/structuredData';
 
 test.describe('Trailing slash enforcement', () => {
   test('should add trailing slash when navigating without one', async ({ page }) => {
@@ -266,6 +267,52 @@ test.describe('Home page structured data', () => {
   });
 });
 
+test.describe('Breadcrumbs and data catalog', () => {
+  for (const { path, name } of [
+    { path: '/co2-emissions/', name: 'CO2 Emissions' },
+    { path: '/water-footprint/', name: 'Water Footprint' },
+    { path: '/data-sources/', name: 'Data sources' },
+    { path: '/privacy/', name: 'Privacy' },
+  ]) {
+    test(`should declare the breadcrumb of ${path}`, async ({ request }) => {
+      const html = await (await request.get(path)).text();
+      const blocks = structuredDataBlocks(html, 'BreadcrumbList');
+
+      expect(blocks).toHaveLength(1);
+      expect(JSON.parse(blocks[0]).itemListElement[1]).toMatchObject({
+        position: 2,
+        name,
+        item: `http://localhost:3000${path}`,
+      });
+    });
+  }
+
+  test('should declare no structured data on a placeholder', async ({ request }) => {
+    const html = await (await request.get('/reforestation/')).text();
+    expect(html).not.toContain('application/ld+json');
+  });
+
+  test('should declare the catalog that the datasets name', async ({ request }) => {
+    const catalogHtml = await (await request.get('/data-sources/')).text();
+    const pageHtml = await (await request.get('/co2-emissions/')).text();
+    const catalogs = structuredDataBlocks(catalogHtml, 'DataCatalog');
+    const [dataset] = structuredDataBlocks(pageHtml, 'Dataset');
+
+    expect(catalogs).toHaveLength(1);
+    expect(JSON.parse(dataset).includedInDataCatalog['@id']).toBe(JSON.parse(catalogs[0])['@id']);
+    expect(structuredDataBlocks(catalogHtml, 'Dataset')).toHaveLength(0);
+  });
+});
+
+test.describe('Response headers and locale', () => {
+  test('should declare og:locale and not announce the framework', async ({ request }) => {
+    const response = await request.get('/');
+
+    expect(await response.text()).toContain('property="og:locale" content="en_US"');
+    expect(response.headers()['x-powered-by']).toBeUndefined();
+  });
+});
+
 test.describe('Robots.txt', () => {
   test('should return 200 with correct directives', async ({ request }) => {
     const response = await request.get('/robots.txt');
@@ -305,17 +352,17 @@ test.describe('PWA manifest', () => {
 test.describe('Complete HTML on direct visits', () => {
   for (const { path, heading, content } of [
     { path: '/', heading: 'Environmental data, made readable', content: 'href="/data-sources/"' },
-    { path: '/co2-emissions/', heading: 'CO2 Emissions', content: 'application/ld+json' },
-    { path: '/energy-sources/', heading: 'Energy Sources', content: 'application/ld+json' },
-    { path: '/waste-recycling/', heading: 'Waste &amp; Recycling', content: 'application/ld+json' },
-    { path: '/ocean-health/', heading: 'Ocean Health', content: 'application/ld+json' },
-    { path: '/deforestation/', heading: 'Deforestation', content: 'application/ld+json' },
+    { path: '/co2-emissions/', heading: 'CO2 Emissions', content: '"@type":"Dataset"' },
+    { path: '/energy-sources/', heading: 'Energy Sources', content: '"@type":"Dataset"' },
+    { path: '/waste-recycling/', heading: 'Waste &amp; Recycling', content: '"@type":"Dataset"' },
+    { path: '/ocean-health/', heading: 'Ocean Health', content: '"@type":"Dataset"' },
+    { path: '/deforestation/', heading: 'Deforestation', content: '"@type":"Dataset"' },
     {
       path: '/endangered-species/',
       heading: 'Endangered Species',
-      content: 'application/ld+json',
+      content: '"@type":"Dataset"',
     },
-    { path: '/air-quality/', heading: 'Air Quality', content: 'application/ld+json' },
+    { path: '/air-quality/', heading: 'Air Quality', content: '"@type":"Dataset"' },
     { path: '/reforestation/', heading: 'Reforestation', content: 'coming soon' },
   ]) {
     test(`should deliver ${path} complete and visible without JavaScript`, async ({ request }) => {
@@ -324,6 +371,7 @@ test.describe('Complete HTML on direct visits', () => {
 
       expect(html.indexOf(heading)).toBeGreaterThan(-1);
       expect(html.indexOf('<h1')).toBeLessThan(footer);
+      expect(html.indexOf(content)).toBeGreaterThan(-1);
       expect(html.indexOf(content)).toBeLessThan(footer);
       expect(html).not.toMatch(/<div hidden id="S:/);
       expect(html).not.toContain('aria-busy="true"');

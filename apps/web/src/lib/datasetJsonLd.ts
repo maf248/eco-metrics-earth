@@ -1,16 +1,26 @@
-import type { ApiResponseMeta } from '@eco-metrics/shared';
+import {
+  buildPublisherReference,
+  DATA_CATALOG_NAME,
+  dataCatalogId,
+} from '@/lib/siteStructuredData';
+import type {
+  ApiResponseMeta,
+  DataSourceLicense,
+  DataSourceOrigin,
+  DatasetIdentity,
+} from '@eco-metrics/shared';
 
 /** Creative Commons license names as the API spells them, e.g. "CC BY-SA 4.0". */
 const CREATIVE_COMMONS_LICENSE = /^CC (BY(?:-(?:SA|NC|ND))*) (\d\.\d)$/;
 
 /**
- * Versioned license URL for a Creative Commons license name (what Google asks
- * for), or the name itself when it is not one.
+ * Versioned license URL for a Creative Commons license name, or `undefined` when it is not one:
+ * Google takes a license as a URL, never as a name.
  */
-export function licenseUrl(license: string): string {
+export function licenseUrl(license: string): string | undefined {
   const match = CREATIVE_COMMONS_LICENSE.exec(license);
   if (!match) {
-    return license;
+    return undefined;
   }
   const [, terms, version] = match;
   return `https://creativecommons.org/licenses/${terms.toLowerCase()}/${version}/`;
@@ -26,10 +36,12 @@ export interface SourceWorkInput {
   publisher: { name: string; url?: string };
   version?: string;
   citation?: string;
+  /** URL of the license of the source. */
+  license?: string;
 }
 
 /** A source as `buildSourceWork` returns it, for `isBasedOn`. */
-export type SourceWork = Record<string, unknown>;
+export type SourceWork = Record<string, unknown> & { license?: string };
 
 /**
  * A source of the page's data, for `isBasedOn`. Typed `CreativeWork`, not `Dataset`: a nested
@@ -42,15 +54,53 @@ export function buildSourceWork({
   publisher,
   version,
   citation,
+  license,
 }: SourceWorkInput): SourceWork {
   return {
     '@type': 'CreativeWork',
     name,
     ...(version === undefined ? {} : { version }),
     ...(citation === undefined ? {} : { citation }),
+    ...(license === undefined ? {} : { license }),
     publisher: { '@type': 'Organization', ...publisher },
     url,
   };
+}
+
+/** One URL per license: the Creative Commons deed when it is one, else the page the API names. */
+function originLicenseUrl({ name, url }: DataSourceLicense): string {
+  return licenseUrl(name) ?? url;
+}
+
+/** The producer of the data a provider republishes, as a source. */
+export function buildOriginWork({
+  title,
+  producer,
+  url,
+  citation,
+  license,
+}: DataSourceOrigin): SourceWork {
+  return buildSourceWork({
+    name: title,
+    publisher: { name: producer },
+    url,
+    citation,
+    license: originLicenseUrl(license),
+  });
+}
+
+/** The provider that serves the data, as a source: the dataset it publishes, or itself. */
+export function buildProviderWork(
+  { source }: ApiResponseMeta,
+  dataset: Partial<DatasetIdentity> = {},
+): SourceWork {
+  return buildSourceWork({
+    name: dataset.name ?? source.provider,
+    version: dataset.version,
+    publisher: { name: source.provider, url: source.sourceUrl },
+    url: source.sourceUrl,
+    license: licenseUrl(source.license),
+  });
 }
 
 /** The parts of a `Dataset` that differ per category; passed through unchanged. */
@@ -76,25 +126,44 @@ interface DatasetJsonLdInput {
 
 interface DatasetBody {
   creator: Record<string, unknown> | Record<string, unknown>[];
-  license: string | string[];
+  /** License names of the providers. */
+  licenses: string[];
   dateModified: string;
+}
+
+/**
+ * Every distinct license of the data: the providers' and those of the sources they republish,
+ * which may be stricter (share-alike). One value, a list, or none when no URL is known.
+ */
+function datasetLicense(
+  names: string[],
+  isBasedOn: SourceWork | SourceWork[],
+): string | string[] | undefined {
+  const urls = [...names.map(licenseUrl), ...[isBasedOn].flat().map(({ license }) => license)];
+  const distinct = [...new Set(urls.filter((url) => url !== undefined))];
+  return distinct.length > 1 ? distinct : distinct[0];
 }
 
 /** What every dataset page shares, around the parts that come from its sources. */
 function assembleDataset(
-  { creator, license, dateModified }: DatasetBody,
+  { creator, licenses, dateModified }: DatasetBody,
   { pageUrl, dataSourcesUrl, fields }: Omit<DatasetJsonLdInput, 'meta'>,
 ): Record<string, unknown> {
+  const license = datasetLicense(licenses, fields.isBasedOn);
+
   return {
     '@context': 'https://schema.org',
     '@type': 'Dataset',
+    '@id': `${pageUrl}#dataset`,
     name: fields.name,
     description: fields.description,
     url: pageUrl,
     keywords: fields.keywords,
+    inLanguage: 'en',
     isAccessibleForFree: true,
-    license,
+    ...(license === undefined ? {} : { license }),
     creator,
+    publisher: buildPublisherReference(new URL(pageUrl).origin),
     isBasedOn: fields.isBasedOn,
     dateModified,
     temporalCoverage: fields.temporalCoverage,
@@ -106,7 +175,8 @@ function assembleDataset(
     variableMeasured: fields.variableMeasured,
     includedInDataCatalog: {
       '@type': 'DataCatalog',
-      name: 'eco-metrics earth data sources',
+      '@id': dataCatalogId(dataSourcesUrl),
+      name: DATA_CATALOG_NAME,
       url: dataSourcesUrl,
     },
   };
@@ -131,7 +201,7 @@ export function buildDatasetJsonLd({
   const { license, lastUpdated } = meta.source;
 
   return assembleDataset(
-    { creator: organization(meta.source), license: licenseUrl(license), dateModified: lastUpdated },
+    { creator: organization(meta.source), licenses: [license], dateModified: lastUpdated },
     { pageUrl, dataSourcesUrl, fields },
   );
 }
@@ -143,8 +213,8 @@ interface MultiProviderDatasetJsonLdInput extends Omit<DatasetJsonLdInput, 'meta
 
 /**
  * Like {@link buildDatasetJsonLd} for a page whose data comes from several providers, each with
- * its own license: every distinct provider is a `creator`, every distinct license is listed
- * (a single value when they agree) and `dateModified` is the most recent update of any of them.
+ * its own license: every distinct provider is a `creator`, and `dateModified` is the most recent
+ * update of any of them.
  */
 export function buildMultiProviderDatasetJsonLd({
   metas,
@@ -156,7 +226,6 @@ export function buildMultiProviderDatasetJsonLd({
   const creators = sources
     .filter(({ provider }, index) => sources.findIndex((s) => s.provider === provider) === index)
     .map(organization);
-  const licenses = [...new Set(sources.map(({ license }) => licenseUrl(license)))];
   const dateModified = sources
     .map(({ lastUpdated }) => lastUpdated)
     .reduce((latest, current) => (current > latest ? current : latest));
@@ -164,7 +233,7 @@ export function buildMultiProviderDatasetJsonLd({
   return assembleDataset(
     {
       creator: creators.length === 1 ? creators[0] : creators,
-      license: licenses.length === 1 ? licenses[0] : licenses,
+      licenses: sources.map(({ license }) => license),
       dateModified,
     },
     { pageUrl, dataSourcesUrl, fields },

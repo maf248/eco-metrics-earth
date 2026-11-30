@@ -81,7 +81,7 @@ describe('HomePage — topics', () => {
     render(<HomePage />);
 
     const card = within(topics())
-      .getByRole('heading', { level: 3, name: 'Ocean Health: Sea Temperature, Sea Level & pH' })
+      .getByRole('heading', { level: 3, name: 'Ocean Temperature, Sea Level & pH Data' })
       .closest('li');
     expect(card).not.toBeNull();
     expect(
@@ -155,7 +155,7 @@ describe('HomePage — data sources and structured data', () => {
 
 describe('HomePage metadata', () => {
   it('should have the keyword-bearing home title', () => {
-    expect(metadata.title).toBe('eco-metrics earth | CO2, Climate, Energy & Water Data');
+    expect(metadata.title).toBe('eco-metrics earth | Climate, Energy & Environmental Data');
   });
 
   it('should have a title of 50-60 characters', () => {

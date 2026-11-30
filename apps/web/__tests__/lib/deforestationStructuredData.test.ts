@@ -33,7 +33,9 @@ describe('buildDeforestationDatasetJsonLd', () => {
       'Tree cover loss by dominant driver',
     ]);
     expect(sourceNames(jsonLd)).toEqual([
+      'Global Forest Resources Assessment',
       'Global Forest Resources Assessment 2025',
+      'Tree cover loss by dominant driver',
       'Tree cover loss by dominant driver (Sims et al., 2025)',
     ]);
     expect(jsonLd?.creator).toMatchObject({ name: 'Our World in Data' });
@@ -54,7 +56,10 @@ describe('buildDeforestationDatasetJsonLd', () => {
     const jsonLd = build({ forestArea: FOREST_PAYLOAD });
 
     expect(variableNames(jsonLd)).toEqual(['Forest area', 'Forest area as a share of land area']);
-    expect(sourceNames(jsonLd)).toEqual(['Global Forest Resources Assessment 2025']);
+    expect(sourceNames(jsonLd)).toEqual([
+      'Global Forest Resources Assessment',
+      'Global Forest Resources Assessment 2025',
+    ]);
     expect(jsonLd?.temporalCoverage).toBe('1990/2025');
   });
 
@@ -62,6 +67,10 @@ describe('buildDeforestationDatasetJsonLd', () => {
     const jsonLd = build({ treeCoverLoss: TREE_COVER_LOSS_PAYLOAD });
 
     expect(variableNames(jsonLd)).toEqual(['Tree cover loss by dominant driver']);
+    expect(sourceNames(jsonLd)).toEqual([
+      'Tree cover loss by dominant driver',
+      'Tree cover loss by dominant driver (Sims et al., 2025)',
+    ]);
     expect(jsonLd?.temporalCoverage).toBe('2001/2024');
   });
 

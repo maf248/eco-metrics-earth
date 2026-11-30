@@ -29,12 +29,19 @@ describe('buildEndangeredSpeciesDatasetJsonLd', () => {
     expect(jsonLd?.['@type']).toBe('Dataset');
     expect(jsonLd?.url).toBe('https://eco-metrics.earth/endangered-species/');
     expect(sourceNames(jsonLd)).toEqual([
+      'GBIF',
       'International Union for Conservation of Nature (IUCN)',
+      'Our World in Data',
       'World Wildlife Fund and Zoological Society of London',
+      'World Bank Open Data',
       'International Union for Conservation of Nature (IUCN) and UNEP-WCMC',
       'FishBase',
     ]);
     expect(jsonLd?.temporalCoverage).toBe('1970/2026');
+    expect(jsonLd?.license).toEqual([
+      'https://creativecommons.org/licenses/by/4.0/',
+      'https://creativecommons.org/licenses/by-sa/4.0/',
+    ]);
     expect((jsonLd?.creator as { name: string }[]).map(({ name }) => name)).toEqual([
       'GBIF',
       'Our World in Data',
@@ -49,7 +56,9 @@ describe('buildEndangeredSpeciesDatasetJsonLd', () => {
     });
 
     expect(sourceNames(jsonLd)).toEqual([
+      'GBIF',
       'International Union for Conservation of Nature (IUCN)',
+      'Our World in Data',
       'World Wildlife Fund and Zoological Society of London',
     ]);
     expect(JSON.stringify(jsonLd)).not.toContain('FishBase');

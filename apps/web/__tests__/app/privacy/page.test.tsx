@@ -20,6 +20,16 @@ describe('PrivacyPage', () => {
     expect(screen.getAllByRole('heading', { level: 2 }).length).toBeGreaterThanOrEqual(3);
   });
 
+  it('should declare its breadcrumb', () => {
+    const { container } = render(<PrivacyPage />);
+    const script = container.querySelector('script[type="application/ld+json"]');
+
+    expect(JSON.parse(script?.textContent ?? '')).toMatchObject({
+      '@type': 'BreadcrumbList',
+      itemListElement: [{ name: 'Home' }, { name: 'Privacy' }],
+    });
+  });
+
   it('should say there are no cookies, only a theme preference, and no accounts or forms', () => {
     const { container } = render(<PrivacyPage />);
 

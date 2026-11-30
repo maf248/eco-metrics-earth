@@ -25,6 +25,7 @@ const baseConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   trailingSlash: true,
+  poweredByHeader: false,
   transpilePackages: ['@eco-metrics/shared'],
 
   // Inlined at build time for the browser and the server: `production` or `preview` on Vercel,

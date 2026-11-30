@@ -1,4 +1,4 @@
-import { buildDatasetJsonLd, buildSourceWork } from '@/lib/datasetJsonLd';
+import { buildDatasetJsonLd, buildOriginWork, buildProviderWork } from '@/lib/datasetJsonLd';
 import type { ApiResponseMeta, EnergySourcesData } from '@eco-metrics/shared';
 
 interface StructuredDataInput {
@@ -23,7 +23,7 @@ export function buildEnergyDatasetJsonLd({
   dataSourcesUrl,
 }: StructuredDataInput): Record<string, unknown> {
   const { startYear, endYear, unit, dataset, origin } = data;
-  const { provider, sourceUrl } = meta.source;
+  const { provider } = meta.source;
 
   return buildDatasetJsonLd({
     meta,
@@ -54,19 +54,7 @@ export function buildEnergyDatasetJsonLd({
           unitText: '%',
         },
       ],
-      isBasedOn: [
-        buildSourceWork({
-          name: dataset.name,
-          version: dataset.version,
-          publisher: { name: provider, url: sourceUrl },
-          url: sourceUrl,
-        }),
-        buildSourceWork({
-          name: origin.title,
-          publisher: { name: origin.producer },
-          url: origin.url,
-        }),
-      ],
+      isBasedOn: [buildProviderWork(meta, dataset), buildOriginWork(origin)],
     },
   });
 }

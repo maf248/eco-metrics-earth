@@ -141,3 +141,12 @@ Enabling Vercel Web Analytics and Speed Insights SHALL NOT change the `Content-S
 - **GIVEN** the installed `@vercel/analytics` and `@vercel/speed-insights` packages
 - **WHEN** their production-mode script and beacon URLs are inspected
 - **THEN** every one is a root-relative path on the site's own origin, and `va.vercel-scripts.com` appears only in debug-mode or `dsn` code paths
+
+### Requirement: The web app does not announce its framework
+
+Responses of the web app SHALL NOT carry an `X-Powered-By` header.
+
+#### Scenario: No X-Powered-By
+
+- **WHEN** `/` is requested
+- **THEN** the response has no `X-Powered-By` header

@@ -1,9 +1,11 @@
 import type { Metadata } from 'next';
 
+import { JsonLd } from '@/components/JsonLd';
 import { formatUtcDate } from '@/lib/formatUtcDate';
 import { LINK_CLASS_NAME } from '@/lib/linkClassName';
 import { PAGE_TITLE_CLASS_NAME } from '@/lib/pageTitleClassName';
 import { PRIVACY_LAST_UPDATED } from '@/lib/privacyPolicy';
+import { buildBreadcrumbJsonLd } from '@/lib/siteStructuredData';
 import { siteUrl } from '@/lib/siteUrl';
 import { buildOpenGraph, buildTwitter } from '@/lib/socialMetadata';
 
@@ -30,6 +32,9 @@ const P_CLASS_NAME = 'mt-4 text-fg-body';
 export default function PrivacyPage() {
   return (
     <div className="mx-auto w-full max-w-3xl px-4 pt-header">
+      <JsonLd
+        data={buildBreadcrumbJsonLd(siteUrl(), { name: TITLE, url: `${siteUrl()}/privacy/` })}
+      />
       <div className="mt-14 space-y-10 pb-8 lg:mt-0">
         <header>
           <h1 className={PAGE_TITLE_CLASS_NAME}>Privacy</h1>

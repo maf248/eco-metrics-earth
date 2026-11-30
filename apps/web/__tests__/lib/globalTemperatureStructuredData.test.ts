@@ -74,28 +74,36 @@ describe('buildGlobalTemperatureDatasetJsonLd', () => {
         '@type': 'CreativeWork',
         name: 'Annual surface temperatures and anomalies by country',
         version: '2026-10-12',
+        license: 'https://creativecommons.org/licenses/by/4.0/',
         publisher: { '@type': 'Organization', name: provider, url: sourceUrl },
         url: sourceUrl,
       },
       {
         '@type': 'CreativeWork',
         name: TEMPERATURE_FIXTURE.origin.title,
+        citation: TEMPERATURE_FIXTURE.origin.citation,
+        license: 'https://creativecommons.org/licenses/by/4.0/',
         publisher: { '@type': 'Organization', name: 'Copernicus Climate Change Service (C3S)' },
         url: TEMPERATURE_FIXTURE.origin.url,
       },
       {
         '@type': 'CreativeWork',
         name: 'HadCRUT5',
+        citation: TEMPERATURE_FIXTURE.global.origin.citation,
+        license: 'https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/',
         publisher: { '@type': 'Organization', name: 'Met Office Hadley Centre' },
         url: 'https://www.metoffice.gov.uk/hadobs/hadcrut5/',
       },
     ]);
   });
 
-  it('should derive the license from the API license name and declare no distribution', () => {
+  it('should list the licenses of the provider and the origins and declare no distribution', () => {
     const jsonLd = build();
 
-    expect(jsonLd.license).toBe('https://creativecommons.org/licenses/by/4.0/');
+    expect(jsonLd.license).toEqual([
+      'https://creativecommons.org/licenses/by/4.0/',
+      'https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/',
+    ]);
     expect(jsonLd).not.toHaveProperty('distribution');
   });
 });

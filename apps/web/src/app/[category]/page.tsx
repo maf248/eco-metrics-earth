@@ -2,10 +2,13 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
 import { CATEGORY_PAGE_CLASS_NAME, CategoryHeader } from '@/components/CategoryHeader';
+import { JsonLd } from '@/components/JsonLd';
 import { CATEGORY_DESCRIPTIONS, getCategoryMetadataTitle } from '@/lib/categoryMetadata';
 import { CATEGORY_PAGES, loadCategoryData } from '@/lib/categoryPages';
+import { getCategoryTitle } from '@/lib/categoryTitle';
 import { isEcoCategory } from '@/lib/isEcoCategory';
 import { isLiveCategory } from '@/lib/liveCategories';
+import { buildBreadcrumbJsonLd } from '@/lib/siteStructuredData';
 import { siteUrl } from '@/lib/siteUrl';
 import { buildCategoryOgImage, buildOpenGraph, buildTwitter } from '@/lib/socialMetadata';
 import { ECO_CATEGORIES } from '@eco-metrics/shared';
@@ -74,6 +77,14 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
 
   return (
     <div className={CATEGORY_PAGE_CLASS_NAME}>
+      {isLiveCategory(category) && (
+        <JsonLd
+          data={buildBreadcrumbJsonLd(siteUrl(), {
+            name: getCategoryTitle(category),
+            url: `${siteUrl()}/${category}/`,
+          })}
+        />
+      )}
       <CategoryHeader category={category} />
       {Content && <Content data={data} />}
     </div>

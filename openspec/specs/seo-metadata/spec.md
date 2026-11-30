@@ -8,7 +8,7 @@ Defines the Open Graph, Twitter Card, icon, theme-color, and 404 metadata for th
 
 ### Requirement: Root layout has complete Open Graph metadata
 
-The root layout `Metadata` export SHALL include `openGraph.type`, `openGraph.siteName`, and a `twitter.card` of `summary_large_image`. Every route SHALL emit an `og:image` and a `twitter:image` that resolve to a 1200×630 PNG social card with alt text, so link previews render on social networks: category pages use their own category card (see "Category social cards"), every other route the site-wide card (logo, site name and tagline on the black brand background). Pages that declare their own `openGraph` or `twitter` metadata SHALL NOT lose the type, site name, image or large card. The image URL SHALL respond `200` directly, without a redirect.
+The root layout `Metadata` export SHALL include `openGraph.type`, `openGraph.siteName`, `openGraph.locale` (`en_US`) and a `twitter.card` of `summary_large_image`. Every route SHALL emit an `og:image` and a `twitter:image` that resolve to a 1200×630 PNG social card with alt text, so link previews render on social networks: category pages use their own category card (see "Category social cards"), every other route the site-wide card (logo, site name and tagline on the black brand background). Pages that declare their own `openGraph` or `twitter` metadata SHALL NOT lose the type, site name, locale, image or large card. The image URL SHALL respond `200` directly, without a redirect.
 
 #### Scenario: Open Graph type is declared
 
@@ -19,6 +19,11 @@ The root layout `Metadata` export SHALL include `openGraph.type`, `openGraph.sit
 
 - **WHEN** a social crawler reads the HTML of the home page or any category page
 - **THEN** the page includes `<meta property="og:site_name" content="eco-metrics earth">`
+
+#### Scenario: Open Graph locale is declared
+
+- **WHEN** a social crawler reads the HTML of the home page or any category page
+- **THEN** the page includes `<meta property="og:locale" content="en_US">`
 
 #### Scenario: Open Graph image is declared
 
@@ -70,7 +75,7 @@ The `not-found.tsx` metadata export SHALL include a `description` field.
 
 ### Requirement: Social card carries a call to action
 
-The site-wide social card served at `/og-image.png` SHALL show, in addition to the logo, site name and tagline, a subtle call to action with the exact text `Explore the data →`. The CTA SHALL be visually secondary to the site name and tagline, use only the existing card palette (black `#000000` background, white and gray text, emerald `#10b981` accent) per `docs/design-system.md`, and keep sufficient text contrast. The tagline SHALL be the shared site description. `OG_IMAGE.alt` SHALL describe the new positioning (environmental data on CO2, climate, energy and water) and not use the retired "Track and visualize environmental metrics" wording. The card SHALL remain a 1200×630 PNG served with `200` and no redirect.
+The site-wide social card served at `/og-image.png` SHALL show, in addition to the logo, site name and tagline, a subtle call to action with the exact text `Explore the data →`. The CTA SHALL be visually secondary to the site name and tagline, use only the existing card palette (black `#000000` background, white and gray text, emerald `#10b981` accent) per `docs/design-system.md`, and keep sufficient text contrast. The tagline SHALL be the shared site description. `OG_IMAGE.alt` SHALL describe the new positioning (open data on climate, energy, nature, waste and water) and not use the retired "Track and visualize environmental metrics" wording. The card SHALL remain a 1200×630 PNG served with `200` and no redirect.
 
 #### Scenario: Card still renders as before
 
@@ -100,7 +105,7 @@ The site-wide social card served at `/og-image.png` SHALL show, in addition to t
 
 #### Scenario: Placeholder categories have a card
 
-- **WHEN** `GET /air-quality/og-image.png` is requested
+- **WHEN** `GET /reforestation/og-image.png` is requested
 - **THEN** the response is `200` with `Content-Type: image/png`
 
 #### Scenario: Unknown slug has no card

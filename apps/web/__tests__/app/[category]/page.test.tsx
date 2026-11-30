@@ -107,6 +107,39 @@ jest.mock('next/navigation', () => ({
 }));
 
 describe('CategoryPage', () => {
+  it('should declare the breadcrumb of a live category', async () => {
+    const element = await CategoryPage({ params: Promise.resolve({ category: 'energy-sources' }) });
+    const { container } = render(element);
+    const blocks = [...container.querySelectorAll('script[type="application/ld+json"]')].map(
+      (script) => JSON.parse(script.textContent ?? '') as Record<string, unknown>,
+    );
+
+    expect(blocks.map((block) => block['@type'])).toEqual(['BreadcrumbList', 'Dataset']);
+    expect(blocks[0].itemListElement).toEqual([
+      expect.objectContaining({ name: 'Home', item: 'http://localhost:3000/' }),
+      expect.objectContaining({
+        name: 'Energy Sources',
+        item: 'http://localhost:3000/energy-sources/',
+      }),
+    ]);
+  });
+
+  it.each(['co2-emissions', 'waste-recycling', 'deforestation'])(
+    'should declare one breadcrumb on %s',
+    async (category) => {
+      const { container } = render(await CategoryPage({ params: Promise.resolve({ category }) }));
+
+      expect(container.innerHTML.match(/"@type":"BreadcrumbList"/g)).toHaveLength(1);
+    },
+  );
+
+  it('should declare no structured data on a placeholder', async () => {
+    const element = await CategoryPage({ params: Promise.resolve({ category: 'reforestation' }) });
+    const { container } = render(element);
+
+    expect(container.querySelector('script[type="application/ld+json"]')).toBeNull();
+  });
+
   it('should render an h1 heading', async () => {
     const element = await CategoryPage({ params: Promise.resolve({ category: 'reforestation' }) });
     render(element);
@@ -250,7 +283,7 @@ describe('generateMetadata', () => {
   it.each([
     ['co2-emissions', 'CO2 Emissions by Country'],
     ['global-temperature', 'Global Temperature Anomalies by Country'],
-    ['ocean-health', 'Ocean Health: Sea Temperature, Sea Level & pH'],
+    ['ocean-health', 'Ocean Temperature, Sea Level & pH Data'],
   ] as const)('should return the keyword-bearing title for %s', async (category, title) => {
     const metadata = await generateMetadata({ params: Promise.resolve({ category }) });
     expect(metadata.title).toBe(title);

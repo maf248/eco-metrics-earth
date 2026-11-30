@@ -1,12 +1,13 @@
 import {
   buildMultiProviderDatasetJsonLd,
+  buildOriginWork,
+  buildProviderWork,
   buildSourceWork,
   type SourceWork,
 } from '@/lib/datasetJsonLd';
 import { formatDayMonthYear } from '@/lib/oceanHealthKeyFigures';
 import type {
   ApiResponseMeta,
-  DataSourceOrigin,
   OceanHeatContentData,
   OceanPhData,
   OceanSeaLevelData,
@@ -44,20 +45,6 @@ interface Coverage {
 
 function yearCoverage(startYear: number, endYear: number): Coverage {
   return { from: `${startYear}-01-01`, to: `${endYear}-12-31` };
-}
-
-function originWork({ title, producer, url }: DataSourceOrigin): SourceWork {
-  return buildSourceWork({ name: title, publisher: { name: producer }, url });
-}
-
-/** The republisher as a source, once per dataset: Our World in Data serves three sections. */
-function processorWork({ source }: ApiResponseMeta, name: string, version?: string): SourceWork {
-  return buildSourceWork({
-    name,
-    version,
-    publisher: { name: source.provider, url: source.sourceUrl },
-    url: source.sourceUrl,
-  });
 }
 
 /**
@@ -101,8 +88,8 @@ export function buildOceanHealthDatasetJsonLd({
         `${data.startYear}, with its ${data.baseline.startYear}–${data.baseline.endYear} climatology, ` +
         `the latest value (${formatDayMonthYear(data.latest.date)}) and the daily record`,
     );
-    addWork(`provider:${meta.source.provider}`, processorWork(meta, meta.source.provider));
-    addWork(`origin:${data.origin.title}`, originWork(data.origin));
+    addWork(`provider:${meta.source.provider}`, buildProviderWork(meta));
+    addWork(`origin:${data.origin.title}`, buildOriginWork(data.origin));
   }
 
   if (anomaly) {
@@ -121,9 +108,9 @@ export function buildOceanHealthDatasetJsonLd({
     );
     addWork(
       `dataset:${data.dataset.name}:${data.dataset.version}`,
-      processorWork(meta, data.dataset.name, data.dataset.version),
+      buildProviderWork(meta, data.dataset),
     );
-    addWork(`origin:${data.origin.title}`, originWork(data.origin));
+    addWork(`origin:${data.origin.title}`, buildOriginWork(data.origin));
   }
 
   if (heat) {
@@ -142,11 +129,11 @@ export function buildOceanHealthDatasetJsonLd({
     for (const depth of data.depths) {
       addWork(
         `dataset:${depth.dataset.name}:${depth.dataset.version}`,
-        processorWork(meta, depth.dataset.name, depth.dataset.version),
+        buildProviderWork(meta, depth.dataset),
       );
     }
     for (const origin of data.origins) {
-      addWork(`origin:${origin.title}`, originWork(origin));
+      addWork(`origin:${origin.title}`, buildOriginWork(origin));
     }
     // The research groups behind each series are named in the payload; the last origin (the EPA
     // indicator page) is where their estimates are compiled and documented.
@@ -179,10 +166,10 @@ export function buildOceanHealthDatasetJsonLd({
       `the global mean sea level anomaly measured by satellite altimetry, per mission, with its ` +
         `${data.trend.value} ${data.trend.unit} trend`,
     );
-    addWork(`origin:${data.origin.title}`, originWork(data.origin));
+    addWork(`origin:${data.origin.title}`, buildOriginWork(data.origin));
     // NOAA's laboratory is both the provider and the producer: it is credited once, as the origin.
     if (meta.source.provider !== data.origin.producer) {
-      addWork(`provider:${meta.source.provider}`, processorWork(meta, meta.source.provider));
+      addWork(`provider:${meta.source.provider}`, buildProviderWork(meta));
     }
   }
 
@@ -200,9 +187,9 @@ export function buildOceanHealthDatasetJsonLd({
     );
     addWork(
       `dataset:${data.dataset.name}:${data.dataset.version}`,
-      processorWork(meta, data.dataset.name, data.dataset.version),
+      buildProviderWork(meta, data.dataset),
     );
-    addWork(`origin:${data.origin.title}`, originWork(data.origin));
+    addWork(`origin:${data.origin.title}`, buildOriginWork(data.origin));
   }
 
   if (metas.length === 0) {

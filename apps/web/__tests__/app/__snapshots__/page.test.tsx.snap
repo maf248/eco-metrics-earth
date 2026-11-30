@@ -8,7 +8,7 @@ exports[`HomePage snapshots should match the full page snapshot 1`] = `
     <script
       type="application/ld+json"
     >
-      {"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"http://localhost:3000/#organization","name":"eco-metrics earth","url":"http://localhost:3000/","logo":"http://localhost:3000/icons/apple-touch-icon.png"},{"@type":"WebSite","@id":"http://localhost:3000/#website","name":"eco-metrics earth","url":"http://localhost:3000/","description":"Explore environmental data on CO2 emissions, global temperature, energy sources and water footprint. Open sources, free to use, built in the open.","inLanguage":"en","publisher":{"@id":"http://localhost:3000/#organization"}}]}
+      {"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"http://localhost:3000/#organization","name":"eco-metrics earth","url":"http://localhost:3000/","logo":"http://localhost:3000/icons/apple-touch-icon.png","sameAs":["https://github.com/maf248/eco-metrics-earth"]},{"@type":"WebSite","@id":"http://localhost:3000/#website","name":"eco-metrics earth","url":"http://localhost:3000/","description":"Explore open data on CO2, global temperature, energy, forests, oceans, air quality, endangered species, waste and water. Cited sources, free to use.","inLanguage":"en","publisher":{"@id":"http://localhost:3000/#organization"}}]}
     </script>
     <div
       class="mt-14 flex max-w-3xl flex-col items-center gap-6 text-center lg:mt-0"
@@ -307,7 +307,7 @@ exports[`HomePage snapshots should match the full page snapshot 1`] = `
         <p
           class="mx-auto mt-4 max-w-2xl text-pretty text-fg-secondary"
         >
-          Explore environmental data on CO2 emissions, global temperature, energy sources and water footprint. Open sources, free to use, built in the open.
+          Explore open data on CO2, global temperature, energy, forests, oceans, air quality, endangered species, waste and water. Cited sources, free to use.
         </p>
       </div>
       <a
@@ -619,7 +619,7 @@ exports[`HomePage snapshots should match the full page snapshot 1`] = `
               <h3
                 class="text-lg font-semibold text-fg"
               >
-                Endangered Species: IUCN Red List by Group & Country
+                Endangered Species & IUCN Red List Data
               </h3>
             </div>
             <p
@@ -1087,7 +1087,7 @@ exports[`HomePage snapshots should match the full page snapshot 1`] = `
               <h3
                 class="text-lg font-semibold text-fg"
               >
-                Ocean Health: Sea Temperature, Sea Level & pH
+                Ocean Temperature, Sea Level & pH Data
               </h3>
             </div>
             <p

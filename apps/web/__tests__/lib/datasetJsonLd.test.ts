@@ -1,6 +1,8 @@
 import {
   buildDatasetJsonLd,
   buildMultiProviderDatasetJsonLd,
+  buildOriginWork,
+  buildProviderWork,
   buildSourceWork,
   licenseUrl,
 } from '@/lib/datasetJsonLd';
@@ -43,7 +45,9 @@ describe('buildDatasetJsonLd', () => {
     expect(jsonLd).toMatchObject({
       '@context': 'https://schema.org',
       '@type': 'Dataset',
+      '@id': 'https://eco-metrics.earth/thing/#dataset',
       url: 'https://eco-metrics.earth/thing/',
+      inLanguage: 'en',
       isAccessibleForFree: true,
       license: 'https://creativecommons.org/licenses/by/4.0/',
       creator: {
@@ -51,13 +55,45 @@ describe('buildDatasetJsonLd', () => {
         name: 'Our World in Data',
         url: 'https://ourworldindata.org',
       },
+      publisher: {
+        '@type': 'Organization',
+        '@id': 'https://eco-metrics.earth/#organization',
+        name: 'eco-metrics earth',
+        url: 'https://eco-metrics.earth/',
+      },
       dateModified: CO2_META.source.lastUpdated,
       spatialCoverage: { '@type': 'Place', name: 'World' },
       includedInDataCatalog: {
         '@type': 'DataCatalog',
+        '@id': 'https://eco-metrics.earth/data-sources/#catalog',
         url: 'https://eco-metrics.earth/data-sources/',
       },
     });
+  });
+
+  it('should add the licenses of the sources, each once', () => {
+    const shareAlike = 'https://creativecommons.org/licenses/by-sa/4.0/';
+    const jsonLd = buildDatasetJsonLd({
+      meta: CO2_META,
+      pageUrl: 'https://eco-metrics.earth/thing/',
+      dataSourcesUrl: 'https://eco-metrics.earth/data-sources/',
+      fields: {
+        ...fields,
+        isBasedOn: [
+          { name: 'A', license: 'https://creativecommons.org/licenses/by/4.0/' },
+          { name: 'B', license: shareAlike },
+          { name: 'C' },
+        ],
+      },
+    });
+
+    expect(jsonLd.license).toEqual(['https://creativecommons.org/licenses/by/4.0/', shareAlike]);
+  });
+
+  it('should leave the license out when no URL is known', () => {
+    const jsonLd = build({ ...CO2_META, source: { ...CO2_META.source, license: 'ODbL 1.0' } });
+
+    expect(jsonLd).not.toHaveProperty('license');
   });
 
   it('should not declare a distribution', () => {
@@ -101,6 +137,55 @@ describe('buildSourceWork', () => {
   });
 });
 
+describe('buildOriginWork', () => {
+  const origin = {
+    producer: 'Producer',
+    title: 'Upstream',
+    url: 'https://example.org/upstream/',
+    license: { name: 'CC BY-SA 4.0', url: 'https://example.org/terms/' },
+  };
+
+  it('should credit the producer under the Creative Commons deed of its license', () => {
+    expect(buildOriginWork({ ...origin, citation: 'Producer (2026).' })).toEqual({
+      '@type': 'CreativeWork',
+      name: 'Upstream',
+      citation: 'Producer (2026).',
+      license: 'https://creativecommons.org/licenses/by-sa/4.0/',
+      publisher: { '@type': 'Organization', name: 'Producer' },
+      url: 'https://example.org/upstream/',
+    });
+  });
+
+  it('should keep the license page of any other license', () => {
+    const license = { name: 'Public domain', url: 'https://example.org/terms/' };
+
+    expect(buildOriginWork({ ...origin, license }).license).toBe('https://example.org/terms/');
+  });
+});
+
+describe('buildProviderWork', () => {
+  const publisher = {
+    '@type': 'Organization',
+    name: 'Our World in Data',
+    url: 'https://ourworldindata.org',
+  };
+
+  it('should name the dataset the provider publishes', () => {
+    expect(buildProviderWork(CO2_META, { name: 'Data', version: '1' })).toEqual({
+      '@type': 'CreativeWork',
+      name: 'Data',
+      version: '1',
+      license: 'https://creativecommons.org/licenses/by/4.0/',
+      publisher,
+      url: 'https://ourworldindata.org',
+    });
+  });
+
+  it('should name the provider when no dataset is known', () => {
+    expect(buildProviderWork(CO2_META)).toMatchObject({ name: 'Our World in Data', publisher });
+  });
+});
+
 describe('licenseUrl', () => {
   it.each([
     ['CC BY 4.0', 'https://creativecommons.org/licenses/by/4.0/'],
@@ -110,8 +195,8 @@ describe('licenseUrl', () => {
     expect(licenseUrl(license)).toBe(url);
   });
 
-  it.each(['ODbL 1.0', 'CC0 1.0', 'Public domain'])('should keep %s as is', (license) => {
-    expect(licenseUrl(license)).toBe(license);
+  it.each(['ODbL 1.0', 'CC0 1.0', 'Public domain'])('should know no URL for %s', (license) => {
+    expect(licenseUrl(license)).toBeUndefined();
   });
 });
 
@@ -131,7 +216,7 @@ describe('buildMultiProviderDatasetJsonLd', () => {
     fields,
   };
 
-  it('should list every distinct provider as a creator and every distinct license', () => {
+  it('should list every distinct provider as a creator and only license URLs', () => {
     const jsonLd = buildMultiProviderDatasetJsonLd({
       ...input,
       metas: [CO2_META, other, CO2_META],
@@ -141,10 +226,7 @@ describe('buildMultiProviderDatasetJsonLd', () => {
       { '@type': 'Organization', name: 'Our World in Data', url: 'https://ourworldindata.org' },
       { '@type': 'Organization', name: 'Another Provider', url: 'https://another.example' },
     ]);
-    expect(jsonLd.license).toEqual([
-      'https://creativecommons.org/licenses/by/4.0/',
-      'Public domain',
-    ]);
+    expect(jsonLd.license).toBe('https://creativecommons.org/licenses/by/4.0/');
   });
 
   it('should use the most recent update of any provider as dateModified', () => {

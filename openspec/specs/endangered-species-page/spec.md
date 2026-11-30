@@ -272,12 +272,12 @@ Each block SHALL show a "Data:" attribution (`DataAttribution`) built from its p
 
 ### Requirement: Page metadata, title, structured data and discoverability
 
-The page title SHALL be "Endangered Species: IUCN Red List by Group & Country" (the root template appends ` | eco-metrics earth`) while the `<h1>` SHALL stay "Endangered Species"; the meta description SHALL be the live description of the page-metadata capability; the page SHALL be indexable (no `noindex`), appear in the sitemap with the home card, and have a category `og-image`. The page SHALL render one schema.org `Dataset` JSON-LD built with `buildMultiProviderDatasetJsonLd` from the sections that are shown, listing the origins of every shown section as `isBasedOn` `CreativeWork` entries and the license of each, and none when no section is shown.
+The page title SHALL be "Endangered Species & IUCN Red List Data" (the root template appends ` | eco-metrics earth`) while the `<h1>` SHALL stay "Endangered Species"; the meta description SHALL be the live description of the page-metadata capability; the page SHALL be indexable (no `noindex`), appear in the sitemap with the home card, and have a category `og-image`. The page SHALL render one schema.org `Dataset` JSON-LD built with `buildMultiProviderDatasetJsonLd` from the sections that are shown, listing the provider and the origins of every shown section as `isBasedOn` `CreativeWork` entries and the license of each, and none when no section is shown.
 
 #### Scenario: Title and heading
 
 - **WHEN** `/endangered-species/` is rendered
-- **THEN** the title is "Endangered Species: IUCN Red List by Group & Country | eco-metrics earth" and the `<h1>` is "Endangered Species"
+- **THEN** the title is "Endangered Species & IUCN Red List Data | eco-metrics earth" and the `<h1>` is "Endangered Species"
 
 #### Scenario: Indexable and listed
 
@@ -288,13 +288,14 @@ The page title SHALL be "Endangered Species: IUCN Red List by Group & Country" (
 
 - **GIVEN** the World Bank section unavailable
 - **WHEN** the JSON-LD is built
-- **THEN** it lists the IUCN (GBIF) and the WWF/ZSL origins and not the World Bank ones
+- **THEN** it lists GBIF, IUCN, Our World in Data and WWF/ZSL and nothing of the World Bank section
+- **AND** its `license` has both CC BY 4.0 and CC BY-SA 4.0
 
 #### Scenario: No JSON-LD without data
 
 - **GIVEN** no section shown
 - **WHEN** the page content is built
-- **THEN** no JSON-LD is rendered
+- **THEN** no `Dataset` JSON-LD is rendered
 
 ### Requirement: The skeleton matches the page
 

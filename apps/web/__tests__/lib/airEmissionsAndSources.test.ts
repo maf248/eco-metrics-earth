@@ -119,6 +119,10 @@ describe('sources of PM2.5', () => {
 });
 
 describe('buildAirQualityDatasetJsonLd', () => {
+  const sourceCredits = (jsonLd: Record<string, unknown> | undefined): string[][] =>
+    (jsonLd?.isBasedOn as { name: string; publisher: { name: string } }[]).map(
+      ({ name, publisher }) => [name, publisher.name],
+    );
   const urls = {
     pageUrl: 'https://example.org/air-quality/',
     dataSourcesUrl: 'https://example.org/data-sources/',
@@ -145,17 +149,40 @@ describe('buildAirQualityDatasetJsonLd', () => {
     });
     expect(jsonLd?.creator).toHaveLength(4);
     expect(jsonLd?.variableMeasured).toHaveLength(5);
-    expect(jsonLd?.isBasedOn).toHaveLength(5);
+    expect(sourceCredits(jsonLd)).toEqual([
+      ['SatPM', 'Our World in Data'],
+      [PM25_FIXTURE.origin.title, PM25_FIXTURE.origin.producer],
+      [LIFE_EXPECTANCY_FIXTURE.dataset.title, AQLI_META.source.provider],
+      [EXPOSURE_FIXTURE.dataset.title, SATPM_META.source.provider],
+      ['CEDS', 'Our World in Data'],
+      [EMISSIONS_FIXTURE.origin.title, EMISSIONS_FIXTURE.origin.producer],
+      [SOURCES_FIXTURE.dataset.title, SOURCES_META.source.provider],
+    ]);
     expect(jsonLd?.description).toContain('sources of PM2.5 in 2017.');
   });
 
+  it('should credit the provider and the producer of the emissions on their own', () => {
+    const jsonLd = buildAirQualityDatasetJsonLd({
+      ...urls,
+      sections: { emissions: { data: EMISSIONS_FIXTURE, meta: OWID_META } },
+    });
+
+    expect(sourceCredits(jsonLd)).toEqual([
+      ['CEDS', 'Our World in Data'],
+      [EMISSIONS_FIXTURE.origin.title, EMISSIONS_FIXTURE.origin.producer],
+    ]);
+  });
+
   it('should describe only the sections present, and nothing without any', () => {
-    expect(
-      buildAirQualityDatasetJsonLd({
-        ...urls,
-        sections: { sources: { data: SOURCES_FIXTURE, meta: SOURCES_META } },
-      }),
-    ).toMatchObject({ temporalCoverage: '2017/2017' });
+    const jsonLd = buildAirQualityDatasetJsonLd({
+      ...urls,
+      sections: { sources: { data: SOURCES_FIXTURE, meta: SOURCES_META } },
+    });
+
+    expect(jsonLd).toMatchObject({ temporalCoverage: '2017/2017' });
+    expect(sourceCredits(jsonLd)).toEqual([
+      [SOURCES_FIXTURE.dataset.title, SOURCES_META.source.provider],
+    ]);
     expect(buildAirQualityDatasetJsonLd({ ...urls, sections: {} })).toBeUndefined();
   });
 });

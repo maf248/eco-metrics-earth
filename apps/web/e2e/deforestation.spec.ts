@@ -6,6 +6,7 @@ import {
   CATEGORY_METADATA_TITLES,
   categoryPage,
 } from './utils/pages';
+import { structuredDataBlocks } from './utils/structuredData';
 
 const API_BASE_URL = process.env['API_BASE_URL'] || 'http://localhost:3001/api/v1';
 const PAGE_URL = '/deforestation/';
@@ -163,20 +164,18 @@ test.describe('Deforestation page', () => {
       request,
     }) => {
       const html = await (await request.get(PAGE_URL)).text();
-      const blocks = [
-        ...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g),
-      ];
+      const blocks = structuredDataBlocks(html, 'Dataset');
 
       expect(blocks).toHaveLength(1);
-      const dataset = JSON.parse(blocks[0][1]);
+      const dataset = JSON.parse(blocks[0]);
       expect(dataset['@type']).toBe('Dataset');
       expect(dataset.url).toMatch(/\/deforestation\/$/);
       expect(dataset.name).toBe('Forest area and tree cover loss by country');
       expect(dataset.temporalCoverage).toBe('1990/2025');
       expect(dataset.variableMeasured.length).toBeGreaterThanOrEqual(2);
-      expect(blocks[0][1].match(/"@type":"Dataset"/g)).toHaveLength(1);
+      expect(blocks[0].match(/"@type":"Dataset"/g)).toHaveLength(1);
       const sources = [dataset.isBasedOn].flat();
-      expect(sources).toHaveLength(2);
+      expect(sources).toHaveLength(4);
       for (const source of sources) {
         expect(source['@type']).toBe('CreativeWork');
       }

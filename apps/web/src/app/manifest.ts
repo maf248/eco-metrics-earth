@@ -1,9 +1,13 @@
 import { MetadataRoute } from 'next';
 
+import { SITE_DESCRIPTION } from '@/lib/socialMetadata';
+
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: 'eco-metrics earth',
     short_name: 'eco-metrics',
+    description: SITE_DESCRIPTION,
+    id: '/',
     start_url: '/',
     display: 'standalone',
     theme_color: '#10b981',

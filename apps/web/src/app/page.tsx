@@ -16,7 +16,7 @@ import { siteUrl } from '@/lib/siteUrl';
 import { SITE_DESCRIPTION, buildOpenGraph, buildTwitter } from '@/lib/socialMetadata';
 import type { EcoCategory } from '@eco-metrics/shared';
 
-const TITLE = 'eco-metrics earth | CO2, Climate, Energy & Water Data';
+const TITLE = 'eco-metrics earth | Climate, Energy & Environmental Data';
 const DESCRIPTION = SITE_DESCRIPTION;
 const HEADLINE = 'Environmental data, made readable';
 
