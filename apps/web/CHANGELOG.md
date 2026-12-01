@@ -1,3 +1,9 @@
+## [2.28.0](https://github.com/maf248/eco-metrics-earth/compare/web-v2.27.0...web-v2.28.0) (2026-12-01)
+
+### Bug Fixes
+
+* **web:** let other sites embed the public images ([e522bf9](https://github.com/maf248/eco-metrics-earth/commit/e522bf9f7d8bc5e72935143fa66a79d71be92855))
+
 ## [2.27.0](https://github.com/maf248/eco-metrics-earth/compare/web-v2.26.0...web-v2.27.0) (2026-11-30)
 
 ### Bug Fixes

@@ -1,3 +1,5 @@
+## [2.24.0](https://github.com/maf248/eco-metrics-earth/compare/api-v2.23.0...api-v2.24.0) (2026-12-01)
+
 ## [2.23.0](https://github.com/maf248/eco-metrics-earth/compare/api-v2.22.0...api-v2.23.0) (2026-11-30)
 
 ### Bug Fixes

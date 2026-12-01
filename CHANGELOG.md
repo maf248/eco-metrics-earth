@@ -1,3 +1,14 @@
+## [2.32.0](https://github.com/maf248/eco-metrics-earth/compare/v2.31.0...v2.32.0) (2026-12-01)
+
+### Features
+
+* **seo:** refine metadata and structured data ([6f95f57](https://github.com/maf248/eco-metrics-earth/commit/6f95f5747d8fe3f78b2ff830dabf3411b45755c1))
+* **water-footprint:** add structured data, data date and headings ([510a67f](https://github.com/maf248/eco-metrics-earth/commit/510a67f11a93e371706338a04898d6a3ee6079fa))
+
+### Bug Fixes
+
+* **web:** let other sites embed the public images ([e522bf9](https://github.com/maf248/eco-metrics-earth/commit/e522bf9f7d8bc5e72935143fa66a79d71be92855))
+
 ## [2.31.0](https://github.com/maf248/eco-metrics-earth/compare/v2.30.0...v2.31.0) (2026-11-30)
 
 ### Features
