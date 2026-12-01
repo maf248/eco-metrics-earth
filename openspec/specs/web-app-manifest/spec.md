@@ -12,6 +12,8 @@ Defines the PWA web app manifest served by the Next.js app.
 
 - `name`: `"eco-metrics earth"`
 - `short_name`: `"eco-metrics"`
+- `description`: the shared site description
+- `id`: `"/"`
 - `start_url`: `"/"`
 - `display`: `"standalone"`
 - `theme_color`: `"#10b981"`

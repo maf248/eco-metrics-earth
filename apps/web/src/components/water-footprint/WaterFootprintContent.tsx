@@ -1,12 +1,19 @@
 import Link from 'next/link';
 
+import { JsonLd } from '@/components/JsonLd';
 import { SourceAttribution } from '@/components/SourceAttribution';
 import { WaterFootprintTable } from '@/components/water-footprint/WaterFootprintTable';
+import { formatUtcDate } from '@/lib/formatUtcDate';
 import { LINK_CLASS_NAME } from '@/lib/linkClassName';
+import { siteUrl } from '@/lib/siteUrl';
+import type { WaterFootprintPayload } from '@/lib/waterFootprint';
+import { WATER_FOOTPRINT_HEADINGS } from '@/lib/waterFootprintHeadings';
+import { buildWaterFootprintDatasetJsonLd } from '@/lib/waterFootprintStructuredData';
+import { ECO_CATEGORIES } from '@eco-metrics/shared';
 import type { DataSourcePublisher, WaterFootprintProduct } from '@eco-metrics/shared';
 
 interface WaterFootprintContentProps {
-  products: WaterFootprintProduct[];
+  data: WaterFootprintPayload;
 }
 
 function distinctPublishers(products: WaterFootprintProduct[]): DataSourcePublisher[] {
@@ -19,15 +26,31 @@ function distinctPublishers(products: WaterFootprintProduct[]): DataSourcePublis
   return [...byName.values()];
 }
 
-export function WaterFootprintContent({ products }: WaterFootprintContentProps) {
+export function WaterFootprintContent({ data: { products, meta } }: WaterFootprintContentProps) {
   const publishers = distinctPublishers(products);
+  const hasProducts = products.length > 0;
 
   return (
     <div className="w-full max-w-6xl sm:px-4">
+      {meta && hasProducts && (
+        <JsonLd
+          data={buildWaterFootprintDatasetJsonLd({
+            products,
+            meta,
+            pageUrl: `${siteUrl()}/${ECO_CATEGORIES.WATER_FOOTPRINT}/`,
+            dataSourcesUrl: `${siteUrl()}/data-sources/`,
+          })}
+        />
+      )}
       <p className="mb-3 text-center text-fg-secondary">
         Compare the water footprint of everyday products — from food and textiles to technology,
         manufactured goods and computing.
       </p>
+      {hasProducts && (
+        <h2 className="mb-2 mt-6 text-center text-xl font-semibold text-fg">
+          {WATER_FOOTPRINT_HEADINGS.comparability}
+        </h2>
+      )}
       <p className="mb-6 text-center text-sm text-fg-muted">
         Entries are measured on different bases — see the &ldquo;Water type&rdquo; column.
         Blue-water values count freshwater withdrawals only, green + blue values also count
@@ -36,18 +59,30 @@ export function WaterFootprintContent({ products }: WaterFootprintContentProps) 
         of different water types are not directly comparable.
       </p>
 
-      {products.length === 0 && (
+      {!hasProducts && (
         <p className="text-fg-body">No water footprint data is currently available.</p>
       )}
 
-      {products.length > 0 && (
+      {hasProducts && (
         <>
+          <h2 className="mb-4 text-xl font-semibold text-fg">
+            {WATER_FOOTPRINT_HEADINGS.products}
+          </h2>
           <WaterFootprintTable products={products} />
           <p className="mt-6 text-sm text-fg-muted">
             Equivalents are illustrative references: one average shower ≈ 65 L, one full bathtub ≈
             150 L. They are not part of the cited dataset.
           </p>
           <p className="mb-8 mt-2 text-sm text-fg-muted">
+            {meta && (
+              <>
+                Compiled by {meta.source.provider}, updated{' '}
+                <time dateTime={meta.source.lastUpdated}>
+                  {formatUtcDate(meta.source.lastUpdated)}
+                </time>
+                .{' '}
+              </>
+            )}
             {publishers.length > 0 && (
               <>
                 Some values are republished by{' '}

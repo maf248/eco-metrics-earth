@@ -36,9 +36,9 @@ export const LIVE_CATEGORY_SLUGS: EcoCategory[] = [
 
 export const homePage = {
   url: '/',
-  title: 'eco-metrics earth | CO2, Climate, Energy & Water Data',
+  title: 'eco-metrics earth | Climate, Energy & Environmental Data',
   description:
-    'Explore environmental data on CO2 emissions, global temperature, energy sources and water footprint. Open sources, free to use, built in the open.',
+    'Explore open data on CO2, global temperature, energy, forests, oceans, air quality, endangered species, waste and water. Cited sources, free to use.',
 };
 
 export const waterFootprintPage = {
@@ -90,9 +90,9 @@ export const CATEGORY_METADATA_TITLES = {
   'air-quality': 'Air Pollution by Country (PM2.5)',
   'co2-emissions': 'CO2 Emissions by Country',
   deforestation: 'Forest Area & Tree Cover Loss by Country',
-  'endangered-species': 'Endangered Species: IUCN Red List by Group & Country',
+  'endangered-species': 'Endangered Species & IUCN Red List Data',
   'global-temperature': 'Global Temperature Anomalies by Country',
-  'ocean-health': 'Ocean Health: Sea Temperature, Sea Level & pH',
+  'ocean-health': 'Ocean Temperature, Sea Level & pH Data',
   'energy-sources': 'Electricity Mix by Country',
   'waste-recycling': 'Waste Generation & Recycling by Country',
   'water-footprint': waterFootprintPage.title,

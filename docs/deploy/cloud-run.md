@@ -529,8 +529,8 @@ Use `eco-metrics-api-dev` for the development service. Removing only `SNAPSHOT_P
 
 **Fix:** this is expected behavior for scale-to-zero, and the web app absorbs it:
 
-- `getWaterFootprintProducts()` makes 2 attempts of 10 s each. The first one wakes the instance and the second one finds it ready.
-- If both fail, it logs `Water footprint fetch failed after 2 attempts` and throws. During an ISR revalidation, visitors keep receiving the last good page (`x-nextjs-cache: STALE`) and the page regenerates on a later request once the API answers. A failed fetch is never cached.
+- `getWaterFootprint()` makes 2 attempts of 10 s each. The first one wakes the instance and the second one finds it ready.
+- If both fail, it logs `Water footprint data fetch failed after 2 attempts` and throws. During an ISR revalidation, visitors keep receiving the last good page (`x-nextjs-cache: STALE`) and the page regenerates on a later request once the API answers. A failed fetch is never cached.
 - `/water-footprint/` is not pre-rendered at build time: it is generated on its first request after each deploy, so that one request may wait for the cold start. If the API is down at that moment, the visitor sees the error page and the next request tries again.
 
 End users only wait on a cold start for that first request after a deploy.

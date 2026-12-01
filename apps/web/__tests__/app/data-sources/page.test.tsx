@@ -85,6 +85,17 @@ describe('DataSourcesPage', () => {
     expect(screen.getByText(/Live providers are queried at runtime/)).toBeInTheDocument();
   });
 
+  it('should declare its breadcrumb and the data catalog, without any Dataset', async () => {
+    await renderPage({ providers: [provider], datasets });
+    const blocks = [...document.querySelectorAll('script[type="application/ld+json"]')].map(
+      (script) => JSON.parse(script.textContent ?? '') as Record<string, unknown>,
+    );
+
+    expect(blocks.map((block) => block['@type'])).toEqual(['BreadcrumbList', 'DataCatalog']);
+    expect(blocks[1]['@id']).toBe('http://localhost:3000/data-sources/#catalog');
+    expect(JSON.stringify(blocks)).not.toContain('"Dataset"');
+  });
+
   it('should omit the providers section and its intro mention when there are none', async () => {
     await renderPage({ providers: [], datasets });
 

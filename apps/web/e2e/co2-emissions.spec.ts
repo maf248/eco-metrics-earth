@@ -6,6 +6,7 @@ import {
   CATEGORY_METADATA_TITLES,
   categoryPage,
 } from './utils/pages';
+import { structuredDataBlocks } from './utils/structuredData';
 
 const API_BASE_URL = process.env['API_BASE_URL'] || 'http://localhost:3001/api/v1';
 const PAGE_URL = '/co2-emissions/';
@@ -129,12 +130,10 @@ test.describe('CO2 Emissions page', () => {
 
     test('should declare a schema.org Dataset in the server-rendered HTML', async ({ request }) => {
       const html = await (await request.get(PAGE_URL)).text();
-      const blocks = [
-        ...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g),
-      ];
+      const blocks = structuredDataBlocks(html, 'Dataset');
 
       expect(blocks).toHaveLength(1);
-      const dataset = JSON.parse(blocks[0][1]);
+      const dataset = JSON.parse(blocks[0]);
       expect(dataset['@type']).toBe('Dataset');
       expect(dataset.url).toMatch(/\/co2-emissions\/$/);
       expect(dataset.name).toMatch(/^CO2 emissions by country, 1950–\d{4}$/);
@@ -143,7 +142,7 @@ test.describe('CO2 Emissions page', () => {
       expect(dataset.license).toBe('https://creativecommons.org/licenses/by/4.0/');
       expect(dataset.variableMeasured).toHaveLength(2);
       // Sources are CreativeWork: a nested Dataset would be validated as a Dataset item of its own.
-      expect(blocks[0][1].match(/"@type":"Dataset"/g)).toHaveLength(1);
+      expect(blocks[0].match(/"@type":"Dataset"/g)).toHaveLength(1);
       for (const source of [dataset.isBasedOn].flat()) {
         expect(source['@type']).toBe('CreativeWork');
       }

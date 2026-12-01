@@ -1,6 +1,7 @@
 import {
   buildMultiProviderDatasetJsonLd,
-  buildSourceWork,
+  buildOriginWork,
+  buildProviderWork,
   type SourceWork,
 } from '@/lib/datasetJsonLd';
 import type {
@@ -31,15 +32,11 @@ interface StructuredDataInput {
   dataSourcesUrl: string;
 }
 
-function originWork({ title, producer, url, citation }: DataSourceOrigin): SourceWork {
-  return buildSourceWork({ name: title, publisher: { name: producer }, url, citation });
-}
-
 /**
  * schema.org `Dataset` for the endangered species page, built from the sections that are present
  * (an unavailable section contributes nothing, and with none present there is nothing to
- * describe). One dataset, not one block per chart; `isBasedOn` credits the upstream producer of
- * each present section.
+ * describe). One dataset, not one block per chart; `isBasedOn` credits the provider and the
+ * upstream producers of each present section.
  */
 export function buildEndangeredSpeciesDatasetJsonLd({
   sections,
@@ -56,7 +53,7 @@ export function buildEndangeredSpeciesDatasetJsonLd({
   const addOrigin = (origin: DataSourceOrigin): void => {
     if (!credited.has(origin.title + origin.producer)) {
       credited.add(origin.title + origin.producer);
-      isBasedOn.push(originWork(origin));
+      isBasedOn.push(buildOriginWork(origin));
     }
   };
 
@@ -72,6 +69,7 @@ export function buildEndangeredSpeciesDatasetJsonLd({
     parts.push(
       `the number of species assessed in each IUCN Red List category, overall and for ${data.groups.length} taxonomic groups`,
     );
+    isBasedOn.push(buildProviderWork(meta));
     addOrigin(data.origin);
   }
 
@@ -87,6 +85,7 @@ export function buildEndangeredSpeciesDatasetJsonLd({
     parts.push(
       `the Living Planet Index, ${data.startYear}–${data.endYear}, for the world and ${data.regions.length - 1} regions`,
     );
+    isBasedOn.push(buildProviderWork(meta));
     addOrigin(data.origin);
   }
 
@@ -102,6 +101,7 @@ export function buildEndangeredSpeciesDatasetJsonLd({
     parts.push(
       `the number of threatened mammal, bird, fish and higher plant species in ${data.countries.length} countries in ${data.year}`,
     );
+    isBasedOn.push(buildProviderWork(meta));
     for (const origin of data.origins) {
       addOrigin(origin);
     }

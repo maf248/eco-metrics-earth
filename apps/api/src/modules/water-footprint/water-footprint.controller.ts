@@ -13,6 +13,7 @@ import {
   waterFootprintCategorySlugMap,
 } from '@eco-metrics/shared';
 
+import { WATER_FOOTPRINT_META } from './water-footprint.attribution';
 import { WaterFootprintService } from './water-footprint.service';
 
 @ApiTags('Water Footprint')
@@ -32,12 +33,12 @@ export class WaterFootprintController {
     description: 'Category slug filter',
     enum: Object.keys(waterFootprintCategorySlugMap),
   })
-  @ApiOkResponse({ description: 'Products returned successfully.' })
+  @ApiOkResponse({ description: 'Products returned successfully, with attribution.' })
   @ApiBadRequestResponse({ description: 'Invalid category filter.' })
   getProducts(@Query('category') category?: string): ApiResponse<WaterFootprintProduct[]> {
     const data =
       category === undefined ? this.service.getAllProducts() : this.service.getByCategory(category);
 
-    return { success: true, data, status: 200 };
+    return { success: true, data, status: 200, meta: WATER_FOOTPRINT_META };
   }
 }

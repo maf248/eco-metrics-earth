@@ -25,7 +25,7 @@ import {
 } from '@/lib/oceanHealth';
 import { reportSectionFailure } from '@/lib/sectionFailureReporter';
 import { getWasteRecycling } from '@/lib/wasteRecycling';
-import { getWaterFootprintProducts } from '@/lib/waterFootprint';
+import { getWaterFootprint } from '@/lib/waterFootprint';
 
 import { CO2_FIXTURE, CO2_META } from '../fixtures/co2Emissions';
 import { ENERGY_FIXTURE, ENERGY_META } from '../fixtures/energySources';
@@ -41,8 +41,9 @@ import {
   OWID_OCEAN_META,
 } from '../fixtures/oceanHealth';
 import { WASTE_FIXTURE, WASTE_META } from '../fixtures/wasteRecycling';
+import { WATER_FOOTPRINT_META, WATER_FOOTPRINT_PRODUCT } from '../fixtures/waterFootprint';
 
-jest.mock('@/lib/waterFootprint', () => ({ getWaterFootprintProducts: jest.fn() }));
+jest.mock('@/lib/waterFootprint', () => ({ getWaterFootprint: jest.fn() }));
 jest.mock('@/lib/co2Emissions', () => ({ getCo2Emissions: jest.fn() }));
 jest.mock('@/lib/globalTemperature', () => ({ getGlobalTemperature: jest.fn() }));
 jest.mock('@/lib/energySources', () => ({ getEnergySources: jest.fn() }));
@@ -108,7 +109,7 @@ describe('CATEGORY_PAGES', () => {
     const Content = CATEGORY_PAGES['water-footprint']?.Content;
     if (!Content) throw new Error('missing entry');
 
-    const { container } = render(<Content data={[]} />);
+    const { container } = render(<Content data={{ products: [] }} />);
 
     expect(container.firstElementChild).toHaveClass('mt-8', 'w-full', 'flex', 'justify-center');
     expect(screen.getByText('No water footprint data is currently available.')).toBeInTheDocument();
@@ -246,9 +247,9 @@ describe('CATEGORY_PAGES provider-backed entries', () => {
 
   it('should leave water-footprint on the plain registration', async () => {
     const definition = CATEGORY_PAGES['water-footprint'];
-    jest.mocked(getWaterFootprintProducts).mockResolvedValue([]);
+    jest.mocked(getWaterFootprint).mockResolvedValue({ products: [] });
 
-    await expect(definition?.load()).resolves.toEqual([]);
+    await expect(definition?.load()).resolves.toEqual({ products: [] });
   });
 });
 
@@ -933,7 +934,19 @@ describe('getCategoryLastModified', () => {
     await expect(getCategoryLastModified('co2-emissions')).resolves.toBeUndefined();
   });
 
-  it('should resolve to undefined for water footprint, whose data has no date', async () => {
+  it('should resolve to the data date of water footprint', async () => {
+    jest
+      .mocked(getWaterFootprint)
+      .mockResolvedValue({ products: [WATER_FOOTPRINT_PRODUCT], meta: WATER_FOOTPRINT_META });
+
+    await expect(getCategoryLastModified('water-footprint')).resolves.toEqual(
+      new Date(WATER_FOOTPRINT_META.source.lastUpdated),
+    );
+  });
+
+  it('should resolve to undefined for water footprint without attribution', async () => {
+    jest.mocked(getWaterFootprint).mockResolvedValue({ products: [WATER_FOOTPRINT_PRODUCT] });
+
     await expect(getCategoryLastModified('water-footprint')).resolves.toBeUndefined();
   });
 

@@ -108,7 +108,7 @@ describe('buildOceanHealthDatasetJsonLd', () => {
     expect(build()?.variableMeasured as unknown[]).toHaveLength(5);
   });
 
-  it('should take every creator and license from the present providers', () => {
+  it('should take every creator and license URL from the present providers and origins', () => {
     const jsonLd = build();
 
     expect((jsonLd?.creator as { name: string }[]).map(({ name }) => name)).toEqual([
@@ -118,7 +118,10 @@ describe('buildOceanHealthDatasetJsonLd', () => {
     ]);
     expect(jsonLd?.license).toEqual([
       'https://creativecommons.org/licenses/by/4.0/',
-      'Public domain',
+      'https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/',
+      'https://edg.epa.gov/epa_data_license.html',
+      'https://www.star.nesdis.noaa.gov/socd/lsa/SeaLevelRise/LSA_productspolicy.php',
+      'https://hahana.soest.hawaii.edu/hot/dataaccess.html',
     ]);
     expect(jsonLd?.dateModified).toBe('2026-11-24T00:00:00.000Z');
   });

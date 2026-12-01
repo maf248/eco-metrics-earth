@@ -5,6 +5,7 @@ import {
   CATEGORY_METADATA_TITLES,
   categoryPage,
 } from './utils/pages';
+import { structuredDataBlocks } from './utils/structuredData';
 
 const PAGE_URL = '/ocean-health/';
 
@@ -463,18 +464,16 @@ test.describe('Ocean Health page', () => {
       request,
     }) => {
       const html = await (await request.get(PAGE_URL)).text();
-      const blocks = [
-        ...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g),
-      ];
+      const blocks = structuredDataBlocks(html, 'Dataset');
 
       expect(blocks).toHaveLength(1);
-      const dataset = JSON.parse(blocks[0][1]);
+      const dataset = JSON.parse(blocks[0]);
       expect(dataset['@type']).toBe('Dataset');
       expect(dataset.url).toMatch(/\/ocean-health\/$/);
       expect(dataset.description.length).toBeGreaterThanOrEqual(50);
       expect(dataset.variableMeasured).toHaveLength(5);
       // Sources are CreativeWork: a nested Dataset would be validated as a Dataset item of its own.
-      expect(blocks[0][1].match(/"@type":"Dataset"/g)).toHaveLength(1);
+      expect(blocks[0].match(/"@type":"Dataset"/g)).toHaveLength(1);
       const sources = [dataset.isBasedOn].flat() as {
         '@type': string;
         publisher: { name: string };

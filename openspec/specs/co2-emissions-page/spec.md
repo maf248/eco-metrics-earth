@@ -228,7 +228,7 @@ An E2E spec `apps/web/e2e/co2-emissions.spec.ts` (Playwright `test(...)`, mirror
 
 ### Requirement: schema.org Dataset structured data for the CO2 page
 
-The page SHALL server-render exactly one `<script type="application/ld+json">` block describing the data behind the page (the world map, its ranking table and the explorer chart all show this one dataset, so they share this one block and none gets its own) as a schema.org `Dataset`, built from the same BFF payload as the page (no hard-coded years, units or dataset version). It SHALL carry `name` (including the year range), a `description` of 50 to 5000 characters (naming the world map and country ranking as views of the data), `url` (the canonical page URL with trailing slash), `keywords`, `isAccessibleForFree: true`, `license` as the versioned license URL when the API's license name is a Creative Commons license (derived from the name, e.g. `https://creativecommons.org/licenses/by/4.0/`, so the name stays spelled out only in the API's publisher definition) and the license name otherwise, `creator` (the provider as an `Organization`), `isBasedOn` (the upstream dataset with its name, version and publisher), `dateModified` (the provider timestamp from `meta.source.lastUpdated`), `temporalCoverage` as an ISO 8601 interval `startYear/endYear`, `spatialCoverage` (a `Place` named World with a whole-Earth `GeoShape` box), `variableMeasured` (one `PropertyValue` per metric with the payload's unit as `unitText`) and `includedInDataCatalog` (the site's `/data-sources/` page). No `distribution` is declared: the site offers no download. The JSON SHALL be serialized with `<` escaped as `\u003c`.
+The page SHALL server-render exactly one `Dataset` `<script type="application/ld+json">` block describing the data behind the page (the world map, its ranking table and the explorer chart all show this one dataset, so they share this one block and none gets its own) as a schema.org `Dataset`, built from the same BFF payload as the page (no hard-coded years, units or dataset version). It SHALL carry `name` (including the year range), a `description` of 50 to 5000 characters (naming the world map and country ranking as views of the data), `url` (the canonical page URL with trailing slash), `keywords`, `isAccessibleForFree: true`, `license` as defined by `dataset-structured-data` (always a URL, never a license name), `creator` (the provider as an `Organization`), `isBasedOn` (the dataset the provider serves, with its name, version and provider, and the Global Carbon Project from `data.origin` as its producer), `dateModified` (the provider timestamp from `meta.source.lastUpdated`), `temporalCoverage` as an ISO 8601 interval `startYear/endYear`, `spatialCoverage` (a `Place` named World with a whole-Earth `GeoShape` box), `variableMeasured` (one `PropertyValue` per metric with the payload's unit as `unitText`) and `includedInDataCatalog` (the site's `/data-sources/` page). No `distribution` is declared: the site offers no download. The JSON SHALL be serialized with `<` escaped as `\u003c`.
 
 #### Scenario: Dataset in the server-rendered HTML
 
@@ -242,8 +242,8 @@ The page SHALL server-render exactly one `<script type="application/ld+json">` b
 
 #### Scenario: Unknown license name
 
-- **WHEN** the API reports a license name that is not a Creative Commons license
-- **THEN** `license` is that name
+- **WHEN** the API reports a provider license name that is not a Creative Commons license
+- **THEN** that name is not declared: `license` has only the URLs of the origins
 
 #### Scenario: Script cannot be closed early
 

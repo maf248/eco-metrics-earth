@@ -1,6 +1,8 @@
 import { inspect } from 'node:util';
 
-import { getWaterFootprintProducts } from '@/lib/waterFootprint';
+import { getWaterFootprint } from '@/lib/waterFootprint';
+
+import { WATER_FOOTPRINT_META, WATER_FOOTPRINT_PRODUCT } from '../fixtures/waterFootprint';
 
 interface MockResponse {
   ok: boolean;
@@ -10,7 +12,7 @@ interface MockResponse {
 
 type FetchInit = RequestInit & { next?: { revalidate: number } };
 
-describe('getWaterFootprintProducts', () => {
+describe('getWaterFootprint', () => {
   const originalFetch = global.fetch;
   let consoleErrorSpy: jest.SpyInstance;
 
@@ -31,16 +33,7 @@ describe('getWaterFootprintProducts', () => {
     return fetchMock;
   };
 
-  const product = {
-    product: 'Apples',
-    category: 'Food & Beverages',
-    waterFootprintLiters: 180.1,
-    unit: 'per kg',
-    waterType: 'blue',
-    source: 'Poore & Nemecek (2018), Science',
-    sourceUrl: 'https://ourworldindata.org/grapher/water-withdrawals-per-kg-poore',
-    methodology: 'Freshwater withdrawals per kg of final product.',
-  };
+  const product = WATER_FOOTPRINT_PRODUCT;
 
   const success = async (): Promise<MockResponse> => ({
     ok: true,
@@ -55,7 +48,7 @@ describe('getWaterFootprintProducts', () => {
   it('should return products from a single request when the BFF responds with success', async () => {
     const fetchMock = mockFetch(success);
 
-    const products = await getWaterFootprintProducts();
+    const { products } = await getWaterFootprint();
 
     expect(products).toEqual([product]);
     expect(fetchMock).toHaveBeenCalledTimes(1);
@@ -68,18 +61,54 @@ describe('getWaterFootprintProducts', () => {
   it('should retry once and return products when the first attempt times out (cold start)', async () => {
     const fetchMock = mockFetch(timeout, success);
 
-    const products = await getWaterFootprintProducts();
+    const { products } = await getWaterFootprint();
 
     expect(products).toEqual([product]);
     expect(fetchMock).toHaveBeenCalledTimes(2);
     expect(consoleErrorSpy).not.toHaveBeenCalled();
   });
 
+  it('should return the attribution of the response', async () => {
+    mockFetch(async () => ({
+      ok: true,
+      status: 200,
+      json: async () => ({
+        success: true,
+        data: [product],
+        status: 200,
+        meta: WATER_FOOTPRINT_META,
+      }),
+    }));
+
+    await expect(getWaterFootprint()).resolves.toEqual({
+      products: [product],
+      meta: WATER_FOOTPRINT_META,
+    });
+  });
+
+  it.each([
+    ['has no attribution', undefined],
+    ['has a malformed attribution', { source: { provider: 'eco-metrics earth' } }],
+  ])(
+    'should return the products without attribution when the response %s',
+    async (_label, meta) => {
+      const fetchMock = mockFetch(async () => ({
+        ok: true,
+        status: 200,
+        json: async () => ({ success: true, data: [product], status: 200, meta }),
+      }));
+
+      await expect(getWaterFootprint()).resolves.toEqual({ products: [product], meta: undefined });
+      expect(fetchMock).toHaveBeenCalledTimes(1);
+      expect(consoleErrorSpy).not.toHaveBeenCalled();
+    },
+  );
+
   it('should use a new 10 s timeout signal for each attempt', async () => {
     const timeoutSpy = jest.spyOn(AbortSignal, 'timeout');
     const fetchMock = mockFetch(timeout, success);
 
-    await getWaterFootprintProducts();
+    await getWaterFootprint();
 
     expect(timeoutSpy).toHaveBeenCalledTimes(2);
     expect(timeoutSpy).toHaveBeenNthCalledWith(1, 10_000);
@@ -141,7 +170,7 @@ describe('getWaterFootprintProducts', () => {
       async (_label, failure) => {
         const fetchMock = mockFetch(failure, failure);
 
-        await expect(getWaterFootprintProducts()).rejects.toThrow(
+        await expect(getWaterFootprint()).rejects.toThrow(
           'Water footprint data could not be fetched from the BFF',
         );
 
@@ -156,7 +185,7 @@ describe('getWaterFootprintProducts', () => {
         throw lastFailure;
       });
 
-      const error: unknown = await getWaterFootprintProducts().catch((caught: unknown) => caught);
+      const error: unknown = await getWaterFootprint().catch((caught: unknown) => caught);
 
       expect(error).toBeInstanceOf(Error);
       expect((error as Error).cause).toBe(lastFailure);
@@ -178,7 +207,7 @@ describe('getWaterFootprintProducts', () => {
       process.env.INTERNAL_API_KEY = 'k'.repeat(32);
       const fetchMock = mockFetch(timeout, success);
 
-      await getWaterFootprintProducts();
+      await getWaterFootprint();
 
       for (const call of fetchMock.mock.calls) {
         const init = call[1] as FetchInit;
@@ -195,7 +224,7 @@ describe('getWaterFootprintProducts', () => {
       process.env.INTERNAL_API_KEY = 'k'.repeat(32);
       mockFetch(timeout, timeout);
 
-      await expect(getWaterFootprintProducts()).rejects.toThrow();
+      await expect(getWaterFootprint()).rejects.toThrow();
 
       expect(consoleErrorSpy).toHaveBeenCalledTimes(1);
       // inspect() renders Error messages and stacks, which JSON.stringify would drop.
@@ -207,14 +236,14 @@ describe('getWaterFootprintProducts', () => {
     it('should send no X-Internal-Api-Key header when the key is unset or whitespace', async () => {
       delete process.env.INTERNAL_API_KEY;
       let fetchMock = mockFetch(success);
-      await getWaterFootprintProducts();
+      await getWaterFootprint();
       expect((fetchMock.mock.calls[0][1] as FetchInit).headers).toEqual({
         traceparent: expect.stringMatching(/^00-[0-9a-f]{32}-[0-9a-f]{16}-00$/),
       });
 
       process.env.INTERNAL_API_KEY = '   ';
       fetchMock = mockFetch(success);
-      await getWaterFootprintProducts();
+      await getWaterFootprint();
       expect((fetchMock.mock.calls[0][1] as FetchInit).headers).toEqual({
         traceparent: expect.stringMatching(/^00-[0-9a-f]{32}-[0-9a-f]{16}-00$/),
       });

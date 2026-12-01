@@ -1,4 +1,4 @@
-import { buildDatasetJsonLd, buildSourceWork } from '@/lib/datasetJsonLd';
+import { buildDatasetJsonLd, buildOriginWork, buildProviderWork } from '@/lib/datasetJsonLd';
 import type { ApiResponseMeta, Co2EmissionsData } from '@eco-metrics/shared';
 
 interface StructuredDataInput {
@@ -22,8 +22,8 @@ export function buildCo2DatasetJsonLd({
   pageUrl,
   dataSourcesUrl,
 }: StructuredDataInput): Record<string, unknown> {
-  const { startYear, endYear, units, dataset } = data;
-  const { provider, sourceUrl } = meta.source;
+  const { startYear, endYear, units, dataset, origin } = data;
+  const { provider } = meta.source;
 
   return buildDatasetJsonLd({
     meta,
@@ -37,7 +37,7 @@ export function buildCo2DatasetJsonLd({
         `Land-use change is not included. Shown as a world map and a ranking of countries by ` +
         `emissions per person or in total for any year, and as a yearly series per country. ` +
         `Republished from ${provider} ` +
-        `(${dataset.name}, version ${dataset.version}).`,
+        `(${dataset.name}, version ${dataset.version}), produced by the ${origin.producer}.`,
       keywords: [
         'CO2 emissions',
         'carbon dioxide',
@@ -57,12 +57,7 @@ export function buildCo2DatasetJsonLd({
           unitText: units.perCapita,
         },
       ],
-      isBasedOn: buildSourceWork({
-        name: dataset.name,
-        version: dataset.version,
-        publisher: { name: provider, url: sourceUrl },
-        url: sourceUrl,
-      }),
+      isBasedOn: [buildProviderWork(meta, dataset), buildOriginWork(origin)],
     },
   });
 }

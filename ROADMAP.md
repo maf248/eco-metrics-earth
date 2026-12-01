@@ -159,6 +159,7 @@ Lista de hallazgos del análisis de repositorio, ordenados por prioridad (más c
 ### 🟢 Producto
 
 - **I13.** Investigar multi-idioma: viabilidad y costo (i18n del App Router, rutas por idioma con `hreflang` y sitemap, traducción de copys, cifras y fechas, datos de proveedores que solo vienen en inglés), qué idiomas incluir según la audiencia (español como primer candidato) y el impacto en SEO, caché e E2E. Solo evaluar; adoptarlo requiere spec.
+- **I17.** Contenedor desplegable de información adicional en cada categoría, con contenido propio y distinto en cada una: aclaraciones, texto explicativo basado en las cifras de la página o citas de frases alusivas al tema. Suma texto propio e indexable (hoy CO2 tiene unas 200 palabras fuera de las tablas). A analizar: qué tipos de contenido van en cada categoría, ubicación y diseño del desplegable (definirlo en `docs/design-system.md`), que el texto esté en el HTML del servidor aunque esté cerrado (`<details>`, como las tablas de datos), que las cifras citadas salgan del payload para que no envejezcan, y autoría, fuente verificable y derechos de cada cita. Solo evaluar; adoptarlo requiere spec.
 
 ---
 
@@ -170,4 +171,4 @@ Lista de hallazgos del análisis de repositorio, ordenados por prioridad (más c
 - **I07.** Reevaluar un subagente `designer` — se descartó porque solo haría "leer `docs/design-system.md` y aplicarlo", que ya hace `@coder` (ver _Tooling note_ en ese doc). Reconsiderarlo solo si el doc deja de ser barato de leer entero (recetas por tipo de chart, inventario de componentes, después de las categorías restantes) y hay evidencia de algo que `@coder` + `@reviewer` con el doc no cubran. Baja prioridad; si no se justifica, no se hace.
 - **I16.** Categoría de agricultura — evaluada y descartada por ahora: sumaría más deuda técnica que valor. Había datos comerciales (FAOSTAT, CC BY 4.0: tierra agrícola, fertilizante y pesticidas por hectárea, emisiones del sistema agroalimentario por país); HYDE es CC BY-NC y Poore & Nemecek no declara licencia. Reconsiderarla solo si sobra espacio después de las categorías planeadas.
 
-**Última actualización:** 28 Nov 2026
+**Última actualización:** 30 Nov 2026

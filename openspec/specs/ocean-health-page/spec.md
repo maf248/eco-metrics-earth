@@ -333,7 +333,7 @@ The page SHALL have a unique title, meta description, canonical URL with a trail
 #### Scenario: Metadata values
 
 - **WHEN** `generateMetadata` runs for `ocean-health`
-- **THEN** the title is "Ocean Health: Sea Temperature, Sea Level & pH", the description is "Ocean health data: daily sea surface temperature and its record, ocean heat content, sea level and ocean pH. Data from Copernicus, NOAA and Our World in Data." (158 characters, unique), the canonical is `{siteUrl}/ocean-health/`, `openGraph` and `twitter` match, and `robots` has no `noindex`
+- **THEN** the title is "Ocean Temperature, Sea Level & pH Data", the description is "Ocean health data: daily sea surface temperature and its record, ocean heat content, sea level and ocean pH. Data from Copernicus, NOAA and Our World in Data." (158 characters, unique), the canonical is `{siteUrl}/ocean-health/`, `openGraph` and `twitter` match, and `robots` has no `noindex`
 
 #### Scenario: Heading structure
 
@@ -369,7 +369,7 @@ The page SHALL declare exactly one schema.org `Dataset` in JSON-LD, built from t
 
 - **GIVEN** every section is unavailable
 - **WHEN** the page renders
-- **THEN** no JSON-LD is rendered
+- **THEN** no `Dataset` JSON-LD is rendered
 
 #### Scenario: Sea level is dated by its data
 

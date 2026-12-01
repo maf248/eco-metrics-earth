@@ -32,6 +32,7 @@ describe('buildOpenGraph', () => {
     expect(buildOpenGraph()).toEqual({
       type: 'website',
       siteName: SITE_NAME,
+      locale: 'en_US',
       images: [OG_IMAGE],
     });
   });

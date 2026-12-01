@@ -66,20 +66,6 @@ Dispatch category pages with live data through a registry, so new categories onl
 - **WHEN** the categories with a home card summary are compared in a unit test with the categories that have a skeleton
 - **THEN** they are the same set
 
-### Requirement: Water-footprint is migrated without behavior change
-
-The `water-footprint` entry SHALL use `getWaterFootprintProducts` as `load` and render `WaterFootprintContent` with the fetched products inside the same container as before (`mt-8 w-full flex justify-center`). The rendered output, metadata, retry behavior and error behavior of `/water-footprint/` SHALL be unchanged.
-
-#### Scenario: Existing page tests pass
-
-- **WHEN** the existing `[category]/page.test.tsx` water-footprint cases run (with only mocking adjusted to the registry if necessary)
-- **THEN** they pass with the same assertions on headings, content, empty state and thrown errors
-
-#### Scenario: Water-footprint output is identical
-
-- **WHEN** `/water-footprint/` is rendered with the same products before and after the change
-- **THEN** the markup of the page body is identical
-
 ### Requirement: Static params follow the registry
 
 `generateStaticParams` SHALL return every `ECO_CATEGORIES` slug without a registry entry, so that registering a category removes it from build-time pre-rendering without editing a second list.
@@ -137,7 +123,8 @@ The `water-footprint` entry SHALL use `getWaterFootprintProducts` as `load` and 
 
 #### Scenario: A category without dated data has no date
 
-- **WHEN** `getCategoryLastModified` is called for `water-footprint`
+- **GIVEN** the `water-footprint` entry and a payload without `meta`
+- **WHEN** `getCategoryLastModified` is called for it
 - **THEN** it resolves to `undefined`
 
 #### Scenario: A section dated by its data, not its retrieval
@@ -145,6 +132,12 @@ The `water-footprint` entry SHALL use `getWaterFootprintProducts` as `load` and 
 - **GIVEN** the `ocean-health` entry whose only section with a payload is sea level, with `data.endDate` `2025-02-15` and a `meta.source.lastUpdated` set to the retrieval time
 - **WHEN** its `lastModified` is evaluated
 - **THEN** it returns `2025-02-15`
+
+#### Scenario: Water footprint reports its data date
+
+- **GIVEN** the `water-footprint` entry and a payload with `meta`
+- **WHEN** `getCategoryLastModified` is called for it
+- **THEN** it resolves to `meta.source.lastUpdated`
 
 ### Requirement: A failed section is hidden, not the page
 
@@ -202,3 +195,18 @@ The `water-footprint` entry SHALL use `getWaterFootprintProducts` as `load` and 
 - **GIVEN** an error without a `digest`
 - **WHEN** the boundary renders
 - **THEN** it shows "Something went wrong" with the category header and "Try again", and no data unavailable panel
+
+### Requirement: Water-footprint entry
+
+The `water-footprint` entry SHALL use `getWaterFootprint` as `load` and render `WaterFootprintContent` with the fetched payload (products and attribution) inside the same container as before (`mt-8 w-full flex justify-center`). The metadata, retry behavior and error behavior of `/water-footprint/` SHALL be the ones of the plain registration.
+
+#### Scenario: Failed read
+
+- **GIVEN** a BFF that fails both attempts
+- **WHEN** the entry is loaded
+- **THEN** the load throws, so the page is not cached
+
+#### Scenario: A payload without attribution still renders
+
+- **WHEN** `/water-footprint/` is rendered with products and no `meta`
+- **THEN** the page shows the products, with no data date and no `Dataset`

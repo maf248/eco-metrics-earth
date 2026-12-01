@@ -2,6 +2,7 @@ import { expect, test, type Locator, type Page } from '@playwright/test';
 
 import { apiHeaders } from './utils/api-env.ts';
 import { CATEGORY_DESCRIPTION_SAMPLES, categoryPage } from './utils/pages';
+import { structuredDataBlocks } from './utils/structuredData';
 
 const API_BASE_URL = process.env['API_BASE_URL'] || 'http://localhost:3001/api/v1';
 const PAGE_URL = '/air-quality/';
@@ -114,13 +115,11 @@ test.describe('Air quality page', () => {
       ]) {
         expect(html).toContain(`data-testid="${testId}"`);
       }
-      const blocks = [
-        ...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g),
-      ];
+      const blocks = structuredDataBlocks(html, 'Dataset');
       expect(blocks).toHaveLength(1);
-      const dataset = JSON.parse(blocks[0][1]);
+      const dataset = JSON.parse(blocks[0]);
       expect(dataset['@type']).toBe('Dataset');
-      expect(dataset.isBasedOn).toHaveLength(5);
+      expect(dataset.isBasedOn).toHaveLength(7);
       expect(dataset.temporalCoverage).toBe('1950/2024');
     });
 

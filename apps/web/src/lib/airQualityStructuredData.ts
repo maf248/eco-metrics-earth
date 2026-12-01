@@ -1,14 +1,16 @@
 import type { AirQualityPayload } from '@/lib/airQuality';
 import {
   buildMultiProviderDatasetJsonLd,
+  buildOriginWork,
+  buildProviderWork,
   buildSourceWork,
+  licenseUrl,
   type SourceWork,
 } from '@/lib/datasetJsonLd';
 import type {
   AirEmissionsData,
   AirQualityPublication,
   ApiResponseMeta,
-  DataSourceOrigin,
   LifeExpectancyData,
   Pm25Data,
   Pm25ExposureData,
@@ -39,11 +41,7 @@ interface SectionFacts {
   endYear: number;
   text: string;
   variable: { name: string; unitText: string };
-  work: SourceWork;
-}
-
-function originWork({ title, producer, url }: DataSourceOrigin): SourceWork {
-  return buildSourceWork({ name: title, publisher: { name: producer }, url });
+  works: SourceWork[];
 }
 
 function publicationWork(
@@ -54,6 +52,7 @@ function publicationWork(
     name: title,
     publisher: { name: source.provider },
     url: source.sourceUrl,
+    license: licenseUrl(source.license),
   });
 }
 
@@ -70,28 +69,31 @@ function sectionFacts(sections: AirQualitySections): SectionFacts[] {
       ...yearsOf(pm25.data),
       text: 'annual concentration of fine particles (PM2.5)',
       variable: { name: 'PM2.5 concentration', unitText: pm25.data.unit },
-      work: originWork(pm25.data.origin),
+      works: [buildProviderWork(pm25.meta, pm25.data.dataset), buildOriginWork(pm25.data.origin)],
     },
     lifeExpectancy && {
       meta: lifeExpectancy.meta,
       ...yearsOf(lifeExpectancy.data),
       text: 'years of life lost to air pollution',
       variable: { name: 'Life expectancy lost to PM2.5', unitText: 'years' },
-      work: publicationWork(lifeExpectancy.data.dataset, lifeExpectancy.meta),
+      works: [publicationWork(lifeExpectancy.data.dataset, lifeExpectancy.meta)],
     },
     exposure && {
       meta: exposure.meta,
       ...yearsOf(exposure.data),
       text: 'share of people above the WHO guideline',
       variable: { name: 'Population exposed above the WHO guideline', unitText: '%' },
-      work: publicationWork(exposure.data.dataset, exposure.meta),
+      works: [publicationWork(exposure.data.dataset, exposure.meta)],
     },
     emissions && {
       meta: emissions.meta,
       ...yearsOf(emissions.data),
       text: 'emissions of air pollutants',
       variable: { name: 'Air pollutant emissions', unitText: emissions.data.unit },
-      work: originWork(emissions.data.origin),
+      works: [
+        buildProviderWork(emissions.meta, emissions.data.dataset),
+        buildOriginWork(emissions.data.origin),
+      ],
     },
     sources && {
       meta: sources.meta,
@@ -99,7 +101,7 @@ function sectionFacts(sections: AirQualitySections): SectionFacts[] {
       endYear: sources.data.year,
       text: `sources of PM2.5 in ${sources.data.year}`,
       variable: { name: 'PM2.5 by source', unitText: '%' },
-      work: publicationWork(sources.data.dataset, sources.meta),
+      works: [publicationWork(sources.data.dataset, sources.meta)],
     },
   ].filter((facts) => facts !== undefined);
 }
@@ -141,7 +143,7 @@ export function buildAirQualityDatasetJsonLd({
       ],
       temporalCoverage: `${Math.min(...facts.map(({ startYear }) => startYear))}/${Math.max(...facts.map(({ endYear }) => endYear))}`,
       variableMeasured: facts.map(({ variable }) => ({ '@type': 'PropertyValue', ...variable })),
-      isBasedOn: facts.map(({ work }) => work),
+      isBasedOn: facts.flatMap(({ works }) => works),
     },
   });
 }

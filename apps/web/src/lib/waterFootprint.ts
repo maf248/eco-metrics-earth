@@ -1,11 +1,18 @@
-import { fetchFromBff } from '@/lib/bffFetch';
-import type { WaterFootprintProduct } from '@eco-metrics/shared';
+import { fetchEnvelopeFromBff } from '@/lib/bffFetch';
+import type { ApiResponseMeta, WaterFootprintProduct } from '@eco-metrics/shared';
+
+export interface WaterFootprintPayload {
+  products: WaterFootprintProduct[];
+  /** Absent in a response of an API older than the attribution, which may still be cached. */
+  meta?: ApiResponseMeta;
+}
 
 /** Fetches the full water-footprint dataset from the BFF; throws when every attempt fails. */
-export function getWaterFootprintProducts(): Promise<WaterFootprintProduct[]> {
-  return fetchFromBff({
+export async function getWaterFootprint(): Promise<WaterFootprintPayload> {
+  const { data, meta } = await fetchEnvelopeFromBff({
     path: '/water-footprint/products',
     label: 'Water footprint data',
     isData: (data): data is WaterFootprintProduct[] => Array.isArray(data),
   });
+  return { products: data, meta };
 }

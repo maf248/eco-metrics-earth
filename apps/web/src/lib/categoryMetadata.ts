@@ -47,10 +47,10 @@ const METADATA_TITLE_OVERRIDES: Partial<Record<EcoCategory, string>> = {
   'waste-recycling': 'Waste Generation & Recycling by Country',
   'co2-emissions': 'CO2 Emissions by Country',
   'global-temperature': 'Global Temperature Anomalies by Country',
-  'ocean-health': 'Ocean Health: Sea Temperature, Sea Level & pH',
+  'ocean-health': 'Ocean Temperature, Sea Level & pH Data',
   'energy-sources': 'Electricity Mix by Country',
   deforestation: 'Forest Area & Tree Cover Loss by Country',
-  'endangered-species': 'Endangered Species: IUCN Red List by Group & Country',
+  'endangered-species': 'Endangered Species & IUCN Red List Data',
   'water-footprint': 'Water Footprint of Food & Products',
 };
 

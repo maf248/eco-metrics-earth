@@ -315,7 +315,7 @@ The page SHALL declare its data once as a schema.org `Dataset` in JSON-LD (rende
 #### Scenario: One Dataset block
 
 - **WHEN** the raw HTML of `/energy-sources/` is read
-- **THEN** it contains exactly one `application/ld+json` block, of `@type` `Dataset`, whose `url` ends in `/energy-sources/`
+- **THEN** it contains exactly one `application/ld+json` block whose `@type` is `Dataset` and whose `url` ends in `/energy-sources/`
 
 #### Scenario: Built from the payload
 

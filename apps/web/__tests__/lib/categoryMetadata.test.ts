@@ -132,12 +132,21 @@ describe('getCategoryMetadataTitle', () => {
     ['global-temperature', 'Global Temperature Anomalies by Country'],
     ['energy-sources', 'Electricity Mix by Country'],
     ['waste-recycling', 'Waste Generation & Recycling by Country'],
-    ['ocean-health', 'Ocean Health: Sea Temperature, Sea Level & pH'],
+    ['ocean-health', 'Ocean Temperature, Sea Level & pH Data'],
     ['deforestation', 'Forest Area & Tree Cover Loss by Country'],
-    ['endangered-species', 'Endangered Species: IUCN Red List by Group & Country'],
+    ['endangered-species', 'Endangered Species & IUCN Red List Data'],
   ] as const)('should return the keyword-bearing override for %s', (slug, title) => {
     expect(getCategoryMetadataTitle(slug)).toBe(title);
   });
+
+  it.each(Object.values(ECO_CATEGORIES))(
+    'should keep the full <title> of %s within 60 characters',
+    (slug) => {
+      expect(`${getCategoryMetadataTitle(slug)} | eco-metrics earth`.length).toBeLessThanOrEqual(
+        60,
+      );
+    },
+  );
 
   it.each(PLACEHOLDERS)('should return the category name for %s', (slug) => {
     expect(getCategoryMetadataTitle(slug)).toBe(getCategoryTitle(slug));

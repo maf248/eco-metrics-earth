@@ -1,14 +1,10 @@
 import {
   buildMultiProviderDatasetJsonLd,
-  buildSourceWork,
+  buildOriginWork,
+  buildProviderWork,
   type SourceWork,
 } from '@/lib/datasetJsonLd';
-import type {
-  ApiResponseMeta,
-  DataSourceOrigin,
-  ForestAreaData,
-  TreeCoverLossData,
-} from '@eco-metrics/shared';
+import type { ApiResponseMeta, ForestAreaData, TreeCoverLossData } from '@eco-metrics/shared';
 
 interface Payload<T> {
   data: T;
@@ -29,15 +25,11 @@ interface StructuredDataInput {
   dataSourcesUrl: string;
 }
 
-function originWork({ title, producer, url }: DataSourceOrigin): SourceWork {
-  return buildSourceWork({ name: title, publisher: { name: producer }, url });
-}
-
 /**
  * schema.org `Dataset` for the deforestation page, built from the sections that are present (an
  * unavailable section contributes nothing, and with none present there is nothing to describe).
- * One dataset, not one block per chart; `isBasedOn` credits the upstream producer of each
- * present section.
+ * One dataset, not one block per chart; `isBasedOn` credits the provider's dataset and the
+ * upstream producer of each present section.
  */
 export function buildDeforestationDatasetJsonLd({
   sections,
@@ -69,7 +61,7 @@ export function buildDeforestationDatasetJsonLd({
       `forest area by country, ${data.startYear}–${data.endYear}, in hectares and as a share of ` +
         'land area, with the net change in forest area since the first year',
     );
-    isBasedOn.push(originWork(data.origin));
+    isBasedOn.push(buildProviderWork(meta, data.dataset), buildOriginWork(data.origin));
   }
 
   if (treeCoverLoss) {
@@ -86,7 +78,7 @@ export function buildDeforestationDatasetJsonLd({
       `tree cover loss detected by satellite, ${data.startYear}–${data.endYear}, split into ` +
         `${data.drivers.length} dominant causes`,
     );
-    isBasedOn.push(originWork(data.origin));
+    isBasedOn.push(buildProviderWork(meta, data.dataset), buildOriginWork(data.origin));
   }
 
   if (metas.length === 0) {

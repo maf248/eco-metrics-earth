@@ -42,6 +42,7 @@ describe('buildWasteDatasetJsonLd source text', () => {
       '@type': 'CreativeWork',
       name: 'Another Title',
       citation: 'Another citation 2030.',
+      license: 'https://creativecommons.org/licenses/by/4.0/',
       publisher: { '@type': 'Organization', name: provider, url: sourceUrl },
       url: sourceUrl,
     });

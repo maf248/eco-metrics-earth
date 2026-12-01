@@ -53,21 +53,6 @@ The web app SHALL provide `fetchFromBff<T>({ path, label, isData })` in `apps/we
 - **WHEN** the logged arguments are inspected
 - **THEN** they do not contain the key value
 
-### Requirement: Water-footprint fetch migrated without behavior change
-
-`getWaterFootprintProducts()` SHALL be implemented on top of `fetchFromBff` (`path: '/water-footprint/products'`, `label: 'Water footprint data'`, guard `Array.isArray`), keeping its signature, retry behavior and error message unchanged. The final-failure log line is built from the helper's `label`, so its text becomes `Water footprint data fetch failed after 2 attempts` (log text is not a contract).
-
-#### Scenario: Existing behavior preserved
-
-- **WHEN** the existing `waterFootprint.test.ts` suite runs, with only its log-text assertion updated to the label-based wording
-- **THEN** it passes
-
-#### Scenario: Error message unchanged
-
-- **GIVEN** both attempts fail
-- **WHEN** `getWaterFootprintProducts()` runs
-- **THEN** it rejects with `Water footprint data could not be fetched from the BFF`
-
 ### Requirement: Data sources fetch built on the helper
 
 `getDataSources()` in `apps/web/src/lib/dataSources.ts` SHALL call `fetchFromBff` with `path: '/data-sources'`, `label: 'Data sources'` and a guard that accepts only an object whose `providers` and `datasets` are arrays, returning `DataSourcesCatalog`.
@@ -108,7 +93,7 @@ The web app SHALL provide `fetchFromBff<T>({ path, label, isData })` in `apps/we
 
 #### Scenario: Existing callers are unaffected
 
-- **WHEN** the existing `bffFetch`, `waterFootprint` and `dataSources` suites run unmodified
+- **WHEN** the `bffFetch`, `waterFootprint` and `dataSources` suites run
 - **THEN** they pass
 
 ### Requirement: CO2 emissions fetch built on the helper
@@ -264,3 +249,19 @@ Next's fetch Data Cache outlives deployments (and dev restarts), so a cached BFF
 
 - **WHEN** the five loaders are called
 - **THEN** they request `/ocean-health/sea-surface-temperature`, `/sea-surface-anomaly`, `/ocean-heat-content`, `/sea-level` and `/ocean-ph`
+
+### Requirement: Water-footprint fetch built on the envelope helper
+
+`getWaterFootprint()` SHALL be implemented on top of `fetchEnvelopeFromBff` without `requireMeta` (`path: '/water-footprint/products'`, `label: 'Water footprint data'`, guard `Array.isArray`), with the retry behavior and error message of the other reads, and SHALL resolve to `{ products, meta? }`. The final-failure log line is built from the helper's `label`: `Water footprint data fetch failed after 2 attempts` (log text is not a contract).
+
+#### Scenario: Response without attribution
+
+- **GIVEN** a successful response without `meta`
+- **WHEN** `getWaterFootprint()` runs
+- **THEN** it resolves with the products and no `meta`, after one request
+
+#### Scenario: Error message
+
+- **GIVEN** both attempts fail
+- **WHEN** `getWaterFootprint()` runs
+- **THEN** it rejects with `Water footprint data could not be fetched from the BFF`

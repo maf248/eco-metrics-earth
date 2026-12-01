@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { connection } from 'next/server';
 
+import { JsonLd } from '@/components/JsonLd';
 import { NavigationLink } from '@/components/NavigationLink';
 import { SourceAttribution } from '@/components/SourceAttribution';
 import { getCategoryTitle } from '@/lib/categoryTitle';
@@ -8,6 +9,7 @@ import { getDataSources } from '@/lib/dataSources';
 import { formatUtcDate } from '@/lib/formatUtcDate';
 import { LINK_CLASS_NAME } from '@/lib/linkClassName';
 import { PAGE_TITLE_CLASS_NAME } from '@/lib/pageTitleClassName';
+import { buildBreadcrumbJsonLd, buildDataCatalogJsonLd } from '@/lib/siteStructuredData';
 import { siteUrl } from '@/lib/siteUrl';
 import { buildOpenGraph, buildTwitter } from '@/lib/socialMetadata';
 import type {
@@ -44,9 +46,12 @@ export const metadata: Metadata = {
 export default async function DataSourcesPage() {
   await connection();
   const { providers, datasets } = await getDataSources();
+  const url = `${siteUrl()}/data-sources/`;
 
   return (
     <div className="mx-auto w-full max-w-3xl px-4 pt-header">
+      <JsonLd data={buildBreadcrumbJsonLd(siteUrl(), { name: TITLE, url })} />
+      <JsonLd data={buildDataCatalogJsonLd(siteUrl(), { url, description: DESCRIPTION })} />
       <div className="mt-14 space-y-10 pb-8 lg:mt-0">
         <header>
           <h1 className={PAGE_TITLE_CLASS_NAME}>Data sources</h1>

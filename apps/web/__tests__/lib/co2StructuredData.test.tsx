@@ -41,6 +41,7 @@ describe('buildCo2DatasetJsonLd', () => {
     expect((description as string).length).toBeGreaterThanOrEqual(50);
     expect((description as string).length).toBeLessThanOrEqual(5000);
     expect(description).toContain('Global Carbon Budget, version 2025-11-13');
+    expect(description).toContain('by the Global Carbon Project');
   });
 
   it('should derive coverage, units and dates from the payload', () => {
@@ -72,28 +73,40 @@ describe('buildCo2DatasetJsonLd', () => {
       name: 'Our World in Data',
       url: 'https://ourworldindata.org',
     });
-    expect(jsonLd.isBasedOn).toEqual({
-      '@type': 'CreativeWork',
-      name: 'Global Carbon Budget',
-      version: '2025-11-13',
-      publisher: {
-        '@type': 'Organization',
-        name: 'Our World in Data',
+    expect(jsonLd.isBasedOn).toEqual([
+      {
+        '@type': 'CreativeWork',
+        name: 'Global Carbon Budget',
+        version: '2025-11-13',
+        license: 'https://creativecommons.org/licenses/by/4.0/',
+        publisher: {
+          '@type': 'Organization',
+          name: 'Our World in Data',
+          url: 'https://ourworldindata.org',
+        },
         url: 'https://ourworldindata.org',
       },
-      url: 'https://ourworldindata.org',
-    });
-    expect(jsonLd.includedInDataCatalog).toEqual({
+      {
+        '@type': 'CreativeWork',
+        name: CO2_FIXTURE.origin.title,
+        license: 'https://creativecommons.org/licenses/by/4.0/',
+        publisher: { '@type': 'Organization', name: 'Global Carbon Project' },
+        url: CO2_FIXTURE.origin.url,
+      },
+    ]);
+    expect(jsonLd.includedInDataCatalog).toMatchObject({
       '@type': 'DataCatalog',
       name: 'eco-metrics earth data sources',
       url: DATA_SOURCES_URL,
     });
   });
+});
 
-  it('should fall back to the license name when its URL is unknown', () => {
+describe('buildCo2DatasetJsonLd with a license that is not Creative Commons', () => {
+  it('should declare only the license of the origin', () => {
     const jsonLd = build({ ...CO2_META, source: { ...CO2_META.source, license: 'ODbL 1.0' } });
 
-    expect(jsonLd.license).toBe('ODbL 1.0');
+    expect(jsonLd.license).toBe('https://creativecommons.org/licenses/by/4.0/');
   });
 });
 

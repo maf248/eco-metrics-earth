@@ -15,7 +15,7 @@ import { getEnergySources } from '@/lib/energySources';
 import { getGlobalTemperature } from '@/lib/globalTemperature';
 import { OG_IMAGE } from '@/lib/socialMetadata';
 import { getWasteRecycling } from '@/lib/wasteRecycling';
-import { getWaterFootprintProducts } from '@/lib/waterFootprint';
+import { getWaterFootprint } from '@/lib/waterFootprint';
 import { ECO_CATEGORIES } from '@eco-metrics/shared';
 
 import { CO2_FIXTURE, CO2_META } from '../../fixtures/co2Emissions';
@@ -26,18 +26,20 @@ import { WASTE_FIXTURE, WASTE_META } from '../../fixtures/wasteRecycling';
 
 jest.mock('@sentry/nextjs', () => ({ captureException: jest.fn() }));
 jest.mock('@/lib/waterFootprint', () => ({
-  getWaterFootprintProducts: jest.fn().mockResolvedValue([
-    {
-      product: 'Apples',
-      category: 'Food & Beverages',
-      waterFootprintLiters: 180.1,
-      unit: 'per kg',
-      waterType: 'blue',
-      source: 'Poore & Nemecek (2018), Science',
-      sourceUrl: 'https://ourworldindata.org/grapher/water-withdrawals-per-kg-poore',
-      methodology: 'Freshwater withdrawals per kg of final product.',
-    },
-  ]),
+  getWaterFootprint: jest.fn().mockResolvedValue({
+    products: [
+      {
+        product: 'Apples',
+        category: 'Food & Beverages',
+        waterFootprintLiters: 180.1,
+        unit: 'per kg',
+        waterType: 'blue',
+        source: 'Poore & Nemecek (2018), Science',
+        sourceUrl: 'https://ourworldindata.org/grapher/water-withdrawals-per-kg-poore',
+        methodology: 'Freshwater withdrawals per kg of final product.',
+      },
+    ],
+  }),
 }));
 
 jest.mock('@/lib/co2Emissions', () => ({
@@ -107,6 +109,39 @@ jest.mock('next/navigation', () => ({
 }));
 
 describe('CategoryPage', () => {
+  it('should declare the breadcrumb of a live category', async () => {
+    const element = await CategoryPage({ params: Promise.resolve({ category: 'energy-sources' }) });
+    const { container } = render(element);
+    const blocks = [...container.querySelectorAll('script[type="application/ld+json"]')].map(
+      (script) => JSON.parse(script.textContent ?? '') as Record<string, unknown>,
+    );
+
+    expect(blocks.map((block) => block['@type'])).toEqual(['BreadcrumbList', 'Dataset']);
+    expect(blocks[0].itemListElement).toEqual([
+      expect.objectContaining({ name: 'Home', item: 'http://localhost:3000/' }),
+      expect.objectContaining({
+        name: 'Energy Sources',
+        item: 'http://localhost:3000/energy-sources/',
+      }),
+    ]);
+  });
+
+  it.each(['co2-emissions', 'waste-recycling', 'deforestation'])(
+    'should declare one breadcrumb on %s',
+    async (category) => {
+      const { container } = render(await CategoryPage({ params: Promise.resolve({ category }) }));
+
+      expect(container.innerHTML.match(/"@type":"BreadcrumbList"/g)).toHaveLength(1);
+    },
+  );
+
+  it('should declare no structured data on a placeholder', async () => {
+    const element = await CategoryPage({ params: Promise.resolve({ category: 'reforestation' }) });
+    const { container } = render(element);
+
+    expect(container.querySelector('script[type="application/ld+json"]')).toBeNull();
+  });
+
   it('should render an h1 heading', async () => {
     const element = await CategoryPage({ params: Promise.resolve({ category: 'reforestation' }) });
     render(element);
@@ -234,7 +269,7 @@ describe('generateMetadata', () => {
   });
 
   it('should return the keyword-bearing title and map description for water-footprint', async () => {
-    jest.mocked(getWaterFootprintProducts).mockClear();
+    jest.mocked(getWaterFootprint).mockClear();
     const metadata = await generateMetadata({
       params: Promise.resolve({ category: 'water-footprint' }),
     });
@@ -244,13 +279,13 @@ describe('generateMetadata', () => {
     expect(metadata.openGraph?.description).toBe(CATEGORY_DESCRIPTIONS['water-footprint']);
     expect(metadata.twitter?.title).toBe('Water Footprint of Food & Products');
     expect(metadata.twitter?.description).toBe(CATEGORY_DESCRIPTIONS['water-footprint']);
-    expect(getWaterFootprintProducts).not.toHaveBeenCalled();
+    expect(getWaterFootprint).not.toHaveBeenCalled();
   });
 
   it.each([
     ['co2-emissions', 'CO2 Emissions by Country'],
     ['global-temperature', 'Global Temperature Anomalies by Country'],
-    ['ocean-health', 'Ocean Health: Sea Temperature, Sea Level & pH'],
+    ['ocean-health', 'Ocean Temperature, Sea Level & pH Data'],
   ] as const)('should return the keyword-bearing title for %s', async (category, title) => {
     const metadata = await generateMetadata({ params: Promise.resolve({ category }) });
     expect(metadata.title).toBe(title);
@@ -378,7 +413,7 @@ describe('notFound behavior', () => {
     expect(getCo2Emissions).not.toHaveBeenCalled();
     expect(getGlobalTemperature).not.toHaveBeenCalled();
     expect(getEnergySources).not.toHaveBeenCalled();
-    expect(getWaterFootprintProducts).not.toHaveBeenCalled();
+    expect(getWaterFootprint).not.toHaveBeenCalled();
   });
 
   it('should call notFound() from generateMetadata for an unknown category slug', async () => {
@@ -398,7 +433,7 @@ describe('CategoryPage — placeholder without a registry entry', () => {
     expect(getCo2Emissions).not.toHaveBeenCalled();
     expect(getGlobalTemperature).not.toHaveBeenCalled();
     expect(getEnergySources).not.toHaveBeenCalled();
-    expect(getWaterFootprintProducts).not.toHaveBeenCalled();
+    expect(getWaterFootprint).not.toHaveBeenCalled();
     expect(getForestArea).not.toHaveBeenCalled();
     expect(getTreeCoverLoss).not.toHaveBeenCalled();
   });
@@ -487,7 +522,7 @@ describe('CategoryPage — water-footprint branch', () => {
 
   it('should propagate a helper failure instead of rendering the page', async () => {
     const failure = new Error('Water footprint data could not be fetched from the BFF');
-    jest.mocked(getWaterFootprintProducts).mockRejectedValueOnce(failure);
+    jest.mocked(getWaterFootprint).mockRejectedValueOnce(failure);
 
     await expect(
       CategoryPage({ params: Promise.resolve({ category: 'water-footprint' }) }),
@@ -501,11 +536,11 @@ describe('CategoryPage — water-footprint branch', () => {
   });
 
   it('should not call the helper for non-water-footprint categories', async () => {
-    jest.mocked(getWaterFootprintProducts).mockClear();
+    jest.mocked(getWaterFootprint).mockClear();
 
     await CategoryPage({ params: Promise.resolve({ category: 'reforestation' }) });
 
-    expect(getWaterFootprintProducts).not.toHaveBeenCalled();
+    expect(getWaterFootprint).not.toHaveBeenCalled();
   });
 });
 

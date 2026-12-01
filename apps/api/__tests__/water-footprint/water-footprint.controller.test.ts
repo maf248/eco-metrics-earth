@@ -1,6 +1,7 @@
 import { BadRequestException } from '@nestjs/common';
 import { Test, TestingModule } from '@nestjs/testing';
 
+import { WATER_FOOTPRINT_META } from '../../src/modules/water-footprint/water-footprint.attribution';
 import { WaterFootprintController } from '../../src/modules/water-footprint/water-footprint.controller';
 import { WaterFootprintService } from '../../src/modules/water-footprint/water-footprint.service';
 
@@ -77,8 +78,19 @@ describe('WaterFootprintController', () => {
       success: true,
       data: mockProducts,
       status: 200,
+      meta: WATER_FOOTPRINT_META,
     });
     expect(service.getAllProducts).toHaveBeenCalledTimes(1);
+  });
+
+  it('should name the site as the compiler, with the license of each source left to it', () => {
+    service.getAllProducts.mockReturnValue(mockProducts);
+
+    expect(controller.getProducts().meta?.source).toMatchObject({
+      provider: 'eco-metrics earth',
+      license: 'Varies by source',
+      sourceUrl: 'https://eco-metrics.earth/',
+    });
   });
 
   it('should return filtered products for a valid category', () => {
@@ -88,6 +100,7 @@ describe('WaterFootprintController', () => {
       success: true,
       data: [mockProducts[0]],
       status: 200,
+      meta: WATER_FOOTPRINT_META,
     });
     expect(service.getByCategory).toHaveBeenCalledWith('food-beverages');
   });
@@ -109,6 +122,7 @@ describe('WaterFootprintController', () => {
       success: true,
       data: [],
       status: 200,
+      meta: WATER_FOOTPRINT_META,
     });
   });
 

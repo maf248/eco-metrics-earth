@@ -40,8 +40,8 @@ The `ApiResponse<T>` type in `packages/shared/src/lib/api-response.ts` SHALL be 
 
 #### Scenario: meta is optional and backward compatible
 
-- **GIVEN** the water-footprint endpoint's existing response literal `{ success: true, data, status: 200 }` with no `meta`
-- **WHEN** it is assigned to `ApiResponse<WaterFootprintProduct[]>`
+- **GIVEN** the data sources endpoint's response literal `{ success: true, data, status: 200 }` with no `meta`
+- **WHEN** it is assigned to `ApiResponse<DataSourcesCatalog>`
 - **THEN** it type-checks unchanged — `meta` is optional on both branches and no existing endpoint changes behavior
 
 #### Scenario: meta does not affect narrowing
