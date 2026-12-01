@@ -17,6 +17,14 @@ import { buildUnknownCategoryRewrite } from './src/lib/unknownCategoryRewrite';
  */
 const isDev = process.env.NODE_ENV === 'development';
 
+// Meant to be shown by other sites: social cards, icons and the favicon.
+const PUBLIC_IMAGE_SOURCES = [
+  '/og-image.png',
+  '/:category/og-image.png',
+  '/icons/:path*',
+  '/favicon.ico',
+];
+
 const withBundleAnalyzer = withBundleAnalyzerInit({
   enabled: process.env.ANALYZE === 'true',
 });
@@ -63,6 +71,11 @@ const baseConfig: NextConfig = {
           { key: 'Cross-Origin-Resource-Policy', value: 'same-origin' },
         ],
       },
+      // After the general rule: the last one to set a header wins, so this overrides only CORP.
+      ...PUBLIC_IMAGE_SOURCES.map((source) => ({
+        source,
+        headers: [{ key: 'Cross-Origin-Resource-Policy', value: 'cross-origin' }],
+      })),
     ];
   },
 };

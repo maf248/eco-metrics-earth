@@ -2,14 +2,17 @@ import { test, expect } from '@playwright/test';
 
 import { categoryPage } from './utils/pages';
 
-function assertSecurityHeaders(headers: Record<string, string>) {
+function assertSecurityHeaders(
+  headers: Record<string, string>,
+  resourcePolicy: 'same-origin' | 'cross-origin' = 'same-origin',
+) {
   expect(headers['x-frame-options']).toBe('DENY');
   expect(headers['x-content-type-options']).toBe('nosniff');
   expect(headers['referrer-policy']).toBe('strict-origin-when-cross-origin');
   expect(headers['permissions-policy']).toBeTruthy();
   expect(headers['content-security-policy']).toBeTruthy();
   expect(headers['cross-origin-opener-policy']).toBe('same-origin');
-  expect(headers['cross-origin-resource-policy']).toBe('same-origin');
+  expect(headers['cross-origin-resource-policy']).toBe(resourcePolicy);
 }
 
 test.describe('Security headers on home page', () => {
@@ -93,4 +96,33 @@ test.describe('Security headers on 404 page', () => {
     const headers = response?.headers() ?? {};
     assertSecurityHeaders(headers);
   });
+});
+
+test.describe('Security headers on static files', () => {
+  for (const path of [
+    '/og-image.png',
+    '/co2-emissions/og-image.png',
+    '/reforestation/og-image.png',
+    '/icons/apple-touch-icon.png',
+    '/icons/eco-metrics-earth.svg',
+    '/favicon.ico',
+  ]) {
+    test(`should let other sites embed ${path}`, async ({ request }) => {
+      const page = await request.get('/');
+      const response = await request.get(path);
+      expect(response.status()).toBe(200);
+      const headers = response.headers();
+      assertSecurityHeaders(headers, 'cross-origin');
+      expect(headers['content-security-policy']).toBe(page.headers()['content-security-policy']);
+      expect(headers['permissions-policy']).toBe(page.headers()['permissions-policy']);
+    });
+  }
+
+  for (const path of ['/geo/world-silhouette.svg', '/manifest.webmanifest']) {
+    test(`should keep ${path} same-origin`, async ({ request }) => {
+      const response = await request.get(path);
+      expect(response.status()).toBe(200);
+      assertSecurityHeaders(response.headers());
+    });
+  }
 });

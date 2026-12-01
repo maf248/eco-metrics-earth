@@ -106,6 +106,13 @@ On Vercel the RSC request of a category generated on demand is routed as `/<slug
 - **Production:** `curl -s -o /dev/null -w '%{http_code} %{content_type}\n' -H 'RSC: 1' https://eco-metrics.earth/co2-emissions/` must print `200 text/x-component`.
 - **Develop preview** (behind Vercel Authentication, so no curl): in DevTools, Network, the `?_rsc=` requests to categories must answer `200`. Check it before opening the PR to `main`.
 
+## Post-deploy check: public images
+
+The social cards, `/icons/*` and `/favicon.ico` override the site-wide `Cross-Origin-Resource-Policy`, and Vercel may resolve overlapping header rules differently from a local server. Verify on production with `curl -sI <url> | grep -i cross-origin-resource-policy`:
+
+- `/og-image.png`, `/co2-emissions/og-image.png`, `/icons/apple-touch-icon.png` and `/favicon.ico` must print a single `cross-origin`.
+- `/` and `/geo/world-silhouette.svg` must print a single `same-origin`.
+
 ## Troubleshooting
 
 ### A production deployment is stuck waiting for a check

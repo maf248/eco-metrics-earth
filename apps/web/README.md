@@ -120,13 +120,15 @@ Additional SEO outputs:
 
 Applied to all routes via `async headers()`:
 
-| Header                    | Value                                                                         |
-| ------------------------- | ----------------------------------------------------------------------------- |
-| `Content-Security-Policy` | `default-src 'self'`; `unsafe-eval` added in development only (Turbopack HMR) |
-| `X-Frame-Options`         | `DENY`                                                                        |
-| `X-Content-Type-Options`  | `nosniff`                                                                     |
-| `Referrer-Policy`         | `strict-origin-when-cross-origin`                                             |
-| `Permissions-Policy`      | `camera=(), microphone=(), geolocation=()`                                    |
+| Header                         | Value                                                                                                          |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------- |
+| `Content-Security-Policy`      | `default-src 'self'`; `unsafe-eval` added in development only (Turbopack HMR)                                  |
+| `X-Frame-Options`              | `DENY`                                                                                                         |
+| `X-Content-Type-Options`       | `nosniff`                                                                                                      |
+| `Referrer-Policy`              | `strict-origin-when-cross-origin`                                                                              |
+| `Permissions-Policy`           | `camera=(), microphone=(), geolocation=(), payment=(), usb=(), midi=()`                                        |
+| `Cross-Origin-Opener-Policy`   | `same-origin`                                                                                                  |
+| `Cross-Origin-Resource-Policy` | `same-origin`; `cross-origin` on the social cards, `/icons/*` and `/favicon.ico`, so other sites can show them |
 
 `trailingSlash: true` is set in `next.config.ts` — all canonical URLs end with `/`.
 
