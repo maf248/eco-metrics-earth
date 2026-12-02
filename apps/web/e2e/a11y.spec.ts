@@ -15,8 +15,10 @@ async function analyzeSettled(page: Page): ReturnType<AxeBuilder['analyze']> {
   await page.addStyleTag({
     content: '*, *::before, *::after { transition: none !important; animation: none !important; }',
   });
+  // The brand types out after hydration, which a cold dev server can delay past the default 5 s.
   await expect(page.locator(selectors.brandLink).filter({ visible: true })).toContainText(
     '~ eco-metrics.earth',
+    { timeout: 15_000 },
   );
   return new AxeBuilder({ page }).analyze();
 }
