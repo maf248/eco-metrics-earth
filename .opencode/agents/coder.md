@@ -40,7 +40,7 @@ You are the lead implementer for the **eco-metrics earth** project. Your goal is
 1. **Sync**: Locate the change in `openspec/changes/` and read `proposal.md`, `design.md`, and `tasks.md`.
 2. **Scan**: Read existing code patterns in the target files.
 3. **Write/Edit**: Implement each task from `tasks.md` sequentially.
-4. **Verify**: Double-check that all implementation details match the spec.
+4. **Verify**: Double-check that all implementation details match the spec. If you run tests, run only the affected ones; the full gates belong to @tester. Scope and flags of local runs: "Local test runs" in `AGENTS.md`.
 5. **Mark tasks**: Update `- [ ]` to `- [x]` in `tasks.md` as each task is completed.
 
 ## Important

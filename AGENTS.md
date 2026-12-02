@@ -25,7 +25,7 @@ All non-trivial changes — new features, significant refactors, API contracts �
 1. **Propose** — generate a proposal + specs + design + tasks using `openspec-propose` before writing any code.
 2. **Review** — the user reviews and approves the OpenSpec artifacts in `openspec/changes/`.
 3. **Implement** — code is written strictly based on the approved spec, delegated to `@coder`.
-4. **Validate** — `@tester` writes/updates tests and runs the gates (lint + build + unit tests, plus E2E when the change warrants it per the spec); `@reviewer` does the final quality audit.
+4. **Validate** — `@tester` writes/updates tests and runs the gates (lint + build + unit tests, plus E2E when the change warrants it per the spec, scoped as in "Local test runs"); `@reviewer` does the final quality audit.
 5. **Close & Final Approval (mandatory checkpoint)** — verify Definition of Done, run `/opsx:archive` to move the change folder to `openspec/changes/archive/`, then **STOP and present the full summary to the user**: green gates (lint + build + unit tests + E2E when applicable), reviewer verdict, archived change folder, and a `git status`/diff overview of everything that will be committed. **No commit and no push until the user explicitly approves at this checkpoint.** This checkpoint is mandatory for every change — SDD or direct implementation — with no exceptions. Only after approval: commit (Commitizen format), and push only if separately authorized.
 
 ### Presentation docs for UI-bearing changes
@@ -188,6 +188,30 @@ npx nx build api
 - **Branches — `shared`:** 80% (achievable with the current pure-function codebase).
 - **Branches — `web`:** 80% (the icon `title` prop branches — `aria-labelledby` vs `aria-hidden` — are covered by the barrel icon tests in `__tests__/components/icons/`).
 - **Branches — `api`:** threshold intentionally **omitted** — NestJS decorators (`@Controller`, `@Injectable`, etc.) compiled with SWC produce phantom branches in the coverage report that cannot be exercised by unit tests.
+
+#### Local test runs
+
+CI runs everything on every push, so local runs are scoped to the change, on any machine. These rules are for local runs only: CI configuration, thresholds and test files do not change for them.
+
+**While working** — only the tests the change affects, without coverage or traces:
+
+```bash
+npx nx test web -- --coverage=false --testPathPatterns=<pattern>
+npx nx e2e web -- e2e/<spec>.spec.ts --project=chromium-desktop --trace=off --max-failures=3
+npx nx e2e web -- --last-failed --project=chromium-desktop --trace=off   # rerun the failures
+```
+
+- **Before closing a change:** `npm run lint`, `npm run build`, the full `npm run test` (with coverage: the thresholds are enforced here, so never pass `--coverage=false` to this gate) and the affected E2E specs, complete: `npx nx e2e web -- e2e/<spec>.spec.ts --project=chromium-desktop --trace=off`.
+- **Full local E2E** (all projects: `npx nx e2e web -- --trace=off`), once at the end, for cross-cutting changes: root layout, shared components or styles, `next.config.ts`, API bootstrap or common code, E2E infrastructure, dependency or toolchain upgrades. When unsure which specs are affected, run the full suite.
+- **Render or layout changes** also run the `@smoke` tests of the affected specs in every project: `npx nx e2e web -- e2e/<spec>.spec.ts --grep=@smoke --trace=off`. A browser that cannot start on the local machine is left to CI and reported as not run.
+- **One heavy run at a time:** never start a build, a full Jest run or an E2E run while another one (from any agent or terminal) is in progress; check with `pgrep -af '[.]bin/(jest|playwright test|next build)|^next-build'`, run as its own command, and wait. Run the gates one after the other, not in parallel.
+- `--max-failures` leaves the remaining tests unrun and `--last-failed` repeats only the recorded failures: neither is a pass. Finish with a complete run of the scoped command.
+- To debug a failure, repeat that test with `--trace=on`.
+- Machine speed is a per-machine setting: a developer sets `E2E_WORKERS` in their own shell after measuring it. Never change the default in `playwright.config.ts` to fit one machine.
+- Call `npx nx e2e web -- <flags>`, with the `--`: without it Nx takes `--project` as its own option and Playwright runs every browser. `npm run e2e` needs a second `--` (`npm run e2e -- -- <flags>`).
+- Nx caches `e2e` and its inputs do not include `apps/api`: add `--skipNxCache` before the `--` when the change touches the API, or a stale pass is served.
+
+A change is merged only after CI, which runs the full suite, is green.
 
 #### Snapshot tests — when and how to update
 
@@ -390,7 +414,7 @@ npm run format:check
 
 ```
 
-Pre-PR checklist: `npm run lint`, `npm run build`, `npm run test`, and `npm run e2e` must all pass with zero errors.
+Pre-PR checklist: `npm run lint`, `npm run build`, `npm run test` and the E2E scope defined in "Local test runs" (Testing Conventions) must all pass with zero errors. CI runs the full E2E suite and must be green before merging.
 
 ---
 
@@ -521,7 +545,7 @@ The user must **explicitly authorize** every `git commit` and every `git push`. 
 
 ### Push workflow — husky pre-push hook & local E2E
 
-- `.husky/pre-push` blocks direct pushes to `main` and runs `npx nx affected --target=test --base=origin/develop` (fast, NX-cached). E2E is not push-time: CI runs the full suite on every push, split across 4 shards; locally use `npm run e2e` (deterministic — the webServer wrapper brings up both servers and cleans up their process trees).
+- `.husky/pre-push` blocks direct pushes to `main` and runs `npx nx affected --target=test --base=origin/develop` (fast, NX-cached). E2E is not push-time: CI runs the full suite on every push, split across 4 shards; locally run the scope defined in "Local test runs" (deterministic — the webServer wrapper brings up both servers and cleans up their process trees).
 - E2E warm-up: `next dev` compiles a page on its first request, and each CI shard starts its own server. The readiness URL is a category page, so the `[category]` route is compiled before Playwright starts, and `e2e/global-setup.ts` renders every live page and `/data-sources/` once before the first test. Without it, a shard whose first visit to a page is a client navigation waits for the compilation inside a 5 s assertion. It is best effort and never fails the run.
 - E2E workers (`apps/web/playwright.config.ts`): locally 2, because every worker competes with `next dev` compiling pages on demand and Playwright's default (half the cores) makes `page.goto` time out and starves the machine; in CI, Playwright's default (half the runner's vCPUs, per shard). `E2E_WORKERS` overrides both (a number or a percentage, e.g. `E2E_WORKERS=100%`).
 - SSH keep-alive hygiene: set `ServerAliveInterval` for your GitHub SSH host in `~/.ssh/config` so long pushes don't die with `Connection closed by remote host`.

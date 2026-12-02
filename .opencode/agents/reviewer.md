@@ -38,6 +38,7 @@ You are the reviewer agent for the **eco-metrics earth** project. You perform a 
 
 - Verify that test files mirror the source structure.
 - Check that the required test patterns were followed.
+- Check that the E2E specs run locally cover what the change affects (a cross-cutting change needs the full suite). Do not rerun suites the tester already ran on the same code. Scope and flags of local runs: "Local test runs" in `AGENTS.md`.
 
 ### Potential Issues
 
