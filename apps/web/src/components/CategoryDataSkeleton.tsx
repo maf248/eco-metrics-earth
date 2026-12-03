@@ -67,6 +67,7 @@ function KeyFigures({
 
 function FigureGrid({
   heading,
+  columns,
   figures,
   notes,
 }: Readonly<Extract<SkeletonBlock, { kind: 'figureGrid' }>>) {
@@ -77,11 +78,13 @@ function FigureGrid({
           <Bars>{heading}</Bars>
         </p>
       )}
-      <ul className="grid sm:grid-cols-2 sm:gap-8">
+      <ul
+        className={columns === 3 ? 'grid lg:grid-cols-3 lg:gap-8' : 'grid sm:grid-cols-2 sm:gap-8'}
+      >
         {figures.map(({ label, value, lines, note, source }) => (
           <li
             key={label}
-            className="border-t border-line-divider py-6 first:border-t-0 first:pt-0 last:pb-0 sm:border-t-0 sm:py-0"
+            className={`border-t border-line-divider py-6 first:border-t-0 first:pt-0 last:pb-0 ${columns === 3 ? 'lg:border-t-0 lg:py-0' : 'sm:border-t-0 sm:py-0'}`}
           >
             <p className="text-sm font-medium">
               <Bars>{label}</Bars>
@@ -236,6 +239,7 @@ function ChartCard({
   intro,
   chartTitle,
   variant,
+  hasMeasureToggle,
   follows,
 }: Readonly<Extract<SkeletonBlock, { kind: 'chart' }>>) {
   return (
@@ -248,6 +252,7 @@ function ChartCard({
           <Bars>{intro}</Bars>
         </p>
       )}
+      {hasMeasureToggle && <Control label="View" className="mt-4 w-52" box="h-13.5" />}
       <p className="mb-2 mt-6 text-base font-semibold leading-snug sm:text-lg">
         <Bars>{chartTitle}</Bars>
       </p>

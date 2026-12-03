@@ -6,7 +6,9 @@ import type { Response } from 'express';
 import { CopernicusClimatePulseHealthIndicator } from './copernicus-climate-pulse.health-indicator';
 import { GbifHealthIndicator } from './gbif.health-indicator';
 import { NoaaLsaHealthIndicator } from './noaa-lsa.health-indicator';
+import { NsidcHealthIndicator } from './nsidc.health-indicator';
 import { OwidHealthIndicator } from './owid.health-indicator';
+import { WgmsHealthIndicator } from './wgms.health-indicator';
 import { WorldBankHealthIndicator } from './world-bank.health-indicator';
 
 /**
@@ -24,6 +26,8 @@ export class DependenciesHealthController {
     private readonly noaaLsa: NoaaLsaHealthIndicator,
     private readonly gbif: GbifHealthIndicator,
     private readonly worldBank: WorldBankHealthIndicator,
+    private readonly wgms: WgmsHealthIndicator,
+    private readonly nsidc: NsidcHealthIndicator,
   ) {}
 
   @Get('dependencies')
@@ -45,6 +49,8 @@ export class DependenciesHealthController {
           'noaa-lsa': { status: 'up' },
           gbif: { status: 'up' },
           'world-bank': { status: 'up' },
+          wgms: { status: 'up' },
+          nsidc: { status: 'up' },
         },
         error: {},
         details: {
@@ -53,6 +59,8 @@ export class DependenciesHealthController {
           'noaa-lsa': { status: 'up' },
           gbif: { status: 'up' },
           'world-bank': { status: 'up' },
+          wgms: { status: 'up' },
+          nsidc: { status: 'up' },
         },
       },
     },
@@ -66,6 +74,8 @@ export class DependenciesHealthController {
         () => this.noaaLsa.check(),
         () => this.gbif.check(),
         () => this.worldBank.check(),
+        () => this.wgms.check(),
+        () => this.nsidc.check(),
       ]);
     } catch (error) {
       // Terminus signals failure with a ServiceUnavailableException whose response is the

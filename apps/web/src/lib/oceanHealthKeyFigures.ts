@@ -26,6 +26,13 @@ const dayFormatter = new Intl.DateTimeFormat(LOCALE, {
   timeZone: 'UTC',
 });
 
+const longDayFormatter = new Intl.DateTimeFormat(LOCALE, {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
+
 const monthFormatter = new Intl.DateTimeFormat(LOCALE, {
   month: 'long',
   year: 'numeric',
@@ -44,9 +51,16 @@ export function formatTemperature(value: number): string {
   return temperatureFormatter.format(value);
 }
 
-/** An ISO calendar date as `22 Nov 2026`, read in UTC (no timezone drift). */
-export function formatDayMonthYear(isoDate: string): string {
-  const parts = dayFormatter.formatToParts(utc(isoDate));
+/**
+ * An ISO calendar date as `22 Nov 2026` (or `22 November 2026` with `monthStyle` `long`), read in
+ * UTC (no timezone drift).
+ */
+export function formatDayMonthYear(
+  isoDate: string,
+  monthStyle: 'short' | 'long' = 'short',
+): string {
+  const formatter = monthStyle === 'long' ? longDayFormatter : dayFormatter;
+  const parts = formatter.formatToParts(utc(isoDate));
   const part = (type: string): string => parts.find((item) => item.type === type)?.value ?? '';
   return `${part('day')} ${part('month')} ${part('year')}`;
 }

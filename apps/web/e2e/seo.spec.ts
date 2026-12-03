@@ -9,6 +9,9 @@ import {
 } from './utils/pages';
 import { structuredDataBlocks } from './utils/structuredData';
 
+/** Last row of `fixtures/nsidc/*_seaice_extent_daily_v4.0.csv`: the data date of the glacier melting page. */
+const SEA_ICE_LATEST_DATE = '2026-12-01';
+
 test.describe('Trailing slash enforcement', () => {
   test('should add trailing slash when navigating without one', async ({ page }) => {
     await page.goto('/reforestation');
@@ -79,6 +82,7 @@ test.describe('Category page metadata', () => {
       'global-temperature',
       'deforestation',
       'ocean-health',
+      'glacier-melting',
       'endangered-species',
       'energy-sources',
       'waste-recycling',
@@ -225,6 +229,8 @@ test.describe('Sitemap.xml', () => {
     expect(lastmod('/co2-emissions/')).toMatch(/^\d{4}-\d{2}-\d{2}/);
     expect(lastmod('/co2-emissions/')?.slice(0, 10)).not.toBe(today);
     expect(lastmod('/water-footprint/')).toMatch(/^\d{4}-\d{2}-\d{2}/);
+    // Glacier melting is dated by its newest data: the latest day of the sea ice fixtures.
+    expect(lastmod('/glacier-melting/')?.slice(0, 10)).toBe(SEA_ICE_LATEST_DATE);
   });
 });
 
@@ -240,6 +246,7 @@ test.describe('Robots meta', () => {
     '/co2-emissions/',
     '/air-quality/',
     '/ocean-health/',
+    '/glacier-melting/',
     '/deforestation/',
     '/endangered-species/',
     '/data-sources/',
@@ -355,6 +362,7 @@ test.describe('Complete HTML on direct visits', () => {
     { path: '/energy-sources/', heading: 'Energy Sources', content: '"@type":"Dataset"' },
     { path: '/waste-recycling/', heading: 'Waste &amp; Recycling', content: '"@type":"Dataset"' },
     { path: '/ocean-health/', heading: 'Ocean Health', content: '"@type":"Dataset"' },
+    { path: '/glacier-melting/', heading: 'Glacier Melting', content: '"@type":"Dataset"' },
     { path: '/deforestation/', heading: 'Deforestation', content: '"@type":"Dataset"' },
     {
       path: '/endangered-species/',

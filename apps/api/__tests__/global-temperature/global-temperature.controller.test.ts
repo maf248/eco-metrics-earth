@@ -200,6 +200,8 @@ describe('GET /api/v1/global-temperature', () => {
       'noaa-lsa',
       'gbif',
       'world-bank',
+      'wgms',
+      'nsidc',
     ]);
   });
 

@@ -243,6 +243,22 @@ describe('respondWithFixture', () => {
     expect(body).not.toContain('\n2025-07-01,');
   });
 
+  it('should serve the WGMS reference glacier file and the NSIDC daily and climatology files', () => {
+    const wgms = respond('/wgms/mb_ref.csv');
+    const north = respond('/nsidc/north/daily/data/N_seaice_extent_daily_v4.0.csv');
+    const southClimatology = respond(
+      '/nsidc/south/daily/data/S_seaice_extent_climatology_1981-2010_v4.0.csv',
+    );
+
+    for (const response of [wgms, north, southClimatology]) {
+      expect(response.status).toBe(200);
+      expect(response.contentType).toContain('text/csv');
+    }
+    expect(wgms.body.length).toBeGreaterThan(100);
+    expect(north.body).toMatch(/2012,\s+09,\s+16/);
+    expect(southClimatology.body.split('\n').length).toBeGreaterThan(300);
+  });
+
   it('should serve the NOAA file with the trend line and three missions with values', () => {
     const { status, body } = respond('/noaa-lsa/slr_sla_gbl_free_ref_90.csv');
 

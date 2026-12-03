@@ -12,8 +12,11 @@ interface ChartPanelProps {
   /** Visible title above the chart: names the entity, the quantity and any baseline. */
   title: string;
   option: EChartsCoreOption;
-  /** Spoken (polite live region) when the selection changes; not shown. */
-  announcement: string;
+  /**
+   * Spoken (polite live region) when the selection changes; not shown. Omitted when another panel
+   * of the same toggle already announces the change, so it is spoken once.
+   */
+  announcement?: string;
   /** Series colours; the categorical palette when omitted. */
   palette?: ChartPalette;
   /**
@@ -53,9 +56,11 @@ export function ChartPanel({
       {description ? <p className="mb-2 text-sm text-fg-secondary">{description}</p> : null}
       {deferred ? <RenderWhenVisible>{chart}</RenderWhenVisible> : chart}
 
-      <p role="status" className="sr-only">
-        {announcement}
-      </p>
+      {announcement ? (
+        <p role="status" className="sr-only">
+          {announcement}
+        </p>
+      ) : null}
     </>
   );
 }

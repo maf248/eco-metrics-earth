@@ -81,6 +81,16 @@ Wire types of the five air quality endpoints (`GET /api/v1/air-quality/*`), with
 year-aligned and `null` means no value. PM2.5 is in µg/m³, emissions in thousand tonnes, years lost in
 years per person and shares in percent.
 
+### `GlacierGlobalMassChangeData` / `GlacierRegionsData` / `ReferenceGlaciersData` / `SeaIceData`
+
+Wire types of the four glacier melting endpoints (`GET /api/v1/glacier-melting/global-mass-change`,
+`/regions`, `/reference-glaciers` and `/sea-ice`). The GlaMBIE series are year-aligned from 2000 and
+the WGMS series from 1970 (index `i` is `startYear + i`); the sea ice series are calendar-day
+aligned, one 366-slot array per year, where `null` means no observation, never zero. Cumulative
+sums, sea level equivalents, regional totals, ice thickness and percent changes are not carried: the
+web derives them with the exported constants `GLACIER_GT_PER_MM_SEA_LEVEL` (362 Gt per mm of sea
+level) and `ICE_TO_WATER_RATIO` (0.9). `SEA_ICE_HEMISPHERE_IDS` fixes the order `arctic`, `antarctic`.
+
 ### `ForestAreaData` / `TreeCoverLossData`
 
 Wire types of the deforestation endpoints (`GET /api/v1/deforestation/forest-area` and

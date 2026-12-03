@@ -14,7 +14,8 @@ interface FixtureRoute {
  * The provider endpoints the API uses, mapped to committed fixtures (`file` is relative to
  * `e2e/fixtures/`). The query string is ignored. Our World in Data is served under `/grapher` and
  * `/v1`, Copernicus Climate Pulse under `/copernicus`, the NOAA Laboratory for Satellite
- * Altimetry under `/noaa-lsa`, the World Bank under `/world-bank` and GBIF under `/gbif` (its
+ * Altimetry under `/noaa-lsa`, the World Glacier Monitoring Service under `/wgms`, the NSIDC Sea Ice
+ * Index under `/nsidc`, the World Bank under `/world-bank` and GBIF under `/gbif` (its
  * species search is the one route that depends on the query, see `gbifSearchFixture`). Every file
  * keeps the real format, so the real parsers run in E2E.
  */
@@ -141,6 +142,26 @@ export const OWID_FIXTURE_ROUTES: Readonly<Record<string, FixtureRoute>> = {
   },
   '/noaa-lsa/slr_sla_gbl_free_ref_90.csv': {
     file: 'noaa-lsa/slr_sla_gbl_free_ref_90.csv',
+    contentType: 'text/csv; charset=utf-8',
+  },
+  '/wgms/mb_ref.csv': {
+    file: 'wgms/mb_ref.csv',
+    contentType: 'text/csv; charset=utf-8',
+  },
+  '/nsidc/north/daily/data/N_seaice_extent_daily_v4.0.csv': {
+    file: 'nsidc/N_seaice_extent_daily_v4.0.csv',
+    contentType: 'text/csv; charset=utf-8',
+  },
+  '/nsidc/north/daily/data/N_seaice_extent_climatology_1981-2010_v4.0.csv': {
+    file: 'nsidc/N_seaice_extent_climatology_1981-2010_v4.0.csv',
+    contentType: 'text/csv; charset=utf-8',
+  },
+  '/nsidc/south/daily/data/S_seaice_extent_daily_v4.0.csv': {
+    file: 'nsidc/S_seaice_extent_daily_v4.0.csv',
+    contentType: 'text/csv; charset=utf-8',
+  },
+  '/nsidc/south/daily/data/S_seaice_extent_climatology_1981-2010_v4.0.csv': {
+    file: 'nsidc/S_seaice_extent_climatology_1981-2010_v4.0.csv',
     contentType: 'text/csv; charset=utf-8',
   },
   '/grapher/global-living-planet-index.csv': {

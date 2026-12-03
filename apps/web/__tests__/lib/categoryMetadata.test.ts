@@ -14,6 +14,7 @@ const LIVE = [
   ECO_CATEGORIES.OCEAN_HEALTH,
   ECO_CATEGORIES.DEFORESTATION,
   ECO_CATEGORIES.ENDANGERED_SPECIES,
+  ECO_CATEGORIES.GLACIER_MELTING,
 ];
 const PLACEHOLDERS = CATEGORIES.filter((slug) => !LIVE.some((live) => live === slug));
 
@@ -31,8 +32,8 @@ describe('CATEGORY_DESCRIPTIONS', () => {
     expect(values).not.toContain(SITE_DESCRIPTION);
   });
 
-  it('should have exactly 3 honest placeholders', () => {
-    expect(PLACEHOLDERS).toHaveLength(3);
+  it('should have exactly 2 honest placeholders', () => {
+    expect(PLACEHOLDERS).toHaveLength(2);
   });
 
   it('should describe the live CO2 emissions content', () => {
@@ -119,6 +120,27 @@ describe('CATEGORY_DESCRIPTIONS', () => {
     );
   });
 
+  it('should describe the live glacier melting content', () => {
+    const description = CATEGORY_DESCRIPTIONS['glacier-melting'];
+
+    expect(description).toBe(
+      'Glacier melting data: global ice loss since 2000, losses by region, reference glaciers since 1970 and daily sea ice. Data from WGMS, GlaMBIE and NSIDC.',
+    );
+    expect(description).toHaveLength(151);
+    expect(description).not.toMatch(/coming/);
+    for (const term of [
+      'ice loss',
+      'region',
+      'reference glaciers',
+      'sea ice',
+      'WGMS',
+      'GlaMBIE',
+      'NSIDC',
+    ]) {
+      expect(description).toContain(term);
+    }
+  });
+
   it.each(PLACEHOLDERS)('should state that the data is coming for placeholder %s', (slug) => {
     expect(CATEGORY_DESCRIPTIONS[slug]).toMatch(/coming soon|coming to eco-metrics earth/);
   });
@@ -135,6 +157,7 @@ describe('getCategoryMetadataTitle', () => {
     ['ocean-health', 'Ocean Temperature, Sea Level & pH Data'],
     ['deforestation', 'Forest Area & Tree Cover Loss by Country'],
     ['endangered-species', 'Endangered Species & IUCN Red List Data'],
+    ['glacier-melting', 'Glacier Melting & Sea Ice Data'],
   ] as const)('should return the keyword-bearing override for %s', (slug, title) => {
     expect(getCategoryMetadataTitle(slug)).toBe(title);
   });

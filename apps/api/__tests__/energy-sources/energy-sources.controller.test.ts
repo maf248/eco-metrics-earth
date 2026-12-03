@@ -184,6 +184,8 @@ describe('GET /api/v1/energy-sources', () => {
       'noaa-lsa',
       'gbif',
       'world-bank',
+      'wgms',
+      'nsidc',
     ]);
   });
 

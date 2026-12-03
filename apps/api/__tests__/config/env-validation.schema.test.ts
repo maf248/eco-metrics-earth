@@ -286,6 +286,53 @@ describe('envValidationSchema', () => {
     });
   });
 
+  describe('WGMS and NSIDC settings', () => {
+    it('should apply the defaults when nothing is set', () => {
+      const { error, value } = validate({});
+
+      expect(error).toBeUndefined();
+      expect(value.WGMS_BASE_URL).toBe('https://wgms.ch/data/faq');
+      expect(value.WGMS_CACHE_TTL_SECONDS).toBe(604800);
+      expect(value.NSIDC_BASE_URL).toBe('https://noaadata.apps.nsidc.org/NOAA/G02135');
+      expect(value.NSIDC_CACHE_TTL_SECONDS).toBe(21600);
+    });
+
+    it.each(['WGMS_BASE_URL', 'NSIDC_BASE_URL'])(
+      'should reject a trailing slash in %s with the shared message',
+      (name) => {
+        const { error } = validate({ [name]: 'https://example.com/data/' });
+
+        expect(error?.message).toContain(name);
+        expect(error?.message).toContain('must not end with a trailing slash');
+      },
+    );
+
+    it.each(['WGMS_BASE_URL', 'NSIDC_BASE_URL'])(
+      'should reject a value that is not a URI in %s',
+      (name) => {
+        expect(validate({ [name]: 'not-a-url' }).error?.message).toContain(name);
+      },
+    );
+
+    it.each([
+      ['WGMS_CACHE_TTL_SECONDS', 60],
+      ['WGMS_CACHE_TTL_SECONDS', 2592001],
+      ['NSIDC_CACHE_TTL_SECONDS', 60],
+      ['NSIDC_CACHE_TTL_SECONDS', 604801],
+    ])('should reject %s = %d as out of bounds', (name, ttl) => {
+      expect(validate({ [name]: ttl }).error?.message).toContain(name);
+    });
+
+    it.each([
+      ['WGMS_CACHE_TTL_SECONDS', 3600],
+      ['WGMS_CACHE_TTL_SECONDS', 2592000],
+      ['NSIDC_CACHE_TTL_SECONDS', 3600],
+      ['NSIDC_CACHE_TTL_SECONDS', 604800],
+    ])('should accept %s = %d at the bound', (name, ttl) => {
+      expect(validate({ [name]: ttl }).error).toBeUndefined();
+    });
+  });
+
   describe('OWID_CACHE_TTL_SECONDS', () => {
     it('should default to 86400 when absent', () => {
       const { error, value } = validate({});

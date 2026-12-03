@@ -131,6 +131,8 @@ describe('GET /api/v1/deforestation', () => {
       'noaa-lsa',
       'gbif',
       'world-bank',
+      'wgms',
+      'nsidc',
     ]);
   });
 

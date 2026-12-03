@@ -30,6 +30,7 @@ export const LIVE_CATEGORY_SLUGS: EcoCategory[] = [
   'deforestation',
   'ocean-health',
   'co2-emissions',
+  'glacier-melting',
   'energy-sources',
   'water-footprint',
 ];
@@ -76,6 +77,8 @@ export const CATEGORY_DESCRIPTION_SAMPLES = {
     'Endangered species: IUCN Red List counts by group, the Living Planet Index and threatened species by country. Data from GBIF, Our World in Data and World Bank.',
   'ocean-health':
     'Ocean health data: daily sea surface temperature and its record, ocean heat content, sea level and ocean pH. Data from Copernicus, NOAA and Our World in Data.',
+  'glacier-melting':
+    'Glacier melting data: global ice loss since 2000, losses by region, reference glaciers since 1970 and daily sea ice. Data from WGMS, GlaMBIE and NSIDC.',
   'energy-sources':
     'Electricity mix by country since 2000: coal, gas, oil, nuclear, hydro, wind, solar and bioenergy, as a share and in TWh. Data from Our World in Data.',
   'waste-recycling':
@@ -93,6 +96,7 @@ export const CATEGORY_METADATA_TITLES = {
   'endangered-species': 'Endangered Species & IUCN Red List Data',
   'global-temperature': 'Global Temperature Anomalies by Country',
   'ocean-health': 'Ocean Temperature, Sea Level & pH Data',
+  'glacier-melting': 'Glacier Melting & Sea Ice Data',
   'energy-sources': 'Electricity Mix by Country',
   'waste-recycling': 'Waste Generation & Recycling by Country',
   'water-footprint': waterFootprintPage.title,

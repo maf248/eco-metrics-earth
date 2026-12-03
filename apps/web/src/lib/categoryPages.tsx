@@ -15,6 +15,10 @@ import {
   type EndangeredSpeciesPayloads,
 } from '@/components/endangered-species/EndangeredSpeciesContent';
 import { EnergySourcesContent } from '@/components/energy-sources/EnergySourcesContent';
+import {
+  GlacierMeltingContent,
+  type GlacierMeltingPayloads,
+} from '@/components/glacier-melting/GlacierMeltingContent';
 import { GlobalTemperatureContent } from '@/components/global-temperature/GlobalTemperatureContent';
 import {
   OceanHealthContent,
@@ -40,6 +44,12 @@ import { getCo2Emissions } from '@/lib/co2Emissions';
 import { getForestArea, getTreeCoverLoss } from '@/lib/deforestation';
 import { getLivingPlanetIndex, getRedList, getThreatenedByCountry } from '@/lib/endangeredSpecies';
 import { getEnergySources } from '@/lib/energySources';
+import {
+  getGlacierGlobalMassChange,
+  getGlacierRegions,
+  getReferenceGlaciers,
+  getSeaIce,
+} from '@/lib/glacierMelting';
 import { getGlobalTemperature } from '@/lib/globalTemperature';
 import {
   getOceanHeatContent,
@@ -260,6 +270,10 @@ const NOAA_LSA_PROVIDER_NAME = 'NOAA Laboratory for Satellite Altimetry';
 const GBIF_PROVIDER_NAME = 'GBIF';
 /** Mirrors `WORLD_BANK_PUBLISHER.provider` in the API. */
 const WORLD_BANK_PROVIDER_NAME = 'World Bank Open Data';
+/** Mirrors `WGMS_PUBLISHER.provider` in the API: the reference glaciers and GlaMBIE. */
+const WGMS_PROVIDER_NAME = 'World Glacier Monitoring Service';
+/** Mirrors `NSIDC_PUBLISHER.provider` in the API. */
+const NSIDC_PROVIDER_NAME = 'National Snow and Ice Data Center';
 /** Mirror the publishers of the API's static air quality datasets. */
 const AQLI_PROVIDER_NAME = 'Energy Policy Institute at the University of Chicago';
 const SATPM_PROVIDER_NAME = 'SatPM, Washington University in St. Louis';
@@ -378,6 +392,30 @@ export const CATEGORY_PAGES: Partial<Record<EcoCategory, CategoryPageDefinition>
         </div>
       ),
     }),
+  // Two bundled GlaMBIE sections (always fresh) and two live ones: WGMS and NSIDC.
+  [ECO_CATEGORIES.GLACIER_MELTING]: defineSectionedProviderCategoryPage<GlacierMeltingPayloads>({
+    sections: {
+      globalMass: { provider: { name: WGMS_PROVIDER_NAME }, load: getGlacierGlobalMassChange },
+      regions: { provider: { name: WGMS_PROVIDER_NAME }, load: getGlacierRegions },
+      // The API's update date is the retrieval time: date the section by its last year.
+      referenceGlaciers: {
+        provider: { name: WGMS_PROVIDER_NAME },
+        load: getReferenceGlaciers,
+        dataDate: (payload) => `${payload.data.endYear}-12-31`,
+      },
+      // The daily files lag by about a day and the section is about the latest days.
+      seaIce: {
+        provider: { name: NSIDC_PROVIDER_NAME, freshness: { silentDays: 2, noticeDays: 30 } },
+        load: getSeaIce,
+        dataDate: (payload) => payload.data.latestDate,
+      },
+    },
+    Content: ({ states }) => (
+      <div className="mt-8 w-full flex justify-center">
+        <GlacierMeltingContent states={states} />
+      </div>
+    ),
+  }),
   [ECO_CATEGORIES.ENERGY_SOURCES]: defineProviderCategoryPage({
     provider: { name: OWID_PROVIDER_NAME },
     load: getEnergySources,

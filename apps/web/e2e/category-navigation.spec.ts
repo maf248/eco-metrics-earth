@@ -57,20 +57,22 @@ test.describe('Client navigation between categories', () => {
 
   test('shows no skeleton on the way to a placeholder category', async ({ page }) => {
     await openFromPlaceholder(page);
-    await navLink(page, 'Glacier Melting').click();
+    await navLink(page, 'Plastic Pollution').click();
 
     const pending = page.getByTestId('pending-category');
-    await expect(pending.getByRole('heading', { level: 1, name: 'Glacier Melting' })).toBeVisible();
-    await expect(pending.getByText('Glacier Melting metrics — coming soon.')).toBeVisible();
+    await expect(
+      pending.getByRole('heading', { level: 1, name: 'Plastic Pollution' }),
+    ).toBeVisible();
+    await expect(pending.getByText('Plastic Pollution metrics — coming soon.')).toBeVisible();
     await expect(page.getByTestId('category-data-skeleton')).toHaveCount(0);
   });
 
   test('shows the progress bar only when the navigation is slow', async ({ page }) => {
     await openFromPlaceholder(page);
-    await navLink(page, 'Glacier Melting').click();
+    await navLink(page, 'Plastic Pollution').click();
 
     await expect(page.getByTestId('navigation-progress')).toBeVisible();
-    await expect(page).toHaveURL(/\/glacier-melting\/$/);
+    await expect(page).toHaveURL(/\/plastic-pollution\/$/);
     await expect(page.getByTestId('navigation-progress')).toHaveCount(0);
   });
 
@@ -156,6 +158,12 @@ test.describe('Client navigation between categories', () => {
         content: 'echart',
       },
       {
+        name: 'Glacier Melting',
+        slug: 'glacier-melting',
+        skeleton: 'chart-skeleton',
+        content: 'echart',
+      },
+      {
         name: 'Endangered Species',
         slug: 'endangered-species',
         skeleton: 'chart-skeleton',
@@ -207,7 +215,7 @@ test.describe('Client navigation between categories', () => {
     await openFromPlaceholder(page);
     await page.addStyleTag({ content: '::view-transition-group(*){animation-duration:2s}' });
 
-    await navLink(page, 'Glacier Melting').click();
+    await navLink(page, 'Plastic Pollution').click();
 
     await expect
       .poll(() =>

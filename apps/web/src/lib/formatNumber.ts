@@ -79,7 +79,8 @@ export function formatTwh(value: number): string {
 }
 
 // Real minus sign (U+2212): never read, or wrapped, as a hyphen separator.
-const MINUS_SIGN = '−';
+/** The real minus sign (U+2212) used for negative numbers in text, tooltips and tables. */
+export const MINUS_SIGN = '−';
 
 const anomalyFormatter = new Intl.NumberFormat(LOCALE, {
   signDisplay: 'exceptZero',

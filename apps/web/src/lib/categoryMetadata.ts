@@ -28,7 +28,7 @@ export const CATEGORY_DESCRIPTIONS: Record<EcoCategory, string> = {
   reforestation:
     'Reforestation data is coming to eco-metrics earth: how much forest is being restored or planted, and where it is happening.',
   'glacier-melting':
-    'Glacier melting data is coming soon: how fast glaciers and ice sheets are losing mass, and what it means for sea level.',
+    'Glacier melting data: global ice loss since 2000, losses by region, reference glaciers since 1970 and daily sea ice. Data from WGMS, GlaMBIE and NSIDC.',
   'plastic-pollution':
     'Plastic pollution data is coming to eco-metrics earth: how much plastic is produced, wasted and ends up in the ocean.',
   'energy-sources':
@@ -48,6 +48,7 @@ const METADATA_TITLE_OVERRIDES: Partial<Record<EcoCategory, string>> = {
   'co2-emissions': 'CO2 Emissions by Country',
   'global-temperature': 'Global Temperature Anomalies by Country',
   'ocean-health': 'Ocean Temperature, Sea Level & pH Data',
+  'glacier-melting': 'Glacier Melting & Sea Ice Data',
   'energy-sources': 'Electricity Mix by Country',
   deforestation: 'Forest Area & Tree Cover Loss by Country',
   'endangered-species': 'Endangered Species & IUCN Red List Data',

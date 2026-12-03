@@ -78,6 +78,22 @@ export class AppConfigService {
     return this.configService.getOrThrow<number>('WORLD_BANK_CACHE_TTL_SECONDS');
   }
 
+  get wgmsBaseUrl(): string {
+    return this.configService.getOrThrow<string>('WGMS_BASE_URL');
+  }
+
+  get wgmsCacheTtlSeconds(): number {
+    return this.configService.getOrThrow<number>('WGMS_CACHE_TTL_SECONDS');
+  }
+
+  get nsidcBaseUrl(): string {
+    return this.configService.getOrThrow<string>('NSIDC_BASE_URL');
+  }
+
+  get nsidcCacheTtlSeconds(): number {
+    return this.configService.getOrThrow<number>('NSIDC_CACHE_TTL_SECONDS');
+  }
+
   /** Number of trusted reverse-proxy hops in front of the API (Express `trust proxy`). Default: 0. */
   get trustProxyHops(): number {
     return this.configService.get<number>('TRUST_PROXY_HOPS') ?? 0;

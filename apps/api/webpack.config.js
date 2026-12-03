@@ -19,6 +19,7 @@ module.exports = {
         { input: './src/modules/water-footprint/data', output: 'data', glob: '**/*' },
         { input: './src/modules/waste-recycling/data', output: 'data', glob: '**/*' },
         { input: './src/modules/air-quality/data', output: 'data', glob: '**/*' },
+        { input: './src/modules/glacier-melting/data', output: 'data', glob: '**/*' },
       ],
       optimization: false,
       outputHashing: 'none',

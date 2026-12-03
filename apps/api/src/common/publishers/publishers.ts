@@ -34,3 +34,21 @@ export const WORLD_BANK_PUBLISHER: DataSourcePublisher = {
   license: 'CC BY 4.0',
   sourceUrl: 'https://data.worldbank.org',
 };
+
+/**
+ * World Glacier Monitoring Service, the single definition of its name and license. The same
+ * wording covers GlaMBIE, which WGMS publishes: "open access under the requirement of correct
+ * citation", which the WGMS data policy says corresponds to CC BY 4.0.
+ */
+export const WGMS_PUBLISHER: DataSourcePublisher = {
+  provider: 'World Glacier Monitoring Service',
+  license: 'Open access with citation, CC BY 4.0 per the WGMS data policy',
+  sourceUrl: 'https://wgms.ch/',
+};
+
+/** National Snow and Ice Data Center (Sea Ice Index), the single definition of its name and license. */
+export const NSIDC_PUBLISHER: DataSourcePublisher = {
+  provider: 'National Snow and Ice Data Center',
+  license: 'Public domain',
+  sourceUrl: 'https://nsidc.org/data/g02135',
+};

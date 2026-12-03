@@ -156,7 +156,7 @@ describe('AppConfigService', () => {
     });
   });
 
-  describe('provider getters (Copernicus, NOAA LSA, GBIF, World Bank)', () => {
+  describe('provider getters (Copernicus, NOAA LSA, GBIF, World Bank, WGMS, NSIDC)', () => {
     it.each([
       ['copernicusClimatePulseBaseUrl', 'COPERNICUS_CLIMATE_PULSE_BASE_URL', 'https://a.example/s'],
       ['copernicusClimatePulseCacheTtlSeconds', 'COPERNICUS_CLIMATE_PULSE_CACHE_TTL_SECONDS', 120],
@@ -166,6 +166,10 @@ describe('AppConfigService', () => {
       ['gbifCacheTtlSeconds', 'GBIF_CACHE_TTL_SECONDS', 7200],
       ['worldBankBaseUrl', 'WORLD_BANK_BASE_URL', 'https://d.example/v2'],
       ['worldBankCacheTtlSeconds', 'WORLD_BANK_CACHE_TTL_SECONDS', 7200],
+      ['wgmsBaseUrl', 'WGMS_BASE_URL', 'https://e.example/faq'],
+      ['wgmsCacheTtlSeconds', 'WGMS_CACHE_TTL_SECONDS', 7200],
+      ['nsidcBaseUrl', 'NSIDC_BASE_URL', 'https://f.example/G02135'],
+      ['nsidcCacheTtlSeconds', 'NSIDC_CACHE_TTL_SECONDS', 7200],
     ] as const)('should return %s from %s', (getter, name, value) => {
       const service = buildService({ [name]: value });
 
@@ -181,6 +185,10 @@ describe('AppConfigService', () => {
       ['gbifCacheTtlSeconds', 'GBIF_CACHE_TTL_SECONDS'],
       ['worldBankBaseUrl', 'WORLD_BANK_BASE_URL'],
       ['worldBankCacheTtlSeconds', 'WORLD_BANK_CACHE_TTL_SECONDS'],
+      ['wgmsBaseUrl', 'WGMS_BASE_URL'],
+      ['wgmsCacheTtlSeconds', 'WGMS_CACHE_TTL_SECONDS'],
+      ['nsidcBaseUrl', 'NSIDC_BASE_URL'],
+      ['nsidcCacheTtlSeconds', 'NSIDC_CACHE_TTL_SECONDS'],
     ] as const)('should throw when %s is not in config', (getter, name) => {
       const service = buildService({});
 

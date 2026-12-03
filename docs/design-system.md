@@ -399,7 +399,7 @@ Eight tokens for the IUCN Red List categories of the endangered species page, in
 
 ### Multi-provider pages and overlay charts
 
-Conventions the ocean health page (`/ocean-health/`) established. None adds a color token. The endangered species page is the second multi-provider page; its three GBIF blocks share one state (see its section below).
+Conventions the ocean health page (`/ocean-health/`) established. None adds a color token. The endangered species page is the second multi-provider page; its three GBIF blocks share one state (see its section below). The glacier melting page is the third, with two static sections (see its section below).
 
 **Per-section degraded states.** A page that reads several providers keeps one `ProviderPageState` per section (`defineSectionedProviderCategoryPage`) and renders each through `ProviderBackedContent`, so an outage only takes its own section down:
 
@@ -466,6 +466,23 @@ Conventions the air quality page (`/air-quality/`) established. Its only palette
 - **Sources are sorted bars with the remainder last.** "Other and unexplained" always closes the list, whatever its share.
 - **A missing section drops only what it feeds.** Without years of life lost there are no toggles, cost sentence or change lists; without exposure its sentences go.
 
+### Glacier melting page (glaciers and sea ice)
+
+Conventions the glacier melting page (`/glacier-melting/`) established. It is a multi-provider page like the ocean health one (see above), with two sections from one bundled dataset (GlaMBIE, always fresh: never stale, never a `502`) and two live ones (WGMS and NSIDC). No new color token.
+
+- **Order.** One-sentence intro, three key figures, then four sections, each a card with its own `<h2>` and its own provider state: global glacier loss, glacier regions, the long record of the reference glaciers, sea ice. A failed or unavailable section takes only its own figure and its own clause of the intro down.
+- **Numbers only.** The intro and the key figures are numbers with a period, a method line and a source, never an analogy, and every number is derived from its own section's payload (never hard-coded in copy). Order of the figures: the ice thickness the reference glaciers lost since 1970 (WGMS), the ice the world's glaciers lost since 2000 with its sea level equivalent (GlaMBIE), the change in Arctic summer sea ice (NSIDC).
+- **A change over a record compares averages.** The sea ice figure is the mean September extent of the first and the latest `SEA_ICE_COMPARISON_WINDOW_YEARS` (10) complete Septembers (a September needs at least 14 daily values), named in the method line; the percentage is computed from the unrounded means. With fewer than 20 September means the figure and the intro clause are left out.
+- **Metres of water equivalent on the long record's axis**, with the ice thickness (water equivalent divided by `ICE_TO_WATER_RATIO`, 0.9) in the sentence, the tooltip and the table.
+- **Losses are drawn downward from a zero baseline** (bars by year). The regions ranking draws the "ice lost" as positive lengths from zero, largest first; tooltips and tables print the signed values with the real minus sign (U+2212).
+- **By year / Cumulative toggle** (global loss): a `MeasureToggle` that remounts the chart (`chartKey`), because bars and an area are different series types. Exception to "tables follow the toggle": the table always shows both views (the mass change with its uncertainty and the cumulative columns), since its cumulative columns answer the sea level question. The uncertainty is a 95% confidence interval, named "95% CI" in the header and the tooltip, and the cumulative columns show none (the uncertainty of a sum is not the sum of the uncertainties).
+- **One hemisphere toggle drives everything in the sea ice section**: both charts and both tables follow it, component state only, with both hemispheres in the payload.
+- **Zero baseline for sea ice extent.** An extent is a magnitude, so a data-following axis would exaggerate the shrinkage; the sea ice charts start at zero. This is a deliberate exception to the line-chart rule (chart rule 12) and applies to extents only.
+- **`connectNulls` on muted lines only.** The grey context years bridge the every-other-day years and the 1987-1988 gap; the highlighted lines and every table show gaps as gaps, and a sentence under the chart says so.
+- **Complete years.** The lowest and highest extent chart covers complete years only (an observation in each month, and either a year before the latest observation or one whose latest observation is 31 December); a note states the last complete year and that the current year is not complete yet, with the data end date.
+- **The Greenland periphery and the Antarctic and subantarctic regions are not the ice sheets**; a note on the regions section says so.
+- **Table note.** The recent-days table says "Showing the most recent 90 days": the payload holds the observed days of the last 90 calendar days.
+
 ### Navigation and skeletons
 
 - **Skeletons mean "not here yet", on the client only.** A direct visit delivers the complete page, so the HTML never holds a fallback, except for the chart area (charts render in the browser). Do not add `loading.tsx` or a `<Suspense>` around page data: React moves a boundary over about 12.8 KB out of the visible document.
@@ -475,7 +492,7 @@ Conventions the air quality page (`/air-quality/`) established. Its only palette
 
 ### Degraded provider states
 
-A provider-backed category (OWID, the Copernicus Climate Pulse and NOAA Laboratory for Satellite Altimetry sections of the ocean health page, and the GBIF, OWID and World Bank sections of the endangered species page) can be served from a stored snapshot when its provider is down. The page, or each section of a multi-provider page, decides from `meta.stale` and `meta.fetchedAt` (`lib/providerFreshness.ts`), once, on the server:
+A provider-backed category (OWID, the Copernicus Climate Pulse and NOAA Laboratory for Satellite Altimetry sections of the ocean health page, the GBIF, OWID and World Bank sections of the endangered species page, and the WGMS and NSIDC sections of the glacier melting page; its two GlaMBIE sections are bundled and never degraded) can be served from a stored snapshot when its provider is down. The page, or each section of a multi-provider page, decides from `meta.stale` and `meta.fetchedAt` (`lib/providerFreshness.ts`), once, on the server:
 
 | Age of the stored data (stale only) | Shown                                      |
 | ----------------------------------- | ------------------------------------------ |

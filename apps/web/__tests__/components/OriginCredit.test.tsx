@@ -26,6 +26,44 @@ describe('OriginCredit', () => {
     );
   });
 
+  it('should drop the producer and the license the line above already shows', () => {
+    render(
+      <OriginCredit
+        origin={minimal}
+        testId="credit"
+        shownAbove={{ provider: 'Global Carbon Project', license: 'CC BY 4.0' }}
+      />,
+    );
+
+    expect(screen.getByTestId('credit').textContent).toBe('Global Carbon Budget.');
+  });
+
+  it('should drop the producer when it is the provider with an acronym', () => {
+    render(
+      <OriginCredit
+        origin={{ ...minimal, producer: 'Global Carbon Project (GCP)' }}
+        testId="credit"
+        shownAbove={{ provider: 'Global Carbon Project', license: 'Other' }}
+      />,
+    );
+
+    expect(screen.getByTestId('credit').textContent).toBe('Global Carbon Budget (CC BY 4.0).');
+  });
+
+  it('should keep the producer of another organisation', () => {
+    render(
+      <OriginCredit
+        origin={minimal}
+        testId="credit"
+        shownAbove={{ provider: 'Our World in Data', license: 'CC BY 4.0' }}
+      />,
+    );
+
+    expect(screen.getByTestId('credit').textContent).toBe(
+      'Global Carbon Project: Global Carbon Budget.',
+    );
+  });
+
   it('should show only those parts for a minimal origin', () => {
     render(<OriginCredit origin={minimal} testId="credit" />);
 
