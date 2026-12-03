@@ -34,6 +34,8 @@ export const LIVE_CATEGORY_SUMMARIES: Partial<Record<EcoCategory, string>> = {
     'Daily sea surface temperature and its record, plus ocean heat, sea level rise and ocean acidification.',
   [ECO_CATEGORIES.CO2_EMISSIONS]:
     'How much CO2 each country emits, in total and per person, on a world map and a ranking.',
+  [ECO_CATEGORIES.GLACIER_MELTING]:
+    'How much ice glaciers have lost, where, since when, and what daily sea ice looks like at both poles.',
   [ECO_CATEGORIES.ENERGY_SOURCES]:
     'Where each country’s electricity comes from: coal, gas, nuclear, hydro, wind, solar and more.',
   [ECO_CATEGORIES.DEFORESTATION]:

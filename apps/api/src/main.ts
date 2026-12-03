@@ -9,7 +9,10 @@ import { Logger } from 'nestjs-pino';
 
 import { AppModule } from './app/app.module';
 import { applyGlobalPipeline } from './app/global-pipeline';
+import { configureOutboundNetworking } from './common/http/outbound-networking';
 import { AppConfigService } from './config/app-config.service';
+
+configureOutboundNetworking();
 
 async function bootstrap() {
   // bufferLogs holds boot logs until the pino logger is installed; abortOnError: false makes a

@@ -205,14 +205,6 @@ describe('CategoryPage', () => {
     expect(screen.getByText('Reforestation')).toBeTruthy();
   });
 
-  it('should display the correct title for glacier-melting', async () => {
-    const element = await CategoryPage({
-      params: Promise.resolve({ category: 'glacier-melting' }),
-    });
-    render(element);
-    expect(screen.getByText('Glacier Melting')).toBeTruthy();
-  });
-
   it('should display the correct title for plastic-pollution', async () => {
     const element = await CategoryPage({
       params: Promise.resolve({ category: 'plastic-pollution' }),
@@ -450,7 +442,7 @@ describe('generateStaticParams', () => {
 
   it('should return every category except the ones with a registry entry', async () => {
     const params = await generateStaticParams();
-    expect(params).toHaveLength(3);
+    expect(params).toHaveLength(2);
     expect(params).not.toContainEqual({ category: ECO_CATEGORIES.WATER_FOOTPRINT });
     expect(params).not.toContainEqual({ category: ECO_CATEGORIES.CO2_EMISSIONS });
     expect(params).not.toContainEqual({ category: ECO_CATEGORIES.GLOBAL_TEMPERATURE });
@@ -460,6 +452,7 @@ describe('generateStaticParams', () => {
     expect(params).not.toContainEqual({ category: ECO_CATEGORIES.OCEAN_HEALTH });
     expect(params).not.toContainEqual({ category: ECO_CATEGORIES.AIR_QUALITY });
     expect(params).not.toContainEqual({ category: ECO_CATEGORIES.ENDANGERED_SPECIES });
+    expect(params).not.toContainEqual({ category: ECO_CATEGORIES.GLACIER_MELTING });
   });
 
   it('should never be empty, because the route needs one param to pre-render without the BFF', async () => {

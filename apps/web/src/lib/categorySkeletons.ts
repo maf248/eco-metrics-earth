@@ -25,6 +25,8 @@ export type SkeletonBlock =
       kind: 'figureGrid';
       /** Heading of the panel, when it has one. */
       heading?: string;
+      /** Columns from the widest breakpoint: two from `sm` when omitted, three from `lg` for `3`. */
+      columns?: 3;
       figures: readonly {
         label: string;
         value: string;
@@ -73,6 +75,8 @@ export type SkeletonBlock =
       chartTitle: string;
       /** Silhouette of the chart; a line chart when omitted. */
       variant?: 'series' | 'donut';
+      /** Whether a measure toggle sits between the text and the chart title. */
+      hasMeasureToggle?: boolean;
       /** Whether the card follows another card of the page, which sets it apart by a margin. */
       follows?: boolean;
     }
@@ -228,6 +232,53 @@ export const CATEGORY_SKELETONS: Partial<Record<EcoCategory, readonly SkeletonBl
       intro:
         'Every line is one year of the daily average sea surface temperature, laid over the same calendar days, so the current year can be read against all the earlier ones.',
       chartTitle: 'Daily sea surface temperature, 60°S–60°N (°C)',
+    },
+  ],
+  [ECO_CATEGORIES.GLACIER_MELTING]: [
+    {
+      kind: 'intro',
+      text: 'Glaciers worldwide lost 6,500 billion tonnes of ice from 2000 to 2023, and Arctic summer sea ice is 36% smaller than in 1979–1988.',
+    },
+    {
+      kind: 'figureGrid',
+      columns: 3,
+      figures: [
+        {
+          label: 'Ice thickness lost by reference glaciers since 1970',
+          value: '31 m',
+          lines: [
+            '28 m of water equivalent (m w.e.), 1970–2025, average of the WGMS reference glaciers (59 in 2025)',
+            'The biggest loss in one year was 2023 (−1.2 m w.e.)',
+          ],
+          note: 'Annual mass balance added from 1971; ice thickness is the water equivalent divided by 0.9, the density of ice relative to water.',
+          source: 'Source: World Glacier Monitoring Service',
+        },
+        {
+          label: 'Ice lost by the world’s glaciers, 2000–2023',
+          value: '6,542 Gt',
+          lines: [
+            'Equal to 18 mm of sea level rise (362 Gt is 1 mm)',
+            '231 Gt a year in 2000–2011 and 314 Gt a year in 2012–2023',
+          ],
+          note: 'Sum of the annual estimates; sea level rise is the mass divided by 362 Gt per millimetre.',
+          source: 'Source: GlaMBIE, published by World Glacier Monitoring Service',
+        },
+        {
+          label: 'Arctic summer sea ice compared with 1979–1988',
+          value: '−36%',
+          lines: ['September average extent: 7.21 million km² in 1979–1988 and 4.61 in 2017–2026'],
+          note: 'Each period is the average of 10 Septembers, each the average of its daily extents.',
+          source: 'Source: National Snow and Ice Data Center',
+        },
+      ],
+    },
+    {
+      kind: 'chart',
+      heading: 'Global glacier loss',
+      intro:
+        'How much ice the world’s glaciers lose each year, in gigatonnes (one gigatonne is a billion tonnes). It counts every glacier outside the two ice sheets, with the estimates of many research teams and methods combined into one.',
+      hasMeasureToggle: true,
+      chartTitle: 'World glaciers: mass change each year, 2000–2023 (Gt)',
     },
   ],
   [ECO_CATEGORIES.ENERGY_SOURCES]: [

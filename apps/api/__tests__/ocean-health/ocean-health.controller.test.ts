@@ -207,6 +207,8 @@ describe('GET /api/v1/ocean-health healthy providers', () => {
       'noaa-lsa',
       'gbif',
       'world-bank',
+      'wgms',
+      'nsidc',
     ]);
   });
 

@@ -50,6 +50,13 @@ describe('sitemap', () => {
     expect(LIVE_CATEGORIES).toContain('ocean-health');
   });
 
+  it('should list glacier-melting, now live, once', async () => {
+    const urls = (await sitemap()).map(({ url }) => url);
+
+    expect(urls.filter((url) => url.endsWith('/glacier-melting/'))).toHaveLength(1);
+    expect(LIVE_CATEGORIES).toContain('glacier-melting');
+  });
+
   it('should not list any placeholder category', async () => {
     const urls = (await sitemap()).map(({ url }) => url);
     for (const category of Object.values(ECO_CATEGORIES)) {

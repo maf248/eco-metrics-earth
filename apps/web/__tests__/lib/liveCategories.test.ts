@@ -28,6 +28,7 @@ describe('LIVE_CATEGORIES', () => {
       'deforestation',
       'ocean-health',
       'co2-emissions',
+      'glacier-melting',
       'energy-sources',
       'water-footprint',
     ]);

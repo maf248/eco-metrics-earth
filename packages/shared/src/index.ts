@@ -91,6 +91,22 @@ export type {
   WasteWorldGeneration,
 } from './lib/waste-recycling';
 export {
+  GLACIER_GT_PER_MM_SEA_LEVEL,
+  ICE_TO_WATER_RATIO,
+  SEA_ICE_HEMISPHERE_IDS,
+} from './lib/glacier-melting';
+export type {
+  GlacierGlobalMassChangeData,
+  GlacierPublication,
+  GlacierRegion,
+  GlacierRegionsData,
+  ReferenceGlaciersData,
+  SeaIceData,
+  SeaIceDay,
+  SeaIceHemisphere,
+  SeaIceHemisphereId,
+} from './lib/glacier-melting';
+export {
   AIR_POLLUTANT_IDS,
   EU27_ENTITY_CODE,
   EXTREME_PM25,

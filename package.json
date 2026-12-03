@@ -19,6 +19,7 @@
     "e2e": "nx e2e web",
     "geo:world": "node scripts/generate-world-geometry.mjs",
     "data:air-quality": "node scripts/generate-air-quality-data.mjs",
+    "data:glacier-melting": "node scripts/generate-glacier-melting-data.mjs",
     "data:waste-recycling": "node scripts/generate-waste-recycling-data.mjs"
   },
   "private": true,

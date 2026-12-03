@@ -30,7 +30,7 @@ Dispatch category pages with live data through a registry, so new categories onl
 #### Scenario: Water-footprint and CO2 are registered
 
 - **WHEN** `CATEGORY_PAGES` is inspected
-- **THEN** it has entries for exactly `water-footprint`, `co2-emissions`, `global-temperature`, `energy-sources`, `waste-recycling`, `ocean-health`, `deforestation`, `endangered-species` and `air-quality`
+- **THEN** it has entries for exactly `water-footprint`, `co2-emissions`, `global-temperature`, `energy-sources`, `waste-recycling`, `ocean-health`, `deforestation`, `endangered-species`, `air-quality` and `glacier-melting`
 
 #### Scenario: Energy sources renders through the registry
 
@@ -49,6 +49,12 @@ Dispatch category pages with live data through a registry, so new categories onl
 - **GIVEN** the `ocean-health` entry built with `defineSectionedProviderCategoryPage`
 - **WHEN** the page renders `ocean-health`
 - **THEN** `OceanHealthContent` is rendered with the map of section states inside the container `mt-8 w-full flex justify-center`, below the common header
+
+#### Scenario: Glacier melting renders through a sectioned registry entry
+
+- **GIVEN** the `glacier-melting` entry built with `defineSectionedProviderCategoryPage` with the sections `globalMass`, `regions`, `referenceGlaciers` and `seaIce`
+- **WHEN** the page renders `glacier-melting`
+- **THEN** `GlacierMeltingContent` is rendered with the map of section states inside the container `mt-8 w-full flex justify-center`, below the common header
 
 #### Scenario: Declared skeleton blocks shape the data region
 

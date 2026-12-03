@@ -53,10 +53,11 @@ describe('AppModule', () => {
       'air-quality-exposure',
       'air-quality-life-expectancy',
       'air-quality-sources',
+      'glacier-melting-glambie',
       'waste-recycling',
       'water-footprint',
     ]);
-    expect(catalog.datasets[3].publications).toEqual([
+    expect(catalog.datasets[4].publications).toEqual([
       expect.objectContaining({
         publishedYear: 2026,
         license: { name: 'CC BY 4.0', url: 'https://creativecommons.org/licenses/by/4.0/' },
@@ -66,6 +67,7 @@ describe('AppModule', () => {
       { id: 'copernicus-climate-pulse', categories: ['ocean-health'] },
       { id: 'gbif', categories: ['endangered-species'] },
       { id: 'noaa-lsa', categories: ['ocean-health'] },
+      { id: 'nsidc', categories: ['glacier-melting'] },
       {
         id: 'owid',
         categories: [
@@ -78,6 +80,7 @@ describe('AppModule', () => {
           'ocean-health',
         ],
       },
+      { id: 'wgms', categories: ['glacier-melting'] },
       { id: 'world-bank', categories: ['endangered-species'] },
     ]);
   });

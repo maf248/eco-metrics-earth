@@ -92,6 +92,38 @@ test.describe('Data sources page', () => {
       await expect(providers).toContainText('Morice et al. (2021)');
     });
 
+    test('should list GlaMBIE, the WGMS reference glaciers and the NSIDC Sea Ice Index with their citations and licenses', async ({
+      page,
+    }) => {
+      await page.goto(dataSourcesPage.url);
+
+      // GlaMBIE: a bundled dataset with its DOI, citation and the WGMS data policy.
+      await expect(
+        page.getByRole('heading', { name: 'Glacier mass change by region (GlaMBIE)' }),
+      ).toBeVisible();
+      await expect(page.locator('body')).toContainText('The GlaMBIE Team (2024)');
+      await expect(page.locator('body')).toContainText('10.5904/wgms-glambie-2024-07');
+      await expect(
+        page.getByRole('link', { name: /Open access with citation/ }).first(),
+      ).toHaveAttribute('href', 'https://wgms.ch/data_policy/');
+
+      const providers = page.getByRole('region', { name: 'Live data providers' });
+      // WGMS reference glaciers: the Fluctuations of Glaciers citation and DOI.
+      await expect(providers).toContainText('World Glacier Monitoring Service');
+      await expect(providers).toContainText('10.5904/wgms-fog-2026-02-10');
+      // NSIDC Sea Ice Index: the data set citation, its DOI and the data policies page.
+      await expect(providers).toContainText('National Snow and Ice Data Center');
+      await expect(providers).toContainText('10.7265/a98x-0f50');
+      const seaIce = providers
+        .getByRole('listitem')
+        .filter({ hasText: 'Sea Ice Index, Version 4' })
+        .last();
+      await expect(seaIce.getByRole('link', { name: 'Public domain' })).toHaveAttribute(
+        'href',
+        'https://nsidc.org/data/data-policies',
+      );
+    });
+
     test('should include the same content in the server-rendered HTML', async ({ request }) => {
       const html = await (await request.get(dataSourcesPage.url)).text();
 

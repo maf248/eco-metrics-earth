@@ -18,6 +18,8 @@ interface YearDataTableProps {
   columns: YearDataColumn[];
   /** Many columns: narrow two-line headers, and the region scrolls below the minimum width. */
   wide?: boolean;
+  /** Said after "View data table" when the page has several tables that share the visible text. */
+  srLabel?: string;
 }
 
 const EMPTY_CELL = '—';
@@ -36,11 +38,12 @@ export function YearDataTable({
   endYear,
   columns,
   wide = false,
+  srLabel,
 }: YearDataTableProps) {
   const years = Array.from({ length: endYear - startYear + 1 }, (_, index) => endYear - index);
 
   return (
-    <DataTableDisclosure>
+    <DataTableDisclosure srLabel={srLabel}>
       <ScrollRegion label={`Data table for ${entityName}`} className="mt-2 max-h-96">
         {/* Borders on the cells: a collapsed border scrolls away from the sticky header. */}
         <table

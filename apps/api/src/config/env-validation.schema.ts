@@ -134,6 +134,10 @@ export const envValidationSchema = Joi.object({
   GBIF_CACHE_TTL_SECONDS: Joi.number().integer().min(3600).max(604800).default(86400),
   WORLD_BANK_BASE_URL: baseUrlValidator('https://api.worldbank.org/v2'),
   WORLD_BANK_CACHE_TTL_SECONDS: Joi.number().integer().min(3600).max(2592000).default(604800),
+  WGMS_BASE_URL: baseUrlValidator('https://wgms.ch/data/faq'),
+  WGMS_CACHE_TTL_SECONDS: Joi.number().integer().min(3600).max(2592000).default(604800),
+  NSIDC_BASE_URL: baseUrlValidator('https://noaadata.apps.nsidc.org/NOAA/G02135'),
+  NSIDC_CACHE_TTL_SECONDS: Joi.number().integer().min(3600).max(604800).default(21600),
   TRUST_PROXY_HOPS: Joi.number().integer().min(0).default(0).messages({
     'number.base': 'TRUST_PROXY_HOPS must be a non-negative integer.',
     'number.integer': 'TRUST_PROXY_HOPS must be a non-negative integer.',

@@ -4,7 +4,7 @@ import { join } from 'path';
 const API_ROOT = join(__dirname, '..', '..');
 const REPO_ROOT = join(API_ROOT, '..', '..');
 
-/** The variables of the Copernicus Climate Pulse, NOAA LSA, GBIF and World Bank clients, with their defaults. */
+/** The variables of the Copernicus Climate Pulse, NOAA LSA, GBIF, World Bank, WGMS and NSIDC clients, with their defaults. */
 const DOCUMENTED_VARIABLES = [
   ['COPERNICUS_CLIMATE_PULSE_BASE_URL', 'https://sites.ecmwf.int/data/climatepulse/data/series'],
   ['COPERNICUS_CLIMATE_PULSE_CACHE_TTL_SECONDS', '21600'],
@@ -14,6 +14,10 @@ const DOCUMENTED_VARIABLES = [
   ['GBIF_CACHE_TTL_SECONDS', '86400'],
   ['WORLD_BANK_BASE_URL', 'https://api.worldbank.org/v2'],
   ['WORLD_BANK_CACHE_TTL_SECONDS', '604800'],
+  ['WGMS_BASE_URL', 'https://wgms.ch/data/faq'],
+  ['WGMS_CACHE_TTL_SECONDS', '604800'],
+  ['NSIDC_BASE_URL', 'https://noaadata.apps.nsidc.org/NOAA/G02135'],
+  ['NSIDC_CACHE_TTL_SECONDS', '21600'],
 ] as const;
 
 const DOCUMENTS = {
