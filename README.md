@@ -186,7 +186,7 @@ eco-metrics-earth/
 │           ├── waste-recycling.ts          # Waste & recycling wire types (generation, treatment, composition, world summary)
 │           └── water-footprint.ts          # Water-footprint product, category and water-type types
 ├── dev/                         # Local development tooling (Caddy reverse proxy)
-├── docs/                        # Data sources, deploy runbooks, design system, planning
+├── docs/                        # Architecture, data sources, deploy runbooks, design system, planning
 ├── openspec/                    # Spec-Driven Development artifacts
 │   ├── specs/                   # Canonical specs per capability
 │   └── changes/                 # Per-change: proposal, design, specs, tasks
@@ -421,6 +421,7 @@ See [`AGENTS.md`](./AGENTS.md) for the full development guide.
 
 | Path                                                           | Content                                                         |
 | -------------------------------------------------------------- | --------------------------------------------------------------- |
+| [`docs/architecture.md`](./docs/architecture.md)               | Architecture diagram: categories, providers and bundled data    |
 | [`docs/data-sources/`](./docs/data-sources/)                   | Research on data providers and licensing per eco category       |
 | [`docs/deploy/cloud-run.md`](./docs/deploy/cloud-run.md)       | GCP / gcloud / GitHub / Vercel runbook for deploying `apps/api` |
 | [`docs/deploy/vercel.md`](./docs/deploy/vercel.md)             | Vercel Deployment Checks runbook: gate web production on CI     |
