@@ -1,3 +1,5 @@
+## [2.29.0](https://github.com/maf248/eco-metrics-earth/compare/web-v2.28.0...web-v2.29.0) (2026-12-03)
+
 ## [2.28.0](https://github.com/maf248/eco-metrics-earth/compare/web-v2.27.0...web-v2.28.0) (2026-12-01)
 
 ### Bug Fixes
