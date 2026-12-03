@@ -1,3 +1,9 @@
+## [2.33.0](https://github.com/maf248/eco-metrics-earth/compare/v2.32.0...v2.33.0) (2026-12-03)
+
+### Features
+
+* **glacier-melting:** add glacier and sea ice data from GlaMBIE, WGMS and NSIDC ([0c1352d](https://github.com/maf248/eco-metrics-earth/commit/0c1352dd0da8a434ef01857f4aed45e3d984c2f4))
+
 ## [2.32.0](https://github.com/maf248/eco-metrics-earth/compare/v2.31.0...v2.32.0) (2026-12-01)
 
 ### Features
