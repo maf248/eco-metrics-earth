@@ -1,3 +1,11 @@
+## [2.33.1](https://github.com/maf248/eco-metrics-earth/compare/v2.33.0...v2.33.1) (2026-12-04)
+
+### Bug Fixes
+
+* **deps:** patch fast-xml-parser, terser and cross-spawn advisories ([817e588](https://github.com/maf248/eco-metrics-earth/commit/817e5889f5aba29e35a16d606fb7e391c7106372))
+* **web:** align the waste and recycling skeleton with its key figures ([a2a4373](https://github.com/maf248/eco-metrics-earth/commit/a2a4373919b614688fef4482a6e951b0ae531818))
+* **web:** restore the back scroll position once the page has grown ([577c682](https://github.com/maf248/eco-metrics-earth/commit/577c6827282f59cb62478b7335bbd23326be1b91))
+
 ## [2.33.0](https://github.com/maf248/eco-metrics-earth/compare/v2.32.0...v2.33.0) (2026-12-03)
 
 ### Features
