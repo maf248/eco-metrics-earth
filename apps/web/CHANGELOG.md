@@ -1,3 +1,10 @@
+## [2.29.1](https://github.com/maf248/eco-metrics-earth/compare/web-v2.29.0...web-v2.29.1) (2026-12-04)
+
+### Bug Fixes
+
+* **web:** align the waste and recycling skeleton with its key figures ([a2a4373](https://github.com/maf248/eco-metrics-earth/commit/a2a4373919b614688fef4482a6e951b0ae531818))
+* **web:** restore the back scroll position once the page has grown ([577c682](https://github.com/maf248/eco-metrics-earth/commit/577c6827282f59cb62478b7335bbd23326be1b91))
+
 ## [2.29.0](https://github.com/maf248/eco-metrics-earth/compare/web-v2.28.0...web-v2.29.0) (2026-12-03)
 
 ## [2.28.0](https://github.com/maf248/eco-metrics-earth/compare/web-v2.27.0...web-v2.28.0) (2026-12-01)
