@@ -121,6 +121,18 @@ describe('sitemap', () => {
     expect(entry).not.toHaveProperty('lastModified');
   });
 
+  it('should list plastic-pollution once, dated by the latest of its sections', async () => {
+    jest
+      .mocked(getCategoryLastModified)
+      .mockImplementation(async (category) => (category === 'plastic-pollution' ? NEWER : OLDER));
+    const entries = await sitemap();
+
+    const listed = entries.filter(({ url }) => url.endsWith('/plastic-pollution/'));
+    expect(listed).toHaveLength(1);
+    expect(listed[0].lastModified).toEqual(NEWER);
+    expect(LIVE_CATEGORIES).toContain('plastic-pollution');
+  });
+
   it('should date each category entry with its data date', async () => {
     jest
       .mocked(getCategoryLastModified)

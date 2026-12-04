@@ -74,17 +74,9 @@ export function buildGlacierMassOption(
       },
     },
     xAxis: {
-      ...buildYearAxis({ startYear, endYear }),
+      ...buildYearAxis({ startYear, endYear }, 5),
       // Bars sit between the ticks, an area starts on the first one.
       boundaryGap: byYear,
-      axisTick: {
-        alignWithLabel: true,
-        interval: (_index: number, year: string) => Number(year) % 5 === 0,
-      },
-      axisLabel: {
-        hideOverlap: true,
-        interval: (_index: number, year: string) => Number(year) % 5 === 0,
-      },
     },
     yAxis: {
       type: 'value',

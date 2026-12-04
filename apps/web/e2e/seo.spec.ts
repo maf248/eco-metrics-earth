@@ -83,6 +83,7 @@ test.describe('Category page metadata', () => {
       'deforestation',
       'ocean-health',
       'glacier-melting',
+      'plastic-pollution',
       'endangered-species',
       'energy-sources',
       'waste-recycling',
@@ -247,6 +248,7 @@ test.describe('Robots meta', () => {
     '/air-quality/',
     '/ocean-health/',
     '/glacier-melting/',
+    '/plastic-pollution/',
     '/deforestation/',
     '/endangered-species/',
     '/data-sources/',
@@ -363,6 +365,7 @@ test.describe('Complete HTML on direct visits', () => {
     { path: '/waste-recycling/', heading: 'Waste &amp; Recycling', content: '"@type":"Dataset"' },
     { path: '/ocean-health/', heading: 'Ocean Health', content: '"@type":"Dataset"' },
     { path: '/glacier-melting/', heading: 'Glacier Melting', content: '"@type":"Dataset"' },
+    { path: '/plastic-pollution/', heading: 'Plastic Pollution', content: '"@type":"Dataset"' },
     { path: '/deforestation/', heading: 'Deforestation', content: '"@type":"Dataset"' },
     {
       path: '/endangered-species/',

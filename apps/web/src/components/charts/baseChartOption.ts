@@ -21,3 +21,20 @@ export function baseChartOption(): EChartsCoreOption {
     yAxis: { axisLabel: { hideOverlap: true } },
   };
 }
+
+/** Grid top that leaves room for a y axis unit name drawn above the plot (see `yAxisUnitName`). */
+export const UNIT_NAME_GRID_TOP = 30;
+
+/**
+ * Unit name over the top of a y axis, left-aligned on the axis so it never runs out of the chart
+ * and sitting 10 px above the plot. The chart's `grid.top` must be at least `UNIT_NAME_GRID_TOP`,
+ * or the name is cut off by the top edge.
+ */
+export function yAxisUnitName(unit: string): {
+  name: string;
+  nameLocation: 'end';
+  nameGap: number;
+  nameTextStyle: { align: 'left' };
+} {
+  return { name: unit, nameLocation: 'end', nameGap: 10, nameTextStyle: { align: 'left' } };
+}

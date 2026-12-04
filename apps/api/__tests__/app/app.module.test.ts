@@ -54,10 +54,13 @@ describe('AppModule', () => {
       'air-quality-life-expectancy',
       'air-quality-sources',
       'glacier-melting-glambie',
+      'plastic-pollution-floating-plastic',
+      'plastic-pollution-great-pacific-garbage-patch',
+      'plastic-pollution-oecd',
       'waste-recycling',
       'water-footprint',
     ]);
-    expect(catalog.datasets[4].publications).toEqual([
+    expect(catalog.datasets[7].publications).toEqual([
       expect.objectContaining({
         publishedYear: 2026,
         license: { name: 'CC BY 4.0', url: 'https://creativecommons.org/licenses/by/4.0/' },
@@ -78,6 +81,7 @@ describe('AppModule', () => {
           'energy-sources',
           'global-temperature',
           'ocean-health',
+          'plastic-pollution',
         ],
       },
       { id: 'wgms', categories: ['glacier-melting'] },

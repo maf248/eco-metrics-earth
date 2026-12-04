@@ -1,5 +1,6 @@
 import { DataAttribution } from '@/components/DataAttribution';
 import { JsonLd } from '@/components/JsonLd';
+import { RelatedCategoryLinks } from '@/components/RelatedCategoryLinks';
 import { CATEGORY_CONTENT_CLASS_NAME, KEY_FIGURES_CLASS_NAME } from '@/lib/cardClassNames';
 import { siteUrl } from '@/lib/siteUrl';
 import { WASTE_INTRO } from '@/lib/wasteCopy';
@@ -48,6 +49,15 @@ export function WasteRecyclingContent({
       </p>
 
       <DataAttribution testId="waste-attribution" meta={meta} />
+
+      <RelatedCategoryLinks
+        links={[
+          {
+            category: ECO_CATEGORIES.PLASTIC_POLLUTION,
+            description: 'what happens to plastic waste and how much reaches the ocean',
+          },
+        ]}
+      />
     </div>
   );
 }

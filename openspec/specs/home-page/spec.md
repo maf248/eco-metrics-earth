@@ -66,7 +66,7 @@ through that single link.
 #### Scenario: Only live categories have a card
 
 - **WHEN** the home page is rendered
-- **THEN** it has one card for each of `air-quality`, `waste-recycling`, `endangered-species`, `global-temperature`, `deforestation`, `ocean-health`, `co2-emissions`, `glacier-melting`, `energy-sources` and `water-footprint`, in that order
+- **THEN** it has one card for each of `air-quality`, `waste-recycling`, `endangered-species`, `global-temperature`, `deforestation`, `ocean-health`, `co2-emissions`, `glacier-melting`, `plastic-pollution`, `energy-sources` and `water-footprint`, in that order
 - **AND** no card or link for any placeholder category inside the page content
 
 #### Scenario: Card content and link
@@ -88,6 +88,11 @@ through that single link.
 
 - **WHEN** the card of `glacier-melting` is read
 - **THEN** it has an `<h3>` with `Glacier Melting & Sea Ice Data`, a summary of at most 120 characters that names glaciers and sea ice, and a link named `Explore Glacier Melting` to `/glacier-melting/`
+
+#### Scenario: Plastic pollution card
+
+- **WHEN** the card of `plastic-pollution` is read
+- **THEN** it has an `<h3>` with `Plastic Pollution & Ocean Plastic Data`, the summary "How much plastic we use, what happens to the waste, how much reaches the ocean and which countries pollute most." (at most 120 characters) and a link named `Explore Plastic Pollution` to `/plastic-pollution/`
 
 #### Scenario: A category that ships data joins the home
 

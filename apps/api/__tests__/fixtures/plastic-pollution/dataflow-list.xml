@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<message:Structure xmlns:message="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message" xmlns:structure="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure">
+  <message:Structures>
+    <structure:Dataflows>
+      <structure:Dataflow id="DSD_GHG_PLC@DF_GHG_PLC" agencyID="OECD.ENV.EEI" version="1.0" isFinal="true" />
+      <structure:Dataflow id="DSD_GHG_PLC_P@DF_GHG_PLC_P" agencyID="OECD.ENV.EEI" version="1.0" isFinal="true" />
+      <structure:Dataflow id="DSD_PL@DF_PL" agencyID="OECD.ENV.EEI" version="1.0" isFinal="true" />
+      <structure:Dataflow id="DSD_PL_2019@DF_PL_2019" agencyID="OECD.ENV.EEI" version="1.0" isFinal="true" />
+      <structure:Dataflow id="DSD_PL_P@DF_PL_P" agencyID="OECD.ENV.EEI" version="1.0" isFinal="true" />
+      <structure:Dataflow id="DSD_PU@DF_PU" agencyID="OECD.ENV.EEI" version="1.0" isFinal="true" />
+      <structure:Dataflow id="DSD_PU_2019@DF_PU_2019" agencyID="OECD.ENV.EEI" version="1.0" isFinal="true" />
+      <structure:Dataflow id="DSD_PU_P@DF_PU_P" agencyID="OECD.ENV.EEI" version="1.0" isFinal="true" />
+      <structure:Dataflow id="DSD_PW@DF_PW" agencyID="OECD.ENV.EEI" version="1.0" isFinal="true" />
+      <structure:Dataflow id="DSD_PW_2019@DF_PW_2019" agencyID="OECD.ENV.EEI" version="1.0" isFinal="true" />
+      <structure:Dataflow id="DSD_PW_P@DF_PW_P" agencyID="OECD.ENV.EEI" version="1.0" isFinal="true" />
+      <structure:Dataflow id="DSD_SWACHE@DF_SWACHE_PRIMARY" agencyID="OECD.ENV.EEI" version="1.0" isFinal="true" />
+      <structure:Dataflow id="DSD_SWACHE@DF_SWACHE_TRANSFERRED" agencyID="OECD.ENV.EEI" version="1.0" isFinal="true" />
+      <structure:Dataflow id="DSD_VSL@DF_VSL_ALTERNATIVE" agencyID="OECD.ENV.EEI" version="1.0" isFinal="true" />
+      <structure:Dataflow id="DSD_VSL@DF_VSL_RECOMMENDED" agencyID="OECD.ENV.EEI" version="1.0" isFinal="true" />
+    </structure:Dataflows>
+  </message:Structures>
+</message:Structure>

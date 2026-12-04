@@ -205,14 +205,6 @@ describe('CategoryPage', () => {
     expect(screen.getByText('Reforestation')).toBeTruthy();
   });
 
-  it('should display the correct title for plastic-pollution', async () => {
-    const element = await CategoryPage({
-      params: Promise.resolve({ category: 'plastic-pollution' }),
-    });
-    render(element);
-    expect(screen.getByText('Plastic Pollution')).toBeTruthy();
-  });
-
   it('should display the correct title for energy-sources', async () => {
     const element = await CategoryPage({
       params: Promise.resolve({ category: 'energy-sources' }),
@@ -442,7 +434,7 @@ describe('generateStaticParams', () => {
 
   it('should return every category except the ones with a registry entry', async () => {
     const params = await generateStaticParams();
-    expect(params).toHaveLength(2);
+    expect(params).toHaveLength(1);
     expect(params).not.toContainEqual({ category: ECO_CATEGORIES.WATER_FOOTPRINT });
     expect(params).not.toContainEqual({ category: ECO_CATEGORIES.CO2_EMISSIONS });
     expect(params).not.toContainEqual({ category: ECO_CATEGORIES.GLOBAL_TEMPERATURE });

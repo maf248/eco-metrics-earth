@@ -1,0 +1,49 @@
+# Monthly check of the OECD plastics dataflows behind the bundled plastic pollution dataset. The
+# dataset is static and refreshed by hand (see docs/data-sources/plastic-pollution.md), so this only
+# opens an issue when a dataflow changed. Scheduled workflows run on the default branch only. It
+# never deploys or pushes.
+name: Plastic pollution data check
+
+on:
+  schedule:
+    - cron: '41 9 1 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: plastic-pollution-data-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    name: Check sources
+    runs-on: ubuntu-latest
+    env:
+      ISSUE_TITLE: 'Plastic pollution datasets: new OECD data available'
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: '.nvmrc'
+
+      - name: Check the sources
+        id: check
+        run: node scripts/check-plastic-pollution-source.mjs --body-file "$RUNNER_TEMP/issue.md"
+
+      - name: Open an issue
+        if: steps.check.outputs.changed == 'true'
+        run: |
+          existing=$(gh issue list --state open --search "in:title \"$ISSUE_TITLE\"" --json title \
+            --jq "[.[] | select(.title == env.ISSUE_TITLE)] | length")
+          if [ "$existing" != "0" ]; then
+            echo "An open issue with this title already exists; not opening another."
+          else
+            gh issue create --title "$ISSUE_TITLE" --body-file "$RUNNER_TEMP/issue.md"
+          fi

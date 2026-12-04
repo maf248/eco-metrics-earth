@@ -82,3 +82,19 @@ Captured once by hand on 28 Nov 2026 and committed unedited (the same files as u
   returned. The query string is ignored by the fixture server.
 - `indicator-1324884-metadata.json`: `https://api.ourworldindata.org/v1/indicators/1324884.metadata.json`
   (`updatedAt` 2026-10-08).
+
+## Plastic pollution
+
+Copies of the API test fixtures in `apps/api/__tests__/fixtures/plastic-pollution/`, captured by hand
+on 4 Dec 2026 from the exact URLs the API reads (`https://ourworldindata.org/grapher/<slug>.csv` and
+`https://api.ourworldindata.org/v1/indicators/<id>.metadata.json`; the query string is ignored by the
+fixture server). They hold the real 2020 values of Cottom et al. for 243 entities, so every map class
+is populated and the API passes its 150-country check.
+
+- `plastic-pollution.csv` (total and per person pollution, `plas_em_per_cap` and `plas_em_total`),
+  `plastic-waste-vs-pollution.csv` (waste per person, with the income classification).
+- `indicator-1134064-metadata.json`, `indicator-1134067-metadata.json` and
+  `indicator-1134053-metadata.json`, trimmed to the fields the API reads plus `origins`.
+
+Hand edits: Africa and High-income rows were added to the first CSV and the per person value of Nauru
+was blanked in the second, to exercise the allowlist and the blank-value path.

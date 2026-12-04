@@ -259,21 +259,6 @@ A client component `RenderWhenVisible` SHALL render a same-height skeleton until
 - **WHEN** the skeleton is shown
 - **THEN** it has the chart's height classes, so mounting the chart causes no layout shift
 
-### Requirement: Year axes label decades only
-
-Every chart whose category axis is a year range (CO2, per-country temperature and the long-run global series) SHALL build that axis with one shared helper that keeps every year as a category but labels, and ticks, only decade years (`year % 10 === 0`), with the overlap guard kept, so labels stay readable at 375 px. Reference-line labels SHALL be short, placed clear of the data line and never clipped at 375 px.
-
-#### Scenario: Only decades are labelled
-
-- **GIVEN** a year axis from 1948 to 1952
-- **WHEN** the axis is built
-- **THEN** all five years are categories and only 1950 is labelled and ticked
-
-#### Scenario: One helper for all year charts
-
-- **WHEN** the CO2, per-country temperature and long-run global chart options are built
-- **THEN** their x axes come from the shared helper
-
 ### Requirement: An energy mix palette is declared and read by the theme adapter
 
 `apps/web/src/app/globals.css` SHALL declare eight tokens `--energy-coal`, `--energy-gas`, `--energy-oil`, `--energy-nuclear`, `--energy-hydro`, `--energy-wind`, `--energy-solar` and `--energy-bio` on `:root` (light) and `.dark` (dark) with the hex values recorded in `docs/design-system.md` (Color Palettes, Energy mix), and SHALL NOT map them in `@theme inline`. `chartTokens.ts` SHALL export `CHART_ENERGY_TOKENS`, the eight names in the order of the shared `ENERGY_SOURCE_IDS` (coal, gas, oil, nuclear, hydro, wind, solar, bioenergy & other renewables). The palette is separate from `--chart-1…8` and SHALL NOT change them. The values SHALL have been validated with the method recorded in the design system: OKLCH lightness band and a chroma floor (neutral coal excepted, recorded), adjacent-pair OKLab ΔE×100 of at least 8 under protanopia, deuteranopia and tritanopia simulation and at least 15 unsimulated, including the wrap-around pair (bioenergy & other renewables next to coal, as the donut draws it), and WCAG contrast against the surface (white in light mode, black in dark mode).
@@ -509,3 +494,42 @@ An option builder SHALL be able to draw stacked bars: one `bar` series per entit
 - **GIVEN** playback running
 - **WHEN** the component unmounts
 - **THEN** the timer is cleared
+
+### Requirement: Year axes label both ends and every decade
+
+Every chart whose category axis is a year range (CO2, per-country temperature, the long-run global series and every other annual chart) SHALL build that axis with one shared helper that keeps every year as a category and labels, and ticks, the first year, the last year and the multiples of a step (10 by default, so decades) that sit far enough from both ends (at least half a step, rounded up, and at least an eighth of the range, so the overlap guard never has to choose between an end and its neighbour at 375 px), with the overlap guard kept and the end labels forced on, so the reader always sees where the series starts and ends and labels stay readable at 375 px. Reference-line labels SHALL be short, placed clear of the data line and never clipped at 375 px.
+
+#### Scenario: Short ranges label only their ends
+
+- **GIVEN** a year axis from 1948 to 1952
+- **WHEN** the axis is built
+- **THEN** all five years are categories and only 1948 and 1952 are labelled and ticked (1950 is closer than five years to both ends)
+
+#### Scenario: Both ends are labelled
+
+- **GIVEN** a year axis from 1990 to 2019
+- **WHEN** the axis is built
+- **THEN** 1990, 2000, 2010 and 2019 are labelled and ticked, and no other year is
+
+#### Scenario: A decade next to an end is dropped
+
+- **GIVEN** a year axis from 1950 to 2024
+- **WHEN** the axis is built
+- **THEN** 1950, 1960, 1970, 1980, 1990, 2000, 2010 and 2024 are labelled, and 2020, four years from the end, is not
+
+#### Scenario: A long range keeps more clearance
+
+- **GIVEN** a year axis from 1850 to 2024
+- **WHEN** the axis is built
+- **THEN** 1850, every decade from 1880 to 2000, and 2024 are labelled; 1860, 1870, 2010 and 2020, each less than 22 years from an end, are not
+
+#### Scenario: A custom step
+
+- **GIVEN** a year axis from 2000 to 2019 built with a step of 5
+- **WHEN** the axis is built
+- **THEN** 2000, 2005, 2010, 2015 and 2019 are labelled
+
+#### Scenario: One helper for all year charts
+
+- **WHEN** the CO2, per-country temperature, long-run global and every other annual chart option is built
+- **THEN** its x axis comes from the shared helper

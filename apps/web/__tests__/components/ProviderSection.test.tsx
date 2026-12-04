@@ -1,22 +1,28 @@
 import { render, screen, within } from '@testing-library/react';
 
-import { OceanSection } from '@/components/ocean-health/OceanSection';
 import type { SectionState } from '@/components/ProviderBackedContent';
+import { ProviderSection } from '@/components/ProviderSection';
 
-import { OWID_OCEAN_META } from '../../fixtures/oceanHealth';
+import { OWID_OCEAN_META } from '../fixtures/oceanHealth';
 
 type Payload = { meta: typeof OWID_OCEAN_META };
 const payload: Payload = { meta: OWID_OCEAN_META };
 
 const Body = () => <p data-testid="body">the section body</p>;
 
-function renderSection(state: SectionState<Payload>) {
+function renderSection(state: SectionState<Payload>, follows?: boolean) {
   return render(
-    <OceanSection headingId="the-heading" title="A section" state={state} Body={Body} />,
+    <ProviderSection
+      headingId="the-heading"
+      title="A section"
+      state={state}
+      Body={Body}
+      follows={follows}
+    />,
   );
 }
 
-describe('OceanSection', () => {
+describe('ProviderSection', () => {
   it('should render nothing, heading included, when its read failed', () => {
     const { container } = renderSection({ kind: 'failed' });
 
@@ -75,5 +81,21 @@ describe('OceanSection', () => {
 
     expect(screen.getByTestId('unavailable-data-attribution')).toBeInTheDocument();
     expect(screen.getByTestId('data-unavailable')).toHaveTextContent('Last retrieved');
+  });
+
+  it('should set a later card apart by a margin and the first one not', () => {
+    const { container, rerender } = renderSection({ kind: 'fresh', payload });
+    expect(container.firstElementChild).toHaveClass('mt-8');
+
+    rerender(
+      <ProviderSection
+        headingId="the-heading"
+        title="A section"
+        state={{ kind: 'fresh', payload }}
+        Body={Body}
+        follows={false}
+      />,
+    );
+    expect(container.firstElementChild).not.toHaveClass('mt-8');
   });
 });

@@ -1,0 +1,38 @@
+{
+  "garbagePatch": {
+    "massTonnes": 79000,
+    "rangeTonnes": [45000, 129000],
+    "areaKm2": 1600000,
+    "fishingNetShare": 0.46,
+    "microplasticPieceShare": 0.94,
+    "microplasticMassShare": 0.08,
+    "years": [2015, 2016],
+    "origin": {
+      "producer": "Lebreton et al.",
+      "title": "Evidence that the Great Pacific Garbage Patch is rapidly accumulating plastic",
+      "url": "https://doi.org/10.1038/s41598-018-22939-w",
+      "license": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "notice": "Figures cited from the article, not modified",
+      "citation": "Lebreton, L., Slat, B., Ferrari, F., Sainte-Rose, B., Aitken, J., Marthouse, R., Hajbane, S., Cunsolo, S., Schwarz, A., Levivier, A., Noble, K., Debeljak, P., et al. (2018). Evidence that the Great Pacific Garbage Patch is rapidly accumulating plastic. Scientific Reports 8, 4666. doi:10.1038/s41598-018-22939-w."
+    }
+  },
+  "floatingPlastic": {
+    "massTonnes": 3200000,
+    "year": 2020,
+    "origin": {
+      "producer": "Kaandorp et al.",
+      "title": "Global mass of buoyant marine plastics dominated by large long-lived debris",
+      "url": "https://doi.org/10.1038/s41561-023-01216-0",
+      "license": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "notice": "Figure cited from the article, not modified",
+      "citation": "Kaandorp, M. L. A., Lobelle, D., Kehl, C., Dijkstra, H. A., and van Sebille, E. (2023). Global mass of buoyant marine plastics dominated by large long-lived debris. Nature Geoscience 16, 689–694. doi:10.1038/s41561-023-01216-0."
+    }
+  },
+  "openBurningShare": 0.57
+}

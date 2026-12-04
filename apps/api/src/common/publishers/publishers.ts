@@ -52,3 +52,13 @@ export const NSIDC_PUBLISHER: DataSourcePublisher = {
   license: 'Public domain',
   sourceUrl: 'https://nsidc.org/data/g02135',
 };
+
+/**
+ * OECD, which publishes the Global Plastics Outlook datasets, the single definition of its name
+ * and license. Its open license is published under its terms and conditions.
+ */
+export const OECD_PUBLISHER: DataSourcePublisher = {
+  provider: 'OECD',
+  license: 'CC BY 4.0',
+  sourceUrl: 'https://www.oecd.org/termsandconditions',
+};

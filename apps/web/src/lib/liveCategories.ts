@@ -36,6 +36,8 @@ export const LIVE_CATEGORY_SUMMARIES: Partial<Record<EcoCategory, string>> = {
     'How much CO2 each country emits, in total and per person, on a world map and a ranking.',
   [ECO_CATEGORIES.GLACIER_MELTING]:
     'How much ice glaciers have lost, where, since when, and what daily sea ice looks like at both poles.',
+  [ECO_CATEGORIES.PLASTIC_POLLUTION]:
+    'How much plastic we use, what happens to the waste, how much reaches the ocean and which countries pollute most.',
   [ECO_CATEGORIES.ENERGY_SOURCES]:
     'Where each country’s electricity comes from: coal, gas, nuclear, hydro, wind, solar and more.',
   [ECO_CATEGORIES.DEFORESTATION]:

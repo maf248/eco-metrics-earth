@@ -5,7 +5,7 @@ import { CO2_FIXTURE, entityByCode } from '../fixtures/co2Emissions';
 
 type Option = {
   tooltip: { valueFormatter: (value: unknown) => string; confine: boolean };
-  xAxis: { data: string[] };
+  xAxis: { data: string[]; axisLabel: { interval: (index: number, year: string) => boolean } };
   series: { data: (number | null)[]; connectNulls: boolean; showSymbol: boolean }[];
   legend: { show: boolean };
   aria: { enabled: boolean };
@@ -39,6 +39,12 @@ describe('buildCo2ChartOption', () => {
 
   it('should use years as the category axis', () => {
     expect(build('ARG', 'total').xAxis.data).toEqual(['2020', '2021', '2022', '2023', '2024']);
+  });
+
+  it('should label both the first and the last year of the range', () => {
+    const { data, axisLabel } = build('ARG', 'total').xAxis;
+
+    expect(data.filter((year, index) => axisLabel.interval(index, year))).toEqual(['2020', '2024']);
   });
 
   it('should start from the mobile-safe, accessible defaults and hide the single-series legend', () => {

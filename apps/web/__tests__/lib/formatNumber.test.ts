@@ -4,6 +4,7 @@ import {
   formatCompact,
   formatPerCapita,
   formatTotal,
+  formatTwoDecimals,
   TINY_PER_CAPITA_LABEL,
 } from '@/lib/formatNumber';
 
@@ -66,5 +67,16 @@ describe('formatTwh', () => {
     [0.996, '1.0'],
   ])('should format %p as %p', (value, expected) => {
     expect(formatTwh(value)).toBe(expected);
+  });
+});
+
+describe('formatTwoDecimals', () => {
+  it.each([
+    [9.28, '9.28'],
+    [22.0806, '22.08'],
+    [1230.6, '1,230.60'],
+    [0, '0.00'],
+  ])('should format %p as %p', (value, expected) => {
+    expect(formatTwoDecimals(value)).toBe(expected);
   });
 });
