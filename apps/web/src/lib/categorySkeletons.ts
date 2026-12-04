@@ -119,10 +119,12 @@ export const CATEGORY_SKELETONS: Partial<Record<EcoCategory, readonly SkeletonBl
     { kind: 'intro', text: WASTE_INTRO },
     {
       kind: 'keyFigures',
-      lead: 'In the latest year the world generated billions of tonnes of municipal waste, measured in kilograms per person per day.',
+      // The real sentences with zeros for the values: same length, so the same wrapping, and no
+      // data that could go stale when the dataset is regenerated.
+      lead: 'In 2022 the world generated 0.00 billion tonnes of municipal waste, 0.00 kg per person per day.',
       details: [
-        'By the middle of the century it is projected to grow by around a half.',
-        'Among the countries that report recycling, home to about half of the world’s population, a share of municipal waste is recycled.',
+        'By 2050 it is projected to reach 0.00 billion tonnes.',
+        'Among the 000 countries that report recycling, home to about 00% of the world’s population, about 00% of municipal waste is recycled.',
       ],
     },
     { kind: 'map', title: 'Share of municipal waste recycled', hasMeasureToggle: true },

@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Locator, type Page } from '@playwright/test';
 
 const RSC_DELAY_MS = 1_500;
 /** Sample copy can wrap one small line differently from live data. */
@@ -15,10 +15,48 @@ async function delayNavigationPayloads(page: Page): Promise<void> {
   );
 }
 
-async function openFromPlaceholder(page: Page): Promise<void> {
+/** Upper bound of a hold: a test that never releases it cannot stall the navigation longer. */
+const HOLD_LIMIT_MS = 10_000;
+
+/**
+ * Holds the route payload of every client navigation until `release` is called, or for
+ * `HOLD_LIMIT_MS` at most, so a test can measure the pending state without a fixed wait.
+ */
+async function holdNavigationPayloads(page: Page): Promise<() => void> {
+  let release = (): void => undefined;
+  const released = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  const limit = setTimeout(release, HOLD_LIMIT_MS);
+  void released.then(() => clearTimeout(limit));
+  await page.route(
+    (url) => url.searchParams.has('_rsc') || url.pathname.includes('.segments/'),
+    async (route) => {
+      await released;
+      // The page may close first when the test has already failed.
+      await route.continue().catch(() => undefined);
+    },
+  );
+  return release;
+}
+
+async function gotoPlaceholder(page: Page): Promise<void> {
   await page.goto('/reforestation/');
   await expect(page.getByRole('heading', { level: 1, name: 'Reforestation' })).toBeVisible();
+}
+
+async function openFromPlaceholder(page: Page): Promise<void> {
+  await gotoPlaceholder(page);
   await delayNavigationPayloads(page);
+}
+
+interface SkeletonCase {
+  name: string;
+  slug: string;
+  skeleton: string;
+  content: string | RegExp;
+  /** The card that holds the content, when its chart renders only once scrolled into view. */
+  card?: (page: Page) => Locator;
 }
 
 function navLink(page: Page, name: string) {
@@ -123,8 +161,9 @@ test.describe('Client navigation between categories', () => {
     expect(shift).toBeLessThan(0.1);
   });
 
-  for (const width of [360, 390, 430, 768, 1024, 1280]) {
-    for (const { name, slug, skeleton, content, card } of [
+  // One width per layout: phones (below `sm`), `sm`/`md`, `lg` (sidebar) and `xl`.
+  for (const width of [360, 768, 1024, 1280]) {
+    const cases: SkeletonCase[] = [
       {
         name: 'CO2 Emissions',
         slug: 'co2-emissions',
@@ -143,7 +182,7 @@ test.describe('Client navigation between categories', () => {
         skeleton: 'chart-skeleton',
         // The map is below the fold on phones, so its card may still hold the placeholder.
         content: /^(echart|chart-skeleton)$/,
-        card: 'air-pollution-map',
+        card: (page) => page.getByTestId('air-pollution-map'),
       },
       {
         name: 'Deforestation',
@@ -181,17 +220,33 @@ test.describe('Client navigation between categories', () => {
         skeleton: 'product-list-skeleton',
         content: width < 1024 ? 'water-footprint-cards' : 'water-footprint-table',
       },
-    ]) {
+      {
+        name: 'Waste & Recycling',
+        slug: 'waste-recycling',
+        skeleton: 'chart-skeleton',
+        // Rendered when it scrolls into view, so on phones the card may still hold the placeholder.
+        content: /^(echart|chart-skeleton)$/,
+        card: (page) => page.getByRole('region', { name: 'Share of municipal waste recycled' }),
+      },
+    ];
+    for (const { name, slug, skeleton, content, card } of cases) {
       test(`lines the skeleton of ${slug} up with the page at ${width}px`, async ({ page }) => {
         await page.setViewportSize({ width, height: 900 });
-        await openFromPlaceholder(page);
+        await gotoPlaceholder(page);
+        const release = await holdNavigationPayloads(page);
 
-        await navLink(page, name).click();
-        const expected = await page.getByTestId(skeleton).first().boundingBox();
+        // Keyboard activation: on phones the dev server's indicator covers the first item of the
+        // bottom navigation, and pointer clicks on links are covered by the tests above.
+        await navLink(page, name).press('Enter');
+        const placeholder = page.getByTestId(skeleton).first();
+        await expect(placeholder).toBeVisible();
+        const expected = await placeholder.boundingBox();
+        release();
+
         await expect(page).toHaveURL(new RegExp(`/${slug}/$`), { timeout: 30_000 });
         await expect(page.getByTestId('pending-category')).toHaveCount(0);
         // A chart arrives with its lazy chunk: allow for a cold dev server under parallel load.
-        const target = (card ? page.getByTestId(card) : page).getByTestId(content).first();
+        const target = (card ? card(page) : page).getByTestId(content).first();
         await expect(target).toBeVisible({ timeout: 20_000 });
 
         // Polled: the placeholder has no box while the chart takes its place.

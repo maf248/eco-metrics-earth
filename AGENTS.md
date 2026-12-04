@@ -437,6 +437,7 @@ Pre-PR checklist: `npm run lint`, `npm run build`, `npm run test` and the E2E sc
 ## Documentation Maintenance
 
 - **Keep README.md tech stack versions up to date** — when upgrading major dependencies (NX, Next.js, NestJS, React, TypeScript, etc.), update the version table in `README.md` immediately.
+- **Keep `docs/architecture.md` in sync** — when a change adds, removes or rewires a category module, a provider client or a bundled dataset, update its Mermaid diagram in the same change.
 - **Update AGENTS.md when conventions change** — if a new architectural pattern, testing rule, or workflow is established, document it here.
 - **Sync changes across related docs** — if you modify environment variables, update both the example files (`.env.example`) and the Environment Variables section in `README.md`.
 - **Keep ROADMAP.md sequence continuous** — when a roadmap item is completed (or removed), delete its block and renumber all subsequent `Pxx`/`Dxx`/`Ixx` IDs so the sequence has no gaps, updating every cross-reference in the document (status table, Plan de Acción, other items' references). Historical archives under `openspec/changes/archive/` keep their old IDs intentionally — do not rewrite history.
