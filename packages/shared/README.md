@@ -91,6 +91,17 @@ sums, sea level equivalents, regional totals, ice thickness and percent changes 
 web derives them with the exported constants `GLACIER_GT_PER_MM_SEA_LEVEL` (362 Gt per mm of sea
 level) and `ICE_TO_WATER_RATIO` (0.9). `SEA_ICE_HEMISPHERE_IDS` fixes the order `arctic`, `antarctic`.
 
+### `PlasticsUseData` / `PlasticWasteData` / `PlasticLeakageData` / `PlasticCountriesData` / `PlasticOutlookData`
+
+Wire types of the five plastic pollution endpoints (`GET /api/v1/plastic-pollution/plastics-use`,
+`/waste`, `/leakage`, `/countries` and `/outlook`). The OECD series are year-aligned (index `i` is
+`startYear + i`) in millions of tonnes and have no `null`; World is the sum of the 15 OECD regions
+(`PLASTIC_REGION_IDS`, listed after `PLASTIC_WORLD_REGION_ID`), and `mismanaged` includes littered
+plastic. The countries payload (Cottom et al. 2024 through Our World in Data) is in tonnes and
+kilograms per person, where `null` means no value, never zero. Totals, shares, the leakage funnel,
+ranks and map classes are not carried: the web derives them. `PLASTIC_FATE_IDS` and
+`PLASTIC_SCENARIO_IDS` fix the stacking and scenario order.
+
 ### `ForestAreaData` / `TreeCoverLossData`
 
 Wire types of the deforestation endpoints (`GET /api/v1/deforestation/forest-area` and

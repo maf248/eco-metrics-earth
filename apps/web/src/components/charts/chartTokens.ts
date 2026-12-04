@@ -81,6 +81,20 @@ export const CHART_TREE_COVER_LOSS_TOKENS = [
 ] as const;
 
 /**
+ * Plastic waste fate colors, in stacking order (recycled, incinerated, landfilled, mismanaged or
+ * littered). Existing tokens only: green for recycling, charcoal for what is burned, violet for
+ * landfill and amber for mismanagement. The red and green pair of the waste treatment palette
+ * collapses under red-green color blindness, so this set was searched on its own (docs/design-system.md,
+ * Plastic pollution page).
+ */
+export const CHART_PLASTIC_FATE_TOKENS = [
+  'energy-bio',
+  'energy-coal',
+  'energy-nuclear',
+  'energy-solar',
+] as const;
+
+/**
  * IUCN Red List category colors, in the order of `IUCN_CATEGORY_CODES` (LC, NT, VU, EN, CR, EW, EX,
  * DD): seven ordinal steps derived from the sequential heat ramp, least to most intense, and a
  * neutral grey for data deficient. Declared as `--iucn-*` in `globals.css`; read by name by the
@@ -168,6 +182,7 @@ export type ChartPalette =
   | 'energyMix'
   | 'wasteTreatment'
   | 'wasteComposition'
+  | 'plasticFates'
   | 'treeCoverLoss'
   | 'iucnCategory';
 
@@ -176,6 +191,7 @@ export const CHART_PALETTE_TOKENS: Record<ChartPalette, readonly string[]> = {
   energyMix: CHART_ENERGY_TOKENS,
   wasteTreatment: CHART_WASTE_TREATMENT_TOKENS,
   wasteComposition: CHART_WASTE_COMPOSITION_TOKENS,
+  plasticFates: CHART_PLASTIC_FATE_TOKENS,
   treeCoverLoss: CHART_TREE_COVER_LOSS_TOKENS,
   iucnCategory: CHART_IUCN_TOKENS,
 };

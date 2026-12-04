@@ -94,6 +94,22 @@ describe('HomePage — topics', () => {
     ).toHaveAttribute('href', '/ocean-health');
   });
 
+  it('should show the plastic pollution card with its title, summary and link', () => {
+    render(<HomePage />);
+
+    const card = within(topics())
+      .getByRole('heading', { level: 3, name: 'Plastic Pollution & Ocean Plastic Data' })
+      .closest('li') as HTMLElement;
+    const summary =
+      'How much plastic we use, what happens to the waste, how much reaches the ocean and which countries pollute most.';
+    expect(within(card).getByText(summary)).toBeInTheDocument();
+    expect(summary.length).toBeLessThanOrEqual(120);
+    expect(within(card).getByRole('link', { name: 'Explore Plastic Pollution' })).toHaveAttribute(
+      'href',
+      '/plastic-pollution',
+    );
+  });
+
   it('should place the deforestation card after global temperature, then ocean health and CO2 emissions', () => {
     render(<HomePage />);
     const hrefs = within(topics())

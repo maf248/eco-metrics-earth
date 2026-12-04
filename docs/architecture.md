@@ -14,6 +14,7 @@ flowchart LR
     direct["co2-emissions<br/>energy-sources<br/>global-temperature<br/>deforestation"]
     species[endangered-species]
     glacier["glacier-melting<br/>+ bundled JSON"]
+    plastic["plastic-pollution<br/>+ bundled JSON"]
     local["waste-recycling<br/>water-footprint"]
   end
 
@@ -33,6 +34,7 @@ flowchart LR
   air --> owid
   species --> owid & gbif & wb
   glacier --> wgms & nsidc
+  plastic --> owid
   local --> json
 ```
 

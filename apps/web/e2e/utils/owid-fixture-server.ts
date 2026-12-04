@@ -112,6 +112,26 @@ export const OWID_FIXTURE_ROUTES: Readonly<Record<string, FixtureRoute>> = {
     file: 'owid/indicator-1013701-metadata.json',
     contentType: 'application/json',
   },
+  '/grapher/plastic-pollution.csv': {
+    file: 'owid/plastic-pollution.csv',
+    contentType: 'text/csv; charset=utf-8',
+  },
+  '/grapher/plastic-waste-vs-pollution.csv': {
+    file: 'owid/plastic-waste-vs-pollution.csv',
+    contentType: 'text/csv; charset=utf-8',
+  },
+  '/v1/indicators/1134064.metadata.json': {
+    file: 'owid/indicator-1134064-metadata.json',
+    contentType: 'application/json',
+  },
+  '/v1/indicators/1134067.metadata.json': {
+    file: 'owid/indicator-1134067-metadata.json',
+    contentType: 'application/json',
+  },
+  '/v1/indicators/1134053.metadata.json': {
+    file: 'owid/indicator-1134053-metadata.json',
+    contentType: 'application/json',
+  },
   '/grapher/forest-area-km.csv': {
     file: 'owid/forest-area-km.csv',
     contentType: 'text/csv; charset=utf-8',

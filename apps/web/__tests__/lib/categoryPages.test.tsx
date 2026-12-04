@@ -72,7 +72,7 @@ jest.mock('next/cache', () => ({ cacheLife: jest.fn() }));
 jest.mock('@/lib/sectionFailureReporter', () => ({ reportSectionFailure: jest.fn() }));
 
 describe('CATEGORY_PAGES', () => {
-  it('should register exactly the ten categories with live data', () => {
+  it('should register exactly the eleven categories with live data', () => {
     expect(Object.keys(CATEGORY_PAGES).sort()).toEqual([
       'air-quality',
       'co2-emissions',
@@ -82,6 +82,7 @@ describe('CATEGORY_PAGES', () => {
       'glacier-melting',
       'global-temperature',
       'ocean-health',
+      'plastic-pollution',
       'waste-recycling',
       'water-footprint',
     ]);
@@ -104,6 +105,21 @@ describe('CATEGORY_PAGES', () => {
     expect(container.firstElementChild).toHaveClass('mt-8', 'w-full', 'flex', 'justify-center');
     expect(screen.getByTestId('waste-key-figures')).toHaveTextContent('2.33 billion tonnes');
     expect(definition.isDegraded).toBeUndefined();
+  });
+
+  it('should link waste-recycling to plastic pollution below the data sections', async () => {
+    jest.mocked(getWasteRecycling).mockResolvedValue({ data: WASTE_FIXTURE, meta: WASTE_META });
+    const definition = CATEGORY_PAGES['waste-recycling'];
+    if (!definition) throw new Error('missing entry');
+
+    render(<definition.Content data={await definition.load()} />);
+
+    const related = screen.getByRole('navigation', { name: 'Related topics' });
+    expect(within(related).getByRole('link', { name: 'Plastic Pollution' })).toHaveAttribute(
+      'href',
+      '/plastic-pollution',
+    );
+    expect(screen.getByTestId('waste-key-figures')).toHaveTextContent('2.33 billion tonnes');
   });
 
   it('should render water-footprint content inside the centered container', () => {
@@ -362,6 +378,7 @@ describe('CATEGORY_PAGES ocean-health entry', () => {
       'Ocean heat content',
       'Global mean sea level',
       'Ocean pH at Hawaii',
+      'Related topics',
     ]);
     expect(screen.queryByTestId('stale-data-notice')).not.toBeInTheDocument();
     expect(screen.queryByTestId('data-unavailable')).not.toBeInTheDocument();
@@ -450,6 +467,26 @@ describe('CATEGORY_PAGES ocean-health entry', () => {
 
     expect(screen.getAllByTestId('data-unavailable')).toHaveLength(5);
     expect(screen.queryByTestId('ocean-key-figures')).not.toBeInTheDocument();
+  });
+
+  it('should link to plastic pollution even when every provider is unavailable', async () => {
+    for (const read of [
+      getOceanSst,
+      getOceanSstAnomaly,
+      getOceanHeatContent,
+      getOceanSeaLevel,
+      getOceanPh,
+    ]) {
+      jest.mocked(read).mockResolvedValue({ kind: 'provider-unavailable' });
+    }
+
+    await renderOcean();
+
+    expect(
+      within(screen.getByRole('navigation', { name: 'Related topics' })).getByRole('link', {
+        name: 'Plastic Pollution',
+      }),
+    ).toHaveAttribute('href', '/plastic-pollution');
   });
 
   it('should show the notice once above the daily chart for a 3-day-old Copernicus payload', async () => {

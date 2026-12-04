@@ -3,7 +3,6 @@ import { OceanHeatContentSection } from '@/components/ocean-health/OceanHeatCont
 import { OceanKeyFigures } from '@/components/ocean-health/OceanKeyFigures';
 import { OceanPhSection } from '@/components/ocean-health/OceanPhSection';
 import { OceanSeaLevelSection } from '@/components/ocean-health/OceanSeaLevelSection';
-import { OceanSection } from '@/components/ocean-health/OceanSection';
 import { OceanSstAnomalySection } from '@/components/ocean-health/OceanSstAnomalySection';
 import { OceanSstDailySection } from '@/components/ocean-health/OceanSstDailySection';
 import {
@@ -11,6 +10,8 @@ import {
   type SectionState,
   type ProviderPayload,
 } from '@/components/ProviderBackedContent';
+import { ProviderSection } from '@/components/ProviderSection';
+import { RelatedCategoryLinks } from '@/components/RelatedCategoryLinks';
 import { CATEGORY_CONTENT_CLASS_NAME } from '@/lib/cardClassNames';
 import type { SectionStates } from '@/lib/categoryPages';
 import type { OceanPayload } from '@/lib/oceanHealth';
@@ -78,29 +79,38 @@ export function OceanHealthContent({ states }: OceanHealthContentProps) {
 
       <ProviderBackedContent state={states.sst} Content={OceanSstDailySection} />
 
-      <OceanSection
+      <ProviderSection
         headingId="ocean-sst-anomaly-heading"
         title="Annual sea surface temperature anomaly"
         state={states.anomaly}
         Body={OceanSstAnomalySection}
       />
-      <OceanSection
+      <ProviderSection
         headingId="ocean-heat-heading"
         title="Ocean heat content"
         state={states.heat}
         Body={OceanHeatContentSection}
       />
-      <OceanSection
+      <ProviderSection
         headingId="ocean-sea-level-heading"
         title="Global mean sea level"
         state={states.seaLevel}
         Body={OceanSeaLevelSection}
       />
-      <OceanSection
+      <ProviderSection
         headingId="ocean-ph-heading"
         title="Ocean pH at Hawaii"
         state={states.ph}
         Body={OceanPhSection}
+      />
+
+      <RelatedCategoryLinks
+        links={[
+          {
+            category: ECO_CATEGORIES.PLASTIC_POLLUTION,
+            description: 'how much plastic is used, wasted and reaches the ocean',
+          },
+        ]}
       />
     </div>
   );

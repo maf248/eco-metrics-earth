@@ -329,3 +329,13 @@ test.describe('Waste & Recycling page', () => {
     });
   });
 });
+
+test.describe('Waste & Recycling page: related topics', () => {
+  test('should link to Plastic Pollution', async ({ page }) => {
+    await page.goto('/waste-recycling/');
+
+    await expect(
+      page.getByTestId('related-category-links').getByRole('link', { name: 'Plastic Pollution' }),
+    ).toHaveAttribute('href', /\/plastic-pollution\/?$/);
+  });
+});

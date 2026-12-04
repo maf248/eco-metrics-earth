@@ -25,6 +25,10 @@ import {
   type OceanHealthPayloads,
 } from '@/components/ocean-health/OceanHealthContent';
 import {
+  PlasticPollutionContent,
+  type PlasticPollutionPayloads,
+} from '@/components/plastic-pollution/PlasticPollutionContent';
+import {
   ProviderBackedContent,
   type ProviderPageState,
   type ProviderPayload,
@@ -58,6 +62,14 @@ import {
   getOceanSst,
   getOceanSstAnomaly,
 } from '@/lib/oceanHealth';
+import {
+  getPlasticCountries,
+  getPlasticLeakage,
+  getPlasticOutlook,
+  getPlasticsUse,
+  getPlasticWaste,
+  OECD_PROVIDER_NAME,
+} from '@/lib/plasticPollution';
 import { evaluateFreshness, type FreshnessThresholds } from '@/lib/providerFreshness';
 import { reportSectionFailure } from '@/lib/sectionFailureReporter';
 import { getWasteRecycling } from '@/lib/wasteRecycling';
@@ -416,6 +428,23 @@ export const CATEGORY_PAGES: Partial<Record<EcoCategory, CategoryPageDefinition>
       </div>
     ),
   }),
+  // Four bundled OECD sections (always fresh) and one live: Cottom et al. through OWID.
+  [ECO_CATEGORIES.PLASTIC_POLLUTION]: defineSectionedProviderCategoryPage<PlasticPollutionPayloads>(
+    {
+      sections: {
+        plasticsUse: { provider: { name: OECD_PROVIDER_NAME }, load: getPlasticsUse },
+        waste: { provider: { name: OECD_PROVIDER_NAME }, load: getPlasticWaste },
+        leakage: { provider: { name: OECD_PROVIDER_NAME }, load: getPlasticLeakage },
+        countries: { provider: { name: OWID_PROVIDER_NAME }, load: getPlasticCountries },
+        outlook: { provider: { name: OECD_PROVIDER_NAME }, load: getPlasticOutlook },
+      },
+      Content: ({ states }) => (
+        <div className="mt-8 w-full flex justify-center">
+          <PlasticPollutionContent states={states} />
+        </div>
+      ),
+    },
+  ),
   [ECO_CATEGORIES.ENERGY_SOURCES]: defineProviderCategoryPage({
     provider: { name: OWID_PROVIDER_NAME },
     load: getEnergySources,

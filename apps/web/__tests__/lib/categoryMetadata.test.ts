@@ -15,6 +15,7 @@ const LIVE = [
   ECO_CATEGORIES.DEFORESTATION,
   ECO_CATEGORIES.ENDANGERED_SPECIES,
   ECO_CATEGORIES.GLACIER_MELTING,
+  ECO_CATEGORIES.PLASTIC_POLLUTION,
 ];
 const PLACEHOLDERS = CATEGORIES.filter((slug) => !LIVE.some((live) => live === slug));
 
@@ -32,8 +33,8 @@ describe('CATEGORY_DESCRIPTIONS', () => {
     expect(values).not.toContain(SITE_DESCRIPTION);
   });
 
-  it('should have exactly 2 honest placeholders', () => {
-    expect(PLACEHOLDERS).toHaveLength(2);
+  it('should have exactly 1 honest placeholder', () => {
+    expect(PLACEHOLDERS).toEqual(['reforestation']);
   });
 
   it('should describe the live CO2 emissions content', () => {
@@ -141,6 +142,27 @@ describe('CATEGORY_DESCRIPTIONS', () => {
     }
   });
 
+  it('should describe the live plastic pollution content', () => {
+    const description = CATEGORY_DESCRIPTIONS['plastic-pollution'];
+
+    expect(description).toBe(
+      'Plastic pollution data: use, waste fate, leakage into rivers and the ocean, pollution by country and the 2060 outlook. Data from OECD and Our World in Data.',
+    );
+    expect(description).toHaveLength(156);
+    expect(description).not.toMatch(/coming/);
+    for (const term of [
+      'use',
+      'waste',
+      'leakage',
+      'by country',
+      '2060',
+      'OECD',
+      'Our World in Data',
+    ]) {
+      expect(description).toContain(term);
+    }
+  });
+
   it.each(PLACEHOLDERS)('should state that the data is coming for placeholder %s', (slug) => {
     expect(CATEGORY_DESCRIPTIONS[slug]).toMatch(/coming soon|coming to eco-metrics earth/);
   });
@@ -158,6 +180,7 @@ describe('getCategoryMetadataTitle', () => {
     ['deforestation', 'Forest Area & Tree Cover Loss by Country'],
     ['endangered-species', 'Endangered Species & IUCN Red List Data'],
     ['glacier-melting', 'Glacier Melting & Sea Ice Data'],
+    ['plastic-pollution', 'Plastic Pollution & Ocean Plastic Data'],
   ] as const)('should return the keyword-bearing override for %s', (slug, title) => {
     expect(getCategoryMetadataTitle(slug)).toBe(title);
   });

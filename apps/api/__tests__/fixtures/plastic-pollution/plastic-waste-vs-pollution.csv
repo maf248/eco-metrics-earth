@@ -1,0 +1,217 @@
+entity,code,year,plas_em_per_cap,pwg_per_cap,classification_latest
+Afghanistan,AFG,2020,11.732275,22.118752,Low-income countries
+Albania,ALB,2020,7.7704186,45.700294,Upper-middle-income countries
+Algeria,DZA,2020,8.739351,33.999477,Upper-middle-income countries
+American Samoa,ASM,2020,5.183191,43.08616,High-income countries
+Andorra,AND,2020,0.14984356,81.45857,High-income countries
+Angola,AGO,2020,16.48874,29.233612,Lower-middle-income countries
+Antigua and Barbuda,ATG,2020,0.77469116,75.72931,High-income countries
+Argentina,ARG,2020,7.7870283,53.38393,Upper-middle-income countries
+Armenia,ARM,2020,5.653116,37.50392,Upper-middle-income countries
+Aruba,ABW,2020,0.6353624,90.22238,High-income countries
+Australia,AUS,2020,0.08576395,54.58498,High-income countries
+Austria,AUT,2020,0.13914104,67.51663,High-income countries
+Azerbaijan,AZE,2020,8.844375,33.813522,Upper-middle-income countries
+Bahamas,BHS,2020,0.58742434,83.99232,High-income countries
+Bahrain,BHR,2020,0.038585633,57.640438,High-income countries
+Bangladesh,BGD,2020,10.460064,19.46173,Lower-middle-income countries
+Barbados,BRB,2020,0.49374634,75.52421,High-income countries
+Belarus,BLR,2020,5.780716,46.60742,Upper-middle-income countries
+Belgium,BEL,2020,0.10095975,54.99556,High-income countries
+Benin,BEN,2020,13.334545,18.548536,Lower-middle-income countries
+Bermuda,BMU,2020,0.12392465,59.15794,High-income countries
+Bhutan,BTN,2020,7.0493326,15.41971,Lower-middle-income countries
+Bolivia,BOL,2020,6.6622896,27.974976,Lower-middle-income countries
+Bosnia and Herzegovina,BIH,2020,10.084517,36.277607,Upper-middle-income countries
+Botswana,BWA,2020,12.66972,41.910778,Upper-middle-income countries
+Brazil,BRA,2020,6.7803245,41.236485,Upper-middle-income countries
+British Virgin Islands,VGB,2020,0.777337,89.74809,High-income countries
+Brunei,BRN,2020,0.17532015,98.08689,High-income countries
+Bulgaria,BGR,2020,7.2664776,40.170273,High-income countries
+Burkina Faso,BFA,2020,8.618327,11.92377,Low-income countries
+Burundi,BDI,2020,11.884337,15.457147,Low-income countries
+Cambodia,KHM,2020,25.23703,51.745037,Lower-middle-income countries
+Cameroon,CMR,2020,16.345312,26.230238,Lower-middle-income countries
+Canada,CAN,2020,0.08060655,50.728954,High-income countries
+Cape Verde,CPV,2020,9.791141,40.751675,Upper-middle-income countries
+Cayman Islands,CYM,2020,0.47323316,78.10354,High-income countries
+Central African Republic,CAF,2020,9.49017,12.379808,Low-income countries
+Chad,TCD,2020,12.730762,17.037666,Low-income countries
+Chile,CHL,2020,0.5847708,56.25487,High-income countries
+China,CHN,2020,1.9724076,29.010008,Upper-middle-income countries
+Colombia,COL,2020,3.014237,34.806366,Upper-middle-income countries
+Comoros,COM,2020,14.034612,23.76862,Lower-middle-income countries
+Congo,COG,2020,14.019244,25.62009,Lower-middle-income countries
+Costa Rica,CRI,2020,4.723293,41.410614,High-income countries
+Cote d'Ivoire,CIV,2020,14.725873,21.555182,Lower-middle-income countries
+Croatia,HRV,2020,0.22020301,63.85697,High-income countries
+Cuba,CUB,2020,4.2909875,49.923546,Upper-middle-income countries
+Curacao,CUW,2020,0.5919282,85.56081,High-income countries
+Cyprus,CYP,2020,0.12039002,78.48453,High-income countries
+Czechia,CZE,2020,0.14704505,56.219997,High-income countries
+Democratic Republic of Congo,COD,2020,10.366671,13.956844,Low-income countries
+Denmark,DNK,2020,0.10436626,55.803055,High-income countries
+Djibouti,DJI,2020,18.447575,30.669313,Lower-middle-income countries
+Dominica,DMA,2020,11.208211,49.30498,Upper-middle-income countries
+Dominican Republic,DOM,2020,7.2205906,36.302776,Upper-middle-income countries
+East Timor,TLS,2020,13.958512,21.978992,Lower-middle-income countries
+Ecuador,ECU,2020,5.03163,42.44326,Upper-middle-income countries
+Egypt,EGY,2020,7.5169024,30.28603,Lower-middle-income countries
+El Salvador,SLV,2020,14.277609,35.921936,Upper-middle-income countries
+Equatorial Guinea,GNQ,2020,20.775099,43.84879,Upper-middle-income countries
+Eritrea,ERI,2020,12.382327,18.107857,Low-income countries
+Estonia,EST,2020,0.1686664,63.692177,High-income countries
+Eswatini,SWZ,2020,16.984455,24.50225,Lower-middle-income countries
+Ethiopia,ETH,2020,5.5701613,7.916454,Low-income countries
+Faroe Islands,FRO,2020,0.28373423,67.21627,High-income countries
+Fiji,FJI,2020,6.7634053,32.06142,Upper-middle-income countries
+Finland,FIN,2020,0.121952176,58.794106,High-income countries
+France,FRA,2020,0.13700286,66.36636,High-income countries
+French Guiana,GUF,2020,3.1542027,55.463802,High-income countries
+French Polynesia,PYF,2020,0.18779983,78.10096,High-income countries
+Gabon,GAB,2020,3.4365788,33.542747,Upper-middle-income countries
+Gambia,GMB,2020,11.344165,17.482418,Low-income countries
+Georgia,GEO,2020,7.425445,45.038437,Upper-middle-income countries
+Germany,DEU,2020,0.092645116,49.507404,High-income countries
+Ghana,GHA,2020,11.98945,26.790287,Lower-middle-income countries
+Gibraltar,GIB,2020,0.028370496,53.34953,High-income countries
+Greece,GRC,2020,0.1818426,58.035027,High-income countries
+Greenland,GRL,2020,3.001823,52.54304,High-income countries
+Grenada,GRD,2020,5.6469545,55.202187,Upper-middle-income countries
+Guam,GUM,2020,0.24279882,85.86278,High-income countries
+Guatemala,GTM,2020,15.186079,27.91111,Upper-middle-income countries
+Guinea,GIN,2020,6.5068407,9.974906,Lower-middle-income countries
+Guinea-Bissau,GNB,2020,11.227082,17.691618,Low-income countries
+Guyana,GUY,2020,8.680489,34.59664,High-income countries
+Haiti,HTI,2020,20.32655,27.368914,Lower-middle-income countries
+Honduras,HND,2020,12.497453,25.255661,Lower-middle-income countries
+Hong Kong,HKG,2020,0.045890883,91.43367,High-income countries
+Hungary,HUN,2020,0.27758184,68.114525,High-income countries
+Iceland,ISL,2020,0.08853154,55.640697,High-income countries
+India,IND,2020,6.642384,19.894423,Lower-middle-income countries
+Indonesia,IDN,2020,12.369116,30.045897,Upper-middle-income countries
+Iran,IRN,2020,6.4265103,32.963863,Upper-middle-income countries
+Iraq,IRQ,2020,18.796112,42.256058,Upper-middle-income countries
+Ireland,IRL,2020,0.13298433,55.997574,High-income countries
+Isle of Man,IMN,2020,0.10367511,46.436024,High-income countries
+Israel,ISR,2020,0.069108404,58.479454,High-income countries
+Italy,ITA,2020,0.12916295,67.154465,High-income countries
+Jamaica,JAM,2020,8.396294,45.673725,Upper-middle-income countries
+Japan,JPN,2020,0.049544156,47.003487,High-income countries
+Jordan,JOR,2020,11.382513,53.961987,Upper-middle-income countries
+Kazakhstan,KAZ,2020,12.588447,41.008736,Upper-middle-income countries
+Kenya,KEN,2020,11.545863,18.318827,Lower-middle-income countries
+Kiribati,KIR,2020,10.934774,16.16325,Lower-middle-income countries
+Kosovo,OWID_KOS,2020,12.817961,49.716602,Upper-middle-income countries
+Kuwait,KWT,2020,0.062730506,84.832115,High-income countries
+Kyrgyzstan,KGZ,2020,18.817806,46.428265,Lower-middle-income countries
+Laos,LAO,2020,17.346836,24.211075,Lower-middle-income countries
+Latvia,LVA,2020,0.5043682,64.89193,High-income countries
+Lebanon,LBN,2020,7.705704,40.302845,Lower-middle-income countries
+Lesotho,LSO,2020,19.862732,24.657953,Lower-middle-income countries
+Liberia,LBR,2020,11.948107,16.876488,Low-income countries
+Libya,LBY,2020,6.061626,29.941465,Upper-middle-income countries
+Liechtenstein,LIE,2020,0.12241752,43.74485,High-income countries
+Lithuania,LTU,2020,0.49400002,62.078163,High-income countries
+Luxembourg,LUX,2020,0.10980369,54.18648,High-income countries
+Macao,MAC,2020,0.03801318,84.83301,High-income countries
+Madagascar,MDG,2020,6.762744,10.893481,Low-income countries
+Malawi,MWI,2020,8.850596,11.540612,Low-income countries
+Malaysia,MYS,2020,5.9587317,46.139015,Upper-middle-income countries
+Maldives,MDV,2020,14.463876,40.803665,Upper-middle-income countries
+Mali,MLI,2020,9.6891985,13.052419,Low-income countries
+Malta,MLT,2020,0.06579804,67.85591,High-income countries
+Marshall Islands,MHL,2020,11.282685,29.072327,Upper-middle-income countries
+Mauritania,MRT,2020,18.684742,24.62836,Lower-middle-income countries
+Mauritius,MUS,2020,1.9628501,44.472633,Upper-middle-income countries
+Mexico,MEX,2020,6.0950484,45.708332,Upper-middle-income countries
+Micronesia (country),FSM,2020,12.62675,19.537289,Upper-middle-income countries
+Moldova,MDA,2020,5.7322574,22.067987,Upper-middle-income countries
+Monaco,MCO,2020,0.041476604,80.894035,High-income countries
+Mongolia,MNG,2020,9.856271,35.0269,Upper-middle-income countries
+Morocco,MAR,2020,10.514465,34.33464,Lower-middle-income countries
+Mozambique,MOZ,2020,10.372215,15.322708,Low-income countries
+Myanmar,MMR,2020,13.587973,27.041883,Lower-middle-income countries
+Namibia,NAM,2020,14.820388,33.897896,Lower-middle-income countries
+Nauru,NRU,2020,,76.286354,High-income countries
+Nepal,NPL,2020,8.142461,17.396172,Lower-middle-income countries
+Netherlands,NLD,2020,0.06635301,49.495518,High-income countries
+New Caledonia,NCL,2020,0.3481924,79.41013,High-income countries
+New Zealand,NZL,2020,0.10268797,73.429985,High-income countries
+Nicaragua,NIC,2020,14.679978,29.343771,Lower-middle-income countries
+Niger,NER,2020,5.021193,7.6309223,Low-income countries
+Nigeria,NGA,2020,16.96176,26.982248,Lower-middle-income countries
+North Korea,PRK,2020,13.342949,25.292168,Low-income countries
+North Macedonia,MKD,2020,7.7310867,42.55271,Upper-middle-income countries
+Northern Mariana Islands,MNP,2020,0.54976916,89.11835,High-income countries
+Norway,NOR,2020,0.100299284,43.903088,High-income countries
+Oman,OMN,2020,0.65866864,54.015583,High-income countries
+Pakistan,PAK,2020,11.301396,21.74189,Lower-middle-income countries
+Palau,PLW,2020,11.017211,45.64472,High-income countries
+Palestine,PSE,2020,5.6615186,41.090416,Lower-middle-income countries
+Panama,PAN,2020,9.635644,41.40283,High-income countries
+Papua New Guinea,PNG,2020,13.36103,21.307005,Lower-middle-income countries
+Paraguay,PRY,2020,23.352188,46.055584,Upper-middle-income countries
+Peru,PER,2020,8.178159,37.08425,Upper-middle-income countries
+Philippines,PHL,2020,7.3591537,31.88892,Upper-middle-income countries
+Poland,POL,2020,0.18434705,53.899822,High-income countries
+Portugal,PRT,2020,0.11472551,56.47036,High-income countries
+Puerto Rico,PRI,2020,0.58367896,69.126335,High-income countries
+Qatar,QAT,2020,0.062016428,75.04647,High-income countries
+Romania,ROU,2020,7.3003125,34.255993,High-income countries
+Russia,RUS,2020,11.712518,41.9666,High-income countries
+Rwanda,RWA,2020,15.339281,20.802486,Low-income countries
+Saint Kitts and Nevis,KNA,2020,0.90526706,87.768936,High-income countries
+Saint Lucia,LCA,2020,6.62196,56.71632,Upper-middle-income countries
+Saint Martin (French part),MAF,2020,1.9404747,50.318676,High-income countries
+Saint Vincent and the Grenadines,VCT,2020,5.8190236,48.539845,Upper-middle-income countries
+Samoa,WSM,2020,12.240864,33.95619,Upper-middle-income countries
+San Marino,SMR,2020,0.14121714,79.38529,High-income countries
+Sao Tome and Principe,STP,2020,16.890089,33.612106,Lower-middle-income countries
+Saudi Arabia,SAU,2020,0.09572041,75.27483,High-income countries
+Senegal,SEN,2020,13.0353,21.548824,Lower-middle-income countries
+Serbia,SRB,2020,17.033463,47.667347,Upper-middle-income countries
+Seychelles,SYC,2020,1.1786499,85.82099,High-income countries
+Sierra Leone,SLE,2020,7.2817273,11.224377,Low-income countries
+Singapore,SGP,2020,0.02964416,63.05804,High-income countries
+Sint Maarten (Dutch part),SXM,2020,0.487552,78.746254,High-income countries
+Slovakia,SVK,2020,0.19916192,68.13317,High-income countries
+Slovenia,SVN,2020,0.2514575,58.348034,High-income countries
+Solomon Islands,SLB,2020,13.203426,19.10275,Lower-middle-income countries
+Somalia,SOM,2020,13.583317,19.072376,Low-income countries
+South Africa,ZAF,2020,10.371117,40.75479,Upper-middle-income countries
+South Korea,KOR,2020,0.055418983,48.69923,High-income countries
+South Sudan,SSD,2020,20.366692,32.962162,Low-income countries
+Spain,ESP,2020,0.13198704,73.52711,High-income countries
+Sri Lanka,LKA,2020,12.629981,35.268265,Upper-middle-income countries
+Sudan,SDN,2020,11.924007,24.63625,Low-income countries
+Suriname,SUR,2020,6.914282,40.01604,Upper-middle-income countries
+Sweden,SWE,2020,0.088868305,46.240276,High-income countries
+Switzerland,CHE,2020,0.08500185,43.746487,High-income countries
+Syria,SYR,2020,15.798999,33.99665,Low-income countries
+Taiwan,TWN,2020,0.05875851,61.547928,High-income countries
+Tajikistan,TJK,2020,16.348816,29.174982,Lower-middle-income countries
+Tanzania,TZA,2020,12.635989,19.060566,Lower-middle-income countries
+Thailand,THA,2020,13.933423,47.967552,Upper-middle-income countries
+Togo,TGO,2020,11.740352,18.318016,Lower-middle-income countries
+Tonga,TON,2020,10.720667,33.90128,Upper-middle-income countries
+Trinidad and Tobago,TTO,2020,4.591176,61.76152,High-income countries
+Tunisia,TUN,2020,10.689528,35.907883,Lower-middle-income countries
+Turkey,TUR,2020,5.7868023,47.996128,Upper-middle-income countries
+Turkmenistan,TKM,2020,11.3705635,32.48831,Upper-middle-income countries
+Turks and Caicos Islands,TCA,2020,0.54006255,79.30824,High-income countries
+Tuvalu,TUV,2020,10.142396,29.655687,Upper-middle-income countries
+Uganda,UGA,2020,13.907193,19.327776,Low-income countries
+Ukraine,UKR,2020,9.512135,32.573418,Upper-middle-income countries
+United Arab Emirates,ARE,2020,0.099733666,111.069664,High-income countries
+United Kingdom,GBR,2020,0.06896565,54.752804,High-income countries
+United States,USA,2020,0.14185095,74.34526,High-income countries
+United States Virgin Islands,VIR,2020,0.7760323,78.27857,High-income countries
+Uruguay,URY,2020,0.28037092,57.908627,High-income countries
+Uzbekistan,UZB,2020,11.746851,30.92816,Lower-middle-income countries
+Vanuatu,VUT,2020,20.101683,31.01355,Lower-middle-income countries
+Venezuela,VEN,2020,8.775086,49.284683,Lower-middle-income countries
+Vietnam,VNM,2020,7.817499,37.737564,Upper-middle-income countries
+Yemen,YEM,2020,10.140191,28.098106,Low-income countries
+Zambia,ZMB,2020,11.374153,16.633657,Lower-middle-income countries
+Zimbabwe,ZWE,2020,10.394113,13.585236,Lower-middle-income countries

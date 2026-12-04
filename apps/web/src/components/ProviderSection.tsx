@@ -7,7 +7,7 @@ import {
 } from '@/components/ProviderBackedContent';
 import { CARD_CLASS_NAME } from '@/lib/cardClassNames';
 
-interface GlacierSectionProps<P extends ProviderPayload> {
+interface ProviderSectionProps<P extends ProviderPayload> {
   /** Id of the heading, which names the section for assistive technology. */
   headingId: string;
   title: string;
@@ -20,18 +20,18 @@ interface GlacierSectionProps<P extends ProviderPayload> {
 }
 
 /**
- * One provider-backed section of the glacier melting page: a card with its own `<h2>`, and the
+ * One provider-backed section of a sectioned category page: a card with its own `<h2>`, and the
  * body, the body under a stale notice, or the unavailable state in its place, under that same
- * heading. Each section reads its own state, so one provider's outage never touches another.
+ * heading. Each section reads its own state, so one provider's outage never touches another. A
+ * section whose read failed is left out entirely, heading included.
  */
-export function GlacierSection<P extends ProviderPayload>({
+export function ProviderSection<P extends ProviderPayload>({
   headingId,
   title,
   state,
   Body,
   follows = true,
-}: GlacierSectionProps<P>) {
-  // A section whose read failed is left out entirely, heading included.
+}: ProviderSectionProps<P>) {
   if (state.kind === 'failed') {
     return null;
   }

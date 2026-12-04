@@ -1,11 +1,11 @@
 import { GlacierKeyFigures } from '@/components/glacier-melting/GlacierKeyFigures';
 import { GlacierRegionsSection } from '@/components/glacier-melting/GlacierRegionsSection';
-import { GlacierSection } from '@/components/glacier-melting/GlacierSection';
 import { GlobalMassSection } from '@/components/glacier-melting/GlobalMassSection';
 import { ReferenceGlaciersSection } from '@/components/glacier-melting/ReferenceGlaciersSection';
 import { SeaIceSection } from '@/components/glacier-melting/SeaIceSection';
 import { JsonLd } from '@/components/JsonLd';
 import type { ProviderPayload, SectionState } from '@/components/ProviderBackedContent';
+import { ProviderSection } from '@/components/ProviderSection';
 import { CATEGORY_CONTENT_CLASS_NAME } from '@/lib/cardClassNames';
 import type { SectionStates } from '@/lib/categoryPages';
 import type { GlacierPayload } from '@/lib/glacierMelting';
@@ -78,26 +78,26 @@ export function GlacierMeltingContent({ states }: GlacierMeltingContentProps) {
 
       <GlacierKeyFigures sections={sections} />
 
-      <GlacierSection
+      <ProviderSection
         headingId="glacier-global-heading"
         title="Global glacier loss"
         state={states.globalMass}
         Body={GlobalMassSection}
         follows={false}
       />
-      <GlacierSection
+      <ProviderSection
         headingId="glacier-regions-heading"
         title="Glacier regions"
         state={states.regions}
         Body={GlacierRegionsSection}
       />
-      <GlacierSection
+      <ProviderSection
         headingId="glacier-reference-heading"
         title="Long record: reference glaciers"
         state={states.referenceGlaciers}
         Body={ReferenceGlaciersSection}
       />
-      <GlacierSection
+      <ProviderSection
         headingId="glacier-sea-ice-heading"
         title="Sea ice"
         state={states.seaIce}

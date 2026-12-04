@@ -283,6 +283,52 @@ export const CATEGORY_SKELETONS: Partial<Record<EcoCategory, readonly SkeletonBl
       chartTitle: 'World glaciers: mass change each year, 2000–2023 (Gt)',
     },
   ],
+  [ECO_CATEGORIES.PLASTIC_POLLUTION]: [
+    {
+      kind: 'intro',
+      text: 'Of the plastic we throw away, less than 1 tonne in 10 is recycled. The rest is buried, burned or ends up in nature, and some of it ends up in the ocean.',
+    },
+    {
+      kind: 'figureGrid',
+      columns: 3,
+      figures: [
+        {
+          label: 'Plastic waste that gets recycled, 2019',
+          value: '9%',
+          lines: ['32.8\u00a0Mt of 353\u00a0Mt of plastic waste in 2019', 'It was 4% in 2000'],
+          note: 'The OECD’s estimate. It is the share that is recycled, not the share that is collected for recycling.',
+          source: 'Source: OECD',
+        },
+        {
+          label: 'Plastic leaked to nature each year, 2019',
+          value: '22\u00a0Mt',
+          lines: [
+            '19.4\u00a0Mt larger pieces and 2.7\u00a0Mt microplastics',
+            '6.1\u00a0Mt of it reaches rivers, lakes and the ocean',
+          ],
+          note: 'Modelled by the OECD: mismanaged and littered waste plus microplastic sources. It does not count plastic burned in the open.',
+          source: 'Source: OECD',
+        },
+        {
+          label: 'Plastic already in the ocean, 2019',
+          value: '30\u00a0Mt',
+          lines: [
+            '109\u00a0Mt more in rivers and lakes',
+            '1.7\u00a0Mt more reached the ocean in 2019',
+          ],
+          note: 'The stock the OECD model has accumulated by 2019. Other estimates differ.',
+          source: 'Source: OECD',
+        },
+      ],
+    },
+    {
+      kind: 'chart',
+      heading: 'Plastics use',
+      intro:
+        'How much plastic the world uses each year, in millions of tonnes (Mt), and what it is used for. The OECD publishes the breakdown by application for the world only.',
+      chartTitle: 'World plastics use, 1990–2019 (Mt)',
+    },
+  ],
   [ECO_CATEGORIES.ENERGY_SOURCES]: [
     {
       kind: 'intro',

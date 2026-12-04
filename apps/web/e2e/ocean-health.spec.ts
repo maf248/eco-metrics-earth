@@ -180,7 +180,10 @@ test.describe('Ocean Health page', () => {
       }) => {
         await page.goto(PAGE_URL);
 
-        expect(await page.locator('main h2').allTextContents()).toEqual([...SECTIONS]);
+        expect(await page.locator('main h2').allTextContents()).toEqual([
+          ...SECTIONS,
+          'Related topics',
+        ]);
         const mainBeforeFooter = await page.evaluate(() => {
           const main = document.querySelector('main');
           const footer = document.querySelector('footer');
@@ -453,11 +456,16 @@ test.describe('Ocean Health page', () => {
       await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
     });
 
-    test('should have one h1 and one h2 per section', async ({ page }) => {
+    test('should have one h1 and one h2 per section and for the related topics', async ({
+      page,
+    }) => {
       await page.goto(PAGE_URL);
 
       await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
-      await expect(page.getByRole('heading', { level: 2 })).toHaveText([...SECTIONS]);
+      await expect(page.getByRole('heading', { level: 2 })).toHaveText([
+        ...SECTIONS,
+        'Related topics',
+      ]);
     });
 
     test('should declare one Dataset whose isBasedOn names every provider and origin', async ({
@@ -546,5 +554,15 @@ test.describe('Ocean Health page', () => {
         }
       },
     );
+  });
+});
+
+test.describe('Ocean Health page: related topics', () => {
+  test('should link to Plastic Pollution', async ({ page }) => {
+    await page.goto('/ocean-health/');
+
+    await expect(
+      page.getByTestId('related-category-links').getByRole('link', { name: 'Plastic Pollution' }),
+    ).toHaveAttribute('href', /\/plastic-pollution\/?$/);
   });
 });

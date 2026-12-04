@@ -125,14 +125,13 @@ The site description SHALL be defined once, as the string `Explore open data on 
 
 ### Requirement: Category descriptions are unique and honest
 
-`apps/web/src/lib/categoryMetadata.ts` SHALL export a `Record<EcoCategory, string>` of meta descriptions, so a missing `EcoCategory` fails type-checking. Every description SHALL be 110-160 characters, SHALL be unique across categories, and SHALL differ from the site description. The 2 placeholder categories SHALL state that the data is coming ("is coming soon" or "is coming to eco-metrics earth") and SHALL NOT promise data that is not yet available. The placeholder descriptions are:
+`apps/web/src/lib/categoryMetadata.ts` SHALL export a `Record<EcoCategory, string>` of meta descriptions, so a missing `EcoCategory` fails type-checking. Every description SHALL be 110-160 characters, SHALL be unique across categories, and SHALL differ from the site description. The placeholder category SHALL state that the data is coming ("is coming soon" or "is coming to eco-metrics earth") and SHALL NOT promise data that is not yet available. The placeholder description is:
 
-| Category            | Description                                                                                                                 |
-| ------------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| `reforestation`     | Reforestation data is coming to eco-metrics earth: how much forest is being restored or planted, and where it is happening. |
-| `plastic-pollution` | Plastic pollution data is coming to eco-metrics earth: how much plastic is produced, wasted and ends up in the ocean.       |
+| Category        | Description                                                                                                                 |
+| --------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `reforestation` | Reforestation data is coming to eco-metrics earth: how much forest is being restored or planted, and where it is happening. |
 
-The water-footprint description is defined by the `water-footprint-page` capability, the co2-emissions description by the `co2-emissions-page` capability, the global-temperature description by the `global-temperature-page` capability, the energy-sources description by the `energy-sources-page` capability, the waste-recycling description by the `waste-recycling-page` capability, the ocean-health description by the `ocean-health-page` capability, the deforestation description by the `deforestation-page` capability: "Forest area by country since 1990, a map and ranking of forest change, and tree cover loss by cause. Data from FAO, Global Forest Watch and Our World in Data." the endangered-species description here: "Endangered species: IUCN Red List counts by group, the Living Planet Index and threatened species by country. Data from GBIF, Our World in Data and World Bank." the air-quality description here: "Air pollution by country since 1998: PM2.5 against the WHO guideline, years of life lost, who improved and where it comes from. Data from SatPM and AQLI." and the glacier-melting description here: "Glacier melting data: global ice loss since 2000, losses by region, reference glaciers since 1970 and daily sea ice. Data from WGMS, GlaMBIE and NSIDC." (151 characters) When a category ships real data, its change SHALL replace the placeholder description with one that describes the live content.
+The water-footprint description is defined by the `water-footprint-page` capability, the co2-emissions description by the `co2-emissions-page` capability, the global-temperature description by the `global-temperature-page` capability, the energy-sources description by the `energy-sources-page` capability, the waste-recycling description by the `waste-recycling-page` capability, the ocean-health description by the `ocean-health-page` capability, the deforestation description by the `deforestation-page` capability: "Forest area by country since 1990, a map and ranking of forest change, and tree cover loss by cause. Data from FAO, Global Forest Watch and Our World in Data." the endangered-species description here: "Endangered species: IUCN Red List counts by group, the Living Planet Index and threatened species by country. Data from GBIF, Our World in Data and World Bank." the air-quality description here: "Air pollution by country since 1998: PM2.5 against the WHO guideline, years of life lost, who improved and where it comes from. Data from SatPM and AQLI." and the glacier-melting description here: "Glacier melting data: global ice loss since 2000, losses by region, reference glaciers since 1970 and daily sea ice. Data from WGMS, GlaMBIE and NSIDC." (151 characters) and the plastic-pollution description here: "Plastic pollution data: use, waste fate, leakage into rivers and the ocean, pollution by country and the 2060 outlook. Data from OECD and Our World in Data." (156 characters) When a category ships real data, its change SHALL replace the placeholder description with one that describes the live content.
 
 #### Scenario: Length bounds
 
@@ -147,8 +146,8 @@ The water-footprint description is defined by the `water-footprint-page` capabil
 
 #### Scenario: Placeholder descriptions are honest
 
-- **WHEN** the unit test reads the description of each of the 2 categories without live data
-- **THEN** each contains "coming soon" or "coming to eco-metrics earth"
+- **WHEN** the unit test reads the description of the category without live data
+- **THEN** it contains "coming soon" or "coming to eco-metrics earth"
 
 #### Scenario: Missing category fails type-checking
 
@@ -207,6 +206,17 @@ The water-footprint description is defined by the `water-footprint-page` capabil
 - **WHEN** the description of `glacier-melting` is read
 - **THEN** it does not contain "coming" and names global ice loss, losses by region, reference glaciers, sea ice and the providers WGMS, GlaMBIE and NSIDC
 - **AND** it is at most 160 characters
+
+#### Scenario: Plastic pollution describes live content
+
+- **WHEN** the description of `plastic-pollution` is read
+- **THEN** it does not contain "coming" and names plastics use, waste, leakage into rivers and the ocean, pollution by country, the 2060 outlook and the providers OECD and Our World in Data
+- **AND** it is at most 160 characters
+
+#### Scenario: Plastic pollution title override
+
+- **WHEN** the page title of `/plastic-pollution/` is read
+- **THEN** it is "Plastic Pollution & Ocean Plastic Data | eco-metrics earth" (58 characters) and the `<h1>` and the navigation label remain "Plastic Pollution"
 
 #### Scenario: Glacier melting title override
 

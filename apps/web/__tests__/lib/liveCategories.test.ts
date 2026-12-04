@@ -29,6 +29,7 @@ describe('LIVE_CATEGORIES', () => {
       'ocean-health',
       'co2-emissions',
       'glacier-melting',
+      'plastic-pollution',
       'energy-sources',
       'water-footprint',
     ]);

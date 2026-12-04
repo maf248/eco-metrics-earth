@@ -313,6 +313,7 @@ describe('GET /api/v1/global-temperature global series', () => {
       ],
       ['Community Emissions Data System (CEDS)', ['air-quality']],
       ['Copernicus Climate Change Service (C3S)', ['global-temperature']],
+      ['Cottom et al.', ['plastic-pollution']],
       ['Ember', ['energy-sources']],
       ['Food and Agriculture Organization of the United Nations', ['deforestation']],
       ['Global Carbon Project', ['co2-emissions']],

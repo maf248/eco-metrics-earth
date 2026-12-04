@@ -20,6 +20,8 @@ interface MeasureToggleProps<T extends string> {
   onChange: (value: T) => void;
   /** Below `sm`, lays the options out as a compact equal-width two-column grid instead of one row. */
   grid?: boolean;
+  /** Below `sm`, keeps one row and tightens the padding and the type so three short labels fit. */
+  compact?: boolean;
 }
 
 /**
@@ -33,6 +35,7 @@ export function MeasureToggle<T extends string>({
   value,
   onChange,
   grid = false,
+  compact = false,
 }: MeasureToggleProps<T>) {
   const toggleName = useId();
 
@@ -57,7 +60,7 @@ export function MeasureToggle<T extends string>({
               />
               <label
                 htmlFor={inputId}
-                className={`flex min-h-11 min-w-24 cursor-pointer items-center justify-center rounded-md px-4 text-center text-base font-medium text-fg-body transition-colors hover:text-fg peer-checked:bg-accent-solid-strong peer-checked:text-on-accent peer-focus-visible:outline-none peer-focus-visible:ring-2 peer-focus-visible:ring-focus-ring peer-focus-visible:ring-offset-2 ring-offset-focus-offset motion-reduce:transition-none${grid ? ' max-sm:min-w-0 max-sm:px-2 max-sm:text-sm' : ''}`}
+                className={`flex min-h-11 min-w-24 cursor-pointer items-center justify-center rounded-md px-4 text-center text-base font-medium text-fg-body transition-colors hover:text-fg peer-checked:bg-accent-solid-strong peer-checked:text-on-accent peer-focus-visible:outline-none peer-focus-visible:ring-2 peer-focus-visible:ring-focus-ring peer-focus-visible:ring-offset-2 ring-offset-focus-offset motion-reduce:transition-none${grid || compact ? ' max-sm:min-w-0 max-sm:px-2 max-sm:text-sm' : ''}`}
               >
                 {option.shortLabel ? (
                   <>

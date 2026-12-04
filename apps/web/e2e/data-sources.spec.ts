@@ -124,6 +124,23 @@ test.describe('Data sources page', () => {
       );
     });
 
+    test('should list the OECD plastics outlook, Cottom et al., Lebreton et al. and Kaandorp et al. with their citations', async ({
+      page,
+    }) => {
+      await page.goto(dataSourcesPage.url);
+
+      const body = page.locator('body');
+      await expect(body).toContainText(
+        'Plastics use, waste and leakage (OECD Global Plastics Outlook)',
+      );
+      await expect(body).toContainText('Global Plastics Outlook');
+      await expect(body).toContainText(
+        'A local-to-global emissions inventory of macroplastic pollution',
+      );
+      await expect(body).toContainText('Lebreton');
+      await expect(body).toContainText('Kaandorp');
+    });
+
     test('should include the same content in the server-rendered HTML', async ({ request }) => {
       const html = await (await request.get(dataSourcesPage.url)).text();
 

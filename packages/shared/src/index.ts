@@ -129,3 +129,28 @@ export type {
   Pm25SourcesData,
   Pm25SourcesEntity,
 } from './lib/air-quality';
+export {
+  PLASTIC_FATE_IDS,
+  PLASTIC_REGION_IDS,
+  PLASTIC_SCENARIO_IDS,
+  PLASTIC_WORLD_REGION_ID,
+} from './lib/plastic-pollution';
+export type {
+  PlasticApplication,
+  PlasticCountriesData,
+  PlasticCountryEntity,
+  PlasticEnvironmentRegion,
+  PlasticFateId,
+  PlasticFloatingEstimate,
+  PlasticGarbagePatch,
+  PlasticLeakageData,
+  PlasticLeakageRegion,
+  PlasticOutlookData,
+  PlasticPublication,
+  PlasticRegionId,
+  PlasticScenario,
+  PlasticScenarioId,
+  PlasticsUseData,
+  PlasticWasteData,
+  PlasticWasteRegion,
+} from './lib/plastic-pollution';

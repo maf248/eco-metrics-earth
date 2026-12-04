@@ -150,3 +150,13 @@ const oneDecimalFormatter = new Intl.NumberFormat(LOCALE, {
 export function formatOneDecimal(value: number): string {
   return oneDecimalFormatter.format(value);
 }
+
+const twoDecimalFormatter = new Intl.NumberFormat(LOCALE, {
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2,
+});
+
+/** Two decimals with separators: `9.28`, `22.08`. */
+export function formatTwoDecimals(value: number): string {
+  return twoDecimalFormatter.format(value);
+}

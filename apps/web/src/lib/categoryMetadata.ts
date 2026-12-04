@@ -30,7 +30,7 @@ export const CATEGORY_DESCRIPTIONS: Record<EcoCategory, string> = {
   'glacier-melting':
     'Glacier melting data: global ice loss since 2000, losses by region, reference glaciers since 1970 and daily sea ice. Data from WGMS, GlaMBIE and NSIDC.',
   'plastic-pollution':
-    'Plastic pollution data is coming to eco-metrics earth: how much plastic is produced, wasted and ends up in the ocean.',
+    'Plastic pollution data: use, waste fate, leakage into rivers and the ocean, pollution by country and the 2060 outlook. Data from OECD and Our World in Data.',
   'energy-sources':
     'Electricity mix by country since 2000: coal, gas, oil, nuclear, hydro, wind, solar and bioenergy, as a share and in TWh. Data from Our World in Data.',
   'water-footprint':
@@ -49,6 +49,7 @@ const METADATA_TITLE_OVERRIDES: Partial<Record<EcoCategory, string>> = {
   'global-temperature': 'Global Temperature Anomalies by Country',
   'ocean-health': 'Ocean Temperature, Sea Level & pH Data',
   'glacier-melting': 'Glacier Melting & Sea Ice Data',
+  'plastic-pollution': 'Plastic Pollution & Ocean Plastic Data',
   'energy-sources': 'Electricity Mix by Country',
   deforestation: 'Forest Area & Tree Cover Loss by Country',
   'endangered-species': 'Endangered Species & IUCN Red List Data',

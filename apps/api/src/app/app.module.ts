@@ -20,6 +20,7 @@ import { EnergySourcesModule } from '../modules/energy-sources/energy-sources.mo
 import { GlacierMeltingModule } from '../modules/glacier-melting/glacier-melting.module';
 import { GlobalTemperatureModule } from '../modules/global-temperature/global-temperature.module';
 import { OceanHealthModule } from '../modules/ocean-health/ocean-health.module';
+import { PlasticPollutionModule } from '../modules/plastic-pollution/plastic-pollution.module';
 import { OwidModule } from '../modules/providers/owid/owid.module';
 import { WasteRecyclingModule } from '../modules/waste-recycling/waste-recycling.module';
 import { WaterFootprintModule } from '../modules/water-footprint/water-footprint.module';
@@ -55,6 +56,7 @@ import { WaterFootprintModule } from '../modules/water-footprint/water-footprint
     EndangeredSpeciesModule,
     AirQualityModule,
     GlacierMeltingModule,
+    PlasticPollutionModule,
     DataSourcesModule,
     FallbackModule,
   ],

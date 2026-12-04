@@ -25,7 +25,7 @@ All URLs SHALL end with a trailing slash.
 #### Scenario: Sitemap includes all category URLs
 
 - **WHEN** the sitemap function is called and awaited
-- **THEN** the result contains exactly one category entry per category with live data (currently 10: every category except `reforestation` and `plastic-pollution`)
+- **THEN** the result contains exactly one category entry per category with live data (currently 11: every category except `reforestation`)
 
 #### Scenario: Sitemap excludes placeholder categories
 
@@ -60,4 +60,10 @@ All URLs SHALL end with a trailing slash.
 - **GIVEN** a sea ice payload whose latest observation is 2026-12-01
 - **WHEN** the sitemap function is called and awaited
 - **THEN** the result contains one entry for `/glacier-melting/` whose `lastModified` is not earlier than that date and not later than the data of any other section
-- **AND** `/plastic-pollution/` and `/reforestation/` are still absent
+- **AND** `/reforestation/` is still absent
+
+#### Scenario: Plastic pollution is listed with its data date
+
+- **GIVEN** a `countries` payload dated 2026-01-14 and OECD sections dated 2024-07-26
+- **WHEN** the sitemap function is called and awaited
+- **THEN** the result contains one entry for `/plastic-pollution/` whose `lastModified` is `2026-01-14`

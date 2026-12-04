@@ -22,6 +22,7 @@ const ORIGIN_DECLARATIONS = [
   join('apps', 'api', 'src', 'modules', 'endangered-species', 'endangered-species.constants.ts'),
   join('apps', 'api', 'src', 'modules', 'energy-sources', 'energy-sources.constants.ts'),
   join('apps', 'api', 'src', 'modules', 'ocean-health', 'ocean-health.constants.ts'),
+  join('apps', 'api', 'src', 'modules', 'plastic-pollution', 'plastic-pollution.constants.ts'),
   join(
     'apps',
     'api',

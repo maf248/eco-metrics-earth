@@ -31,6 +31,7 @@ export const LIVE_CATEGORY_SLUGS: EcoCategory[] = [
   'ocean-health',
   'co2-emissions',
   'glacier-melting',
+  'plastic-pollution',
   'energy-sources',
   'water-footprint',
 ];
@@ -79,6 +80,8 @@ export const CATEGORY_DESCRIPTION_SAMPLES = {
     'Ocean health data: daily sea surface temperature and its record, ocean heat content, sea level and ocean pH. Data from Copernicus, NOAA and Our World in Data.',
   'glacier-melting':
     'Glacier melting data: global ice loss since 2000, losses by region, reference glaciers since 1970 and daily sea ice. Data from WGMS, GlaMBIE and NSIDC.',
+  'plastic-pollution':
+    'Plastic pollution data: use, waste fate, leakage into rivers and the ocean, pollution by country and the 2060 outlook. Data from OECD and Our World in Data.',
   'energy-sources':
     'Electricity mix by country since 2000: coal, gas, oil, nuclear, hydro, wind, solar and bioenergy, as a share and in TWh. Data from Our World in Data.',
   'waste-recycling':
@@ -97,6 +100,7 @@ export const CATEGORY_METADATA_TITLES = {
   'global-temperature': 'Global Temperature Anomalies by Country',
   'ocean-health': 'Ocean Temperature, Sea Level & pH Data',
   'glacier-melting': 'Glacier Melting & Sea Ice Data',
+  'plastic-pollution': 'Plastic Pollution & Ocean Plastic Data',
   'energy-sources': 'Electricity Mix by Country',
   'waste-recycling': 'Waste Generation & Recycling by Country',
   'water-footprint': waterFootprintPage.title,

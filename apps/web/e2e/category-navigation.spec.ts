@@ -50,6 +50,13 @@ async function openFromPlaceholder(page: Page): Promise<void> {
   await delayNavigationPayloads(page);
 }
 
+/** Reforestation is the only placeholder left, so a trip to a placeholder starts on a live page. */
+async function openFromLiveCategory(page: Page): Promise<void> {
+  await page.goto('/co2-emissions/');
+  await expect(page.getByRole('heading', { level: 1, name: 'CO2 Emissions' })).toBeVisible();
+  await delayNavigationPayloads(page);
+}
+
 interface SkeletonCase {
   name: string;
   slug: string;
@@ -94,23 +101,21 @@ test.describe('Client navigation between categories', () => {
   });
 
   test('shows no skeleton on the way to a placeholder category', async ({ page }) => {
-    await openFromPlaceholder(page);
-    await navLink(page, 'Plastic Pollution').click();
+    await openFromLiveCategory(page);
+    await navLink(page, 'Reforestation').click();
 
     const pending = page.getByTestId('pending-category');
-    await expect(
-      pending.getByRole('heading', { level: 1, name: 'Plastic Pollution' }),
-    ).toBeVisible();
-    await expect(pending.getByText('Plastic Pollution metrics — coming soon.')).toBeVisible();
+    await expect(pending.getByRole('heading', { level: 1, name: 'Reforestation' })).toBeVisible();
+    await expect(pending.getByText('Reforestation metrics — coming soon.')).toBeVisible();
     await expect(page.getByTestId('category-data-skeleton')).toHaveCount(0);
   });
 
   test('shows the progress bar only when the navigation is slow', async ({ page }) => {
-    await openFromPlaceholder(page);
-    await navLink(page, 'Plastic Pollution').click();
+    await openFromLiveCategory(page);
+    await navLink(page, 'Reforestation').click();
 
     await expect(page.getByTestId('navigation-progress')).toBeVisible();
-    await expect(page).toHaveURL(/\/plastic-pollution\/$/);
+    await expect(page).toHaveURL(/\/reforestation\/$/);
     await expect(page.getByTestId('navigation-progress')).toHaveCount(0);
   });
 
@@ -267,10 +272,10 @@ test.describe('Client navigation between categories', () => {
 
   test('crossfades the page when the route arrives', async ({ page, browserName }) => {
     test.skip(browserName !== 'chromium', 'The crossfade is progressive enhancement');
-    await openFromPlaceholder(page);
+    await openFromLiveCategory(page);
     await page.addStyleTag({ content: '::view-transition-group(*){animation-duration:2s}' });
 
-    await navLink(page, 'Plastic Pollution').click();
+    await navLink(page, 'Reforestation').click();
 
     await expect
       .poll(() =>
