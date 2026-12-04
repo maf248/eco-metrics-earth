@@ -1,3 +1,9 @@
+## [2.30.0](https://github.com/maf248/eco-metrics-earth/compare/web-v2.29.1...web-v2.30.0) (2026-12-04)
+
+### Bug Fixes
+
+* **web:** label the first and last year on every annual chart axis ([86acfb5](https://github.com/maf248/eco-metrics-earth/commit/86acfb58d4bd08fe47ac5092f25ee36c7300e4f8))
+
 ## [2.29.1](https://github.com/maf248/eco-metrics-earth/compare/web-v2.29.0...web-v2.29.1) (2026-12-04)
 
 ### Bug Fixes
