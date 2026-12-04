@@ -1,3 +1,13 @@
+## [2.34.0](https://github.com/maf248/eco-metrics-earth/compare/v2.33.1...v2.34.0) (2026-12-04)
+
+### Features
+
+* **plastic-pollution:** add plastic use, waste, leakage and 2060 outlook data from OECD and OWID ([4d54a06](https://github.com/maf248/eco-metrics-earth/commit/4d54a06b996db25d7bc5cfe6753af45c13bd6d6a))
+
+### Bug Fixes
+
+* **web:** label the first and last year on every annual chart axis ([86acfb5](https://github.com/maf248/eco-metrics-earth/commit/86acfb58d4bd08fe47ac5092f25ee36c7300e4f8))
+
 ## [2.33.1](https://github.com/maf248/eco-metrics-earth/compare/v2.33.0...v2.33.1) (2026-12-04)
 
 ### Bug Fixes
