@@ -104,17 +104,9 @@ export function buildTreeCoverLossOption(
       formatter: (params: AxisTooltipParam[]): string => tooltip(entity, drivers, params),
     },
     xAxis: {
-      ...buildYearAxis({ startYear, endYear }),
-      // Bars sit between the ticks, and every fifth year is labelled.
+      ...buildYearAxis({ startYear, endYear }, 5),
+      // Bars sit between the ticks.
       boundaryGap: true,
-      axisTick: {
-        alignWithLabel: true,
-        interval: (_index: number, year: string) => Number(year) % 5 === 0,
-      },
-      axisLabel: {
-        hideOverlap: true,
-        interval: (_index: number, year: string) => Number(year) % 5 === 0,
-      },
     },
     yAxis: {
       type: 'value',
