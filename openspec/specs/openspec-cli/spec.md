@@ -8,20 +8,18 @@ Defines the OpenSpec CLI tooling: the pinned installation, spec/change validatio
 
 ### Requirement: OpenSpec CLI is installed as a pinned root devDependency
 
-The root `package.json` devDependencies SHALL pin `@fission-ai/openspec` at exactly `1.13.2` (no `^` or `~`), and the `openspec` binary SHALL resolve locally via `npx openspec` after `npm install`, with no network access required. The unrelated bare npm package `openspec` (a 0.0.0 placeholder) SHALL NOT be installed.
+The root `package.json` devDependencies SHALL pin `@fission-ai/openspec` on **OpenSpec 2** at one exact version (no `^` or `~`; the version in use is the one in the root `package.json`), and the `openspec` binary SHALL resolve locally via `npx openspec` after `npm install`, with no network access required. The unrelated bare npm package `openspec` (a 0.0.0 placeholder) SHALL NOT be installed.
 
 #### Scenario: Fresh install resolves the CLI offline
 
-- **GIVEN** the repository with `@fission-ai/openspec` 1.13.2 in root devDependencies and `npm install` completed
+- **GIVEN** the repository with `@fission-ai/openspec` 2.x in root devDependencies and `npm install` completed
 - **WHEN** `npx openspec --version` (or `npx openspec list`) is run with no network access
 - **THEN** the locally installed binary SHALL answer without downloading anything
 
 #### Scenario: The pin is exact
 
 - **WHEN** the root `package.json` devDependencies are read
-- **THEN** `"@fission-ai/openspec": "1.13.2"` SHALL appear with no `^` or `~` range, and no app-level `package.json` SHALL declare it
-
----
+- **THEN** `@fission-ai/openspec` SHALL appear at one exact 2.x version with no `^` or `~` range, and no app-level `package.json` SHALL declare it
 
 ### Requirement: Changes are archived with the OpenSpec CLI
 
@@ -44,11 +42,9 @@ Completed changes SHALL be archived with `npx openspec archive <change> --yes`, 
 - **WHEN** `npx openspec archive <change> --yes` runs
 - **THEN** the archive SHALL be refused with an error and nothing SHALL be archived or merged
 
----
-
 ### Requirement: Pre-commit hook reports OpenSpec change status from the installed CLI
 
-The warning-only OpenSpec status block in `.husky/pre-commit` SHALL read `completedTasks` and `totalTasks` from `openspec list --json` output (the `@fission-ai/openspec` 1.13.2 field names) and SHALL never block a commit: any failure in the block, including missing or malformed CLI output, SHALL leave the commit proceeding.
+The warning-only OpenSpec status block in `.husky/pre-commit` SHALL read `completedTasks` and `totalTasks` from the `changes` entries of `openspec list --json` output (the field names of the installed CLI) and SHALL never block a commit: any failure in the block, including missing or malformed CLI output, SHALL leave the commit proceeding.
 
 #### Scenario: Pending tasks produce an informational warning only
 
