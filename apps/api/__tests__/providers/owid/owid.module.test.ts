@@ -51,6 +51,6 @@ describe('OwidModule', () => {
     expect(await cache.get('ttl-test')).toBe('value');
 
     await new Promise((resolve) => setTimeout(resolve, 150));
-    expect(await cache.get('ttl-test')).toBeNull();
+    expect(await cache.get('ttl-test')).toBeUndefined();
   });
 });
