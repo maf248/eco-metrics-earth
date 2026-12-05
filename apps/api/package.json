@@ -117,7 +117,7 @@
   },
   "dependencies": {
     "@eco-metrics/shared": "*",
-    "@google-cloud/storage": "8.4.0",
+    "@google-cloud/storage": "9.0.0",
     "@nestjs/axios": "12.0.2",
     "@nestjs/cache-manager": "12.0.5",
     "@nestjs/common": "12.6.3",
