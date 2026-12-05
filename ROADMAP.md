@@ -97,7 +97,7 @@ Si no estás seguro por dónde empezar, este es el orden recomendado:
 1. Cerrar `reforestation`, la última categoría sin datos: investigar a fondo una métrica de ganancia que la diferencie de `deforestation` (ver Categoría pendiente) antes de la spec.
 2. Sumar las categorías nuevas planeadas, empezando por la más barata: `wildfires` (OWID).
 
-Tareas chicas para intercalar: I14 (Dependabot para npm) y D2 (decidir si se adoptan las skills de OpenSpec 2). D1 (TypeScript 7) queda como seguimiento pasivo — sin acción por ahora.
+Tarea chica para intercalar: D2 (decidir si se adoptan las skills de OpenSpec 2). D1 (TypeScript 7) queda como seguimiento pasivo — sin acción por ahora.
 
 ---
 
@@ -140,14 +140,13 @@ Lista de hallazgos del análisis de repositorio, ordenados por prioridad (más c
 ### 🟢 CI/CD
 
 - **I09.** Analizar GitHub Environments (`production` / `development`) para el deploy de la API, disponibles gratis desde que el repo es público. Ventajas posibles: que GitHub restrinja el deploy a producción a `main`, aprobación manual opcional antes de producción, variables por entorno en vez del sufijo `_DEV` e historial de deploys en el repo. Solo evaluar; adoptarlo requiere spec.
-- **I15.** Dominio `dev.eco-metrics.earth` para `develop`. Antes de agregarlo, pasar la Deployment Protection del proyecto de `all_except_custom_domains` a Standard Protection: hoy los dominios propios quedan públicos y `dev.` sería indexable como copia de producción. Después: dominio en Preview con rama `develop`, `NEXT_PUBLIC_SITE_URL` de Preview solo para `develop` y el origen en `CORS_ORIGIN_DEV`. Opcional: que `scripts/vercel-ignore.sh` permita forzar un build, porque hoy un Redeploy del mismo commit siempre se cancela (diff vacío) y un cambio de variable `NEXT_PUBLIC_*` espera al próximo commit que toque la web. Sin apuro: la URL fija de la rama ya existe y está protegida. Dificultad: 2/10.
+- **I14.** Dominio `dev.eco-metrics.earth` para `develop`. Antes de agregarlo, pasar la Deployment Protection del proyecto de `all_except_custom_domains` a Standard Protection: hoy los dominios propios quedan públicos y `dev.` sería indexable como copia de producción. Después: dominio en Preview con rama `develop`, `NEXT_PUBLIC_SITE_URL` de Preview solo para `develop` y el origen en `CORS_ORIGIN_DEV`. Opcional: que `scripts/vercel-ignore.sh` permita forzar un build, porque hoy un Redeploy del mismo commit siempre se cancela (diff vacío) y un cambio de variable `NEXT_PUBLIC_*` espera al próximo commit que toque la web. Sin apuro: la URL fija de la rama ya existe y está protegida. Dificultad: 2/10.
 
 ### 🟢 Configuración / Build
 
 - **I03.** `legacy-peer-deps=true` en `.npmrc` — workaround porque `eslint-plugin-jsx-a11y@6.10.2` no declara ESLint 10 en sus peer deps. PR [#1081](https://github.com/jsx-eslint/eslint-plugin-jsx-a11y/pull/1081) sigue abierto (revisado el 5 Dic 2026; la última versión, 6.10.2, admite hasta ESLint 9). Eliminar cuando se publique un release con soporte.
 - **I04.** Sin Storybook ni documentación visual de componentes. Hay 150 componentes, 133 sin contar los 17 íconos (5 Dic 2026), por encima del umbral de ~40 fijado para reconsiderarlo; muchas piezas genéricas (explorador por país, panel de chart, tablas, atribución) ya tienen tests unitarios. Reevaluar si el overhead de configuración y mantenimiento se justifica.
-- **I18.** El aviso de OpenSpec de `.husky/pre-commit` no se ve nunca: el bloque termina en `" 2>/dev/null`, que descarta la salida de `console.warn` (stderr), así que ni "Specs completed but NOT archived" ni "Open specs with pending tasks" se imprimen. Quitar esa redirección final y dejar `2>/dev/null` solo del lado de `openspec list`. Implementación directa.
-- **I14.** Dependabot para npm: hoy solo cubre Docker y GitHub Actions, y las actualizaciones de paquetes se revisan a mano con `npm outdated`. Sumar el ecosistema `npm` contra `develop`, semanal, agrupando parches y minors en un PR y dejando las majors aparte (las de toolchain requieren spec). Validar que respete las versiones exactas, los workspaces y el lockfile podado del API. Simple de configurar; el costo es revisar los PRs.
+- **I17.** El aviso de OpenSpec de `.husky/pre-commit` no se ve nunca: el bloque termina en `" 2>/dev/null`, que descarta la salida de `console.warn` (stderr), así que ni "Specs completed but NOT archived" ni "Open specs with pending tasks" se imprimen. Quitar esa redirección final y dejar `2>/dev/null` solo del lado de `openspec list`. Implementación directa.
 
 ### 🟡 Datos / Proveedores
 
@@ -162,7 +161,7 @@ Lista de hallazgos del análisis de repositorio, ordenados por prioridad (más c
 ### 🟢 Producto
 
 - **I13.** Investigar multi-idioma: viabilidad y costo (i18n del App Router, rutas por idioma con `hreflang` y sitemap, traducción de copys, cifras y fechas, datos de proveedores que solo vienen en inglés), qué idiomas incluir según la audiencia (español como primer candidato) y el impacto en SEO, caché e E2E. Solo evaluar; adoptarlo requiere spec.
-- **I17.** Contenedor desplegable de información adicional en cada categoría, con contenido propio y distinto en cada una: aclaraciones, texto explicativo basado en las cifras de la página o citas de frases alusivas al tema. Suma texto propio e indexable (hoy CO2 tiene unas 200 palabras fuera de las tablas). A analizar: qué tipos de contenido van en cada categoría, ubicación y diseño del desplegable (definirlo en `docs/design-system.md`), que el texto esté en el HTML del servidor aunque esté cerrado (`<details>`, como las tablas de datos), que las cifras citadas salgan del payload para que no envejezcan, y autoría, fuente verificable y derechos de cada cita. Solo evaluar; adoptarlo requiere spec.
+- **I16.** Contenedor desplegable de información adicional en cada categoría, con contenido propio y distinto en cada una: aclaraciones, texto explicativo basado en las cifras de la página o citas de frases alusivas al tema. Suma texto propio e indexable (hoy CO2 tiene unas 200 palabras fuera de las tablas). A analizar: qué tipos de contenido van en cada categoría, ubicación y diseño del desplegable (definirlo en `docs/design-system.md`), que el texto esté en el HTML del servidor aunque esté cerrado (`<details>`, como las tablas de datos), que las cifras citadas salgan del payload para que no envejezcan, y autoría, fuente verificable y derechos de cada cita. Solo evaluar; adoptarlo requiere spec.
 
 ---
 
@@ -172,6 +171,6 @@ Lista de hallazgos del análisis de repositorio, ordenados por prioridad (más c
 - **I05.** OpenTelemetry — considerado para el futuro cuando el sistema escale a múltiples servicios o se quiera cambiar de backend de observabilidad (Sentry → Datadog, Honeycomb, etc.) sin tocar código de instrumentación. Con un solo BFF alcanzan el trace de Cloud Run y el `requestId` en los logs (Sentry está configurado solo para errores, sin tracing). No justifica el overhead de configuración actual (collector, exporters, SDK setup).
 - **I06.** Axiom — plataforma de logs como servicio. Solo relevante si la retención de Cloud Logging (30 días en free tier) o Vercel resulta insuficiente para debugging post-mortem. Por ahora los logs agregados de cada plataforma son suficientes.
 - **I07.** Reevaluar un subagente `designer` — se descartó porque solo haría "leer `docs/design-system.md` y aplicarlo", que ya hace `@coder` (ver _Tooling note_ en ese doc). Reconsiderarlo solo si el doc deja de ser barato de leer entero (recetas por tipo de chart, inventario de componentes, después de las categorías restantes) y hay evidencia de algo que `@coder` + `@reviewer` con el doc no cubran. Baja prioridad; si no se justifica, no se hace.
-- **I16.** Categoría de agricultura — evaluada y descartada por ahora: sumaría más deuda técnica que valor. Había datos comerciales (FAOSTAT, CC BY 4.0: tierra agrícola, fertilizante y pesticidas por hectárea, emisiones del sistema agroalimentario por país); HYDE es CC BY-NC y Poore & Nemecek no declara licencia. Reconsiderarla solo si sobra espacio después de las categorías planeadas.
+- **I15.** Categoría de agricultura — evaluada y descartada por ahora: sumaría más deuda técnica que valor. Había datos comerciales (FAOSTAT, CC BY 4.0: tierra agrícola, fertilizante y pesticidas por hectárea, emisiones del sistema agroalimentario por país); HYDE es CC BY-NC y Poore & Nemecek no declara licencia. Reconsiderarla solo si sobra espacio después de las categorías planeadas.
 
 **Última actualización:** 5 Dic 2026
