@@ -105,6 +105,8 @@
           "{workspaceRoot}/scripts/api-image-inputs.pattern",
           "{workspaceRoot}/scripts/vercel-ignore.sh",
           "{workspaceRoot}/.github/workflows/release-pr-autofill.yml",
+          "{workspaceRoot}/.github/dependabot.yml",
+          "{workspaceRoot}/.github/workflows/dependabot-spec-required.yml",
           "{workspaceRoot}/.releaserc.mjs",
           "{workspaceRoot}/apps/web/.releaserc.mjs",
           "{workspaceRoot}/apps/api/.releaserc.mjs",

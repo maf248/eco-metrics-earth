@@ -21,3 +21,53 @@ updates:
     groups:
       github-actions:
         patterns: ['*']
+
+  - package-ecosystem: npm
+    directory: /
+    target-branch: develop
+    schedule:
+      interval: weekly
+      day: wednesday
+    commit-message:
+      prefix: 'chore(deps)'
+    open-pull-requests-limit: 10
+    versioning-strategy: increase
+    ignore:
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
+    groups:
+      minor-and-patch:
+        patterns: ['*']
+        exclude-patterns: ['@playwright/test']
+        update-types: [minor, patch]
+      # The `toolchain-` prefix is read by `.github/workflows/dependabot-spec-required.yml`, which
+      # marks these major PRs as needing an OpenSpec change. A new core family only needs a new
+      # `toolchain-*` group here.
+      toolchain-nx:
+        patterns: [nx, '@nx/*']
+        update-types: [major]
+      toolchain-next:
+        patterns: [next, '@next/*']
+        update-types: [major]
+      toolchain-nestjs:
+        patterns: ['@nestjs/*']
+        update-types: [major]
+      toolchain-react:
+        patterns: [react, react-dom, '@types/react', '@types/react-dom']
+        update-types: [major]
+      toolchain-typescript:
+        patterns: [typescript]
+        update-types: [major]
+      toolchain-eslint:
+        patterns: [eslint, '@eslint/*', typescript-eslint, '@typescript-eslint/*']
+        update-types: [major]
+      toolchain-jest:
+        patterns: [jest, 'jest-*', '@types/jest', ts-jest, babel-jest]
+        update-types: [major]
+      # Lockstep families: one major arrives as one usable PR.
+      major-sentry:
+        patterns: ['@sentry/*']
+        update-types: [major]
+      major-commitlint:
+        patterns: ['@commitlint/*']
+        update-types: [major]

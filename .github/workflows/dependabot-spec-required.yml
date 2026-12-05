@@ -1,0 +1,47 @@
+# Marks Dependabot PRs for core toolchain majors (group name starting with `toolchain-`, defined in
+# `.github/dependabot.yml`) when they are opened or reopened against `develop`: it adds the label
+# `spec-required`, comments that an OpenSpec change is needed and converts the PR to draft. It holds
+# no package list: the group prefix is the single source of truth. It never deploys, pushes or
+# merges, and is not a required check. Plain `pull_request` (never `pull_request_target`) and no
+# checkout, so no PR code runs; the only grant is `pull-requests: write`, and only Dependabot PRs
+# are acted on. The label must exist beforehand: it is created once by a maintainer (see AGENTS.md).
+name: Dependabot spec required
+
+on:
+  pull_request:
+    types: [opened, reopened]
+    branches: [develop]
+
+permissions: {}
+
+jobs:
+  mark:
+    name: Mark core toolchain majors
+    if: github.actor == 'dependabot[bot]' && github.event.pull_request.user.login == 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pull-requests: write
+    concurrency:
+      group: dependabot-spec-required-${{ github.event.pull_request.number }}
+      # Queue, never cancel: a cancelled run could stop between the label and the draft conversion.
+      cancel-in-progress: false
+    steps:
+      - name: Read the Dependabot metadata
+        id: metadata
+        uses: dependabot/fetch-metadata@v3
+
+      # Order matters: if the draft conversion fails, the run fails and the label is already there.
+      - name: Label, comment and convert to draft
+        if: startsWith(steps.metadata.outputs.dependency-group, 'toolchain-')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          DEPENDENCY_GROUP: ${{ steps.metadata.outputs.dependency-group }}
+        run: |
+          gh api --method POST "repos/$GITHUB_REPOSITORY/issues/$PR_NUMBER/labels" \
+            -f "labels[]=spec-required"
+          gh api --method POST "repos/$GITHUB_REPOSITORY/issues/$PR_NUMBER/comments" \
+            -f body="This PR (group \`$DEPENDENCY_GROUP\`) is a core toolchain major. Do not merge it from here: open an OpenSpec change for the upgrade, implement it through the normal flow and close this PR once that upgrade lands on \`develop\`."
+          gh pr ready "$PR_URL" --undo
