@@ -2,12 +2,12 @@ schema: spec-driven
 
 context: |
   ## Project: eco-metrics earth
-  Environmental metrics dashboard — NX v23 monorepo with npm workspaces.
+  Environmental metrics dashboard — NX v24 monorepo with npm workspaces.
 
   ### Runtime & Tooling
   - **Node.js**: v24 LTS (`.nvmrc`)
   - **Package manager**: npm (workspaces, always `--save-exact`, no `^` or `~`)
-  - **Monorepo**: NX v23
+  - **Monorepo**: NX v24
   - **Language**: TypeScript 5.x (strict mode) — all code in English
 
   ### Apps
