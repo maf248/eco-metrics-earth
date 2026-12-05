@@ -97,7 +97,7 @@ Si no estás seguro por dónde empezar, este es el orden recomendado:
 1. Cerrar `reforestation`, la última categoría sin datos: investigar a fondo una métrica de ganancia que la diferencie de `deforestation` (ver Categoría pendiente) antes de la spec.
 2. Sumar las categorías nuevas planeadas, empezando por la más barata: `wildfires` (OWID).
 
-Tarea chica para intercalar: D2 (decidir si se adoptan las skills de OpenSpec 2). D1 (TypeScript 7) queda como seguimiento pasivo — sin acción por ahora.
+Tareas chicas para intercalar: D2 (decidir si se adoptan las skills de OpenSpec 2), D5 (GCS 9) e I19 (ignores de Dependabot). D1 (TypeScript 7) queda como seguimiento pasivo y D3, D4, D6 y D7 esperan releases de terceros — sin acción por ahora.
 
 ---
 
@@ -107,9 +107,39 @@ Tarea chica para intercalar: D2 (decidir si se adoptan las skills de OpenSpec 2)
 
 ### D1: Evaluación de TypeScript 7 (tsc nativo en Go)
 
-Solo seguimiento — el salto 5.9 → 7.0 es un rewrite del compilador. No upgrade hasta validar compatibilidad con NX/Next/SWC y estabilidad del ecosistema.
+Solo seguimiento — el salto 5.9 → 7.0 es un rewrite del compilador. No upgrade hasta validar compatibilidad con NX/Next/SWC y estabilidad del ecosistema. Dependabot ya ofrece 7.0.2 y rompe el plugin `@nx/js/typescript` (`Failed to process project graph`). Requiere spec.
 
-**Estado:** Solo seguimiento
+**Estado:** Solo seguimiento (5 Dic 2026)
+
+### D3: semantic-release 26
+
+Pide Node ≥ 26.13; usamos Node 24, así que rompería `release.yml` (el CI no corre releases y no lo detecta). Bloqueado hasta pasar a Node 26 LTS.
+
+**Estado:** Bloqueado (5 Dic 2026)
+
+### D4: conventional-changelog-conventionalcommits 10
+
+Con `@semantic-release/release-notes-generator` 14.1.1 (el último) `generateNotes` falla: el preset exige `conventional-changelog-writer` 9. Esperar un release compatible del generator; ojo además con `hidden` → `effect` en los tipos.
+
+**Estado:** Bloqueado (5 Dic 2026)
+
+### D5: @google-cloud/storage 9
+
+Cambia `ApiError` por `GaxiosError`: el 404 llega en `status`, no en `code`, y `gcs-snapshot-store.ts` lo detecta con `code === 404`. Ajustar esa detección y sus tests (que mockean el cliente) y verificar contra el bucket real. Dificultad: 2/10.
+
+**Estado:** Pendiente (5 Dic 2026)
+
+### D6: Sentry retenido en 11.16.0
+
+Desde 11.17, `excludeTracing` no saca el tracing del bundle del cliente: +57 KB (~19 KB gzip) en cada página, medido otra vez con 11.23.0. Subir `@sentry/*` solo cuando un release lo corrija, midiendo el bundle.
+
+**Estado:** Bloqueado (5 Dic 2026)
+
+### D7: keyv 6
+
+`cache-manager` 7.2.9 depende de `keyv` ^5.6.0: subir keyv solo dejaría dos versiones. Esperar a que `cache-manager` acepte keyv 6.
+
+**Estado:** Bloqueado (5 Dic 2026)
 
 ### D2: Skills de OpenSpec 2
 
@@ -141,6 +171,8 @@ Lista de hallazgos del análisis de repositorio, ordenados por prioridad (más c
 
 - **I09.** Analizar GitHub Environments (`production` / `development`) para el deploy de la API, disponibles gratis desde que el repo es público. Ventajas posibles: que GitHub restrinja el deploy a producción a `main`, aprobación manual opcional antes de producción, variables por entorno en vez del sufijo `_DEV` e historial de deploys en el repo. Solo evaluar; adoptarlo requiere spec.
 - **I14.** Dominio `dev.eco-metrics.earth` para `develop`. Antes de agregarlo, pasar la Deployment Protection del proyecto de `all_except_custom_domains` a Standard Protection: hoy los dominios propios quedan públicos y `dev.` sería indexable como copia de producción. Después: dominio en Preview con rama `develop`, `NEXT_PUBLIC_SITE_URL` de Preview solo para `develop` y el origen en `CORS_ORIGIN_DEV`. Opcional: que `scripts/vercel-ignore.sh` permita forzar un build, porque hoy un Redeploy del mismo commit siempre se cancela (diff vacío) y un cambio de variable `NEXT_PUBLIC_*` espera al próximo commit que toque la web. Sin apuro: la URL fija de la rama ya existe y está protegida. Dificultad: 2/10.
+- **I18.** `dependabot-spec-required.yml` pone el label y el comentario pero no logra pasar el PR a draft (`Resource not accessible by integration` en `convertPullRequestToDraft`). Decidir: quitar ese paso o usar otro token. Toca la spec `dependency-updates`.
+- **I19.** Ignores en `.github/dependabot.yml` para lo bloqueado (majors de D3, D4 y D7; `@sentry/*` mientras dure D6), así no reaparecen cada miércoles ni frenan el grupo `minor-and-patch`. Toca la spec `dependency-updates` y su test.
 
 ### 🟢 Configuración / Build
 
