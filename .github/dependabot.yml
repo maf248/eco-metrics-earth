@@ -32,9 +32,26 @@ updates:
       prefix: 'chore(deps)'
     open-pull-requests-limit: 10
     versioning-strategy: increase
+    # Blocked updates. Each ignore says why and when to remove it; removing the entry is the
+    # deliberate unblocking step, verified before merging the PR that follows.
     ignore:
       - dependency-name: '@types/node'
         update-types: ['version-update:semver-major']
+      # v26 needs Node >= 26.13 (we run 24). Remove when the project moves to Node 26.
+      - dependency-name: semantic-release
+        update-types: ['version-update:semver-major']
+      # v10 needs conventional-changelog-writer 9, which @semantic-release/release-notes-generator
+      # 14.1.1 does not load ("Missing helper"). Remove when a compatible generator ships.
+      - dependency-name: conventional-changelog-conventionalcommits
+        update-types: ['version-update:semver-major']
+      # cache-manager 7.2.9 depends on keyv ^5.6.0. Remove when cache-manager accepts keyv 6.
+      - dependency-name: keyv
+        update-types: ['version-update:semver-major']
+      # Held at 11.16.0: from 11.17 `excludeTracing` no longer strips tracing from the client
+      # bundle (~19 KB gzip per page, re-measured on 11.23.0). Majors still arrive. Remove when a
+      # release fixes it, and measure the bundle before merging.
+      - dependency-name: '@sentry/*'
+        update-types: ['version-update:semver-minor', 'version-update:semver-patch']
     groups:
       minor-and-patch:
         patterns: ['*']

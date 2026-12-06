@@ -67,6 +67,34 @@ describe('dependabot.yml', () => {
     );
   });
 
+  it('should ignore exactly the updates blocked upstream', () => {
+    const ignore = /^ {4}ignore:\n((?: {6}.*\n| {8}.*\n)+)/m.exec(npm);
+    expect(ignore).not.toBeNull();
+    const block = ignore?.[1] ?? '';
+    const unquote = (value: string): string => value.replace(/^'|'$/g, '');
+    // Every entry, including a full ignore with no update-types, must be one of the pinned ones.
+    const names = [...block.matchAll(/- dependency-name: (.+)/g)].map(([, name]) => unquote(name));
+    expect(names).toEqual([
+      '@types/node',
+      'semantic-release',
+      'conventional-changelog-conventionalcommits',
+      'keyv',
+      '@sentry/*',
+    ]);
+    expect(block).not.toMatch(/^\s+versions:/m);
+    const rules = [...block.matchAll(/- dependency-name: (.+)\n\s+update-types: \[(.+)\]/g)].map(
+      ([, name, types]) => [unquote(name), types],
+    );
+    const major = "'version-update:semver-major'";
+    expect(rules).toEqual([
+      ['@types/node', major],
+      ['semantic-release', major],
+      ['conventional-changelog-conventionalcommits', major],
+      ['keyv', major],
+      ['@sentry/*', "'version-update:semver-minor', 'version-update:semver-patch'"],
+    ]);
+  });
+
   it('should group minors and patches without Playwright or majors', () => {
     const group = groupText('minor-and-patch');
     expect(patternsOf(group)).toEqual(['*']);
@@ -159,15 +187,19 @@ describe('dependabot-spec-required.yml', () => {
     );
   });
 
-  it('should label, comment and convert to draft, in that order', () => {
+  it('should label, then comment', () => {
     const label = WORKFLOW.indexOf('labels[]=spec-required');
     const comment = WORKFLOW.indexOf('/comments');
-    const draft = WORKFLOW.indexOf('gh pr ready "$PR_URL" --undo');
     expect(label).toBeGreaterThanOrEqual(0);
     expect(comment).toBeGreaterThan(label);
-    expect(draft).toBeGreaterThan(comment);
     expect(WORKFLOW).toContain('issues/$PR_NUMBER/labels');
     expect(WORKFLOW).toContain('OpenSpec change');
+  });
+
+  it('should not convert the PR to draft', () => {
+    expect(WORKFLOW).not.toContain('gh pr ready');
+    expect(WORKFLOW).not.toContain('--undo');
+    expect(WORKFLOW).not.toContain('PR_URL');
   });
 
   it('should hold no package list', () => {
