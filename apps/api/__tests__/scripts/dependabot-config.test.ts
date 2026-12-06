@@ -79,9 +79,14 @@ describe('dependabot.yml', () => {
       'semantic-release',
       'conventional-changelog-conventionalcommits',
       'keyv',
+      'typescript',
       '@sentry/*',
     ]);
-    expect(block).not.toMatch(/^\s+versions:/m);
+    // TypeScript is the only version-range ignore: it blocks 7+ and lets 6 through.
+    expect([...block.matchAll(/^\s+versions:.*$/gm)].map(([line]) => line.trim())).toEqual([
+      "versions: ['>= 7.0.0']",
+    ]);
+    expect(block).toMatch(/- dependency-name: typescript\n\s+versions: \['>= 7\.0\.0'\]/);
     const rules = [...block.matchAll(/- dependency-name: (.+)\n\s+update-types: \[(.+)\]/g)].map(
       ([, name, types]) => [unquote(name), types],
     );
