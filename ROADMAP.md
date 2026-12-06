@@ -97,7 +97,7 @@ Si no estás seguro por dónde empezar, este es el orden recomendado:
 1. Cerrar `reforestation`, la última categoría sin datos: investigar a fondo una métrica de ganancia que la diferencie de `deforestation` (ver Categoría pendiente) antes de la spec.
 2. Sumar las categorías nuevas planeadas, empezando por la más barata: `wildfires` (OWID).
 
-Tareas chicas para intercalar: D7 (decidir si se adoptan las skills de OpenSpec 2) y D4 (GCS 9). D1 pasa primero por TypeScript 6 (con spec), y la 7 queda en seguimiento; D2, D3, D5 y D6 esperan releases de terceros — sin acción por ahora.
+Tareas chicas para intercalar: D7 (decidir si se adoptan las skills de OpenSpec 2). D1 pasa primero por TypeScript 6 (con spec), y la 7 queda en seguimiento; D2, D3, D4, D5 y D6 esperan releases de terceros — sin acción por ahora.
 
 ---
 
@@ -125,9 +125,9 @@ Con `@semantic-release/release-notes-generator` 14.1.1 (el último) `generateNot
 
 ### D4: @google-cloud/storage 9
 
-Cambia `ApiError` por `GaxiosError`: el 404 llega en `status`, no en `code`, y `gcs-snapshot-store.ts` lo detecta con `code === 404`. Ajustar esa detección y sus tests (que mockean el cliente) y verificar contra el bucket real. Dificultad: 2/10.
+9.0.0 reintenta sin límite: no respeta `maxRetries` y pasa `totalTimeout` y `maxRetryDelay` (en segundos) a gaxios, que los toma como milisegundos. Ante un `503` del bucket, probado contra un servidor local con el cliente real, hizo unas 570 requests por segundo sin parar, con nuestras opciones y con las por defecto (8.4.0: 2 en el mismo lapso). El fix está en [googleapis/google-cloud-node#9990](https://github.com/googleapis/google-cloud-node/pull/9990), abierto. El 404 sigue llegando en `code` (también en `status`, ya como `GaxiosError`), así que `gcs-snapshot-store.ts` no necesita cambios. Cuando Dependabot ofrezca una 9.x nueva: confirmar que incluye ese fix, repetir la prueba del `503` y verificar contra el bucket real. Dificultad: 2/10.
 
-**Estado:** Pendiente (5 Dic 2026)
+**Estado:** Bloqueado (6 Dic 2026)
 
 ### D5: Sentry retenido en 11.16.0
 
