@@ -97,7 +97,7 @@ Si no estás seguro por dónde empezar, este es el orden recomendado:
 1. Cerrar `reforestation`, la última categoría sin datos: investigar a fondo una métrica de ganancia que la diferencie de `deforestation` (ver Categoría pendiente) antes de la spec.
 2. Sumar las categorías nuevas planeadas, empezando por la más barata: `wildfires` (OWID).
 
-Tareas chicas para intercalar: D7 (decidir si se adoptan las skills de OpenSpec 2) y D4 (GCS 9). D1 (TypeScript 7) queda como seguimiento pasivo y D2, D3, D5 y D6 esperan releases de terceros — sin acción por ahora.
+Tareas chicas para intercalar: D7 (decidir si se adoptan las skills de OpenSpec 2) y D4 (GCS 9). D1 pasa primero por TypeScript 6 (con spec), y la 7 queda en seguimiento; D2, D3, D5 y D6 esperan releases de terceros — sin acción por ahora.
 
 ---
 
@@ -105,11 +105,11 @@ Tareas chicas para intercalar: D7 (decidir si se adoptan las skills de OpenSpec 
 
 > Seguimiento de majors de dependencias: bloqueadas, en evaluación o pendientes de upgrade.
 
-### D1: Evaluación de TypeScript 7 (tsc nativo en Go)
+### D1: TypeScript 6 y luego 7 (tsc nativo en Go)
 
-Solo seguimiento — el salto 5.9 → 7.0 es un rewrite del compilador. No upgrade hasta validar compatibilidad con NX/Next/SWC y estabilidad del ecosistema. Dependabot ya ofrece 7.0.2 y rompe el plugin `@nx/js/typescript` (`Failed to process project graph`). Requiere spec.
+Solo seguimiento — el salto 5.9 → 7.0 es un rewrite del compilador. No upgrade hasta validar compatibilidad con NX/Next/SWC y estabilidad del ecosistema. TypeScript 7.0.2 rompe el plugin `@nx/js/typescript` (`Failed to process project graph`): NX 24.1.1 acepta `^5.8.0 || ^6.0.0`. Paso intermedio decidido: subir a TypeScript 6 (con spec). Dependabot ignora la 7 en adelante (`versions: ['>= 7.0.0']` en `.github/dependabot.yml`) y sigue ofreciendo la 6: borrar esa entrada cuando NX soporte la 7. Requiere spec.
 
-**Estado:** Solo seguimiento (5 Dic 2026)
+**Estado:** Pendiente TypeScript 6; la 7 en seguimiento (6 Dic 2026)
 
 ### D2: semantic-release 26
 
