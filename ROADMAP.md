@@ -97,7 +97,7 @@ Si no estás seguro por dónde empezar, este es el orden recomendado:
 1. Cerrar `reforestation`, la última categoría sin datos: investigar a fondo una métrica de ganancia que la diferencie de `deforestation` (ver Categoría pendiente) antes de la spec.
 2. Sumar las categorías nuevas planeadas, empezando por la más barata: `wildfires` (OWID).
 
-Tareas chicas para intercalar: D7 (decidir si se adoptan las skills de OpenSpec 2). D1 pasa primero por TypeScript 6 (con spec), y la 7 queda en seguimiento; D2, D3, D4, D5 y D6 esperan releases de terceros — sin acción por ahora.
+D1 pasa primero por TypeScript 6 (con spec), y la 7 queda en seguimiento; D7 está decidido (seguir con las skills 1.x) y solo se revisa si el CLI depreca `archive`; D2, D3, D4, D5 y D6 esperan releases de terceros — sin acción por ahora.
 
 ---
 
@@ -143,9 +143,9 @@ Desde 11.17, `excludeTracing` no saca el tracing del bundle del cliente: +57 KB 
 
 ### D7: Skills de OpenSpec 2
 
-El CLI ya está en `@fission-ai/openspec` 2.3.0, pero las skills y comandos del workflow siguen siendo los de 1.x (`.claude/commands/opsx/`, `.opencode/command/opsx-*.md`, `.opencode/skills/openspec-*`), personalizados para archivar con `npx openspec archive <change> --yes`. OpenSpec 2 quita los comandos `/opsx:*` (pasan a ser skills como `/openspec-propose`), instala las skills en `.agents/skills/` con links en `.claude/skills/` y su skill de archive hace el merge de deltas con el agente y mueve la carpeta con `mv`; el merge determinístico del CLI quedó "en mantenimiento", aunque sigue soportado. `openspec update --force` reescribe las skills en cada update, así que una personalización se pierde. Decidir: seguir con las skills 1.x mientras el CLI soporte el archive, o adoptar las de 2.x y cambiar la regla de archive de `AGENTS.md` y la spec `openspec-cli`. Requiere spec si se adopta.
+El CLI ya está en `@fission-ai/openspec` 2.3.0, pero las skills y comandos del workflow siguen siendo los de 1.x (`.claude/commands/opsx/`, `.opencode/command/opsx-*.md`, `.opencode/skills/openspec-*`), personalizados para archivar con `npx openspec archive <change> --yes`. OpenSpec 2 quita los comandos `/opsx:*` (pasan a ser skills como `/openspec-propose`), instala las skills en `.agents/skills/` con links en `.claude/skills/` y su skill de archive hace el merge de deltas con el agente y mueve la carpeta con `mv`; el merge determinístico del CLI quedó "en mantenimiento", aunque sigue soportado. `openspec update --force` reescribe las skills en cada update, así que una personalización se pierde. Decidido: seguir con las skills 1.x, porque el merge determinístico de `npx openspec archive <change> --yes` protege las specs canónicas y adoptar las de 2.x no suma nada que haga falta hoy. No correr `openspec update`: reescribiría las skills. Revisar la decisión si una versión del CLI depreca o quita `archive`; adoptar las 2.x pide spec y cambiar la regla de archive de `AGENTS.md` y la spec `openspec-cli`.
 
-**Estado:** Pendiente (5 Dic 2026)
+**Estado:** Decidido, en seguimiento (6 Dic 2026)
 
 ---
 
