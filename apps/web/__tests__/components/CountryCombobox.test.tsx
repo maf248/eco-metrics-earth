@@ -483,6 +483,7 @@ describe('CountryCombobox — lazy flags', () => {
     global.IntersectionObserver = class implements IntersectionObserver {
       readonly root = null;
       readonly rootMargin = '';
+      readonly scrollMargin = '';
       readonly thresholds = [];
       constructor(callback: IntersectionObserverCallback) {
         callbacks.push(callback);

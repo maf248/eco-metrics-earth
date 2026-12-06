@@ -10,8 +10,8 @@
     "target": "es2022",
     "strict": true,
     "emitDeclarationOnly": false,
-    "module": "commonjs",
-    "moduleResolution": "node",
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
     "plugins": [
       {
         "name": "@nestjs/swagger",

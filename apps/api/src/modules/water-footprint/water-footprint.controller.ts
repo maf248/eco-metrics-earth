@@ -7,11 +7,8 @@ import {
   ApiTags,
 } from '@nestjs/swagger';
 
-import {
-  ApiResponse,
-  WaterFootprintProduct,
-  waterFootprintCategorySlugMap,
-} from '@eco-metrics/shared';
+import type { ApiResponse, WaterFootprintProduct } from '@eco-metrics/shared';
+import { waterFootprintCategorySlugMap } from '@eco-metrics/shared';
 
 import { WATER_FOOTPRINT_META } from './water-footprint.attribution';
 import { WaterFootprintService } from './water-footprint.service';

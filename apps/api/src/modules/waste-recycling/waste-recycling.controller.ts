@@ -1,7 +1,7 @@
 import { Controller, Get } from '@nestjs/common';
 import { ApiOkResponse, ApiOperation, ApiTags } from '@nestjs/swagger';
 
-import { ApiResponse, WasteRecyclingData } from '@eco-metrics/shared';
+import type { ApiResponse, WasteRecyclingData } from '@eco-metrics/shared';
 
 import {
   WASTE_RECYCLING_LICENSE,

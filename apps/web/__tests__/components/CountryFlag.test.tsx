@@ -40,6 +40,7 @@ describe('CountryFlag', () => {
       global.IntersectionObserver = class implements IntersectionObserver {
         readonly root = null;
         readonly rootMargin = '';
+        readonly scrollMargin = '';
         readonly thresholds = [];
         constructor(callback: IntersectionObserverCallback) {
           trigger = (isIntersecting) =>

@@ -1,5 +1,5 @@
 import { All, Controller, NotFoundException, Req } from '@nestjs/common';
-import { Request } from 'express';
+import type { Request } from 'express';
 
 /**
  * Catch-all fallback controller.
