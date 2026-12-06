@@ -8,7 +8,7 @@ context: |
   - **Node.js**: v24 LTS (`.nvmrc`)
   - **Package manager**: npm (workspaces, always `--save-exact`, no `^` or `~`)
   - **Monorepo**: NX v24
-  - **Language**: TypeScript 5.x (strict mode) — all code in English
+  - **Language**: TypeScript 6.x (strict mode) — all code in English
 
   ### Apps
   - `apps/web` — Next.js 16+ App Router, React 19, Tailwind CSS v4, port 3000

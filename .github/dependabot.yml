@@ -47,6 +47,10 @@ updates:
       # cache-manager 7.2.9 depends on keyv ^5.6.0. Remove when cache-manager accepts keyv 6.
       - dependency-name: keyv
         update-types: ['version-update:semver-major']
+      # TypeScript 7 breaks the @nx/js/typescript plugin (Nx 24.1.1 peers ^5.8 || ^6). Blocks 7+
+      # only, so TypeScript 6 still arrives. Remove when Nx supports TypeScript 7.
+      - dependency-name: typescript
+        versions: ['>= 7.0.0']
       # Held at 11.16.0: from 11.17 `excludeTracing` no longer strips tracing from the client
       # bundle (~19 KB gzip per page, re-measured on 11.23.0). Majors still arrive. Remove when a
       # release fixes it, and measure the bundle before merging.
