@@ -97,7 +97,7 @@ export function deriveRestorationFigure(
       `${formatWhole(pledges.documentedMillionHectares)} of about ${formatWhole(pledges.pledgedMillionHectares)}${NBSP}Mha pledged is documented`,
       `In ${formatWhole(pledges.documentedCountries)} countries`,
     ],
-    method: 'Figures of the UNEP, FAO and CBD report, cited as published.',
+    method: 'Areas from the UNEP, FAO and CBD report; the share is computed here.',
     source: `UNEP, FAO and the CBD Secretariat, ${pledges.reportDate.slice(0, 4)}`,
   };
 }
