@@ -409,14 +409,22 @@ test.describe('Accessibility audit — reforestation page', () => {
   const criticalAndSerious = (results: Awaited<ReturnType<typeof analyzeSettled>>) =>
     results.violations.filter((v) => v.impact === 'critical' || v.impact === 'serious');
 
-  /** Scrolls every section into view so the lazy charts are mounted. */
+  /**
+   * Scrolls every section into view so the lazy charts are mounted. The pass repeats on each poll:
+   * a fast pass can scroll past a deferred chart before its observer fires, and on a slow runner
+   * its chunk may still be loading.
+   */
   async function mountEverything(page: Page): Promise<void> {
-    for (const section of await page.getByRole('region').all()) {
-      await section.scrollIntoViewIfNeeded();
-    }
-    await expect(page.getByTestId('echart').locator('svg').first()).toBeVisible();
     await expect
-      .poll(() => page.getByTestId('echart').locator('svg').count())
+      .poll(
+        async () => {
+          for (const section of await page.getByRole('region').all()) {
+            await section.scrollIntoViewIfNeeded();
+          }
+          return page.getByTestId('echart').locator('svg').count();
+        },
+        { timeout: 30_000 },
+      )
       .toBeGreaterThanOrEqual(4);
   }
 
