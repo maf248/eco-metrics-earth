@@ -1,3 +1,9 @@
+## [2.35.0](https://github.com/maf248/eco-metrics-earth/compare/v2.34.0...v2.35.0) (2026-12-07)
+
+### Features
+
+* **reforestation:** add reforestation page with FAOSTAT, FRA, Potapov and mangrove data ([dac89dc](https://github.com/maf248/eco-metrics-earth/commit/dac89dc5d32d88fe979a8755cbdda3c9311e9941))
+
 ## [2.34.0](https://github.com/maf248/eco-metrics-earth/compare/v2.33.1...v2.34.0) (2026-12-04)
 
 ### Features
