@@ -90,7 +90,7 @@ Si no estás seguro por dónde empezar, este es el orden recomendado:
 
 1. Sumar las categorías nuevas planeadas, empezando por la más barata: `wildfires` (OWID).
 
-D1 (TypeScript 7) queda en seguimiento hasta que NX la soporte; D7 está decidido (seguir con las skills 1.x) y solo se revisa si el CLI depreca `archive`; D2, D3, D4, D5 y D6 esperan releases de terceros — sin acción por ahora.
+D1 (TypeScript 7) queda en seguimiento hasta que NX la soporte; D7 está decidido (seguir con las skills 1.x) y solo se revisa si el CLI depreca `archive`; D2, D3, D4, D5 y D6 esperan releases de terceros — sin acción por ahora. D8 (vulnerabilidades de desarrollo) es la única con acción posible ya: una rama `chore/deps-audit`, sin urgencia (producción sin advisories).
 
 ---
 
@@ -139,6 +139,12 @@ Desde 11.17, `excludeTracing` no saca el tracing del bundle del cliente: +57 KB 
 El CLI ya está en `@fission-ai/openspec` 2.3.0, pero las skills y comandos del workflow siguen siendo los de 1.x (`.claude/commands/opsx/`, `.opencode/command/opsx-*.md`, `.opencode/skills/openspec-*`), personalizados para archivar con `npx openspec archive <change> --yes`. OpenSpec 2 quita los comandos `/opsx:*` (pasan a ser skills como `/openspec-propose`), instala las skills en `.agents/skills/` con links en `.claude/skills/` y su skill de archive hace el merge de deltas con el agente y mueve la carpeta con `mv`; el merge determinístico del CLI quedó "en mantenimiento", aunque sigue soportado. `openspec update --force` reescribe las skills en cada update, así que una personalización se pierde. Decidido: seguir con las skills 1.x, porque el merge determinístico de `npx openspec archive <change> --yes` protege las specs canónicas y adoptar las de 2.x no suma nada que haga falta hoy. No correr `openspec update`: reescribiría las skills. Revisar la decisión si una versión del CLI depreca o quita `archive`; adoptar las 2.x pide spec y cambiar la regla de archive de `AGENTS.md` y la spec `openspec-cli`.
 
 **Estado:** Decidido, en seguimiento (6 Dic 2026)
+
+### D8: Vulnerabilidades en dependencias de desarrollo
+
+Al 7 Dic 2026, `npm audit --omit=dev` da **0**, así que lo que se despliega no está expuesto. Con dev incluidas da 58 (4 high, 39 moderate, 15 low), y Dependabot tiene 24 alertas abiertas, todas de `development`: `tar` (19), `minimatch` (3) y `glob` (2). `tar` llega por dos caminos. Uno es `@fission-ai/openspec` 2.3.0 → `skills` 1.9.0 → `tar` 7.5.24. El otro es `semantic-release` 25 → `@semantic-release/npm` → `npm` 11 → `tar` 7.5.22, que es el `npm` empaquetado y no se puede pisar con `overrides`. `glob` y `minimatch` llegan por Jest 30 (`babel-plugin-istanbul`), `@swc/cli` y `@nx/webpack`. **No correr `npm audit fix --force`**: los "fixes" que propone son downgrades de majors (openspec 2.0.0, semantic-release 21, `@swc/cli` 0.1.63). Plan: en una rama `chore/deps-audit`, correr `npm audit fix` sin `--force` y, para lo que quede, evaluar `overrides` de `tar`/`glob`/`minimatch` solo donde el rango del padre lo acepte, o esperar los releases de upstream (Dependabot los trae). Validar con lint, typecheck, build y tests, más un `semantic-release --dry-run` si se toca su árbol. Si hace falta un major de tooling core, pide spec. Dificultad: 3/10.
+
+**Estado:** Pendiente (7 Dic 2026)
 
 ---
 
