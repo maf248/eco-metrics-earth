@@ -95,6 +95,21 @@ export const CHART_PLASTIC_FATE_TOKENS = [
 ] as const;
 
 /**
+ * Gain and loss colors of a change around zero drawn as two series (mangrove gain and loss, net
+ * tree cover gain and loss), in series order: gain first, loss second. Existing tokens only: the
+ * blue of the divergent gain arm and its red-orange loss arm, so polarity reads like the forest
+ * change map, and is always doubled by the sign in the axis, tooltip and table.
+ */
+export const CHART_GAIN_LOSS_TOKENS = ['chart-div-6', 'chart-div-2'] as const;
+
+/**
+ * Forest expansion colors, in series order: afforestation, natural expansion, expansion whose
+ * split is not reported, and deforestation. Existing categorical tokens only: blue, orange and
+ * aqua for the three parts of the expansion, and the red of "loss is warm" for deforestation.
+ */
+export const CHART_FOREST_EXPANSION_TOKENS = ['chart-1', 'chart-2', 'chart-3', 'chart-8'] as const;
+
+/**
  * IUCN Red List category colors, in the order of `IUCN_CATEGORY_CODES` (LC, NT, VU, EN, CR, EW, EX,
  * DD): seven ordinal steps derived from the sequential heat ramp, least to most intense, and a
  * neutral grey for data deficient. Declared as `--iucn-*` in `globals.css`; read by name by the
@@ -184,6 +199,8 @@ export type ChartPalette =
   | 'wasteComposition'
   | 'plasticFates'
   | 'treeCoverLoss'
+  | 'gainLoss'
+  | 'forestExpansion'
   | 'iucnCategory';
 
 export const CHART_PALETTE_TOKENS: Record<ChartPalette, readonly string[]> = {
@@ -193,6 +210,8 @@ export const CHART_PALETTE_TOKENS: Record<ChartPalette, readonly string[]> = {
   wasteComposition: CHART_WASTE_COMPOSITION_TOKENS,
   plasticFates: CHART_PLASTIC_FATE_TOKENS,
   treeCoverLoss: CHART_TREE_COVER_LOSS_TOKENS,
+  gainLoss: CHART_GAIN_LOSS_TOKENS,
+  forestExpansion: CHART_FOREST_EXPANSION_TOKENS,
   iucnCategory: CHART_IUCN_TOKENS,
 };
 

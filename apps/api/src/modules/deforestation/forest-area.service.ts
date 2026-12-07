@@ -8,6 +8,7 @@ import {
 } from '@eco-metrics/shared';
 
 import { ProviderDataError } from '../../common/errors/provider-error';
+import { FAO_FRA_ORIGIN } from '../../common/origins/fao';
 import {
   buildYearAlignedEntities,
   latestTimestamp,
@@ -24,7 +25,6 @@ import type { OwidIndicatorMetadata } from '../providers/owid/owid.types';
 import {
   DEFORESTATION_CATEGORY,
   DEFORESTATION_CHART_TAB,
-  FAO_FRA_ORIGIN,
   FOREST_AREA_CHART,
   FOREST_AREA_DECIMALS,
   FOREST_AREA_METADATA_UNIT,

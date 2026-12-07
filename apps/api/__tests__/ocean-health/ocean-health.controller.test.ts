@@ -209,6 +209,7 @@ describe('GET /api/v1/ocean-health healthy providers', () => {
       'world-bank',
       'wgms',
       'nsidc',
+      'faostat',
     ]);
   });
 

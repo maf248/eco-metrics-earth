@@ -1,131 +1,158 @@
 # Reforestation
 
-Tracks tree planting initiatives, forest restoration progress, and net forest gain by country and region. Complements deforestation data to show net change in global forest cover.
+How much forest is planted or regrows, which countries expand theirs, how far restoration pledges have got, and what satellites say about tree cover and mangroves. It answers a different question from `deforestation.md` (how much forest is lost). Official reports and satellites measure it differently on purpose, and the page says so.
 
-> Note: Global Forest Watch (tree cover gain) and FAOSTAT (FRA) also appear in `deforestation.md`.
+The page is live (`/reforestation/`) and reads four API endpoints under `/api/v1/reforestation/`, one per source or kind, each section with its own provider state:
 
-## Providers
+| Endpoint             | Section                     | Source                                     | Kind                              |
+| -------------------- | --------------------------- | ------------------------------------------ | --------------------------------- |
+| `forest-composition` | Planted vs natural          | FAOSTAT, domain RL (live)                  | live, snapshot, `502` without one |
+| `forest-expansion`   | Forest expansion by country | FAO FRA 2025 table 1d through OWID (live)  | live, snapshot, `502` without one |
+| `restoration`        | Pledges and potential       | cited figures and Potapov et al. (bundled) | bundled, always fresh, no `502`   |
+| `mangroves`          | Mangroves                   | Global Mangrove Watch v4.1.12 (bundled)    | bundled, always fresh, no `502`   |
 
-### 1. Global Forest Watch — Tree Cover Gain (WRI)
+All facts below were verified on 5 and 6 December 2026 with real requests unless another date is given.
 
-- **URL:** https://data-api.globalforestwatch.org/
-- **License:** Per dataset, not per portal: the Hansen/UMD datasets are CC BY 4.0, while other GFW datasets may carry other (including non-commercial) licences. Check the licence of the tree cover gain dataset record before use.
-- **Model:** Free and open. REST + JSON/GeoJSON.
-- **Data:** Tree cover gain dataset (Hansen 2000–2020) used as a proxy for gross reforestation. Same API as the Deforestation category.
-- **API key:** Required for some endpoints (free).
-- **CORS:** Yes on public endpoints.
+## Sources in use
 
-| Field            | Details                                     |
-| ---------------- | ------------------------------------------- |
-| Base URL         | `https://data-api.globalforestwatch.org`    |
-| Auth             | API key (free; required for some endpoints) |
-| Free tier        | Yes                                         |
-| Rate limit       | Not publicly specified                      |
-| Update frequency | Annual (Hansen)                             |
-| Format           | JSON, GeoJSON                               |
+### 1. FAOSTAT, "Land, Inputs and Sustainability: Land Use" (domain RL)
 
----
+- **URL:** https://www.fao.org/faostat/ — bulk file `https://bulks-faostat.fao.org/production/Inputs_LandUse_E_All_Data_(Normalized).zip` (2.97 MB zip, `Last-Modified` 2 October 2026).
+- **License:** CC BY 4.0 under the FAO Statistical Database Terms of Use (https://www.fao.org/contact-us/terms/db-terms-of-use/en, checked 6 December 2026). The terms add that the data may not be used for or in conjunction with the promotion of a commercial enterprise or its products, or in a way that suggests FAO endorses them: the page carries the no-endorsement disclaimer next to the credit and never uses the FAO name or logo as an endorsement.
+- **Citation format** (from the same terms, because the JavaScript "Cite" widget of FAOSTAT cannot be read without a browser): `FAO. [YYYY (year of last update)]. [Name of database: Name of dataset]. [Accessed on DD Month YYYY]. [URL] Licence: CC-BY-4.0.` `FAOSTAT_ORIGIN` follows it, with 2026 as the year of the zip's `Last-Modified`.
+- **Model:** Free, no key, live. The API reads the zip with a streaming reader (`fflate`, exact version 0.8.3, `apps/api` only) and caches the parsed result (`FAOSTAT_CACHE_TTL_SECONDS`, default 7 days). `FAOSTAT_BULK_BASE_URL` moves the host (E2E fixture server).
+- **Items and element used:** `Planted Forest` and `Naturally regenerating forest`, element `Area`, unit `1000 ha`, years 1990 to 2025. `Forest land` is read only as a World consistency check and is never served; **Primary Forest is never read** (its 2025 jump is a reporting artefact).
+- **Inner files.** The real zip holds five files. The parser requires two (`Inputs_LandUse_E_All_Data_(Normalized).csv` and `Inputs_LandUse_E_AreaCodes.csv`) and ignores the rest; a missing one is a `ProviderDataError`.
+- **File layout.** The CSV is latin-1 with the header `Area Code,Area Code (M49),Area,Item Code,Item,Element Code,Element,Year Code,Year,Unit,Value,Flag,Note`; the `AreaCodes` file has `Area Code,M49 Code,Area` with the M49 written as `'004`. Any other header, a unit other than `1000 ha`, a non-finite value, a duplicated (area, item, year), no World, fewer than 30 World years, fewer than 100 countries with data, or World planted plus natural differing from World forest land by more than 1% in any year is a `ProviderDataError` (`502` or the stored snapshot).
+- **Measured parse (real file):** zip 2.97 MB, CSV 49,969,452 bytes, 0.35 to 0.58 s per parse, 221 entities kept, run under `--max-old-space-size=48` (resident memory about +30 MB), so it fits the 512 Mi Cloud Run instance and the 7 s load budget. Limits: download at most 10 MB, inflated CSV at most 120 MB.
+- **Area identity.** The key is the FAO **Area Code**, never M49 or the name. China is code 351 with M49 `'159`, while `China, mainland` (41) has `'156`: M49 is not ISO 3166 numeric for China, so it cannot be the key. A table `FAOSTAT_AREA_TO_ISO3` maps the current countries to ISO 3166-1 alpha-3 and World (5000) to `OWID_WRL`; `Sudan (former)`, `Serbia and Montenegro`, `Yugoslav SFR`, `USSR`, `China, mainland` and every regional or income aggregate are dropped. Country names are the site's, never FAO's.
+- **Data checked (real file):** 272 areas, 182 with all three items in all 36 years. World 2025: planted 314,351.61 and natural 3,823,887.92 (thousand ha); 1990 planted 191,684.03, so planted forest grew 64.0% (the figure the page derives). **Planted plus natural does not always equal forest land**: the relative difference reaches 4.3% for some areas and 0.05% for the World. The page therefore shows the share `planted / (planted + natural)`, which sums to 100% for every entity, and says it is a share of the two categories shown.
+- **Both values or none.** A year counts only when planted and natural both have a value; otherwise both are `null`, so a stack never has one layer.
+- **Payload:** `ForestCompositionData`, whole hectares (`kha * 1000`), World first, about 180 entities by name.
+- **Update:** FAOSTAT refreshes the file; the API re-reads it after the cache TTL and takes `lastUpdated` from the `Last-Modified` header (basis `provider`), or the retrieval time when the header is absent. Health: `HEAD` on the zip (3,000 ms, `faostat` in `GET /api/v1/health/dependencies`).
 
-### 2. FAO Forest Resources Assessment (FRA) / FAOSTAT
+### 2. FAO Global Forest Resources Assessment 2025, table 1d, through Our World in Data
 
-- **URL:** https://www.fao.org/forest-resources-assessment/en/ — FAOSTAT bulk CSV: `https://bulks-faostat.fao.org/production/`
-- **License:** CC BY 4.0 under the FAO Statistical Database Terms of Use, which add that the datasets may not be used for or in conjunction with the promotion of a commercial enterprise or its products or services, or in a way that suggests FAO endorses them.
-- **Model:** Free. Annual country-level data (bulk CSV downloads).
-- **Data:** Net forest area change, forest plantations, natural regeneration by country (every 5 years — FRA cycle).
-- **API key:** Not required.
-- **Validated (Jul 2026):** The legacy API host `fenixservices.fao.org` is down (HTTP 521) — use the bulk CSV downloads instead (see `deforestation.md`).
+- **URL:** https://ourworldindata.org/grapher/annual-forest-expansion (and the two below). Producer: FAO, Global Forest Resources Assessment 2025 (https://www.fao.org/forest-resources-assessment/en).
+- **License:** the OWID metadata of the indicators records `CC BY 4.0`; the same FAO terms as above apply (no endorsement, no promotion). Checked 5 December 2026.
+- **Model:** Free, no key, live through the existing OWID provider, `tab=chart`, with an explicit country allowlist (never the OWID World row or its regions).
 
-| Field            | Details                                              |
-| ---------------- | ---------------------------------------------------- |
-| Base URL         | `https://bulks-faostat.fao.org/production/`          |
-| Auth             | None                                                 |
-| Free tier        | Yes                                                  |
-| Rate limit       | None specified                                       |
-| Update frequency | Every 5 years (FRA); annually for FAOSTAT indicators |
-| Format           | CSV (zipped)                                         |
+| OWID chart                | Indicator | Column              | Measures                                                                      |
+| ------------------------- | --------- | ------------------- | ----------------------------------------------------------------------------- |
+| `annual-forest-expansion` | 1129222   | `_1d_expansion`     | forest expansion, hectares per year (afforestation plus natural expansion)    |
+| `annual-afforestation`    | 1129224   | `_1d_afforestation` | afforestation, hectares per year (forest planted on land that was not forest) |
+| `annual-deforestation`    | 1129225   | `_1d_deforestation` | deforestation, hectares per year                                              |
 
----
+- **Periods, not years (verified 6 December 2026).** OWID labels the values with the years 1990, 2000, 2010, 2015 and 2020 and its metadata gives only `timespan 1990-2020`. They are the start of the FRA 2025 reporting periods **1990-2000, 2000-2010, 2010-2015, 2015-2020 and 2020-2025**. Verified against the FAO FRA 2025 bulk download (`https://fra-data.fao.org/api/file/bulk-download?assessmentName=fra&cycleName=2025&countryIso=WO`): its `Intervals_variables/1d_*` files have a `year` column holding the period and its README lists the same five intervals, in 1000 ha per year. Brazil matches OWID year for year (OWID 1990, 2000, 2010, 2015, 2020 are periods 1 to 5; deforestation 6,433,770 / 5,023,190 / 1,915,700 / 2,628,410 / 3,256,050 ha per year, expansion 0 from 2010-2015). Algeria matches in four periods; FAO revised its 2020-2025 values after the OWID snapshot of 5 December 2025 (OWID 8,000 and 8,670, FAO now 9,070 and 9,740 ha per year): OWID is a snapshot, so figures can lag the FAO platform. The payload carries periods (`id`, `startYear`, `endYear`), the page labels "1990-2000", never "1990", and an OWID year outside the table (a sixth period) is a `ProviderDataError` instead of a mislabeled period.
+- **The OWID World row is the sum of the reporting countries, not a global figure.** Years present: five; entities: 139, 140 and 151 in the three charts (127, 128 and 139 with an ISO code). The World row of 2015 shows expansion 7,020,040 and deforestation 9,473,750 ha per year, and 2020 shows 5,349,860 and 8,490,110. The FAO release reports a global expansion of 9.88 Mha a year in 2000-2015 and 6.78 in 2015-2025 and deforestation of 10.9 (2015-2025) and 17.6 (1990-2000): the OWID World row (about 8.98 for deforestation) is the sum of the 117 to 134 countries that reported in each period. So it is neither requested nor shown, and no world total is derived from OWID; the global numbers on the page are the cited FRA figures below.
+- **Reporters differ per period** and some report zero (Brazil reports no forest expansion from 2010): a reported zero stays `0`, a blank is `null`, and the section carries a note saying only reporting countries are listed.
+- **Natural expansion** is derived by the web as `expansion - afforestation`; when that would be negative (the two come from separate reports) it is `null`, not clamped, and the table prints an em dash. A country with expansion but no afforestation is shown as "Expansion (split not reported)".
+- **Checks:** the three metadata units equal `hectares per year`, at least 100 countries, every period present for at least 50 countries, no OWID aggregate.
+- **Payload:** `ForestExpansionData`, about 140 countries, whole hectares per year.
 
-### 3. Trees.org / Plant-for-the-Planet Forest Cloud
+### 3. Global Mangrove Watch v4.1.12 (bundled)
 
-- **URL:** https://www.trilliontreecampaign.org/ — open source: https://github.com/Plant-for-the-Planet-org
-- **License:** ⚠️ Non-commercial only — Complex licensing; widget/embed use only; no official public REST API.
-- **Model:** Free widgets and embeds for tree counter. Open-source app.
-- **Data:** Global tree-planting counter, restoration project registry (160+ projects), donations.
-- **API key:** Some integrations require authentication.
-- **Limitations:** No well-documented public REST API — mainly useful for embeds/widgets.
+- **Release:** Global Mangrove Watch (GMW) "Timeseries of Mangrove Extent", version 4.1.12, published 13 July 2026, Zenodo **record 21346457** (DOI 10.5281/zenodo.21346457, the DOI of the record page of this version) and **concept record 21346456** (the concept DOI 10.5281/zenodo.21346456 stands for every version and is what the monthly check follows). Verified 6 December 2026.
+- **License:** CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); the credit the JAXA ALOS page of the dataset asks for is "©Global Mangrove Watch". The citation uses the DOI of the record page; the Bunting et al. text is not assumed: Bunting, P., et al. (2026). Global Mangrove Watch: Timeseries of Mangrove Extent (Version 4.1.12) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.21346457.
+- **Model:** bundled, **not live**. The data are read once by a generator from the Mangrove Atlas API (`https://mangrove-atlas-api.herokuapp.com/api/v2`, an undocumented Heroku backend, JSON, no key) and committed as `apps/api/src/modules/reforestation/data/reforestation-mangroves.json`. The endpoint serves the file with no `502` and never stale; the catalog lists GMW as a static dataset (`reforestation-mangroves`), not as a provider. There is no GMW provider module, health indicator, snapshot key, base URL or fixture route.
+- **Why bundled: the load measurements.** The backend serves about 3.5 requests a second. Ten sequential cold full loads were measured per size: **30 countries (66 requests): median 13,152 ms, worst 25,903 ms; 10 countries (24 requests): median 6,801 ms, worst 7,760 ms**. Both are over the 7 s load budget (`PROVIDER_LOAD_TIMEOUT_MS`), so a live country selector is not reliable and a snapshot could not be created by a load that never fits. The data are a satellite product published once a year, so bundling loses no freshness it has, as with GlaMBIE. World live plus countries bundled was rejected (two vintages in one section, an undocumented host in production).
+- **Widgets read** (about 0.5 s each): `habitat_extent` (`year`, `indicator`, `value` in km2; the indicator `habitat_extent_area` only, `linear_coverage` is a length and is never read), `net_change` (`year`, `net_change`, `gain`, `loss` in km2) and, for the World, `restoration-potential` (`restoration_potential_score` 68, `restorable_area` 818,309.04 ha, `restorable_area_perc` 5.556, `mangrove_area_extent` 14,727,416, `metadata.year` 2020).
+- **Finding: the `location_id` UUID of `/locations` is not the identifier the widgets accept for a country.** `/locations` is 1.6 MB and 2.2 s with 3,130 entries: 1 `worldwide`, 128 `country` (with `iso`, a numeric `id` and a UUID `location_id`) and 3,001 `wdpa` (protected areas, not used). For Angola, Indonesia and Australia the UUID answers `400 undefined method location for nil`; for Brazil it answers `200` **with another place's data** (0.54 km2 in 1985, against 10,605 km2 with the numeric `id`). `location_id=BRA` fails. The generator therefore requests countries by the **numeric `id`** (matched by `iso`) and `buildWidgetUrl` rejects anything else. The numeric id is a database key of an undocumented API, which is why the transform also checks that the sum of the country extents does not exceed the World extent by more than 1% in any year (a wrong identifier shows up there).
+- **Finding: `gain - loss` is not always `net_change`.** In the real data 1986 is off by 98.44 km2 and 2023 by 0.062 km2, while `net_change` matches the year-over-year difference of the extent. **Rule:** the net change is authoritative and must match the extent difference; a year whose `gain - loss` differs from `net_change` by more than 0.1 km2 gets `gain` and `loss` set to `null` for that entity, and more than 3 such years in one entity fails the transform. The page derives the net change from the extent differences, never from `gain - loss`, and shows an em dash where gain and loss are `null`.
+- **Generated run (6 December 2026):** 129 entities (World first and 128 countries), years 1985 to 2025, World extent in 2025 147,283.64 km2, and exactly one nulled year per entity: 1986 (gain and loss `null`) for the World and for 49 countries (50 entities of 129).
+- **Other transform rules:** years unique, ascending and contiguous from 1985; World extent in 2025 between 100,000 and 200,000 km2 (an order-of-magnitude guard); gain and loss in the first year are 0; every number finite, gain and loss non-negative; the World restoration potential is optional (`null` when empty). The restorable-area card is for the World only: no per-country restoration potential and no `wdpa` locations.
+- **Caveat:** GMW is a satellite classification with its own accuracy; the yearly gain and loss include year-to-year noise from the maps.
 
-| Field            | Details                                              |
-| ---------------- | ---------------------------------------------------- |
-| Base URL         | https://app.plant-for-the-planet.org (embed widgets) |
-| Auth             | Varies                                               |
-| Free tier        | Yes (non-commercial)                                 |
-| Rate limit       | N/A                                                  |
-| Update frequency | Continuous                                           |
-| Format           | Widget / embed                                       |
+### 4. Potapov et al. net tree cover change 2000 to 2020 (bundled)
 
----
+- **Dataset:** Global Forest Watch (Global Nature Watch) Data API dataset `umd_adm0_net_tree_cover_change_from_height`, version `v202503` (metadata reachable without a key: `is_latest: false`, `is_mutable: false`). Underlying paper: Potapov et al. 2022, doi 10.3389/frsen.2022.856903 (Crossref license CC BY 4.0, verified 6 December 2026).
+- **License:** CC BY 4.0 (GFW metadata); the credit "Accessed through Global Nature Watch" is shown. Licenses at GFW are **Per dataset, not per portal**: this dataset is CC BY 4.0, other GFW datasets may carry other, including non-commercial, licenses.
+- **Model:** bundled (`reforestation-potapov.json`), generated by a script, never live; the dataset is closed (2000 to 2020). The query needs a free API key (`x-api-key`): see Updating.
+- **Rows:** one row per country (verified 6 December 2026), values in hectares, `net = gain - loss`; fields `gid_0`, `name_0`, `gid_1`, `extent_00`, `gain`, `loss`, `net`. A subnational-only country would be summed per `gid_0`.
+- **Generated run (6 December 2026):** 247 countries; global gain **130.85 Mha** (Potapov et al. report 130.9), loss 231.42 Mha, net **−100.57 Mha** (the v202503 total, against the −100.6 checked), **43** net-gain countries. 16 GADM codes without an ISO 3166 code (disputed areas, Kosovo as `XKO`) are left out of the countries and kept in the totals.
+- **Transform guards:** missing identifiers, an invalid ISO3 (dropped and printed, not failed, for territories), a non-finite number, `net` differing from `gain - loss` by more than 0.5% (or 1 ha), global gain not within 2% of 130.9 Mha, global net not below −100 Mha and within 2% of −100.6 Mha, and a net-gain count other than the recorded 43.
+- **The net-gain count is computed from the dataset:** a country counts when it had at least **100,000 ha** of tree extent in 2000 (`MIN_BASELINE_HA`, so small territories do not count) and a positive net change; that gives 43. **Why the WRI "36 countries" is not used:** a WRI article of 28 June 2022 says 36 countries had net gain above 1%, but with that threshold the public dataset gives 30 to 32 countries in every version (China, which WRI names, is at +0.96%), so the figure cannot be reproduced and the page never uses it.
 
-### 4. Bonn Challenge Barometer (IUCN / WRI)
+### 5. Cited figures (bundled, `reforestation-cited-figures.json`)
 
-- **URL:** https://www.bonnchallenge.org/ — barometer: https://infoflr.org/bonn-challenge-barometer
-- **License:** ✅ Commercial/ads OK — CC BY (reports and dashboards).
-- **Model:** Free. No REST API — exportable dashboard and PDF reports.
-- **Data:** National restoration commitments (hectares), progress by country.
-- **Data type:** Static/periodic (reports and exportable dashboards).
-- **Limitations:** No REST API. Use exported CSV/JSON from dashboards.
+Hand-maintained and validated at boot. Only numbers, years and a full citation with DOI are used, shown as "Figure cited from the source, not modified"; no text, figure, table or map of a paper is reproduced. Where the license is not an open one the origin records the publisher's terms with the DOI URL, the catalog publication omits `license`, and **the work is left out of the page's `Dataset` `isBasedOn` and `license`**, so the page's declared license is never degraded by a non-commercial or no-derivatives paper. The credit stays visible next to every figure (`OriginCredit`) and on `/data-sources/`. Factual figures with attribution were decided to be commercial-safe.
 
-| Field            | Details                                      |
-| ---------------- | -------------------------------------------- |
-| Base URL         | https://infoflr.org/bonn-challenge-barometer |
-| Auth             | None                                         |
-| Free tier        | Yes                                          |
-| Rate limit       | N/A (no API)                                 |
-| Update frequency | Periodic (annual reports)                    |
-| Format           | Dashboard export, PDF                        |
+| Figure                                             | Value (as on the page)                                                                                                                                      | Source                                                                                                                            | License found                                                                               | Checked                        |
+| -------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- | ------------------------------ |
+| FRA 2025 global expansion, deforestation, net loss | 6.78 / 10.9 / 4.12 Mha a year in 2015-2025; 9.88 expansion (2000-2015), 17.6 deforestation and 10.7 net loss (1990-2000)                                    | FAO, Global Forest Resources Assessment 2025 (FAO release)                                                                        | FAO terms: credited to FAO with the no-endorsement disclaimer; no text or figure reproduced | 6 Dec 2026                     |
+| UNEP/FAO/CBD 2026 restoration                      | about 252 Mha documented in 149 countries; about 1,000 Mha committed (25% documented); China 127.4 Mha, the largest terrestrial area; report of 29 Oct 2026 | UNEP, FAO and the CBD Secretariat, Restoration Progress Report: Nature's Comeback                                                 | publisher terms; primary page answers `403` (see below)                                     | 6 Dec 2026 (secondary sources) |
+| Bonn Challenge target                              | 350 Mha by 2030                                                                                                                                             | IUCN, bonnchallenge.org/about ("350 million hectares by 2030")                                                                    | not stated; a fact credited to the Bonn Challenge                                           | 6 Dec 2026                     |
+| Harris et al. 2021                                 | gross removals 15.6, gross emissions 8.1, net sink 7.6 GtCO2e a year, 2001-2019; removals uncertainty ±49                                                   | Nature Climate Change 11, 234-240, doi 10.1038/s41558-020-00976-6 (text of the article)                                           | publisher terms only (Crossref): not open                                                   | 6 Dec 2026                     |
+| Williams et al. 2024                               | 215 Mha, 23.4 GtC (21.1-25.7) over 30 years, 52% in Brazil, Indonesia, China, Mexico and Colombia                                                           | Nature 636, 131-137, doi 10.1038/s41586-024-08106-4 (abstract via Europe PMC)                                                     | **CC BY-NC-ND 4.0** (Crossref)                                                              | 6 Dec 2026                     |
+| Poorter et al. 2021                                | 78% (33-100%) of old-growth attributes after 20 years                                                                                                       | Science 374, 1370-1376, doi 10.1126/science.abh3629 (abstract via Europe PMC)                                                     | none recorded                                                                               | 6 Dec 2026                     |
+| Lewis et al. 2019                                  | 45% of the area pledged is to become commercial plantations (45% of 75 commitments); natural forests over 350 Mha about 42 GtC by 2100 against about 16     | Nature 568, 25-28, doi 10.1038/d41586-019-01026-8 (accepted manuscript on White Rose; the Nature page is paywalled)               | publisher terms only                                                                        | 6 Dec 2026                     |
+| Crowther et al. 2015                               | 3.04 trillion trees, 422 per person, about 46% fewer since the start of human civilization                                                                  | Nature 525, 201-205, doi 10.1038/nature14967 (abstract via Europe PMC; 422 per person on Nature's news item "Trillions of trees") | publisher terms only                                                                        | 6 Dec 2026                     |
 
----
+- **UNEP report access and figures.** The primary report page (https://www.unep.org/en/publications/report/restoration-progress-report-natures-comeback-scaling-ecosystem-restoration) **answers `403` to automated requests**, so its numbers were not read there. The page uses only the values that two independent secondary reports agree on: Down To Earth (30 October 2026) and IANS, as printed by Morung Express (29 October 2026): about 252 Mha, 149 countries, about 1,000 Mha committed with 25% documented, China 127.4 Mha, report of 29 October 2026. The credit names the UNEP/FAO/CBD report itself. **Dropped:** the regional values, because the two sources disagree (Asia 185 against 192.2 Mha, Africa 33.7 against 36.3 Mha), and the marine and freshwater values (a single source). The totals are confirmed by hand in the report PDF in a manual, non-blocking check (see Known gaps).
+- **Lewis et al. 82% in Brazil is dropped:** it could not be verified in the accepted manuscript, so the page carries only the 45%, 42 and 16 GtC figures.
+- Whether the FRA database gives the same global totals as the FAO release was a non-blocking check; the page cites the release.
 
-### 5. Restor (Crowther Lab / ETH Zürich)
+## Expansion, afforestation, restoration and tree cover gain
 
-- **URL:** https://restor.eco/
-- **License:** ✅ Commercial/ads OK — Open data (CC BY for base datasets).
-- **Model:** Interactive map with open restoration project data.
-- **Data:** Global restoration project registry with ecological and geographic data.
-- **API:** Exists but programmatic use requires contacting the Restor team.
-- **Limitations:** No self-service public REST API documented; contact required.
+Four different things, never added or compared as one number on the page:
 
-| Field            | Details            |
-| ---------------- | ------------------ |
-| Base URL         | https://restor.eco |
-| Auth             | Contact team       |
-| Free tier        | Yes (on request)   |
-| Rate limit       | Not specified      |
-| Update frequency | Continuous         |
-| Format           | JSON (on request)  |
+| Term                 | What it measures                                                                                                                                                         | Source                            |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------- |
+| **Forest expansion** | the area of forest that is added by any means in a reporting period, planting or natural, as a country reports it to FAO (hectares per year)                             | FRA 2025 table 1d                 |
+| **Afforestation**    | the part of the expansion that is planted forest on land that was not forest; natural expansion is the rest (forest that grows by itself, for example on abandoned land) | FRA 2025 table 1d                 |
+| **Restoration**      | an area under restoration action, as pledged and documented by countries, of any ecosystem type and not only forest; it is a commitment, not a measured gain in forest   | UNEP/FAO/CBD 2026, Bonn Challenge |
+| **Tree cover gain**  | any tree cover seen from space that was not there before, plantations and regrowth included, net of loss, in hectares over 2000 to 2020                                  | Potapov et al. 2022               |
 
----
+Planted forest (FAOSTAT) is a stock of area, not a flow. The satellite view and the FAO figures differ by design, and the page says so next to the satellite ranking.
+
+## Providers and sources not used
+
+### Discarded, with reasons
+
+- **Plant-for-the-Planet / Trees.org forest counter and project registry.** Non-commercial licensing, no documented public REST API, mainly an embed widget, and a counter of pledged planting is not a measure of forest. No tree counters or planting pledges by company.
+- **Restor (Crowther Lab).** No self-service public REST API; programmatic use requires contacting the team. A project registry is not a measure either.
+- **UN SDG API.** Used through OWID only (FAO FRA through the OWID charts above), never directly.
+- **Bastin et al. 2019 restoration potential (0.9 bn ha).** Contested in published comments and roughly five times overestimated; replaced by Williams et al. 2024.
+- **GFW raster carbon datasets and JRC Tropical Moist Forest (TMF).** Rasters would need heavy processing, and the page needs country figures; the country-level Potapov dataset covers the satellite view. No JRC or GFW raster is bundled.
+- **OWID World row for FRA table 1d, or summing the countries ourselves as "world".** It is the sum of the reporters, not a global estimate, and would look like one (see above).
+- **FAOSTAT Primary Forest.** Its 2025 jump is a reporting artefact. `Forest land` is read only as a World consistency check and never used as the stack total, because planted plus natural does not equal it for some areas.
+- **GMW live (World and countries), and World live plus countries bundled.** See the load measurements above.
+- **The previous "tree cover gain proxy" note** (Hansen 2000-2020 tree cover gain as gross reforestation) and **the "Bonn Challenge Barometer" note** (a dashboard export under a CC BY label). Both were revised: gain from satellites measures any tree cover and is shown only as a contrast with the official numbers, and the Bonn Challenge is cited as a single target figure (350 Mha by 2030), because the barometer has no API and its terms were not verified.
+- **Any reforestation map.** Not requested; the ranking and the selectors answer the question.
+
+## Known gaps
+
+- OWID's FRA snapshot can lag the FAO platform (Algeria, 2020-2025, above).
+- The UNEP totals come from two secondary reports until the PDF is checked by hand (manual, non-blocking).
+- The GMW backend is undocumented: the generator may stop working if it moves, changes identifiers or throttles. The page is not affected (bundled).
+- FAOSTAT category definitions of "planted" and "naturally regenerating" follow FRA; countries report with different methods.
+- Cited figures age: each carries its year on the page, and the check dates are in the table above. They are reviewed by hand when the page is reviewed; the Potapov dataset is closed (2000 to 2020) and has no refresh.
+
+## Updating
+
+- **Potapov dataset (`reforestation-potapov.json`).** `GFW_API_KEY="$(cat <file>)" npm run data:reforestation -- --retrieved YYYY-MM-DD` (script `scripts/generate-reforestation-data.mjs`; source identity `scripts/lib/reforestation-source.mjs`, pure transform `scripts/lib/reforestation-transform.mjs`). The Data API needs a free key (https://www.globalforestwatch.org/help/developers/guides/create-and-use-an-api-key/). **Keep the key in a local file outside the repository, for example `~/.config/eco-metrics/gfw-api-key`, and pass it from there as above. It is never committed, never in CI, not an app environment variable and not in any `.env.example`; the generator reads `GFW_API_KEY` from the environment only, never prints it and fails with the way to get a key when it is missing.** The retrieval date is an argument, never the clock, so the same data gives the same bytes. A different net-gain count or global total is reviewed by hand, never accepted silently. The dataset is closed, so this is run once unless GFW publishes a new version. `GFW_API_KEY="$(cat <file>)" npm run data:reforestation -- --retrieved YYYY-MM-DD --probe` is a local-only field check that prints the numeric fields of a few rows without writing any file, with the key scrubbed from its output.
+- **Mangroves (`reforestation-mangroves.json`).** `npm run data:mangroves -- --retrieved YYYY-MM-DD` (script `scripts/generate-mangroves-data.mjs`, no key; identity `scripts/lib/mangroves-source.mjs`, pure transform `scripts/lib/mangroves-transform.mjs`). It reads World and every country with data from the Mangrove Atlas API, politely (at most 3 requests in flight, retries on 429 and 5xx). After regenerating from a new GMW version update `MANGROVES_SOURCE` (version, Zenodo record, DOI, citation) by hand.
+- **Monthly mangrove check.** `.github/workflows/mangrove-data-check.yml` (monthly and manual, `contents: read` and `issues: write` only, never deploys or pushes) runs `scripts/check-mangroves-source.mjs`, which reads the latest version of the GMW concept record (21346456) from the public Zenodo REST API and, when it differs from the recorded version, opens an issue titled "Mangroves dataset: new Global Mangrove Watch version available" (deduplicated by exact title).
+- **FAOSTAT.** Nothing to do: the API re-reads the zip after `FAOSTAT_CACHE_TTL_SECONDS` and serves the stored snapshot when FAO is down. If FAO renames the file or changes the layout the strict header and file-name checks fail loudly (`502`, or the snapshot) and `FAOSTAT_BULK_BASE_URL`, the constants in `faostat.constants.ts` and the area table are reviewed.
+- **OWID FRA charts.** Nothing to do: a sixth period or a unit change fails loudly. Update the period table in `reforestation.constants.ts` when FAO publishes a new assessment.
+- **Cited figures.** Edit `reforestation-cited-figures.json` by hand, re-verify the figure at its source and record the check date in the table above.
 
 ## Available Metrics
 
-| Metric                                | Providers                        |
-| ------------------------------------- | -------------------------------- |
-| Tree cover gain (annual proxy)        | Global Forest Watch              |
-| Net forest area change by country     | FAO FRA / FAOSTAT                |
-| Forest plantations area               | FAO FRA                          |
-| Natural regeneration area             | FAO FRA                          |
-| Global tree-planting counter          | Trees.org / Plant-for-the-Planet |
-| National restoration commitments (ha) | Bonn Challenge                   |
-| Restoration project locations         | Restor                           |
+| Metric                                                                                   | Source                                             | Used by the page     |
+| ---------------------------------------------------------------------------------------- | -------------------------------------------------- | -------------------- |
+| Planted and naturally regenerating forest area, 1990 to 2025                             | FAOSTAT                                            | Yes                  |
+| Forest expansion, afforestation and deforestation by country and period                  | FAO FRA 2025 through OWID                          | Yes                  |
+| Global expansion, deforestation and net loss                                             | FAO FRA 2025 (cited)                               | Yes                  |
+| Restoration documented and pledged, Bonn Challenge target                                | UNEP/FAO/CBD, IUCN (cited)                         | Yes                  |
+| Net tree cover change 2000 to 2020 by country                                            | Potapov et al. through GFW                         | Yes                  |
+| Mangrove extent, gain, loss and restorable area, 1985 to 2025                            | Global Mangrove Watch                              | Yes                  |
+| Regeneration potential, forest carbon sink, recovery speed, plantation share, tree count | Williams, Harris, Poorter, Lewis, Crowther (cited) | Yes                  |
+| Forest area and net change by country, tree cover loss by cause                          | see `deforestation.md`                             | Linked, not repeated |
 
-## Integration Notes
-
-> **Honest note:** Reforestation is the category with the fewest robust public REST APIs. The most reliable strategy is:
->
-> 1. Use **Hansen/GFW "tree cover gain"** dataset for gross reforestation proxy.
-> 2. Use **FAO FRA** (via FAOSTAT bulk CSV) for official net forest area by country.
-> 3. Use **OWID forest area grapher CSV** (`https://ourworldindata.org/grapher/forest-area-km.csv`) as a harmonized, cacheable layer.
-
-- Fetch GFW and FAOSTAT data server-side and cache with ISR.
-- Bonn Challenge data is best consumed as a static export and pre-processed at build time.
-- Trees.org/Plant-for-the-Planet is only suitable as an embedded widget, not as a data API.
+| Field            | FAOSTAT                                     | OWID (FRA 1d)                         | GMW                           | Potapov                  |
+| ---------------- | ------------------------------------------- | ------------------------------------- | ----------------------------- | ------------------------ |
+| Base URL         | `https://bulks-faostat.fao.org/production/` | `https://ourworldindata.org/grapher/` | bundled                       | bundled                  |
+| Auth             | None                                        | None                                  | None (generator)              | Free API key (generator) |
+| Update frequency | Annual                                      | Per FRA cycle (five-yearly)           | Annual release, monthly check | Closed (2000 to 2020)    |
+| Format           | Zipped CSV                                  | CSV                                   | JSON (bundled)                | JSON (bundled)           |

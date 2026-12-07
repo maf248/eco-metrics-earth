@@ -6,7 +6,7 @@ import { getCategoryTitle } from './categoryTitle';
  * Meta descriptions per category. Typed as a full record so adding a value to
  * `ECO_CATEGORIES` without its copy fails type-checking.
  *
- * Placeholder categories must say the data is coming and must not promise data
+ * A category without live data must say the data is coming and must not promise data
  * that is not there. When a category ships real data, its change replaces the
  * placeholder with copy describing the live content.
  */
@@ -26,7 +26,7 @@ export const CATEGORY_DESCRIPTIONS: Record<EcoCategory, string> = {
   'ocean-health':
     'Ocean health data: daily sea surface temperature and its record, ocean heat content, sea level and ocean pH. Data from Copernicus, NOAA and Our World in Data.',
   reforestation:
-    'Reforestation data is coming to eco-metrics earth: how much forest is being restored or planted, and where it is happening.',
+    'Reforestation data: planted vs natural forest, forest expansion by country, restoration pledges and mangroves. Data from FAO, Our World in Data and GMW.',
   'glacier-melting':
     'Glacier melting data: global ice loss since 2000, losses by region, reference glaciers since 1970 and daily sea ice. Data from WGMS, GlaMBIE and NSIDC.',
   'plastic-pollution':
@@ -52,6 +52,7 @@ const METADATA_TITLE_OVERRIDES: Partial<Record<EcoCategory, string>> = {
   'plastic-pollution': 'Plastic Pollution & Ocean Plastic Data',
   'energy-sources': 'Electricity Mix by Country',
   deforestation: 'Forest Area & Tree Cover Loss by Country',
+  reforestation: 'Reforestation Data by Country',
   'endangered-species': 'Endangered Species & IUCN Red List Data',
   'water-footprint': 'Water Footprint of Food & Products',
 };

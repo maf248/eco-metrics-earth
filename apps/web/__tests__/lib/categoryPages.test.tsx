@@ -42,6 +42,7 @@ import {
 } from '../fixtures/oceanHealth';
 import { WASTE_FIXTURE, WASTE_META } from '../fixtures/wasteRecycling';
 import { WATER_FOOTPRINT_META, WATER_FOOTPRINT_PRODUCT } from '../fixtures/waterFootprint';
+import { PLACEHOLDER_CATEGORY } from '../fixtures/withoutCategory';
 
 jest.mock('@/lib/waterFootprint', () => ({ getWaterFootprint: jest.fn() }));
 jest.mock('@/lib/co2Emissions', () => ({ getCo2Emissions: jest.fn() }));
@@ -72,7 +73,7 @@ jest.mock('next/cache', () => ({ cacheLife: jest.fn() }));
 jest.mock('@/lib/sectionFailureReporter', () => ({ reportSectionFailure: jest.fn() }));
 
 describe('CATEGORY_PAGES', () => {
-  it('should register exactly the eleven categories with live data', () => {
+  it('should register exactly the twelve categories with live data', () => {
     expect(Object.keys(CATEGORY_PAGES).sort()).toEqual([
       'air-quality',
       'co2-emissions',
@@ -83,6 +84,7 @@ describe('CATEGORY_PAGES', () => {
       'global-temperature',
       'ocean-health',
       'plastic-pollution',
+      'reforestation',
       'waste-recycling',
       'water-footprint',
     ]);
@@ -819,10 +821,6 @@ describe('loadCategoryData', () => {
     expect(cacheLife).not.toHaveBeenCalled();
   });
 
-  it('should resolve to nothing for a category without an entry', async () => {
-    await expect(loadCategoryData('reforestation')).resolves.toBeUndefined();
-  });
-
   it('should keep the 30-day expire for healthy and degraded renders', async () => {
     const thirtyDays = 30 * 86_400;
     jest.mocked(getCo2Emissions).mockResolvedValue({
@@ -987,8 +985,31 @@ describe('getCategoryLastModified', () => {
 
     await expect(getCategoryLastModified('water-footprint')).resolves.toBeUndefined();
   });
+});
 
-  it('should resolve to undefined for a category without an entry', async () => {
-    await expect(getCategoryLastModified('reforestation')).resolves.toBeUndefined();
+// Every category has live data, so a category without an entry is a test double: the entry of one
+// category is taken out of the registry for these tests and put back after each one.
+describe('a category without a registry entry', () => {
+  const removed = CATEGORY_PAGES[PLACEHOLDER_CATEGORY];
+
+  beforeEach(() => {
+    delete CATEGORY_PAGES[PLACEHOLDER_CATEGORY];
+  });
+
+  afterEach(() => {
+    CATEGORY_PAGES[PLACEHOLDER_CATEGORY] = removed;
+  });
+
+  it('should have taken the entry out for the double to mean anything', () => {
+    expect(removed).toBeDefined();
+    expect(CATEGORY_PAGES[PLACEHOLDER_CATEGORY]).toBeUndefined();
+  });
+
+  it('should resolve to nothing when loading its data', async () => {
+    await expect(loadCategoryData(PLACEHOLDER_CATEGORY)).resolves.toBeUndefined();
+  });
+
+  it('should resolve to undefined for its last modified date', async () => {
+    await expect(getCategoryLastModified(PLACEHOLDER_CATEGORY)).resolves.toBeUndefined();
   });
 });

@@ -160,3 +160,12 @@ const twoDecimalFormatter = new Intl.NumberFormat(LOCALE, {
 export function formatTwoDecimals(value: number): string {
   return twoDecimalFormatter.format(value);
 }
+
+/**
+ * A value in thousand hectares: one decimal when above zero and below 10 (`0.4`), whole otherwise
+ * (`1,250`), and a reported zero stays `0`. The threshold is checked on the unrounded value.
+ */
+export function formatThousandHectaresValue(thousands: number): string {
+  const magnitude = Math.abs(thousands);
+  return magnitude > 0 && magnitude < 10 ? formatOneDecimal(thousands) : formatWhole(thousands);
+}

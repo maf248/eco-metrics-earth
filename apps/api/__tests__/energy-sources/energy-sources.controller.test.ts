@@ -186,6 +186,7 @@ describe('GET /api/v1/energy-sources', () => {
       'world-bank',
       'wgms',
       'nsidc',
+      'faostat',
     ]);
   });
 

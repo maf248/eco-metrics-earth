@@ -25,12 +25,12 @@ All URLs SHALL end with a trailing slash.
 #### Scenario: Sitemap includes all category URLs
 
 - **WHEN** the sitemap function is called and awaited
-- **THEN** the result contains exactly one category entry per category with live data (currently 11: every category except `reforestation`)
+- **THEN** the result contains exactly one category entry per category with live data (currently 12: every category)
 
 #### Scenario: Sitemap excludes placeholder categories
 
 - **WHEN** the sitemap function is called and awaited
-- **THEN** no entry points to a category without live data (e.g. `/reforestation/`)
+- **THEN** no entry points to a category without live data (none exists today; covered with a registry that omits a category)
 
 #### Scenario: Category entries have correct priority and frequency
 
@@ -60,10 +60,16 @@ All URLs SHALL end with a trailing slash.
 - **GIVEN** a sea ice payload whose latest observation is 2026-12-01
 - **WHEN** the sitemap function is called and awaited
 - **THEN** the result contains one entry for `/glacier-melting/` whose `lastModified` is not earlier than that date and not later than the data of any other section
-- **AND** `/reforestation/` is still absent
+- **AND** `/reforestation/` has its own entry
 
 #### Scenario: Plastic pollution is listed with its data date
 
 - **GIVEN** a `countries` payload dated 2026-01-14 and OECD sections dated 2024-07-26
 - **WHEN** the sitemap function is called and awaited
 - **THEN** the result contains one entry for `/plastic-pollution/` whose `lastModified` is `2026-01-14`
+
+#### Scenario: Reforestation is listed with its data date
+
+- **GIVEN** sections dated 2026-10-02 (FAOSTAT), 2026-08-12 (OWID) and bundled sections retrieved on 2026-09-30
+- **WHEN** the sitemap function is called and awaited
+- **THEN** the result contains one entry for `/reforestation/` whose `lastModified` is the latest of the shown sections' data dates

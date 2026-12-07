@@ -81,6 +81,7 @@ describe('GET /health/dependencies', () => {
       'world-bank',
       'wgms',
       'nsidc',
+      'faostat',
     ]);
     for (const key of Object.keys(response.body.info)) {
       expect(response.body.info[key].status).toBe('up');
@@ -106,6 +107,7 @@ describe('GET /health/dependencies', () => {
       'world-bank',
       'wgms',
       'nsidc',
+      'faostat',
     ]);
   });
 
@@ -114,6 +116,7 @@ describe('GET /health/dependencies', () => {
     ['world-bank', 'api.worldbank.org/v2/country/WLD?format=json'],
     ['wgms', 'wgms.ch/data/faq/mb_ref.csv'],
     ['nsidc', 'NOAA/G02135/north/daily/data/N_seaice_extent_daily_v4.0.csv'],
+    ['faostat', 'bulks-faostat.fao.org/production/Inputs_LandUse_E_All_Data_(Normalized).zip'],
   ])('should answer 503 naming only %s when its probe fails', async (key, urlPart) => {
     responder = ({ url }) =>
       url.includes(urlPart)
@@ -125,7 +128,7 @@ describe('GET /health/dependencies', () => {
     expect(response.status).toBe(503);
     expect(Object.keys(response.body.error)).toEqual([key]);
     expect(response.body.error[key].status).toBe('down');
-    expect(Object.keys(response.body.info)).toHaveLength(6);
+    expect(Object.keys(response.body.info)).toHaveLength(7);
   });
 
   it('should probe the file and API providers with HEAD, a 3 second timeout and the API User-Agent', async () => {
@@ -182,6 +185,14 @@ describe('GET /health/dependencies', () => {
         headers,
       }),
     );
+    expect(request).toHaveBeenCalledWith(
+      expect.objectContaining({
+        method: 'HEAD',
+        url: 'https://bulks-faostat.fao.org/production/Inputs_LandUse_E_All_Data_(Normalized).zip',
+        timeout: 3000,
+        headers,
+      }),
+    );
   });
 
   it('should answer 503 with the Terminus body on a connection error', async () => {
@@ -193,7 +204,7 @@ describe('GET /health/dependencies', () => {
     expect(response.body.status).toBe('error');
     expect(response.body.error.owid.status).toBe('down');
     expect(response.body.details.owid.status).toBe('down');
-    expect(Object.keys(response.body.error)).toHaveLength(7);
+    expect(Object.keys(response.body.error)).toHaveLength(8);
     expect(response.body).not.toHaveProperty('success');
   });
 
@@ -212,7 +223,7 @@ describe('GET /health/dependencies', () => {
 
     await supertest(app.getHttpServer()).get('/health/dependencies');
 
-    expect(request).toHaveBeenCalledTimes(7);
+    expect(request).toHaveBeenCalledTimes(8);
     expect(request).toHaveBeenCalledWith(
       expect.objectContaining({
         url: 'https://ourworldindata.org/grapher/co-emissions-per-capita.metadata.json',
@@ -235,7 +246,7 @@ describe('GET /health/dependencies', () => {
     });
   });
 
-  it('should document all seven provider keys in the Swagger example of the dependencies route', () => {
+  it('should document all eight provider keys in the Swagger example of the dependencies route', () => {
     const document = SwaggerModule.createDocument(app, new DocumentBuilder().build());
     const path = Object.keys(document.paths).find((key) => key.endsWith('/health/dependencies'));
     const ok = path ? document.paths[path]?.get?.responses?.['200'] : undefined;
@@ -249,6 +260,7 @@ describe('GET /health/dependencies', () => {
     expect(example).toContain('"world-bank"');
     expect(example).toContain('"wgms"');
     expect(example).toContain('"nsidc"');
+    expect(example).toContain('"faostat"');
   });
 });
 
@@ -407,6 +419,6 @@ describe('GET /health/dependencies behind the global InternalKeyGuard', () => {
       .set('X-Internal-Api-Key', SECRET);
 
     expect(response.status).toBe(200);
-    expect(request).toHaveBeenCalledTimes(7);
+    expect(request).toHaveBeenCalledTimes(8);
   });
 });

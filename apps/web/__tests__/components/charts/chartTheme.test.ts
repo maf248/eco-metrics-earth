@@ -212,6 +212,19 @@ describe('chart theme adapter', () => {
     ]);
   });
 
+  it('should resolve the gain and loss palette from the divergent blue and red-orange', () => {
+    const theme = buildChartTheme(undefined, 'gainLoss');
+
+    expect(theme.color).toEqual(['rgba(39, 115, 192, 1)', 'rgba(192, 64, 31, 1)']);
+  });
+
+  it('should resolve the forest expansion palette from existing categorical tokens', () => {
+    const theme = buildChartTheme(undefined, 'forestExpansion');
+    const categorical = buildChartTheme(undefined, 'categorical').color;
+
+    expect(theme.color).toEqual([categorical[0], categorical[1], categorical[2], categorical[7]]);
+  });
+
   it('should resolve the eight IUCN category tokens in order for the iucnCategory palette', () => {
     const theme = buildChartTheme(undefined, 'iucnCategory');
 

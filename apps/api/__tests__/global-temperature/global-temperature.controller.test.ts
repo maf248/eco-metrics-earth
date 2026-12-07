@@ -202,6 +202,7 @@ describe('GET /api/v1/global-temperature', () => {
       'world-bank',
       'wgms',
       'nsidc',
+      'faostat',
     ]);
   });
 
@@ -315,7 +316,10 @@ describe('GET /api/v1/global-temperature global series', () => {
       ['Copernicus Climate Change Service (C3S)', ['global-temperature']],
       ['Cottom et al.', ['plastic-pollution']],
       ['Ember', ['energy-sources']],
-      ['Food and Agriculture Organization of the United Nations', ['deforestation']],
+      [
+        'Food and Agriculture Organization of the United Nations',
+        ['deforestation', 'reforestation'],
+      ],
       ['Global Carbon Project', ['co2-emissions']],
       ['Met Office Hadley Centre', ['global-temperature']],
       ['Met Office Hadley Centre', ['ocean-health']],

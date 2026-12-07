@@ -6,6 +6,7 @@ import {
   CATEGORY_SLUGS,
   LIVE_CATEGORY_SLUGS,
   CATEGORY_DESCRIPTION_SAMPLES,
+  CATEGORY_METADATA_TITLES,
 } from './utils/pages';
 import { structuredDataBlocks } from './utils/structuredData';
 
@@ -111,7 +112,10 @@ test.describe('Category page metadata', () => {
   test('should have dynamic Open Graph tags on category page', async ({ page }) => {
     const cp = categoryPage('reforestation');
     await page.goto(cp.url);
-    await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', cp.heading);
+    await expect(page.locator('meta[property="og:title"]')).toHaveAttribute(
+      'content',
+      CATEGORY_METADATA_TITLES.reforestation,
+    );
     await expect(page.locator('meta[property="og:url"]')).toHaveAttribute(
       'content',
       /\/reforestation\/$/,
@@ -121,7 +125,10 @@ test.describe('Category page metadata', () => {
   test('should have dynamic Twitter tags on category page', async ({ page }) => {
     const cp = categoryPage('reforestation');
     await page.goto(cp.url);
-    await expect(page.locator('meta[name="twitter:title"]')).toHaveAttribute('content', cp.heading);
+    await expect(page.locator('meta[name="twitter:title"]')).toHaveAttribute(
+      'content',
+      CATEGORY_METADATA_TITLES.reforestation,
+    );
   });
 });
 
@@ -206,7 +213,7 @@ test.describe('Sitemap.xml', () => {
     // Home page + one entry per live category page + data sources + privacy
     const urlCount = (text.match(/<url>/g) || []).length;
     expect(urlCount).toBe(3 + LIVE_CATEGORY_SLUGS.length);
-    // Placeholder categories are noindex, so only live ones are listed, with a trailing slash
+    // Only categories with live data are listed, with a trailing slash
     for (const slug of CATEGORY_SLUGS) {
       const listed = text.includes(`/${slug}/</loc>`);
       expect(listed).toBe(LIVE_CATEGORY_SLUGS.includes(slug));
@@ -236,12 +243,6 @@ test.describe('Sitemap.xml', () => {
 });
 
 test.describe('Robots meta', () => {
-  test('should mark a placeholder category as noindex, follow', async ({ request }) => {
-    const html = await (await request.get('/reforestation/')).text();
-    expect(html).toContain('name="robots" content="noindex, follow"');
-    expect(html).toContain('rel="canonical"');
-  });
-
   for (const path of [
     '/',
     '/co2-emissions/',
@@ -250,6 +251,7 @@ test.describe('Robots meta', () => {
     '/glacier-melting/',
     '/plastic-pollution/',
     '/deforestation/',
+    '/reforestation/',
     '/endangered-species/',
     '/data-sources/',
     '/privacy/',
@@ -294,11 +296,6 @@ test.describe('Breadcrumbs and data catalog', () => {
       });
     });
   }
-
-  test('should declare no structured data on a placeholder', async ({ request }) => {
-    const html = await (await request.get('/reforestation/')).text();
-    expect(html).not.toContain('application/ld+json');
-  });
 
   test('should declare the catalog that the datasets name', async ({ request }) => {
     const catalogHtml = await (await request.get('/data-sources/')).text();
@@ -373,7 +370,7 @@ test.describe('Complete HTML on direct visits', () => {
       content: '"@type":"Dataset"',
     },
     { path: '/air-quality/', heading: 'Air Quality', content: '"@type":"Dataset"' },
-    { path: '/reforestation/', heading: 'Reforestation', content: 'coming soon' },
+    { path: '/reforestation/', heading: 'Reforestation', content: '"@type":"Dataset"' },
   ]) {
     test(`should deliver ${path} complete and visible without JavaScript`, async ({ request }) => {
       const html = await (await request.get(path)).text();

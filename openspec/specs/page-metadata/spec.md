@@ -106,8 +106,8 @@ Every page title that is composed with the site name SHALL use `|` (space, verti
 
 #### Scenario: Category page title uses the pipe
 
-- **WHEN** `/reforestation/` is requested
-- **THEN** `<title>` is `Reforestation | eco-metrics earth`
+- **WHEN** any category page is requested
+- **THEN** its `<title>` ends with ` | eco-metrics earth`
 
 ### Requirement: Single shared site description
 
@@ -125,13 +125,7 @@ The site description SHALL be defined once, as the string `Explore open data on 
 
 ### Requirement: Category descriptions are unique and honest
 
-`apps/web/src/lib/categoryMetadata.ts` SHALL export a `Record<EcoCategory, string>` of meta descriptions, so a missing `EcoCategory` fails type-checking. Every description SHALL be 110-160 characters, SHALL be unique across categories, and SHALL differ from the site description. The placeholder category SHALL state that the data is coming ("is coming soon" or "is coming to eco-metrics earth") and SHALL NOT promise data that is not yet available. The placeholder description is:
-
-| Category        | Description                                                                                                                 |
-| --------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| `reforestation` | Reforestation data is coming to eco-metrics earth: how much forest is being restored or planted, and where it is happening. |
-
-The water-footprint description is defined by the `water-footprint-page` capability, the co2-emissions description by the `co2-emissions-page` capability, the global-temperature description by the `global-temperature-page` capability, the energy-sources description by the `energy-sources-page` capability, the waste-recycling description by the `waste-recycling-page` capability, the ocean-health description by the `ocean-health-page` capability, the deforestation description by the `deforestation-page` capability: "Forest area by country since 1990, a map and ranking of forest change, and tree cover loss by cause. Data from FAO, Global Forest Watch and Our World in Data." the endangered-species description here: "Endangered species: IUCN Red List counts by group, the Living Planet Index and threatened species by country. Data from GBIF, Our World in Data and World Bank." the air-quality description here: "Air pollution by country since 1998: PM2.5 against the WHO guideline, years of life lost, who improved and where it comes from. Data from SatPM and AQLI." and the glacier-melting description here: "Glacier melting data: global ice loss since 2000, losses by region, reference glaciers since 1970 and daily sea ice. Data from WGMS, GlaMBIE and NSIDC." (151 characters) and the plastic-pollution description here: "Plastic pollution data: use, waste fate, leakage into rivers and the ocean, pollution by country and the 2060 outlook. Data from OECD and Our World in Data." (156 characters) When a category ships real data, its change SHALL replace the placeholder description with one that describes the live content.
+`apps/web/src/lib/categoryMetadata.ts` SHALL export a `Record<EcoCategory, string>` of meta descriptions, so a missing `EcoCategory` fails type-checking. Every description SHALL be 110-160 characters, SHALL be unique across categories, and SHALL differ from the site description. A category without live data (none ships today) SHALL state that the data is coming ("is coming soon" or "is coming to eco-metrics earth") and SHALL NOT promise data that is not yet available. The water-footprint description is defined by the `water-footprint-page` capability, the co2-emissions description by the `co2-emissions-page` capability, the global-temperature description by the `global-temperature-page` capability, the energy-sources description by the `energy-sources-page` capability, the waste-recycling description by the `waste-recycling-page` capability, the ocean-health description by the `ocean-health-page` capability, the deforestation description by the `deforestation-page` capability: "Forest area by country since 1990, a map and ranking of forest change, and tree cover loss by cause. Data from FAO, Global Forest Watch and Our World in Data." the endangered-species description here: "Endangered species: IUCN Red List counts by group, the Living Planet Index and threatened species by country. Data from GBIF, Our World in Data and World Bank." the air-quality description here: "Air pollution by country since 1998: PM2.5 against the WHO guideline, years of life lost, who improved and where it comes from. Data from SatPM and AQLI." and the glacier-melting description here: "Glacier melting data: global ice loss since 2000, losses by region, reference glaciers since 1970 and daily sea ice. Data from WGMS, GlaMBIE and NSIDC." (151 characters) and the plastic-pollution description here: "Plastic pollution data: use, waste fate, leakage into rivers and the ocean, pollution by country and the 2060 outlook. Data from OECD and Our World in Data." (156 characters) and the reforestation description here: "Reforestation data: planted vs natural forest, forest expansion by country, restoration pledges and mangroves. Data from FAO, Our World in Data and GMW." (152 characters) When a category ships real data, its change SHALL replace the placeholder description with one that describes the live content.
 
 #### Scenario: Length bounds
 
@@ -146,8 +140,8 @@ The water-footprint description is defined by the `water-footprint-page` capabil
 
 #### Scenario: Placeholder descriptions are honest
 
-- **WHEN** the unit test reads the description of the category without live data
-- **THEN** it contains "coming soon" or "coming to eco-metrics earth"
+- **WHEN** the unit test reads the description of every category without live data (none ships today; the test uses a record that omits one)
+- **THEN** each contains "coming soon" or "coming to eco-metrics earth"
 
 #### Scenario: Missing category fails type-checking
 
@@ -223,19 +217,31 @@ The water-footprint description is defined by the `water-footprint-page` capabil
 - **WHEN** the page title of `/glacier-melting/` is read
 - **THEN** it is "Glacier Melting & Sea Ice Data | eco-metrics earth" and the `<h1>` and the navigation label remain "Glacier Melting"
 
+#### Scenario: Reforestation describes live content
+
+- **WHEN** the description of `reforestation` is read
+- **THEN** it does not contain "coming" and names planted and natural forest, forest expansion by country, restoration pledges, mangroves and the sources FAO, Our World in Data and GMW
+- **AND** it is at most 160 characters
+
+#### Scenario: Reforestation title override
+
+- **WHEN** the page title of `/reforestation/` is read
+- **THEN** it is "Reforestation Data by Country | eco-metrics earth" (49 characters) and the `<h1>` and the navigation label remain "Reforestation"
+
 ### Requirement: Placeholder category pages are not indexed
 
 The metadata of a category page without live data SHALL declare `robots` as `noindex, follow`, so search engines skip the "coming soon" page but still follow its links. The metadata of a category page with live data SHALL NOT declare `noindex`. The rest of the placeholder's metadata (title, description, canonical, Open Graph, Twitter) SHALL stay as defined by "Category page metadata". When a category ships real data, its page becomes indexable with no further change.
 
 #### Scenario: Placeholder category is noindex, follow
 
-- **WHEN** `/reforestation/` is requested
-- **THEN** the HTML contains `<meta name="robots" content="noindex, follow">`
+- **GIVEN** a category absent from the registry and the skeleton record (a test double; no category ships without data today)
+- **WHEN** its metadata is generated
+- **THEN** `robots` is `noindex, follow`
 - **AND** its canonical URL and description are still present
 
 #### Scenario: Live category is indexable
 
-- **WHEN** `/co2-emissions/` or `/ocean-health/` is requested
+- **WHEN** `/co2-emissions/`, `/ocean-health/` or `/reforestation/` is requested
 - **THEN** the HTML contains no `robots` meta tag with `noindex`
 
 #### Scenario: Home and data sources stay indexable

@@ -135,6 +135,18 @@ type IucnCategoryCounts = Record<IucnCategoryCode, number>;
 type ThreatenedCountry = { code: string; name: string } & Record<ThreatenedGroupId, number | null>;
 ```
 
+### `ForestCompositionData` / `ForestExpansionData` / `MangrovesData` / `RestorationData`
+
+Wire types of the four reforestation endpoints (`GET /api/v1/reforestation/forest-composition`,
+`/forest-expansion`, `/mangroves` and `/restoration`). Composition (FAOSTAT, hectares) and mangroves
+(Global Mangrove Watch, km²) are year-aligned (index `i` is `startYear + i`); the expansion payload
+(FAO FRA 2025 through Our World in Data, hectares per year) is aligned to
+`periods`, not years (`FOREST_EXPANSION_PERIOD_IDS`: `1990-2000`, `2000-2010`, `2010-2015`,
+`2015-2020`, `2020-2025`), and has no World entity. `null` means no value, never zero. Natural
+expansion, shares, growth and the net mangrove change are derived by the web. `RestorationData`
+holds the bundled cited figures (`CitedFigure` carries the origin of each) and the Potapov et al.
+tree cover change (`TreeCoverChangeData`); it has no regional, marine or freshwater value.
+
 ### `MetricPoint` / `MetricSeries`
 
 Time-series shape used by provider clients and BFF endpoints. A `MetricSeries` groups one or

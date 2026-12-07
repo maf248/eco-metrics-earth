@@ -154,3 +154,27 @@ export type {
   PlasticWasteData,
   PlasticWasteRegion,
 } from './lib/plastic-pollution';
+export { FOREST_EXPANSION_PERIOD_IDS } from './lib/reforestation';
+export type {
+  CitedFigure,
+  ForestCarbonFluxes,
+  ForestCompositionData,
+  ForestCompositionEntity,
+  ForestExpansionData,
+  ForestExpansionEntity,
+  ForestExpansionPeriod,
+  ForestExpansionPeriodId,
+  ForestRecovery,
+  FraGlobalFigures,
+  FraGlobalValue,
+  MangroveEntity,
+  MangroveRestoration,
+  MangrovesData,
+  PledgedPlantations,
+  RegenerationPotential,
+  RestorationData,
+  RestorationPledges,
+  TreeCount,
+  TreeCoverChangeCountry,
+  TreeCoverChangeData,
+} from './lib/reforestation';

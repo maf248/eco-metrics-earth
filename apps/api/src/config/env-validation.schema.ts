@@ -138,6 +138,8 @@ export const envValidationSchema = Joi.object({
   WGMS_CACHE_TTL_SECONDS: Joi.number().integer().min(3600).max(2592000).default(604800),
   NSIDC_BASE_URL: baseUrlValidator('https://noaadata.apps.nsidc.org/NOAA/G02135'),
   NSIDC_CACHE_TTL_SECONDS: Joi.number().integer().min(3600).max(604800).default(21600),
+  FAOSTAT_BULK_BASE_URL: baseUrlValidator('https://bulks-faostat.fao.org/production'),
+  FAOSTAT_CACHE_TTL_SECONDS: Joi.number().integer().min(3600).max(2592000).default(604800),
   TRUST_PROXY_HOPS: Joi.number().integer().min(0).default(0).messages({
     'number.base': 'TRUST_PROXY_HOPS must be a non-negative integer.',
     'number.integer': 'TRUST_PROXY_HOPS must be a non-negative integer.',

@@ -13,6 +13,7 @@ import {
   type SectionState,
   type ProviderPayload,
 } from '@/components/ProviderBackedContent';
+import { RelatedCategoryLinks } from '@/components/RelatedCategoryLinks';
 import {
   CATEGORY_CONTENT_CLASS_NAME,
   CARD_CLASS_NAME,
@@ -118,6 +119,14 @@ function DeforestationSection<P extends ProviderPayload>({
   return className ? <div className={className}>{content}</div> : content;
 }
 
+const RELATED = [
+  {
+    category: ECO_CATEGORIES.REFORESTATION,
+    description:
+      'planted and regrowing forest, forest expansion, restoration pledges and mangroves',
+  },
+] as const;
+
 /**
  * The deforestation page: an intro line, the key figures and the forest area explorer, map and
  * ranking (one provider state), tree cover loss by cause (its own provider state) and the static
@@ -160,6 +169,7 @@ export function DeforestationContent({ states }: DeforestationContentProps) {
       />
 
       <DeforestationMethodology />
+      <RelatedCategoryLinks links={RELATED} />
     </div>
   );
 }

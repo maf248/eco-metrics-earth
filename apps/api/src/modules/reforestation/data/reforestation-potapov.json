@@ -1,0 +1,1597 @@
+{
+  "dataset": { "name": "umd_adm0_net_tree_cover_change_from_height", "version": "v202503" },
+  "retrieved": "2026-12-06",
+  "startYear": 2000,
+  "endYear": 2020,
+  "unit": "hectares",
+  "countries": [
+    {
+      "code": "AFG",
+      "name": "Afghanistan",
+      "extent2000": 385796,
+      "gain": 10739,
+      "loss": 16601,
+      "net": -5862
+    },
+    {
+      "code": "ALA",
+      "name": "Åland",
+      "extent2000": 96275,
+      "gain": 2583,
+      "loss": 7427,
+      "net": -4844
+    },
+    {
+      "code": "ALB",
+      "name": "Albania",
+      "extent2000": 896321,
+      "gain": 16469,
+      "loss": 40694,
+      "net": -24225
+    },
+    {
+      "code": "DZA",
+      "name": "Algeria",
+      "extent2000": 1761372,
+      "gain": 89146,
+      "loss": 64024,
+      "net": 25122
+    },
+    { "code": "ASM", "name": "American Samoa", "extent2000": 0, "gain": 0, "loss": 0, "net": 0 },
+    { "code": "AND", "name": "Andorra", "extent2000": 22475, "gain": 120, "loss": 58, "net": 62 },
+    {
+      "code": "AGO",
+      "name": "Angola",
+      "extent2000": 49564765,
+      "gain": 1224131,
+      "loss": 3412794,
+      "net": -2188664
+    },
+    { "code": "AIA", "name": "Anguilla", "extent2000": 948, "gain": 70, "loss": 51, "net": 18 },
+    { "code": "ATA", "name": "Antarctica", "extent2000": 0, "gain": 0, "loss": 0, "net": 0 },
+    {
+      "code": "ATG",
+      "name": "Antigua and Barbuda",
+      "extent2000": 15622,
+      "gain": 362,
+      "loss": 980,
+      "net": -618
+    },
+    {
+      "code": "ARG",
+      "name": "Argentina",
+      "extent2000": 34003019,
+      "gain": 1107671,
+      "loss": 4664762,
+      "net": -3557091
+    },
+    {
+      "code": "ARM",
+      "name": "Armenia",
+      "extent2000": 373288,
+      "gain": 12256,
+      "loss": 6154,
+      "net": 6102
+    },
+    { "code": "ABW", "name": "Aruba", "extent2000": 120, "gain": 19, "loss": 7, "net": 12 },
+    {
+      "code": "AUS",
+      "name": "Australia",
+      "extent2000": 89302797,
+      "gain": 1600598,
+      "loss": 2517151,
+      "net": -916553
+    },
+    {
+      "code": "AUT",
+      "name": "Austria",
+      "extent2000": 4470268,
+      "gain": 36349,
+      "loss": 137476,
+      "net": -101127
+    },
+    {
+      "code": "AZE",
+      "name": "Azerbaijan",
+      "extent2000": 1067676,
+      "gain": 30270,
+      "loss": 28865,
+      "net": 1405
+    },
+    {
+      "code": "BHS",
+      "name": "Bahamas",
+      "extent2000": 104750,
+      "gain": 6316,
+      "loss": 10599,
+      "net": -4282
+    },
+    { "code": "BHR", "name": "Bahrain", "extent2000": 55, "gain": 62, "loss": 0, "net": 62 },
+    {
+      "code": "BGD",
+      "name": "Bangladesh",
+      "extent2000": 4041403,
+      "gain": 317863,
+      "loss": 115405,
+      "net": 202459
+    },
+    { "code": "BRB", "name": "Barbados", "extent2000": 7626, "gain": 377, "loss": 223, "net": 154 },
+    {
+      "code": "BLR",
+      "name": "Belarus",
+      "extent2000": 8532461,
+      "gain": 963621,
+      "loss": 442152,
+      "net": 521470
+    },
+    {
+      "code": "BEL",
+      "name": "Belgium",
+      "extent2000": 1069760,
+      "gain": 41687,
+      "loss": 44808,
+      "net": -3121
+    },
+    {
+      "code": "BLZ",
+      "name": "Belize",
+      "extent2000": 1604844,
+      "gain": 18729,
+      "loss": 153563,
+      "net": -134834
+    },
+    {
+      "code": "BEN",
+      "name": "Benin",
+      "extent2000": 5021808,
+      "gain": 181244,
+      "loss": 539005,
+      "net": -357761
+    },
+    { "code": "BMU", "name": "Bermuda", "extent2000": 0, "gain": 0, "loss": 0, "net": 0 },
+    {
+      "code": "BTN",
+      "name": "Bhutan",
+      "extent2000": 2960914,
+      "gain": 28221,
+      "loss": 13679,
+      "net": 14541
+    },
+    {
+      "code": "BOL",
+      "name": "Bolivia",
+      "extent2000": 59239083,
+      "gain": 617241,
+      "loss": 3941699,
+      "net": -3324458
+    },
+    {
+      "code": "BES",
+      "name": "Bonaire, Sint Eustatius and Saba",
+      "extent2000": 2121,
+      "gain": 270,
+      "loss": 68,
+      "net": 203
+    },
+    {
+      "code": "BIH",
+      "name": "Bosnia and Herzegovina",
+      "extent2000": 2878111,
+      "gain": 53276,
+      "loss": 31762,
+      "net": 21514
+    },
+    {
+      "code": "BWA",
+      "name": "Botswana",
+      "extent2000": 179235,
+      "gain": 13303,
+      "loss": 14571,
+      "net": -1268
+    },
+    { "code": "BVT", "name": "Bouvet Island", "extent2000": 0, "gain": 0, "loss": 0, "net": 0 },
+    {
+      "code": "BRA",
+      "name": "Brazil",
+      "extent2000": 473165771,
+      "gain": 8066536,
+      "loss": 36138496,
+      "net": -28071960
+    },
+    {
+      "code": "IOT",
+      "name": "British Indian Ocean Territory",
+      "extent2000": 0,
+      "gain": 0,
+      "loss": 0,
+      "net": 0
+    },
+    {
+      "code": "VGB",
+      "name": "British Virgin Islands",
+      "extent2000": 7856,
+      "gain": 24,
+      "loss": 150,
+      "net": -127
+    },
+    {
+      "code": "BRN",
+      "name": "Brunei",
+      "extent2000": 523743,
+      "gain": 7532,
+      "loss": 10606,
+      "net": -3074
+    },
+    {
+      "code": "BGR",
+      "name": "Bulgaria",
+      "extent2000": 4256049,
+      "gain": 106351,
+      "loss": 46474,
+      "net": 59877
+    },
+    {
+      "code": "BFA",
+      "name": "Burkina Faso",
+      "extent2000": 2570743,
+      "gain": 142623,
+      "loss": 151394,
+      "net": -8771
+    },
+    {
+      "code": "BDI",
+      "name": "Burundi",
+      "extent2000": 905814,
+      "gain": 16374,
+      "loss": 34711,
+      "net": -18337
+    },
+    { "code": "CPV", "name": "Cabo Verde", "extent2000": 0, "gain": 0, "loss": 0, "net": 0 },
+    {
+      "code": "KHM",
+      "name": "Cambodia",
+      "extent2000": 10340094,
+      "gain": 147443,
+      "loss": 2789116,
+      "net": -2641673
+    },
+    {
+      "code": "CMR",
+      "name": "Cameroon",
+      "extent2000": 36598102,
+      "gain": 351063,
+      "loss": 976902,
+      "net": -625839
+    },
+    {
+      "code": "CAN",
+      "name": "Canada",
+      "extent2000": 297132003,
+      "gain": 16965283,
+      "loss": 25165464,
+      "net": -8200181
+    },
+    {
+      "code": "CYM",
+      "name": "Cayman Islands",
+      "extent2000": 4949,
+      "gain": 497,
+      "loss": 273,
+      "net": 224
+    },
+    {
+      "code": "CAF",
+      "name": "Central African Republic",
+      "extent2000": 55223025,
+      "gain": 482449,
+      "loss": 1210279,
+      "net": -727831
+    },
+    {
+      "code": "TCD",
+      "name": "Chad",
+      "extent2000": 10777298,
+      "gain": 256622,
+      "loss": 1100419,
+      "net": -843797
+    },
+    {
+      "code": "CHL",
+      "name": "Chile",
+      "extent2000": 18198904,
+      "gain": 730018,
+      "loss": 745308,
+      "net": -15290
+    },
+    {
+      "code": "CHN",
+      "name": "China",
+      "extent2000": 224009807,
+      "gain": 6690351,
+      "loss": 4545605,
+      "net": 2144746
+    },
+    { "code": "CXR", "name": "Christmas Island", "extent2000": 0, "gain": 0, "loss": 0, "net": 0 },
+    { "code": "CCK", "name": "Cocos Islands", "extent2000": 0, "gain": 0, "loss": 0, "net": 0 },
+    {
+      "code": "COL",
+      "name": "Colombia",
+      "extent2000": 79342503,
+      "gain": 1085395,
+      "loss": 2825780,
+      "net": -1740385
+    },
+    {
+      "code": "COM",
+      "name": "Comoros",
+      "extent2000": 134696,
+      "gain": 82,
+      "loss": 2428,
+      "net": -2346
+    },
+    { "code": "COK", "name": "Cook Islands", "extent2000": 0, "gain": 0, "loss": 0, "net": 0 },
+    {
+      "code": "CRI",
+      "name": "Costa Rica",
+      "extent2000": 3864325,
+      "gain": 57762,
+      "loss": 149767,
+      "net": -92005
+    },
+    {
+      "code": "CIV",
+      "name": "Côte d'Ivoire",
+      "extent2000": 23741703,
+      "gain": 881454,
+      "loss": 2530698,
+      "net": -1649244
+    },
+    {
+      "code": "HRV",
+      "name": "Croatia",
+      "extent2000": 2538255,
+      "gain": 59573,
+      "loss": 65945,
+      "net": -6372
+    },
+    {
+      "code": "CUB",
+      "name": "Cuba",
+      "extent2000": 3502840,
+      "gain": 164351,
+      "loss": 170193,
+      "net": -5842
+    },
+    { "code": "CUW", "name": "Curaçao", "extent2000": 5358, "gain": 176, "loss": 78, "net": 98 },
+    {
+      "code": "CYP",
+      "name": "Cyprus",
+      "extent2000": 144374,
+      "gain": 3222,
+      "loss": 2178,
+      "net": 1044
+    },
+    {
+      "code": "CZE",
+      "name": "Czechia",
+      "extent2000": 3301214,
+      "gain": 77298,
+      "loss": 152414,
+      "net": -75116
+    },
+    {
+      "code": "COD",
+      "name": "Democratic Republic of the Congo",
+      "extent2000": 169021333,
+      "gain": 1592147,
+      "loss": 7595133,
+      "net": -6002986
+    },
+    {
+      "code": "DNK",
+      "name": "Denmark",
+      "extent2000": 537811,
+      "gain": 95182,
+      "loss": 55388,
+      "net": 39793
+    },
+    { "code": "DJI", "name": "Djibouti", "extent2000": 36, "gain": 2, "loss": 2, "net": -1 },
+    {
+      "code": "DMA",
+      "name": "Dominica",
+      "extent2000": 71378,
+      "gain": 80,
+      "loss": 1056,
+      "net": -976
+    },
+    {
+      "code": "DOM",
+      "name": "Dominican Republic",
+      "extent2000": 2678591,
+      "gain": 54805,
+      "loss": 122957,
+      "net": -68153
+    },
+    {
+      "code": "ECU",
+      "name": "Ecuador",
+      "extent2000": 18496319,
+      "gain": 218743,
+      "loss": 495287,
+      "net": -276544
+    },
+    {
+      "code": "EGY",
+      "name": "Egypt",
+      "extent2000": 18431,
+      "gain": 4206,
+      "loss": 2045,
+      "net": 2161
+    },
+    {
+      "code": "SLV",
+      "name": "El Salvador",
+      "extent2000": 1331691,
+      "gain": 14647,
+      "loss": 36516,
+      "net": -21869
+    },
+    {
+      "code": "GNQ",
+      "name": "Equatorial Guinea",
+      "extent2000": 2635177,
+      "gain": 5167,
+      "loss": 44548,
+      "net": -39381
+    },
+    {
+      "code": "ERI",
+      "name": "Eritrea",
+      "extent2000": 57290,
+      "gain": 10676,
+      "loss": 7,
+      "net": 10669
+    },
+    {
+      "code": "EST",
+      "name": "Estonia",
+      "extent2000": 2541122,
+      "gain": 165132,
+      "loss": 237545,
+      "net": -72412
+    },
+    {
+      "code": "ETH",
+      "name": "Ethiopia",
+      "extent2000": 20438437,
+      "gain": 403582,
+      "loss": 1141913,
+      "net": -738331
+    },
+    { "code": "FLK", "name": "Falkland Islands", "extent2000": 0, "gain": 0, "loss": 0, "net": 0 },
+    { "code": "FRO", "name": "Faroe Islands", "extent2000": 0, "gain": 0, "loss": 0, "net": 0 },
+    {
+      "code": "FJI",
+      "name": "Fiji",
+      "extent2000": 1171983,
+      "gain": 5410,
+      "loss": 26886,
+      "net": -21477
+    },
+    {
+      "code": "FIN",
+      "name": "Finland",
+      "extent2000": 21493253,
+      "gain": 1357034,
+      "loss": 1728477,
+      "net": -371443
+    },
+    {
+      "code": "FRA",
+      "name": "France",
+      "extent2000": 17690863,
+      "gain": 695651,
+      "loss": 704314,
+      "net": -8663
+    },
+    {
+      "code": "GUF",
+      "name": "French Guiana",
+      "extent2000": 8037152,
+      "gain": 10103,
+      "loss": 32797,
+      "net": -22695
+    },
+    { "code": "PYF", "name": "French Polynesia", "extent2000": 0, "gain": 0, "loss": 0, "net": 0 },
+    {
+      "code": "ATF",
+      "name": "French Southern Territories",
+      "extent2000": 0,
+      "gain": 0,
+      "loss": 0,
+      "net": 0
+    },
+    {
+      "code": "GAB",
+      "name": "Gabon",
+      "extent2000": 23940999,
+      "gain": 50031,
+      "loss": 148991,
+      "net": -98960
+    },
+    {
+      "code": "GMB",
+      "name": "Gambia",
+      "extent2000": 227042,
+      "gain": 15327,
+      "loss": 21082,
+      "net": -5756
+    },
+    {
+      "code": "GEO",
+      "name": "Georgia",
+      "extent2000": 3263568,
+      "gain": 93537,
+      "loss": 17955,
+      "net": 75582
+    },
+    {
+      "code": "DEU",
+      "name": "Germany",
+      "extent2000": 13105414,
+      "gain": 342751,
+      "loss": 344281,
+      "net": -1530
+    },
+    {
+      "code": "GHA",
+      "name": "Ghana",
+      "extent2000": 11266378,
+      "gain": 312662,
+      "loss": 885671,
+      "net": -573009
+    },
+    { "code": "GIB", "name": "Gibraltar", "extent2000": 145, "gain": 1, "loss": 1, "net": 0 },
+    {
+      "code": "GRC",
+      "name": "Greece",
+      "extent2000": 4915817,
+      "gain": 71539,
+      "loss": 90404,
+      "net": -18865
+    },
+    { "code": "GRL", "name": "Greenland", "extent2000": 0, "gain": 0, "loss": 0, "net": 0 },
+    { "code": "GRD", "name": "Grenada", "extent2000": 29406, "gain": 85, "loss": 675, "net": -590 },
+    {
+      "code": "GLP",
+      "name": "Guadeloupe",
+      "extent2000": 94784,
+      "gain": 1509,
+      "loss": 2033,
+      "net": -524
+    },
+    { "code": "GUM", "name": "Guam", "extent2000": 0, "gain": 0, "loss": 0, "net": 0 },
+    {
+      "code": "GTM",
+      "name": "Guatemala",
+      "extent2000": 7772583,
+      "gain": 291024,
+      "loss": 760982,
+      "net": -469958
+    },
+    { "code": "GGY", "name": "Guernsey", "extent2000": 1815, "gain": 79, "loss": 36, "net": 43 },
+    {
+      "code": "GIN",
+      "name": "Guinea",
+      "extent2000": 19052613,
+      "gain": 272657,
+      "loss": 1862332,
+      "net": -1589675
+    },
+    {
+      "code": "GNB",
+      "name": "Guinea-Bissau",
+      "extent2000": 2354658,
+      "gain": 43269,
+      "loss": 223318,
+      "net": -180049
+    },
+    {
+      "code": "GUY",
+      "name": "Guyana",
+      "extent2000": 18585879,
+      "gain": 30502,
+      "loss": 97834,
+      "net": -67332
+    },
+    {
+      "code": "HTI",
+      "name": "Haiti",
+      "extent2000": 1178483,
+      "gain": 13832,
+      "loss": 17274,
+      "net": -3442
+    },
+    {
+      "code": "HMD",
+      "name": "Heard Island and McDonald Island",
+      "extent2000": 0,
+      "gain": 0,
+      "loss": 0,
+      "net": 0
+    },
+    {
+      "code": "HND",
+      "name": "Honduras",
+      "extent2000": 8494460,
+      "gain": 137965,
+      "loss": 392905,
+      "net": -254940
+    },
+    {
+      "code": "HUN",
+      "name": "Hungary",
+      "extent2000": 2049617,
+      "gain": 207305,
+      "loss": 122695,
+      "net": 84610
+    },
+    { "code": "ISL", "name": "Iceland", "extent2000": 0, "gain": 0, "loss": 0, "net": 0 },
+    {
+      "code": "IND",
+      "name": "India",
+      "extent2000": 59123651,
+      "gain": 1781314,
+      "loss": 967035,
+      "net": 814279
+    },
+    {
+      "code": "IDN",
+      "name": "Indonesia",
+      "extent2000": 157244712,
+      "gain": 4882130,
+      "loss": 9000745,
+      "net": -4118615
+    },
+    {
+      "code": "IRN",
+      "name": "Iran",
+      "extent2000": 1917608,
+      "gain": 49763,
+      "loss": 18028,
+      "net": 31735
+    },
+    { "code": "IRQ", "name": "Iraq", "extent2000": 29189, "gain": 9457, "loss": 553, "net": 8904 },
+    {
+      "code": "IRL",
+      "name": "Ireland",
+      "extent2000": 558589,
+      "gain": 284211,
+      "loss": 94640,
+      "net": 189571
+    },
+    {
+      "code": "IMN",
+      "name": "Isle of Man",
+      "extent2000": 6905,
+      "gain": 1000,
+      "loss": 1145,
+      "net": -145
+    },
+    {
+      "code": "ISR",
+      "name": "Israel",
+      "extent2000": 60461,
+      "gain": 5318,
+      "loss": 2379,
+      "net": 2938
+    },
+    {
+      "code": "ITA",
+      "name": "Italy",
+      "extent2000": 10081168,
+      "gain": 189376,
+      "loss": 219562,
+      "net": -30186
+    },
+    {
+      "code": "JAM",
+      "name": "Jamaica",
+      "extent2000": 823078,
+      "gain": 5833,
+      "loss": 13055,
+      "net": -7222
+    },
+    {
+      "code": "JPN",
+      "name": "Japan",
+      "extent2000": 27103671,
+      "gain": 221005,
+      "loss": 364928,
+      "net": -143923
+    },
+    { "code": "JEY", "name": "Jersey", "extent2000": 2007, "gain": 110, "loss": 25, "net": 86 },
+    { "code": "JOR", "name": "Jordan", "extent2000": 8275, "gain": 872, "loss": 45, "net": 826 },
+    {
+      "code": "KAZ",
+      "name": "Kazakhstan",
+      "extent2000": 3953388,
+      "gain": 71223,
+      "loss": 40807,
+      "net": 30417
+    },
+    {
+      "code": "KEN",
+      "name": "Kenya",
+      "extent2000": 4762710,
+      "gain": 117013,
+      "loss": 402328,
+      "net": -285316
+    },
+    { "code": "KIR", "name": "Kiribati", "extent2000": 0, "gain": 0, "loss": 0, "net": 0 },
+    { "code": "KWT", "name": "Kuwait", "extent2000": 13, "gain": 51, "loss": 0, "net": 51 },
+    {
+      "code": "KGZ",
+      "name": "Kyrgyzstan",
+      "extent2000": 885841,
+      "gain": 67691,
+      "loss": 9742,
+      "net": 57949
+    },
+    {
+      "code": "LAO",
+      "name": "Laos",
+      "extent2000": 20539686,
+      "gain": 101741,
+      "loss": 1573420,
+      "net": -1471680
+    },
+    {
+      "code": "LVA",
+      "name": "Latvia",
+      "extent2000": 3383241,
+      "gain": 290491,
+      "loss": 285812,
+      "net": 4679
+    },
+    {
+      "code": "LBN",
+      "name": "Lebanon",
+      "extent2000": 122988,
+      "gain": 6369,
+      "loss": 3717,
+      "net": 2653
+    },
+    {
+      "code": "LSO",
+      "name": "Lesotho",
+      "extent2000": 418462,
+      "gain": 2973,
+      "loss": 215,
+      "net": 2758
+    },
+    {
+      "code": "LBR",
+      "name": "Liberia",
+      "extent2000": 9341463,
+      "gain": 57762,
+      "loss": 391822,
+      "net": -334060
+    },
+    { "code": "LBY", "name": "Libya", "extent2000": 24024, "gain": 1499, "loss": 663, "net": 836 },
+    {
+      "code": "LIE",
+      "name": "Liechtenstein",
+      "extent2000": 8791,
+      "gain": 54,
+      "loss": 164,
+      "net": -110
+    },
+    {
+      "code": "LTU",
+      "name": "Lithuania",
+      "extent2000": 2154062,
+      "gain": 241549,
+      "loss": 116689,
+      "net": 124860
+    },
+    {
+      "code": "LUX",
+      "name": "Luxembourg",
+      "extent2000": 108690,
+      "gain": 2851,
+      "loss": 2552,
+      "net": 299
+    },
+    {
+      "code": "MDG",
+      "name": "Madagascar",
+      "extent2000": 17381828,
+      "gain": 173322,
+      "loss": 1197278,
+      "net": -1023956
+    },
+    {
+      "code": "MWI",
+      "name": "Malawi",
+      "extent2000": 2811531,
+      "gain": 41701,
+      "loss": 264733,
+      "net": -223032
+    },
+    {
+      "code": "MYS",
+      "name": "Malaysia",
+      "extent2000": 29774865,
+      "gain": 1007197,
+      "loss": 2130221,
+      "net": -1123025
+    },
+    { "code": "MDV", "name": "Maldives", "extent2000": 3494, "gain": 31, "loss": 17, "net": 14 },
+    {
+      "code": "MLI",
+      "name": "Mali",
+      "extent2000": 7814443,
+      "gain": 203580,
+      "loss": 459694,
+      "net": -256113
+    },
+    { "code": "MLT", "name": "Malta", "extent2000": 96, "gain": 11, "loss": 0, "net": 11 },
+    { "code": "MHL", "name": "Marshall Islands", "extent2000": 0, "gain": 0, "loss": 0, "net": 0 },
+    {
+      "code": "MTQ",
+      "name": "Martinique",
+      "extent2000": 80207,
+      "gain": 678,
+      "loss": 2848,
+      "net": -2170
+    },
+    { "code": "MRT", "name": "Mauritania", "extent2000": 415, "gain": 711, "loss": 1, "net": 710 },
+    { "code": "MUS", "name": "Mauritius", "extent2000": 0, "gain": 0, "loss": 0, "net": 0 },
+    { "code": "MYT", "name": "Mayotte", "extent2000": 32348, "gain": 249, "loss": 275, "net": -26 },
+    {
+      "code": "MEX",
+      "name": "México",
+      "extent2000": 63239877,
+      "gain": 1422805,
+      "loss": 2212248,
+      "net": -789443
+    },
+    { "code": "FSM", "name": "Micronesia", "extent2000": 0, "gain": 0, "loss": 0, "net": 0 },
+    {
+      "code": "MDA",
+      "name": "Moldova",
+      "extent2000": 321049,
+      "gain": 36547,
+      "loss": 5915,
+      "net": 30631
+    },
+    { "code": "MCO", "name": "Monaco", "extent2000": 8, "gain": 0, "loss": 0, "net": 0 },
+    {
+      "code": "MNG",
+      "name": "Mongolia",
+      "extent2000": 7791107,
+      "gain": 78607,
+      "loss": 342659,
+      "net": -264053
+    },
+    {
+      "code": "MNE",
+      "name": "Montenegro",
+      "extent2000": 671093,
+      "gain": 9784,
+      "loss": 21986,
+      "net": -12201
+    },
+    {
+      "code": "MSR",
+      "name": "Montserrat",
+      "extent2000": 5751,
+      "gain": 250,
+      "loss": 71,
+      "net": 179
+    },
+    {
+      "code": "MAR",
+      "name": "Morocco",
+      "extent2000": 1229001,
+      "gain": 81646,
+      "loss": 39688,
+      "net": 41958
+    },
+    {
+      "code": "MOZ",
+      "name": "Mozambique",
+      "extent2000": 42246349,
+      "gain": 583231,
+      "loss": 4899342,
+      "net": -4316111
+    },
+    {
+      "code": "MMR",
+      "name": "Myanmar",
+      "extent2000": 46039372,
+      "gain": 636628,
+      "loss": 2227709,
+      "net": -1591081
+    },
+    {
+      "code": "NAM",
+      "name": "Namibia",
+      "extent2000": 166763,
+      "gain": 15192,
+      "loss": 15773,
+      "net": -581
+    },
+    { "code": "NRU", "name": "Nauru", "extent2000": 0, "gain": 0, "loss": 0, "net": 0 },
+    {
+      "code": "NPL",
+      "name": "Nepal",
+      "extent2000": 6847162,
+      "gain": 174008,
+      "loss": 73725,
+      "net": 100283
+    },
+    {
+      "code": "NLD",
+      "name": "Netherlands",
+      "extent2000": 537127,
+      "gain": 60821,
+      "loss": 23485,
+      "net": 37337
+    },
+    {
+      "code": "NCL",
+      "name": "New Caledonia",
+      "extent2000": 1438484,
+      "gain": 1855,
+      "loss": 16434,
+      "net": -14579
+    },
+    {
+      "code": "NZL",
+      "name": "New Zealand",
+      "extent2000": 11130230,
+      "gain": 434873,
+      "loss": 543333,
+      "net": -108460
+    },
+    {
+      "code": "NIC",
+      "name": "Nicaragua",
+      "extent2000": 7733786,
+      "gain": 142392,
+      "loss": 973662,
+      "net": -831269
+    },
+    { "code": "NER", "name": "Niger", "extent2000": 15882, "gain": 5782, "loss": 967, "net": 4815 },
+    {
+      "code": "NGA",
+      "name": "Nigeria",
+      "extent2000": 24214774,
+      "gain": 927801,
+      "loss": 2396550,
+      "net": -1468749
+    },
+    { "code": "NIU", "name": "Niue", "extent2000": 0, "gain": 0, "loss": 0, "net": 0 },
+    { "code": "NFK", "name": "Norfolk Island", "extent2000": 0, "gain": 0, "loss": 0, "net": 0 },
+    {
+      "code": "PRK",
+      "name": "North Korea",
+      "extent2000": 6668920,
+      "gain": 288452,
+      "loss": 213433,
+      "net": 75019
+    },
+    {
+      "code": "MKD",
+      "name": "North Macedonia",
+      "extent2000": 878405,
+      "gain": 12570,
+      "loss": 24298,
+      "net": -11728
+    },
+    {
+      "code": "MNP",
+      "name": "Northern Mariana Islands",
+      "extent2000": 0,
+      "gain": 0,
+      "loss": 0,
+      "net": 0
+    },
+    {
+      "code": "NOR",
+      "name": "Norway",
+      "extent2000": 10757507,
+      "gain": 476527,
+      "loss": 621935,
+      "net": -145408
+    },
+    { "code": "OMN", "name": "Oman", "extent2000": 26863, "gain": 1548, "loss": 19, "net": 1530 },
+    {
+      "code": "PAK",
+      "name": "Pakistan",
+      "extent2000": 1475788,
+      "gain": 116695,
+      "loss": 31937,
+      "net": 84758
+    },
+    { "code": "PLW", "name": "Palau", "extent2000": 39702, "gain": 135, "loss": 220, "net": -85 },
+    {
+      "code": "PSE",
+      "name": "Palestine",
+      "extent2000": 6053,
+      "gain": 1697,
+      "loss": 86,
+      "net": 1611
+    },
+    {
+      "code": "PAN",
+      "name": "Panama",
+      "extent2000": 5507637,
+      "gain": 84309,
+      "loss": 275881,
+      "net": -191572
+    },
+    {
+      "code": "PNG",
+      "name": "Papua New Guinea",
+      "extent2000": 41332619,
+      "gain": 266143,
+      "loss": 298241,
+      "net": -32097
+    },
+    {
+      "code": "PRY",
+      "name": "Paraguay",
+      "extent2000": 20909551,
+      "gain": 642419,
+      "loss": 5810125,
+      "net": -5167706
+    },
+    {
+      "code": "PER",
+      "name": "Peru",
+      "extent2000": 78528206,
+      "gain": 429703,
+      "loss": 1192068,
+      "net": -762364
+    },
+    {
+      "code": "PHL",
+      "name": "Philippines",
+      "extent2000": 20737503,
+      "gain": 172161,
+      "loss": 472084,
+      "net": -299922
+    },
+    { "code": "PCN", "name": "Pitcairn Islands", "extent2000": 0, "gain": 0, "loss": 0, "net": 0 },
+    {
+      "code": "POL",
+      "name": "Poland",
+      "extent2000": 10575090,
+      "gain": 892077,
+      "loss": 485398,
+      "net": 406679
+    },
+    {
+      "code": "PRT",
+      "name": "Portugal",
+      "extent2000": 3070623,
+      "gain": 168607,
+      "loss": 272647,
+      "net": -104039
+    },
+    {
+      "code": "PRI",
+      "name": "Puerto Rico",
+      "extent2000": 553759,
+      "gain": 7141,
+      "loss": 12060,
+      "net": -4919
+    },
+    { "code": "QAT", "name": "Qatar", "extent2000": 26, "gain": 38, "loss": 0, "net": 38 },
+    {
+      "code": "COG",
+      "name": "Republic of the Congo",
+      "extent2000": 24095644,
+      "gain": 113140,
+      "loss": 444822,
+      "net": -331682
+    },
+    { "code": "REU", "name": "Réunion", "extent2000": 0, "gain": 0, "loss": 0, "net": 0 },
+    {
+      "code": "ROU",
+      "name": "Romania",
+      "extent2000": 8068338,
+      "gain": 223891,
+      "loss": 105707,
+      "net": 118184
+    },
+    {
+      "code": "RUS",
+      "name": "Russia",
+      "extent2000": 775244494,
+      "gain": 37220753,
+      "loss": 37396803,
+      "net": -176050
+    },
+    {
+      "code": "RWA",
+      "name": "Rwanda",
+      "extent2000": 593885,
+      "gain": 16062,
+      "loss": 33038,
+      "net": -16976
+    },
+    {
+      "code": "SHN",
+      "name": "Saint Helena, Ascension and Tris",
+      "extent2000": 0,
+      "gain": 0,
+      "loss": 0,
+      "net": 0
+    },
+    {
+      "code": "KNA",
+      "name": "Saint Kitts and Nevis",
+      "extent2000": 14352,
+      "gain": 426,
+      "loss": 256,
+      "net": 170
+    },
+    {
+      "code": "LCA",
+      "name": "Saint Lucia",
+      "extent2000": 50707,
+      "gain": 144,
+      "loss": 835,
+      "net": -692
+    },
+    {
+      "code": "SPM",
+      "name": "Saint Pierre and Miquelon",
+      "extent2000": 1319,
+      "gain": 32,
+      "loss": 16,
+      "net": 15
+    },
+    {
+      "code": "VCT",
+      "name": "Saint Vincent and the Grenadines",
+      "extent2000": 32303,
+      "gain": 127,
+      "loss": 885,
+      "net": -758
+    },
+    {
+      "code": "BLM",
+      "name": "Saint-Barthélemy",
+      "extent2000": 710,
+      "gain": 3,
+      "loss": 30,
+      "net": -28
+    },
+    {
+      "code": "MAF",
+      "name": "Saint-Martin",
+      "extent2000": 1795,
+      "gain": 24,
+      "loss": 73,
+      "net": -48
+    },
+    { "code": "WSM", "name": "Samoa", "extent2000": 0, "gain": 0, "loss": 0, "net": 0 },
+    { "code": "SMR", "name": "San Marino", "extent2000": 1063, "gain": 19, "loss": 8, "net": 11 },
+    {
+      "code": "STP",
+      "name": "São Tomé and Príncipe",
+      "extent2000": 0,
+      "gain": 0,
+      "loss": 0,
+      "net": 0
+    },
+    {
+      "code": "SAU",
+      "name": "Saudi Arabia",
+      "extent2000": 15989,
+      "gain": 7572,
+      "loss": 0,
+      "net": 7572
+    },
+    {
+      "code": "SEN",
+      "name": "Senegal",
+      "extent2000": 4069659,
+      "gain": 77187,
+      "loss": 108282,
+      "net": -31095
+    },
+    {
+      "code": "SRB",
+      "name": "Serbia",
+      "extent2000": 3001598,
+      "gain": 76227,
+      "loss": 40867,
+      "net": 35359
+    },
+    {
+      "code": "SYC",
+      "name": "Seychelles",
+      "extent2000": 1427,
+      "gain": 1,
+      "loss": 242,
+      "net": -241
+    },
+    {
+      "code": "SLE",
+      "name": "Sierra Leone",
+      "extent2000": 6038123,
+      "gain": 102137,
+      "loss": 646774,
+      "net": -544637
+    },
+    {
+      "code": "SGP",
+      "name": "Singapore",
+      "extent2000": 20287,
+      "gain": 1977,
+      "loss": 2356,
+      "net": -379
+    },
+    {
+      "code": "SXM",
+      "name": "Sint Maarten",
+      "extent2000": 1164,
+      "gain": 16,
+      "loss": 44,
+      "net": -28
+    },
+    {
+      "code": "SVK",
+      "name": "Slovakia",
+      "extent2000": 2467235,
+      "gain": 35802,
+      "loss": 74711,
+      "net": -38910
+    },
+    {
+      "code": "SVN",
+      "name": "Slovenia",
+      "extent2000": 1357133,
+      "gain": 7759,
+      "loss": 14289,
+      "net": -6530
+    },
+    {
+      "code": "SLB",
+      "name": "Solomon Islands",
+      "extent2000": 2706030,
+      "gain": 4917,
+      "loss": 27720,
+      "net": -22804
+    },
+    {
+      "code": "SOM",
+      "name": "Somalia",
+      "extent2000": 176963,
+      "gain": 4189,
+      "loss": 7792,
+      "net": -3603
+    },
+    {
+      "code": "ZAF",
+      "name": "South Africa",
+      "extent2000": 7611104,
+      "gain": 388240,
+      "loss": 530016,
+      "net": -141777
+    },
+    {
+      "code": "SGS",
+      "name": "South Georgia and the South Sand",
+      "extent2000": 0,
+      "gain": 0,
+      "loss": 0,
+      "net": 0
+    },
+    {
+      "code": "KOR",
+      "name": "South Korea",
+      "extent2000": 6055771,
+      "gain": 109298,
+      "loss": 171139,
+      "net": -61841
+    },
+    {
+      "code": "SSD",
+      "name": "South Sudan",
+      "extent2000": 26740582,
+      "gain": 1082861,
+      "loss": 801956,
+      "net": 280906
+    },
+    {
+      "code": "ESP",
+      "name": "Spain",
+      "extent2000": 13019761,
+      "gain": 381025,
+      "loss": 348145,
+      "net": 32881
+    },
+    {
+      "code": "LKA",
+      "name": "Sri Lanka",
+      "extent2000": 4602804,
+      "gain": 60079,
+      "loss": 234687,
+      "net": -174608
+    },
+    {
+      "code": "SDN",
+      "name": "Sudan",
+      "extent2000": 3803583,
+      "gain": 216598,
+      "loss": 85309,
+      "net": 131289
+    },
+    {
+      "code": "SUR",
+      "name": "Suriname",
+      "extent2000": 13644445,
+      "gain": 23724,
+      "loss": 81504,
+      "net": -57780
+    },
+    {
+      "code": "SJM",
+      "name": "Svalbard and Jan Mayen",
+      "extent2000": 0,
+      "gain": 0,
+      "loss": 0,
+      "net": 0
+    },
+    {
+      "code": "SWZ",
+      "name": "Swaziland",
+      "extent2000": 711104,
+      "gain": 23455,
+      "loss": 44997,
+      "net": -21542
+    },
+    {
+      "code": "SWE",
+      "name": "Sweden",
+      "extent2000": 27531238,
+      "gain": 1671300,
+      "loss": 2633628,
+      "net": -962328
+    },
+    {
+      "code": "CHE",
+      "name": "Switzerland",
+      "extent2000": 1621299,
+      "gain": 15071,
+      "loss": 27493,
+      "net": -12423
+    },
+    {
+      "code": "SYR",
+      "name": "Syria",
+      "extent2000": 146324,
+      "gain": 5711,
+      "loss": 18002,
+      "net": -12291
+    },
+    {
+      "code": "TWN",
+      "name": "Taiwan",
+      "extent2000": 2553788,
+      "gain": 29315,
+      "loss": 25058,
+      "net": 4257
+    },
+    {
+      "code": "TJK",
+      "name": "Tajikistan",
+      "extent2000": 157149,
+      "gain": 19712,
+      "loss": 3592,
+      "net": 16119
+    },
+    {
+      "code": "TZA",
+      "name": "Tanzania",
+      "extent2000": 33779177,
+      "gain": 557202,
+      "loss": 4373947,
+      "net": -3816745
+    },
+    {
+      "code": "THA",
+      "name": "Thailand",
+      "extent2000": 24642377,
+      "gain": 1842305,
+      "loss": 1746997,
+      "net": 95308
+    },
+    {
+      "code": "TLS",
+      "name": "Timor-Leste",
+      "extent2000": 1137536,
+      "gain": 11134,
+      "loss": 12384,
+      "net": -1250
+    },
+    {
+      "code": "TGO",
+      "name": "Togo",
+      "extent2000": 2264815,
+      "gain": 47900,
+      "loss": 181034,
+      "net": -133134
+    },
+    { "code": "TKL", "name": "Tokelau", "extent2000": 0, "gain": 0, "loss": 0, "net": 0 },
+    { "code": "TON", "name": "Tonga", "extent2000": 0, "gain": 0, "loss": 0, "net": 0 },
+    {
+      "code": "TTO",
+      "name": "Trinidad and Tobago",
+      "extent2000": 364670,
+      "gain": 3320,
+      "loss": 14920,
+      "net": -11599
+    },
+    {
+      "code": "TUN",
+      "name": "Tunisia",
+      "extent2000": 279547,
+      "gain": 10135,
+      "loss": 14971,
+      "net": -4836
+    },
+    {
+      "code": "TUR",
+      "name": "Turkey",
+      "extent2000": 13651837,
+      "gain": 473797,
+      "loss": 385030,
+      "net": 88767
+    },
+    {
+      "code": "TKM",
+      "name": "Turkmenistan",
+      "extent2000": 3924,
+      "gain": 419,
+      "loss": 439,
+      "net": -20
+    },
+    {
+      "code": "TCA",
+      "name": "Turks and Caicos Islands",
+      "extent2000": 1170,
+      "gain": 64,
+      "loss": 40,
+      "net": 24
+    },
+    { "code": "TUV", "name": "Tuvalu", "extent2000": 0, "gain": 0, "loss": 0, "net": 0 },
+    {
+      "code": "UGA",
+      "name": "Uganda",
+      "extent2000": 4499648,
+      "gain": 185027,
+      "loss": 1238023,
+      "net": -1052997
+    },
+    {
+      "code": "UKR",
+      "name": "Ukraine",
+      "extent2000": 10460351,
+      "gain": 926367,
+      "loss": 499821,
+      "net": 426546
+    },
+    {
+      "code": "ARE",
+      "name": "United Arab Emirates",
+      "extent2000": 492,
+      "gain": 596,
+      "loss": 0,
+      "net": 596
+    },
+    {
+      "code": "GBR",
+      "name": "United Kingdom",
+      "extent2000": 2999057,
+      "gain": 473161,
+      "loss": 391553,
+      "net": 81608
+    },
+    {
+      "code": "USA",
+      "name": "United States",
+      "extent2000": 283547401,
+      "gain": 13979246,
+      "loss": 17471843,
+      "net": -3492597
+    },
+    {
+      "code": "UMI",
+      "name": "United States Minor Outlying Isl",
+      "extent2000": 159,
+      "gain": 4,
+      "loss": 6,
+      "net": -2
+    },
+    {
+      "code": "URY",
+      "name": "Uruguay",
+      "extent2000": 998963,
+      "gain": 655681,
+      "loss": 112906,
+      "net": 542776
+    },
+    {
+      "code": "UZB",
+      "name": "Uzbekistan",
+      "extent2000": 158190,
+      "gain": 43149,
+      "loss": 3495,
+      "net": 39655
+    },
+    {
+      "code": "VUT",
+      "name": "Vanuatu",
+      "extent2000": 1154594,
+      "gain": 303,
+      "loss": 4005,
+      "net": -3703
+    },
+    { "code": "VAT", "name": "Vatican City", "extent2000": 12, "gain": 0, "loss": 0, "net": 0 },
+    {
+      "code": "VEN",
+      "name": "Venezuela",
+      "extent2000": 54983153,
+      "gain": 491072,
+      "loss": 1860038,
+      "net": -1368966
+    },
+    {
+      "code": "VNM",
+      "name": "Vietnam",
+      "extent2000": 20518037,
+      "gain": 1004751,
+      "loss": 1650418,
+      "net": -645667
+    },
+    {
+      "code": "VIR",
+      "name": "Virgin Islands, U.S.",
+      "extent2000": 19678,
+      "gain": 209,
+      "loss": 895,
+      "net": -686
+    },
+    { "code": "WLF", "name": "Wallis and Futuna", "extent2000": 0, "gain": 0, "loss": 0, "net": 0 },
+    { "code": "ESH", "name": "Western Sahara", "extent2000": 0, "gain": 1, "loss": 0, "net": 1 },
+    { "code": "YEM", "name": "Yemen", "extent2000": 99882, "gain": 7050, "loss": 28, "net": 7022 },
+    {
+      "code": "ZMB",
+      "name": "Zambia",
+      "extent2000": 39335661,
+      "gain": 766937,
+      "loss": 3635433,
+      "net": -2868497
+    },
+    {
+      "code": "ZWE",
+      "name": "Zimbabwe",
+      "extent2000": 6735553,
+      "gain": 151868,
+      "loss": 550096,
+      "net": -398228
+    }
+  ],
+  "globalGain": 130852614,
+  "globalLoss": 231423755,
+  "globalNet": -100571141,
+  "netGainCountries": 43
+}

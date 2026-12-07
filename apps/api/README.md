@@ -37,7 +37,8 @@ src/
 │   ├── copernicus-climate-pulse.health-indicator.ts  # HEAD probe of the Climate Pulse file
 │   ├── noaa-lsa.health-indicator.ts       # HEAD probe of the NOAA LSA file
 │   ├── gbif.health-indicator.ts           # HEAD probe of the IUCN Red List dataset record on GBIF
-│   └── world-bank.health-indicator.ts     # HEAD probe of the World Bank country endpoint
+│   ├── world-bank.health-indicator.ts     # HEAD probe of the World Bank country endpoint
+│   └── faostat.health-indicator.ts        # HEAD probe of the FAOSTAT Land Use zip (eight providers in total)
 ├── config/
 │   ├── app-config.module.ts  # @Global module that provides and exports AppConfigService
 │   └── app-config.service.ts # Typed wrapper over @nestjs/config
@@ -51,6 +52,8 @@ src/
 │   ├── ocean-health/         # OceanHealthModule — five endpoints, one per section and provider (daily SST, annual anomaly, heat content, sea level, pH), each with its own snapshot
 │   ├── glacier-melting/    # Glacier melting module: four endpoints, two from the bundled GlaMBIE dataset and two from live providers (WGMS, NSIDC)
 │   ├── plastic-pollution/  # Plastic pollution module: five endpoints, four from the bundled OECD dataset and one live (Cottom et al. through OWID)
+│   ├── reforestation/      # ReforestationModule — four endpoints: forest-composition (FAOSTAT) and forest-expansion (FAO FRA 2025 through OWID) live with their own snapshots, restoration and mangroves from three bundled JSON files (cited figures, Potapov et al., Global Mangrove Watch), always fresh
+│   │   └── data/           # reforestation-cited-figures.json (hand-maintained), reforestation-potapov.json and reforestation-mangroves.json (generated)
 │   ├── waste-recycling/      # WasteRecyclingModule — static World Bank dataset (module, controller, service with shape validation, attribution)
 │   │   └── data/
 │   │       └── waste-recycling.json  # Generated: 217 countries, treatment, composition, projections to 2050
@@ -60,11 +63,13 @@ src/
 │   │   ├── copernicus-climate-pulse/ # Cached Climate Pulse client (daily SST CSV), pure parser, status (data-source declaration)
 │   │   ├── noaa-lsa/         # Cached NOAA Laboratory for Satellite Altimetry client (sea level CSV), pure parser, status
 │   │   ├── gbif/             # Cached GBIF client (ten requests per assembly, bounded concurrency), pure parser with sanity guards, license guard, status
-│   │   └── world-bank/       # Cached World Bank Open Data client (four indicators), pure parser (countries only), status
+│   │   ├── world-bank/       # Cached World Bank Open Data client (four indicators), pure parser (countries only), status
+│   │   └── faostat/          # Cached FAOSTAT client (bulk zip read by a streaming reader, `fflate`), pure parser with the area-code table, status
 │   └── water-footprint/      # WaterFootprintModule — module, controller, service, attribution
 │       └── data/
 │           └── water-footprint.json  # Static product dataset (60 products, with citations)
 ├── common/
+│   ├── origins/              # `FAO_FRA_ORIGIN`, shared by the deforestation and reforestation modules
 │   ├── envelope/             # `buildProviderEnvelope`: the `ApiResponse` of any provider-backed endpoint (`buildOwidEnvelope` delegates to it)
 │   ├── errors/               # `ProviderError` / `ProviderDataError` — mapped to 502 by the global filter
 │   ├── snapshots/            # `ProviderSnapshotService.resolve`: last good provider payload in GCS (`SNAPSHOT_BUCKET`), disabled when unset
@@ -112,6 +117,8 @@ appConfig.wgmsBaseUrl; // WGMS_BASE_URL
 appConfig.wgmsCacheTtlSeconds; // WGMS_CACHE_TTL_SECONDS
 appConfig.nsidcBaseUrl; // NSIDC_BASE_URL
 appConfig.nsidcCacheTtlSeconds; // NSIDC_CACHE_TTL_SECONDS
+appConfig.faostatBulkBaseUrl; // FAOSTAT_BULK_BASE_URL
+appConfig.faostatCacheTtlSeconds; // FAOSTAT_CACHE_TTL_SECONDS
 appConfig.trustProxyHops; // TRUST_PROXY_HOPS (default 0)
 appConfig.internalApiKey; // INTERNAL_API_KEY (undefined when unset or empty)
 ```
@@ -151,6 +158,10 @@ appConfig.internalApiKey; // INTERNAL_API_KEY (undefined when unset or empty)
 | `GET`  | `/api/v1/plastic-pollution/leakage`                | Plastic leaked to rivers, lakes and the ocean and their accumulated stock, 2000-2019, the 2019 leakage to the environment and the cited garbage patch and floating plastic figures (OECD, Lebreton et al., Kaandorp et al.)                                                                                                                      |
 | `GET`  | `/api/v1/plastic-pollution/countries`              | Plastic pollution in 2020 by country: total, per person and plastic waste per person (Cottom et al. through OWID)                                                                                                                                                                                                                                |
 | `GET`  | `/api/v1/plastic-pollution/outlook`                | Three scenarios to 2060 for plastics use, waste, leakage and stock, world (OECD)                                                                                                                                                                                                                                                                 |
+| `GET`  | `/api/v1/reforestation/forest-composition`         | Planted and naturally regenerating forest area per year, 1990-2025 (hectares), World and about 180 countries (FAOSTAT, live)                                                                                                                                                                                                                     |
+| `GET`  | `/api/v1/reforestation/forest-expansion`           | Forest expansion, afforestation and deforestation by country in the five FAO FRA 2025 reporting periods (hectares per year; no World row) (FAO through OWID, live)                                                                                                                                                                               |
+| `GET`  | `/api/v1/reforestation/restoration`                | Restoration pledges and potential, forest carbon sink, recovery and tree count (cited figures) and the Potapov et al. net tree cover change 2000-2020 by country (bundled)                                                                                                                                                                       |
+| `GET`  | `/api/v1/reforestation/mangroves`                  | Mangrove extent, gain and loss per year, 1985-2025 (km²), World and every country with data (Global Mangrove Watch v4.1.12, bundled)                                                                                                                                                                                                             |
 | `GET`  | `/api/v1/water-footprint/products`                 | Static product dataset, with attribution in `meta` — optional `category` query filter (`food-beverages`, `textiles`, `technology`, `manufactured`, `digital-computing`, `vehicles`, `energy-extractives`)                                                                                                                                        | `ApiResponse<WaterFootprintProduct[]>`              |
 | `GET`  | `/api/v1/waste-recycling`                          | World Bank What a Waste 3.0 dataset bundled with the API: municipal waste per country (2022, projections to 2050), treatment and composition shares (`null` = not reported, never 0), world totals and recycling summary. Calls no external service                                                                                              | `ApiResponse<WasteRecyclingData>`                   |
 | `GET`  | `/api/v1/data-sources`                             | Catalog of the data sources in use (live providers with their upstream origins, and static datasets with their publications), declared by each module                                                                                                                                                                                            | `ApiResponse<DataSourcesCatalog>`                   |
@@ -188,6 +199,8 @@ cp apps/api/.env.example apps/api/.env
 | `WGMS_CACHE_TTL_SECONDS`                     | `604800`                                                     | In-memory cache TTL for the parsed WGMS file, in seconds (3 600–2 592 000 = 30 days)                                                                             |
 | `NSIDC_BASE_URL`                             | `https://noaadata.apps.nsidc.org/NOAA/G02135`                | NSIDC Sea Ice Index base URL (daily extent and climatology CSVs); must not end with a trailing slash                                                             |
 | `NSIDC_CACHE_TTL_SECONDS`                    | `21600`                                                      | In-memory cache TTL for the parsed NSIDC files, in seconds (3 600–604 800 = 7 days)                                                                              |
+| `FAOSTAT_BULK_BASE_URL`                      | `https://bulks-faostat.fao.org/production`                   | FAOSTAT bulk download base URL (Land Use zip with planted and naturally regenerating forest); must not end with a trailing slash                                 |
+| `FAOSTAT_CACHE_TTL_SECONDS`                  | `604800`                                                     | In-memory cache TTL for the parsed FAOSTAT file, in seconds (3 600–2 592 000 = 30 days)                                                                          |
 | `TRUST_PROXY_HOPS`                           | `0`                                                          | Number of trusted proxy hops (non-negative integer). `0` ignores `X-Forwarded-For` (local dev); Cloud Run uses `1`, set by the deploy workflow                   |
 | `SNAPSHOT_BUCKET`                            | —                                                            | Optional GCS bucket name for provider snapshots (empty/unset = persistence disabled, behavior identical to before). Application Default Credentials only         |
 | `SNAPSHOT_PREFIX`                            | —                                                            | Kebab-case object prefix of this environment (`production`, `development`); **required when `SNAPSHOT_BUCKET` is set** (a half-configured service fails at boot) |
@@ -296,3 +309,21 @@ and the same workbook always gives byte-identical output. When the World Bank pu
 `WASTE_SOURCE` in `scripts/lib/waste-recycling-source.mjs` and the `lastUpdated` in the API tests. A monthly workflow
 (`.github/workflows/waste-data-check.yml`) opens an issue when a new edition or a revised workbook appears; see
 [Updating the dataset](../../docs/data-sources/waste-recycling.md#updating-the-dataset).
+
+## Regenerating the reforestation datasets
+
+`src/modules/reforestation/data/reforestation-cited-figures.json` is edited by hand (every figure with its year and
+origin, validated at startup). The other two files are generated:
+
+```bash
+# Global Mangrove Watch v4.1.12 (CC BY 4.0), from the Mangrove Atlas API; no key
+npm run data:mangroves -- --retrieved YYYY-MM-DD
+
+# Potapov et al. net tree cover change 2000-2020 (CC BY 4.0), from the Global Forest Watch Data API; needs a free key
+GFW_API_KEY="$(cat <file>)" npm run data:reforestation -- --retrieved YYYY-MM-DD
+```
+
+Keep the GFW key in a local file outside the repository: it is read from the environment by the generator only, never
+printed, never committed, never a CI secret and not an app environment variable. The same data always gives
+byte-identical output. A monthly workflow (`.github/workflows/mangrove-data-check.yml`) opens an issue when Global
+Mangrove Watch publishes a new version; see [Updating](../../docs/data-sources/reforestation.md#updating).

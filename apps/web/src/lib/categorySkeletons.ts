@@ -35,6 +35,8 @@ export type SkeletonBlock =
         note?: string;
         /** The source line under the figure, when it has one. */
         source?: string;
+        /** Sizing text of the one-line disclosure summary under the source, when it has one. */
+        disclosure?: string;
       }[];
       /** Notes under the figures. */
       notes?: readonly string[];
@@ -42,6 +44,8 @@ export type SkeletonBlock =
   | {
       kind: 'explorer';
       heading: string;
+      /** Paragraph between the heading and the controls, when the section has one. */
+      intro?: string;
       chartTitle: string;
       /** Text under the chart title, when the page has one. */
       subtitle?: string;
@@ -385,6 +389,56 @@ export const CATEGORY_SKELETONS: Partial<Record<EcoCategory, readonly SkeletonBl
       subtitle:
         'Tree cover loss detected by satellite each year, by dominant cause, in million hectares. It is not the same as deforestation: loss from fires and logging is often followed by regrowth.',
       follows: true,
+    },
+  ],
+  [ECO_CATEGORIES.REFORESTATION]: [
+    {
+      kind: 'intro',
+      text: 'Forests expand where trees are planted or regrow, and shrink where they are cleared. Official reports and satellites measure it differently, and this page shows both.',
+    },
+    {
+      kind: 'figureGrid',
+      figures: [
+        {
+          label: 'Forest expansion vs deforestation, 2015-2025',
+          value: '6.78 vs 10.9 Mha',
+          lines: ['A year; a net loss of 4.12 Mha a year'],
+          note: 'Global figures of the FAO assessment, cited as published; averages per year.',
+          // Sizing text only: the skeleton draws it as bars. The license name is declared only in
+          // the API origin files, so the literal is never written here.
+          source: 'Source: FAO, Global Forest Resources Assessment 2025 (CC-BY-4.0)',
+          disclosure: 'Citation and terms',
+        },
+        {
+          label: 'Planted forest since 1990',
+          value: '+64%',
+          lines: ['From 191.7 to 314.4 million hectares, 1990 to 2025'],
+          note: 'Change of the World planted forest area between the first and the last year.',
+          source: 'Source: FAOSTAT, Land Use',
+        },
+        {
+          label: 'Restoration documented vs pledged',
+          value: '25%',
+          lines: ['252 of about 1,000 Mha pledged is documented', 'In 149 countries'],
+          note: 'Figures of the UNEP, FAO and CBD report, cited as published.',
+          source: 'Source: UNEP, FAO and the CBD Secretariat, 2026',
+        },
+        {
+          label: 'Forests’ net carbon sink, 2001-2019',
+          value: '7.6 GtCO2e a year',
+          lines: ['Gross removals 15.6 and gross emissions 8.1 GtCO2e a year'],
+          note: 'Average of the period; the gross removals are uncertain (plus or minus 49%).',
+          source: 'Source: Harris et al. 2021, Nature Climate Change',
+        },
+      ],
+    },
+    {
+      kind: 'explorer',
+      heading: 'Planted vs natural',
+      intro:
+        'How much forest regenerates naturally and how much is planted, in the World and in every country, from 1990 to 2025. The share is of the two categories shown, which add up to 100%.',
+      chartTitle: 'World: forest area (million hectares)',
+      hasMeasureToggle: true,
     },
   ],
   [ECO_CATEGORIES.ENDANGERED_SPECIES]: [

@@ -7,14 +7,34 @@ import {
 } from '@/lib/liveCategories';
 import { ECO_CATEGORIES } from '@eco-metrics/shared';
 
+import { PLACEHOLDER_CATEGORY, withoutCategory } from '../fixtures/withoutCategory';
+
 describe('isLiveCategory', () => {
   it('should be true for a category with live data', () => {
     expect(isLiveCategory('co2-emissions')).toBe(true);
     expect(isLiveCategory('ocean-health')).toBe(true);
   });
 
-  it('should be false for a placeholder category', () => {
-    expect(isLiveCategory('reforestation')).toBe(false);
+  it('should be true for every category, since none is a placeholder any more', () => {
+    for (const category of Object.values(ECO_CATEGORIES)) {
+      expect(isLiveCategory(category)).toBe(true);
+    }
+  });
+
+  it('should be false for a category the skeleton record leaves out', () => {
+    // The placeholder is a test double: the record of a category with live data loses one entry.
+    jest.isolateModules(() => {
+      jest.doMock('@/lib/categorySkeletons', () => ({
+        CATEGORY_SKELETONS: withoutCategory(CATEGORY_SKELETONS),
+      }));
+      const isolated =
+        jest.requireActual<typeof import('@/lib/liveCategories')>('@/lib/liveCategories');
+
+      expect(isolated.isLiveCategory(PLACEHOLDER_CATEGORY)).toBe(false);
+      expect(isolated.isLiveCategory('co2-emissions')).toBe(true);
+      expect(isolated.LIVE_CATEGORIES).not.toContain(PLACEHOLDER_CATEGORY);
+    });
+    jest.dontMock('@/lib/categorySkeletons');
   });
 });
 
@@ -28,6 +48,7 @@ describe('LIVE_CATEGORIES', () => {
       'deforestation',
       'ocean-health',
       'co2-emissions',
+      'reforestation',
       'glacier-melting',
       'plastic-pollution',
       'energy-sources',

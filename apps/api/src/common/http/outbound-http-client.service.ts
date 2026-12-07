@@ -1,6 +1,7 @@
 import { Inject, Injectable } from '@nestjs/common';
 
 import { AppConfigService } from '../../config/app-config.service';
+import { ProviderDataError } from '../errors/provider-error';
 
 import {
   OutboundHttpError,
@@ -21,6 +22,56 @@ function delay(ms: number): Promise<void> {
   });
 }
 
+/** A binary download: the body and the `Last-Modified` header when the server sent one. */
+export interface OutboundBytes {
+  body: Uint8Array;
+  lastModified?: string;
+}
+
+/** Reads the body of an accepted response; it runs inside the attempt, under its timeout. */
+type ResponseReader<T> = (response: Response, url: string) => Promise<T>;
+
+const readText: ResponseReader<string> = (response) => response.text();
+
+/**
+ * Reads at most `maxBytes` of the body, so an oversized download is dropped as it arrives instead
+ * of being held in memory. Oversize is unusable content (`ProviderDataError`), not a transient
+ * failure: it is never retried.
+ */
+async function readBounded(response: Response, url: string, maxBytes: number): Promise<Uint8Array> {
+  const tooLarge = (): ProviderDataError =>
+    new ProviderDataError(`Outbound response exceeds ${maxBytes} bytes: ${url}`);
+
+  const declared = Number(response.headers.get('content-length'));
+  if (Number.isFinite(declared) && declared > maxBytes) {
+    await response.body?.cancel();
+    throw tooLarge();
+  }
+  if (response.body === null) {
+    return new Uint8Array();
+  }
+
+  const chunks: Uint8Array[] = [];
+  let size = 0;
+  const reader = response.body.getReader();
+  for (let chunk = await reader.read(); !chunk.done; chunk = await reader.read()) {
+    size += chunk.value.byteLength;
+    if (size > maxBytes) {
+      await reader.cancel();
+      throw tooLarge();
+    }
+    chunks.push(chunk.value);
+  }
+
+  const body = new Uint8Array(size);
+  let offset = 0;
+  for (const chunk of chunks) {
+    body.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  return body;
+}
+
 @Injectable()
 export class OutboundHttpClient {
   private static readonly RETRY_DELAYS_MS = [500, 1000];
@@ -33,7 +84,18 @@ export class OutboundHttpClient {
   ) {}
 
   async getText(url: string): Promise<string> {
-    return this.execute(url);
+    return this.execute(url, readText);
+  }
+
+  /**
+   * Fetches a binary body of at most `maxBytes` with the same retries, timeout and `User-Agent` as
+   * the text reads. A larger body throws a `ProviderDataError` without retry.
+   */
+  async getBytes(url: string, maxBytes: number): Promise<OutboundBytes> {
+    return this.execute(url, async (response) => ({
+      body: await readBounded(response, url, maxBytes),
+      lastModified: response.headers.get('last-modified') ?? undefined,
+    }));
   }
 
   /**
@@ -42,16 +104,16 @@ export class OutboundHttpClient {
    * for the caller to map onto its own error contract.
    */
   async getJson(url: string): Promise<unknown> {
-    const body = await this.execute(url);
+    const body = await this.execute(url, readText);
     return JSON.parse(body) as unknown;
   }
 
-  private async execute(url: string): Promise<string> {
+  private async execute<T>(url: string, read: ResponseReader<T>): Promise<T> {
     let lastError: OutboundHttpError | undefined;
 
     for (let attempt = 0; attempt < OutboundHttpClient.MAX_ATTEMPTS; attempt++) {
       try {
-        return await this.attemptOnce(url);
+        return await this.attemptOnce(url, read);
       } catch (error) {
         if (!(error instanceof OutboundHttpError)) {
           throw error;
@@ -72,7 +134,7 @@ export class OutboundHttpClient {
 
   // The body is read inside the attempt so the per-attempt timeout and the
   // retry policy also cover an upstream that stalls after sending headers.
-  private async attemptOnce(url: string): Promise<string> {
+  private async attemptOnce<T>(url: string, read: ResponseReader<T>): Promise<T> {
     try {
       const response = await this.outboundFetch(url, {
         headers: {
@@ -85,9 +147,9 @@ export class OutboundHttpClient {
         throw new OutboundHttpStatusError(url, response.status);
       }
 
-      return await response.text();
+      return await read(response, url);
     } catch (error) {
-      if (error instanceof OutboundHttpError) {
+      if (error instanceof OutboundHttpError || error instanceof ProviderDataError) {
         throw error;
       }
 

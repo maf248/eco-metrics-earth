@@ -17,7 +17,7 @@ export const E2E_TRUST_PROXY_HOPS = '1';
 
 /**
  * Local stand-in for the data providers (Our World in Data, Copernicus Climate Pulse, the NOAA
- * Laboratory for Satellite Altimetry, WGMS, NSIDC, the World Bank and GBIF), so E2E never reaches a live provider. One fixture server
+ * Laboratory for Satellite Altimetry, WGMS, NSIDC, FAOSTAT, the World Bank and GBIF), so E2E never reaches a live provider. One fixture server
  * answers all of them on one port; the API is started with these base URLs (see
  * `run-dev-servers.ts`).
  */
@@ -27,6 +27,7 @@ export const E2E_OWID_API_BASE_URL = `http://localhost:${E2E_OWID_FIXTURE_PORT}/
 export const E2E_COPERNICUS_CLIMATE_PULSE_BASE_URL = `http://localhost:${E2E_OWID_FIXTURE_PORT}/copernicus`;
 export const E2E_NOAA_LSA_BASE_URL = `http://localhost:${E2E_OWID_FIXTURE_PORT}/noaa-lsa`;
 export const E2E_WGMS_BASE_URL = `http://localhost:${E2E_OWID_FIXTURE_PORT}/wgms`;
+export const E2E_FAOSTAT_BULK_BASE_URL = `http://localhost:${E2E_OWID_FIXTURE_PORT}/faostat`;
 export const E2E_NSIDC_BASE_URL = `http://localhost:${E2E_OWID_FIXTURE_PORT}/nsidc`;
 export const E2E_WORLD_BANK_BASE_URL = `http://localhost:${E2E_OWID_FIXTURE_PORT}/world-bank`;
 export const E2E_GBIF_BASE_URL = `http://localhost:${E2E_OWID_FIXTURE_PORT}/gbif`;

@@ -2,6 +2,17 @@ import { render, screen } from '@testing-library/react';
 
 import { CategoryHeader } from '@/components/CategoryHeader';
 
+// A "coming soon" placeholder exists only as a test double: the skeleton record leaves out one
+// category, so the placeholder behavior stays covered with every real category live.
+jest.mock('@/lib/categorySkeletons', () => {
+  const actual =
+    jest.requireActual<typeof import('@/lib/categorySkeletons')>('@/lib/categorySkeletons');
+  const { withoutCategory } = jest.requireActual<typeof import('../fixtures/withoutCategory')>(
+    '../fixtures/withoutCategory',
+  );
+  return { ...actual, CATEGORY_SKELETONS: withoutCategory(actual.CATEGORY_SKELETONS) };
+});
+
 describe('CategoryHeader', () => {
   it('should render the title of a category with live data and no placeholder text', () => {
     render(<CategoryHeader category="co2-emissions" />);

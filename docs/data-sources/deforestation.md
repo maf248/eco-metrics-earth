@@ -14,12 +14,12 @@ The page is live and reads three Our World in Data (OWID) charts, through the AP
 
 - All three are requested with `tab=chart`: `forest-area-km` and `forest-area-as-share-of-land-area` open on their map tab, where OWID ignores `country` and answers with a single year.
 - **Share chart restriction.** `forest-area-as-share-of-land-area` reaches back to the year 1000 because OWID combines historical reconstructions (DEFRA and others) with FAO. Only 1990 onwards is requested, the FAO series; it is consistent with the hectares series (the implied land area is constant), and the API guards that assumption.
-- **FAO annual series not used.** `annual-change-forest-area` repeats a per-period average on every year of the period, so a yearly chart would show steps that look like annual data. `annual-deforestation` only has 1990, 2000, 2010, 2015 and 2020, with an ambiguous period. The net change between two years is recovered from the area series instead, which the map and the ranking do.
+- **FAO annual series not used.** `annual-change-forest-area` repeats a per-period average on every year of the period, so a yearly chart would show steps that look like annual data. `annual-deforestation` only has 1990, 2000, 2010, 2015 and 2020, which are the starts of the FRA reporting periods (1990-2000 to 2020-2025, verified against the FAO FRA bulk download, see `reforestation.md`); the Reforestation page uses it by period, never as a yearly series. The net change between two years is recovered from the area series instead, which the map and the ranking do.
 - **Producer version.** The GFW drivers dataset has a newer producer version (v1.13, 2001 to 2025) than OWID currently serves (2001 to 2024). The page follows OWID until it republishes.
 - **Naming.** GFW now brands its portal "Global Nature Watch".
 - **Licences are per dataset** (see below). The credits shown next to the charts come from the API payload (`data.origin`).
 
-> Note: Global Forest Watch and FAOSTAT also appear in `reforestation.md` (they supply tree cover gain / forest area data for both categories).
+> Note: the gain side of the story, planted and naturally regenerating forest, forest expansion and afforestation by FRA period (`annual-forest-expansion`, `annual-afforestation` and `annual-deforestation` through OWID), restoration pledges, satellite net tree cover change and mangroves, lives in the Reforestation category: see `reforestation.md`. The two pages link to each other.
 
 ## Providers
 

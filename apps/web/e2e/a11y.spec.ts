@@ -403,6 +403,57 @@ test.describe('Accessibility audit — deforestation page', () => {
   });
 });
 
+test.describe('Accessibility audit — reforestation page', () => {
+  test.setTimeout(90_000);
+
+  const criticalAndSerious = (results: Awaited<ReturnType<typeof analyzeSettled>>) =>
+    results.violations.filter((v) => v.impact === 'critical' || v.impact === 'serious');
+
+  /**
+   * Scrolls every section into view so the lazy charts are mounted. The pass repeats on each poll:
+   * a fast pass can scroll past a deferred chart before its observer fires, and on a slow runner
+   * its chunk may still be loading.
+   */
+  async function mountEverything(page: Page): Promise<void> {
+    await expect
+      .poll(
+        async () => {
+          for (const section of await page.getByRole('region').all()) {
+            await section.scrollIntoViewIfNeeded();
+          }
+          return page.getByTestId('echart').locator('svg').count();
+        },
+        { timeout: 30_000 },
+      )
+      .toBeGreaterThanOrEqual(4);
+  }
+
+  for (const theme of ['light', 'dark'] as const) {
+    test(`should have zero critical and serious violations in the ${theme} theme`, async ({
+      page,
+    }) => {
+      await page.addInitScript((value) => localStorage.setItem('eco-metrics-theme', value), theme);
+      await page.goto('/reforestation/');
+      await mountEverything(page);
+
+      expect(criticalAndSerious(await analyzeSettled(page))).toEqual([]);
+    });
+  }
+
+  test('should have zero critical and serious violations with every data table open', async ({
+    page,
+  }) => {
+    await page.goto('/reforestation/');
+    await mountEverything(page);
+    for (const summary of await page.getByText('View data table').all()) {
+      await summary.click();
+    }
+    await expect(page.getByRole('table').first()).toBeVisible();
+
+    expect(criticalAndSerious(await analyzeSettled(page))).toEqual([]);
+  });
+});
+
 test.describe('Accessibility audit — air quality page', () => {
   test.setTimeout(90_000);
 

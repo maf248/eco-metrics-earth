@@ -94,6 +94,14 @@ export class AppConfigService {
     return this.configService.getOrThrow<number>('NSIDC_CACHE_TTL_SECONDS');
   }
 
+  get faostatBulkBaseUrl(): string {
+    return this.configService.getOrThrow<string>('FAOSTAT_BULK_BASE_URL');
+  }
+
+  get faostatCacheTtlSeconds(): number {
+    return this.configService.getOrThrow<number>('FAOSTAT_CACHE_TTL_SECONDS');
+  }
+
   /** Number of trusted reverse-proxy hops in front of the API (Express `trust proxy`). Default: 0. */
   get trustProxyHops(): number {
     return this.configService.get<number>('TRUST_PROXY_HOPS') ?? 0;
