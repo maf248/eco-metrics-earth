@@ -1,3 +1,9 @@
+## [2.35.1](https://github.com/maf248/eco-metrics-earth/compare/v2.35.0...v2.35.1) (2026-12-07)
+
+### Bug Fixes
+
+* **reforestation:** credit the restoration share as computed and cite the report's full title ([8741d3b](https://github.com/maf248/eco-metrics-earth/commit/8741d3b2186c40203daf3fd4fffa9586575f231c))
+
 ## [2.35.0](https://github.com/maf248/eco-metrics-earth/compare/v2.34.0...v2.35.0) (2026-12-07)
 
 ### Features
