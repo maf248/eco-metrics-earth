@@ -124,6 +124,42 @@ test.describe('Data sources page', () => {
       );
     });
 
+    test('should list FAOSTAT as a live provider, the Potapov and mangrove datasets and the cited publications for reforestation', async ({
+      page,
+    }) => {
+      await page.goto(dataSourcesPage.url);
+
+      // FAOSTAT: a live provider with its license and the date of the zip it serves (the fixture's).
+      const providers = page.getByRole('region', { name: 'Live data providers' });
+      const faostat = providers
+        .getByRole('listitem')
+        .filter({ hasText: 'Planted and naturally regenerating forest area by country' })
+        .last();
+      await expect(faostat).toContainText('FAOSTAT');
+      await expect(faostat).toContainText('License: CC BY 4.0');
+      await expect(faostat).toContainText('Last updated by the provider on Oct 2, 2026');
+      await expect(faostat).toContainText('Reforestation');
+
+      // The bundled datasets: tree cover change (Potapov et al.) and Global Mangrove Watch.
+      await expect(page.locator('body')).toContainText(
+        'Net tree cover change 2000 to 2020 (Potapov et al.)',
+      );
+      await expect(page.locator('body')).toContainText(
+        'Mangrove extent, gain and loss (Global Mangrove Watch)',
+      );
+
+      // The cited publications of the restoration and closing-line cards.
+      for (const citation of [
+        'Restoring natural forests is the best way to remove atmospheric carbon',
+        'Multidimensional tropical forest recovery',
+        'Mapping tree density at a global scale',
+        "Restoration Progress Report: Nature's Comeback",
+        'Global potential for natural regeneration in deforested tropical regions',
+      ]) {
+        await expect(page.locator('body')).toContainText(citation);
+      }
+    });
+
     test('should list the OECD plastics outlook, Cottom et al., Lebreton et al. and Kaandorp et al. with their citations', async ({
       page,
     }) => {

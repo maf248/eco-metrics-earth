@@ -40,17 +40,20 @@ async function holdNavigationPayloads(page: Page): Promise<() => void> {
   return release;
 }
 
-async function gotoPlaceholder(page: Page): Promise<void> {
-  await page.goto('/reforestation/');
+/** The page every trip starts from: a live category, so no test depends on a placeholder. */
+const START_URL = '/reforestation/';
+
+async function gotoStart(page: Page): Promise<void> {
+  await page.goto(START_URL);
   await expect(page.getByRole('heading', { level: 1, name: 'Reforestation' })).toBeVisible();
 }
 
-async function openFromPlaceholder(page: Page): Promise<void> {
-  await gotoPlaceholder(page);
+async function openFromStart(page: Page): Promise<void> {
+  await gotoStart(page);
   await delayNavigationPayloads(page);
 }
 
-/** Reforestation is the only placeholder left, so a trip to a placeholder starts on a live page. */
+/** A trip that starts on CO2 Emissions, for the tests that go to Reforestation. */
 async function openFromLiveCategory(page: Page): Promise<void> {
   await page.goto('/co2-emissions/');
   await expect(page.getByRole('heading', { level: 1, name: 'CO2 Emissions' })).toBeVisible();
@@ -72,7 +75,7 @@ function navLink(page: Page, name: string) {
 
 test.describe('Client navigation between categories', () => {
   test('shows the header and the skeletons immediately, then the page', async ({ page }) => {
-    await openFromPlaceholder(page);
+    await openFromStart(page);
 
     await navLink(page, 'CO2 Emissions').click();
 
@@ -91,23 +94,13 @@ test.describe('Client navigation between categories', () => {
   });
 
   test('keeps the footer below the viewport during a navigation', async ({ page }) => {
-    await openFromPlaceholder(page);
+    await openFromStart(page);
     await navLink(page, 'Global Temperature').click();
 
     await expect(page.getByTestId('pending-category')).toBeVisible();
     const footer = await page.getByRole('contentinfo').boundingBox();
     const viewport = page.viewportSize();
     expect(footer?.y).toBeGreaterThanOrEqual(viewport?.height ?? Number.POSITIVE_INFINITY);
-  });
-
-  test('shows no skeleton on the way to a placeholder category', async ({ page }) => {
-    await openFromLiveCategory(page);
-    await navLink(page, 'Reforestation').click();
-
-    const pending = page.getByTestId('pending-category');
-    await expect(pending.getByRole('heading', { level: 1, name: 'Reforestation' })).toBeVisible();
-    await expect(pending.getByText('Reforestation metrics — coming soon.')).toBeVisible();
-    await expect(page.getByTestId('category-data-skeleton')).toHaveCount(0);
   });
 
   test('shows the progress bar only when the navigation is slow', async ({ page }) => {
@@ -145,7 +138,7 @@ test.describe('Client navigation between categories', () => {
   });
 
   test('replaces the skeletons within the good layout shift threshold', async ({ page }) => {
-    await openFromPlaceholder(page);
+    await openFromStart(page);
     await page.evaluate(() => {
       const record = window as unknown as { layoutShift: number };
       record.layoutShift = 0;
@@ -220,6 +213,12 @@ test.describe('Client navigation between categories', () => {
         content: 'echart',
       },
       {
+        name: 'Reforestation',
+        slug: 'reforestation',
+        skeleton: 'chart-skeleton',
+        content: 'echart',
+      },
+      {
         name: 'Water Footprint',
         slug: 'water-footprint',
         skeleton: 'product-list-skeleton',
@@ -237,15 +236,23 @@ test.describe('Client navigation between categories', () => {
     for (const { name, slug, skeleton, content, card } of cases) {
       test(`lines the skeleton of ${slug} up with the page at ${width}px`, async ({ page }) => {
         await page.setViewportSize({ width, height: 900 });
-        await gotoPlaceholder(page);
+        // The start page is Reforestation itself, so its own trip starts on CO2 Emissions.
+        if (slug === 'reforestation') {
+          await page.goto('/co2-emissions/');
+          await expect(
+            page.getByRole('heading', { level: 1, name: 'CO2 Emissions' }),
+          ).toBeVisible();
+        } else {
+          await gotoStart(page);
+        }
         const release = await holdNavigationPayloads(page);
 
         // Keyboard activation: on phones the dev server's indicator covers the first item of the
         // bottom navigation, and pointer clicks on links are covered by the tests above.
         await navLink(page, name).press('Enter');
-        const placeholder = page.getByTestId(skeleton).first();
-        await expect(placeholder).toBeVisible();
-        const expected = await placeholder.boundingBox();
+        const skeletonBlock = page.getByTestId(skeleton).first();
+        await expect(skeletonBlock).toBeVisible();
+        const expected = await skeletonBlock.boundingBox();
         release();
 
         await expect(page).toHaveURL(new RegExp(`/${slug}/$`), { timeout: 30_000 });
@@ -254,7 +261,7 @@ test.describe('Client navigation between categories', () => {
         const target = (card ? card(page) : page).getByTestId(content).first();
         await expect(target).toBeVisible({ timeout: 20_000 });
 
-        // Polled: the placeholder has no box while the chart takes its place.
+        // Polled: the skeleton has no box while the chart takes its place.
         await expect
           .poll(async () => Math.abs(((await target.boundingBox())?.y ?? 0) - (expected?.y ?? 0)))
           .toBeLessThanOrEqual(SKELETON_DRIFT_PX);

@@ -1,7 +1,7 @@
 import { listCountryEntityCodes } from '@eco-metrics/shared';
 
 import { ProviderDataError } from '../../src/common/errors/provider-error';
-import { FAO_FRA_ORIGIN } from '../../src/modules/deforestation/deforestation.constants';
+import { FAO_FRA_ORIGIN } from '../../src/common/origins/fao';
 import {
   buildForestAreaData,
   type BuildForestAreaInput,

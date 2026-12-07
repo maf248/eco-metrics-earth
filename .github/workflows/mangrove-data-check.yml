@@ -1,0 +1,49 @@
+# Monthly check of the Global Mangrove Watch release behind the bundled mangroves dataset. The
+# dataset is static and refreshed by hand (see docs/data-sources/reforestation.md), so this only
+# opens an issue when Zenodo has a newer version. Scheduled workflows run on the default branch
+# only. It never deploys or pushes.
+name: Mangrove data check
+
+on:
+  schedule:
+    - cron: '17 9 2 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: mangrove-data-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    name: Check source
+    runs-on: ubuntu-latest
+    env:
+      ISSUE_TITLE: 'Mangroves dataset: new Global Mangrove Watch version available'
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: '.nvmrc'
+
+      - name: Check the source
+        id: check
+        run: node scripts/check-mangroves-source.mjs --body-file "$RUNNER_TEMP/issue.md"
+
+      - name: Open an issue
+        if: steps.check.outputs.changed == 'true'
+        run: |
+          existing=$(gh issue list --state open --search "in:title \"$ISSUE_TITLE\"" --json title \
+            --jq "[.[] | select(.title == env.ISSUE_TITLE)] | length")
+          if [ "$existing" != "0" ]; then
+            echo "An open issue with this title already exists; not opening another."
+          else
+            gh issue create --title "$ISSUE_TITLE" --body-file "$RUNNER_TEMP/issue.md"
+          fi

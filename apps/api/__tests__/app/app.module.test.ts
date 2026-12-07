@@ -57,10 +57,13 @@ describe('AppModule', () => {
       'plastic-pollution-floating-plastic',
       'plastic-pollution-great-pacific-garbage-patch',
       'plastic-pollution-oecd',
+      'reforestation-cited-figures',
+      'reforestation-mangroves',
+      'reforestation-potapov',
       'waste-recycling',
       'water-footprint',
     ]);
-    expect(catalog.datasets[7].publications).toEqual([
+    expect(catalog.datasets[10].publications).toEqual([
       expect.objectContaining({
         publishedYear: 2026,
         license: { name: 'CC BY 4.0', url: 'https://creativecommons.org/licenses/by/4.0/' },
@@ -68,6 +71,7 @@ describe('AppModule', () => {
     ]);
     expect(catalog.providers.map(({ id, categories }) => ({ id, categories }))).toEqual([
       { id: 'copernicus-climate-pulse', categories: ['ocean-health'] },
+      { id: 'faostat', categories: ['reforestation'] },
       { id: 'gbif', categories: ['endangered-species'] },
       { id: 'noaa-lsa', categories: ['ocean-health'] },
       { id: 'nsidc', categories: ['glacier-melting'] },
@@ -82,6 +86,7 @@ describe('AppModule', () => {
           'global-temperature',
           'ocean-health',
           'plastic-pollution',
+          'reforestation',
         ],
       },
       { id: 'wgms', categories: ['glacier-melting'] },

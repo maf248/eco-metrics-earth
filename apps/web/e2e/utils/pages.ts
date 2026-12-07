@@ -30,6 +30,7 @@ export const LIVE_CATEGORY_SLUGS: EcoCategory[] = [
   'deforestation',
   'ocean-health',
   'co2-emissions',
+  'reforestation',
   'glacier-melting',
   'plastic-pollution',
   'energy-sources',
@@ -62,12 +63,12 @@ export const privacyPage = {
   fullTitle: 'Privacy | eco-metrics earth',
 };
 
-/** Per-category meta descriptions: a placeholder category and the live data pages. */
+/** Per-category meta descriptions of the live data pages. */
 export const CATEGORY_DESCRIPTION_SAMPLES = {
   'air-quality':
     'Air pollution by country since 1998: PM2.5 against the WHO guideline, years of life lost, who improved and where it comes from. Data from SatPM and AQLI.',
   reforestation:
-    'Reforestation data is coming to eco-metrics earth: how much forest is being restored or planted, and where it is happening.',
+    'Reforestation data: planted vs natural forest, forest expansion by country, restoration pledges and mangroves. Data from FAO, Our World in Data and GMW.',
   'co2-emissions':
     'CO2 emissions by country since 1950: a world map and ranking of emissions per person, and yearly totals for every country. Data from Our World in Data.',
   'global-temperature':
@@ -96,6 +97,7 @@ export const CATEGORY_METADATA_TITLES = {
   'air-quality': 'Air Pollution by Country (PM2.5)',
   'co2-emissions': 'CO2 Emissions by Country',
   deforestation: 'Forest Area & Tree Cover Loss by Country',
+  reforestation: 'Reforestation Data by Country',
   'endangered-species': 'Endangered Species & IUCN Red List Data',
   'global-temperature': 'Global Temperature Anomalies by Country',
   'ocean-health': 'Ocean Temperature, Sea Level & pH Data',

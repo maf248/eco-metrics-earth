@@ -208,6 +208,16 @@ test.describe('Deforestation page', () => {
       await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
     });
 
+    test('should link to reforestation among its related topics', async ({ page }) => {
+      await page.goto(PAGE_URL);
+
+      const related = page.getByTestId('related-category-links');
+      await expect(related.getByRole('link', { name: /^Reforestation/ })).toHaveAttribute(
+        'href',
+        '/reforestation/',
+      );
+    });
+
     test('should not overflow horizontally', { tag: '@smoke' }, async ({ page }) => {
       await page.goto(PAGE_URL);
       await showExplorerChart(page);

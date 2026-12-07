@@ -1,0 +1,46 @@
+{
+  "data": [
+    {
+      "name": "Australia",
+      "location_type": "country",
+      "iso": "AUS",
+      "location_id": "48287653-09c8-5cfd-95b8-6a5b66b600bb",
+      "id": 2441
+    },
+    {
+      "name": "Brazil",
+      "location_type": "country",
+      "iso": "BRA",
+      "location_id": "2381ce0a-de27-5ee6-85fe-08a57acb21f0",
+      "id": 1985
+    },
+    {
+      "name": "Indonesia",
+      "location_type": "country",
+      "iso": "IDN",
+      "location_id": "93c5af96-d481-5ffa-bf9c-9bb4fb1fe2bc",
+      "id": 3384
+    },
+    {
+      "name": "United Arab Emirates",
+      "location_type": "country",
+      "iso": "ARE",
+      "location_id": "7ec6ba5a-73a9-5911-8f47-107a5ac4e750",
+      "id": 3123
+    },
+    {
+      "name": "5-02-031",
+      "location_type": "wdpa",
+      "iso": "NZL",
+      "location_id": "e89f1a65-6ca1-59a3-ab84-38bf25f12ee6",
+      "id": 4434
+    },
+    {
+      "name": "Worldwide",
+      "location_type": "worldwide",
+      "iso": "WORLDWIDE",
+      "location_id": "worldwide",
+      "id": 4688
+    }
+  ]
+}

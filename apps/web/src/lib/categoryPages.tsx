@@ -34,6 +34,10 @@ import {
   type ProviderPayload,
   type SectionState,
 } from '@/components/ProviderBackedContent';
+import {
+  ReforestationContent,
+  type ReforestationPayloads,
+} from '@/components/reforestation/ReforestationContent';
 import { WasteRecyclingContent } from '@/components/waste-recycling/WasteRecyclingContent';
 import { WaterFootprintContent } from '@/components/water-footprint/WaterFootprintContent';
 import {
@@ -71,6 +75,15 @@ import {
   OECD_PROVIDER_NAME,
 } from '@/lib/plasticPollution';
 import { evaluateFreshness, type FreshnessThresholds } from '@/lib/providerFreshness';
+import {
+  FAOSTAT_PROVIDER_NAME,
+  getForestComposition,
+  getForestExpansion,
+  getMangroves,
+  getRestoration,
+  MANGROVES_PROVIDER_NAME,
+  RESTORATION_PROVIDER_NAME,
+} from '@/lib/reforestation';
 import { reportSectionFailure } from '@/lib/sectionFailureReporter';
 import { getWasteRecycling } from '@/lib/wasteRecycling';
 import { getWaterFootprint } from '@/lib/waterFootprint';
@@ -291,6 +304,9 @@ const AQLI_PROVIDER_NAME = 'Energy Policy Institute at the University of Chicago
 const SATPM_PROVIDER_NAME = 'SatPM, Washington University in St. Louis';
 const PM25_SOURCES_PROVIDER_NAME = 'McDuffie et al. 2021, Nature Communications';
 
+/** Annual sources (FAOSTAT, FAO assessment through OWID): silent for about two months. */
+const REFORESTATION_FRESHNESS = { silentDays: 60, noticeDays: 400 } as const;
+
 /**
  * Categories with live data. A category absent here renders the "coming soon"
  * placeholder and is pre-rendered at build time; adding an entry is all it takes
@@ -445,6 +461,30 @@ export const CATEGORY_PAGES: Partial<Record<EcoCategory, CategoryPageDefinition>
       ),
     },
   ),
+  // Two annual live sections (FAOSTAT and OWID) and two bundled ones, which are always fresh.
+  [ECO_CATEGORIES.REFORESTATION]: defineSectionedProviderCategoryPage<ReforestationPayloads>({
+    sections: {
+      // Annual data: a stale snapshot is normal for months and hidden only after over a year.
+      composition: {
+        provider: {
+          name: FAOSTAT_PROVIDER_NAME,
+          freshness: REFORESTATION_FRESHNESS,
+        },
+        load: getForestComposition,
+      },
+      expansion: {
+        provider: { name: OWID_PROVIDER_NAME, freshness: REFORESTATION_FRESHNESS },
+        load: getForestExpansion,
+      },
+      restoration: { provider: { name: RESTORATION_PROVIDER_NAME }, load: getRestoration },
+      mangroves: { provider: { name: MANGROVES_PROVIDER_NAME }, load: getMangroves },
+    },
+    Content: ({ states }) => (
+      <div className="mt-8 w-full flex justify-center">
+        <ReforestationContent states={states} />
+      </div>
+    ),
+  }),
   [ECO_CATEGORIES.ENERGY_SOURCES]: defineProviderCategoryPage({
     provider: { name: OWID_PROVIDER_NAME },
     load: getEnergySources,

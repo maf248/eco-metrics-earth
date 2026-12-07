@@ -1,0 +1,14 @@
+{
+  "data": {
+    "restoration_potential_score": 68,
+    "restorable_area": 818309.0392280952,
+    "restorable_area_perc": 5.556365163306854,
+    "mangrove_area_extent": 14727416.488607474
+  },
+  "metadata": {
+    "location_id": "worldwide",
+    "year": [2020],
+    "units": { "restoration_potential_score": "%", "restorable_area": "ha", "mangrove_area": "ha" },
+    "note": null
+  }
+}

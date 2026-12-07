@@ -138,7 +138,7 @@ eco-metrics-earth/
 │   ├── api/                     # NestJS BFF (deployed to Cloud Run)
 │   │   └── src/
 │   │       ├── app/             # AppModule, global pipeline helper
-│   │       ├── health/          # Liveness (GET /api/v1/health) + dependencies check (GET /api/v1/health/dependencies)
+│   │       ├── health/          # Liveness (GET /api/v1/health) + dependencies check (GET /api/v1/health/dependencies, eight providers)
 │   │       ├── modules/         # Per-category eco modules
 │   │       │   ├── providers/owid/   # Cached OWID provider client (Grapher CSV + API v1 JSON)
 │   │       │   ├── providers/copernicus-climate-pulse/ # Cached Copernicus Climate Pulse client (daily SST CSV) + its data-source status
@@ -154,6 +154,7 @@ eco-metrics-earth/
 │   │       │   ├── ocean-health/     # Ocean health module: five endpoints, one per section and provider (Copernicus, OWID, NOAA LSA)
 │   │       │   ├── glacier-melting/    # Glacier melting module: four endpoints, two from the bundled GlaMBIE dataset and two from live providers (WGMS, NSIDC)
 │   │       │   ├── plastic-pollution/  # Plastic pollution module: five endpoints, four from the bundled OECD dataset and one live (Cottom et al. through OWID)
+│   │       │   ├── reforestation/      # Reforestation module: four endpoints, FAOSTAT planted vs natural forest and FAO FRA expansion through OWID (live), cited figures with the Potapov et al. dataset and Global Mangrove Watch mangroves (three bundled JSON files)
 │   │       │   ├── waste-recycling/  # Module, controller, service + static World Bank dataset (data/)
 │   │       │   ├── data-sources/     # Catalog of sources
 │   │       │   └── water-footprint/  # Module, controller, service + static dataset (data/)
@@ -164,7 +165,7 @@ eco-metrics-earth/
 │       ├── e2e/                 # Playwright E2E tests
 │       └── src/
 │           ├── app/             # Routes, layouts, pages
-│           ├── components/      # Reusable UI components (charts/, air-quality/, co2-emissions/, global-temperature/, deforestation/, endangered-species/, energy-sources/, glacier-melting/, ocean-health/, waste-recycling/, country explorer, year and row data tables, data attribution)
+│           ├── components/      # Reusable UI components (charts/, air-quality/, co2-emissions/, global-temperature/, deforestation/, endangered-species/, energy-sources/, glacier-melting/, reforestation/, ocean-health/, waste-recycling/, country explorer, year and row data tables, data attribution)
 │           └── lib/             # Utilities and helpers (BFF fetch, category page registry)
 ├── packages/
 │   └── shared/                  # @eco-metrics/shared
@@ -184,6 +185,7 @@ eco-metrics-earth/
 │           ├── metric-series.ts            # MetricPoint + MetricSeries time-series shapes
 │           ├── glacier-melting.ts          # Glacier melting wire types (GlaMBIE, reference glaciers, sea ice)
 │           ├── plastic-pollution.ts        # Plastic pollution wire types (OECD use, waste, leakage, outlook; Cottom et al. countries)
+│           ├── reforestation.ts            # Reforestation wire types (planted and natural forest, FRA expansion by period, mangroves, cited figures, Potapov dataset)
 │           ├── ocean-health.ts             # Ocean health wire types (daily SST, annual anomaly, heat content, sea level, pH)
 │           ├── waste-recycling.ts          # Waste & recycling wire types (generation, treatment, composition, world summary)
 │           └── water-footprint.ts          # Water-footprint product, category and water-type types
@@ -194,7 +196,7 @@ eco-metrics-earth/
 │   └── changes/                 # Per-change: proposal, design, specs, tasks
 │       └── archive/             # Completed changes moved here via /opsx:archive
 ├── postman/                     # Postman collections (collections/, environments/) for data provider APIs
-├── scripts/                     # Helper scripts (Vercel ignore step, PWA icons)
+├── scripts/                     # Helper scripts (Vercel ignore step, PWA icons, bundled dataset generators and source checks, among them `data:mangroves` and `data:reforestation`)
 ├── Dockerfile                   # Multi-stage image for apps/api (Cloud Run)
 ├── vercel.json                  # Vercel build config for apps/web
 ├── .nvmrc                       # Node.js v24
@@ -238,6 +240,10 @@ eco-metrics-earth/
 | `GET`  | `/api/v1/plastic-pollution/leakage`                | Plastic leaked to rivers, lakes and the ocean and their accumulated stock, 2000-2019, the 2019 leakage to the environment and the cited garbage patch and floating plastic figures (OECD, Lebreton et al., Kaandorp et al.)                                                                                                                                                                    |
 | `GET`  | `/api/v1/plastic-pollution/countries`              | Plastic pollution in 2020 by country: total, per person and plastic waste per person (Cottom et al. through OWID)                                                                                                                                                                                                                                                                              |
 | `GET`  | `/api/v1/plastic-pollution/outlook`                | Three scenarios to 2060 for plastics use, waste, leakage and stock, world (OECD)                                                                                                                                                                                                                                                                                                               |
+| `GET`  | `/api/v1/reforestation/forest-composition`         | Planted and naturally regenerating forest area per year, 1990-2025 (hectares), World and about 180 countries (FAOSTAT, live)                                                                                                                                                                                                                                                                   |
+| `GET`  | `/api/v1/reforestation/forest-expansion`           | Forest expansion, afforestation and deforestation by country in the five FAO FRA 2025 reporting periods (hectares per year; no World row) (FAO through OWID, live)                                                                                                                                                                                                                             |
+| `GET`  | `/api/v1/reforestation/restoration`                | Restoration pledges and potential, forest carbon sink, recovery and tree count (cited figures) and the Potapov et al. net tree cover change 2000-2020 by country (bundled)                                                                                                                                                                                                                     |
+| `GET`  | `/api/v1/reforestation/mangroves`                  | Mangrove extent, gain and loss per year, 1985-2025 (km²), World and every country with data (Global Mangrove Watch v4.1.12, bundled)                                                                                                                                                                                                                                                           |
 | `GET`  | `/api/v1/waste-recycling`                          | Municipal waste of every country and the world (World Bank What a Waste 3.0, bundled static dataset): generation in 2022 and projected to 2050, treatment and composition shares, with the World Bank attribution                                                                                                                                                                              |
 | `GET`  | `/api/v1/water-footprint/products`                 | Static product water-footprint dataset (60 products, with citations), with attribution in `meta` — optional `category` filter (`food-beverages`, `textiles`, `technology`, `manufactured`, `digital-computing`, `vehicles`, `energy-extractives`)                                                                                                                                              |
 | `GET`  | `/api/v1/data-sources`                             | Catalog of the data sources in use (live providers with the upstream origins of their data, and static datasets with their publications)                                                                                                                                                                                                                                                       |
@@ -320,6 +326,8 @@ cp apps/web/.env.example apps/web/.env.local
 | `WGMS_CACHE_TTL_SECONDS`                     | `604800`                                                     | In-memory cache TTL for the parsed WGMS file, in seconds (3 600–2 592 000 = 30 days)                                                                                                                                                                        |
 | `NSIDC_BASE_URL`                             | `https://noaadata.apps.nsidc.org/NOAA/G02135`                | NSIDC Sea Ice Index base URL (daily extent and climatology CSVs); must not end with a trailing slash                                                                                                                                                        |
 | `NSIDC_CACHE_TTL_SECONDS`                    | `21600`                                                      | In-memory cache TTL for the parsed NSIDC files, in seconds (3 600–604 800 = 7 days)                                                                                                                                                                         |
+| `FAOSTAT_BULK_BASE_URL`                      | `https://bulks-faostat.fao.org/production`                   | FAOSTAT bulk download base URL (Land Use zip with planted and naturally regenerating forest); must not end with a trailing slash                                                                                                                            |
+| `FAOSTAT_CACHE_TTL_SECONDS`                  | `604800`                                                     | In-memory cache TTL for the parsed FAOSTAT file, in seconds (3 600–2 592 000 = 30 days)                                                                                                                                                                     |
 | `TRUST_PROXY_HOPS`                           | `0`                                                          | Trusted reverse-proxy hops in front of the API (Express `trust proxy`). Cloud Run uses `1` (set by the deploy workflow)                                                                                                                                     |
 | `SNAPSHOT_BUCKET`                            | —                                                            | Optional GCS bucket for provider snapshots (empty/unset disables persistence). When OWID is down the API serves the last stored payload with `meta.stale: true` instead of a 502. Set by the deploy workflow from the `SNAPSHOT_BUCKET` repository variable |
 | `SNAPSHOT_PREFIX`                            | —                                                            | Object prefix of the environment inside the bucket (kebab-case, `production` or `development`); required when `SNAPSHOT_BUCKET` is set, set by the deploy workflow                                                                                          |

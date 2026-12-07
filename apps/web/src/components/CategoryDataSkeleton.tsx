@@ -81,7 +81,7 @@ function FigureGrid({
       <ul
         className={columns === 3 ? 'grid lg:grid-cols-3 lg:gap-8' : 'grid sm:grid-cols-2 sm:gap-8'}
       >
-        {figures.map(({ label, value, lines, note, source }) => (
+        {figures.map(({ label, value, lines, note, source, disclosure }) => (
           <li
             key={label}
             className={`border-t border-line-divider py-6 first:border-t-0 first:pt-0 last:pb-0 ${columns === 3 ? 'lg:border-t-0 lg:py-0' : 'sm:border-t-0 sm:py-0'}`}
@@ -107,6 +107,11 @@ function FigureGrid({
             {source && (
               <p className="mt-2 text-xs">
                 <Bars>{source}</Bars>
+              </p>
+            )}
+            {disclosure && (
+              <p className="mt-1 flex min-h-11 items-center justify-center px-1 text-sm">
+                <Bars>{disclosure}</Bars>
               </p>
             )}
           </li>
@@ -138,6 +143,7 @@ function Control({
 
 function Explorer({
   heading,
+  intro,
   chartTitle,
   subtitle,
   hasMeasureToggle,
@@ -149,7 +155,14 @@ function Explorer({
       <p className="mb-4 text-xl font-semibold">
         <Bars>{heading}</Bars>
       </p>
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+      {intro && (
+        <p className="text-sm">
+          <Bars>{intro}</Bars>
+        </p>
+      )}
+      <div
+        className={`${intro ? 'mt-4 ' : ''}flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between`}
+      >
         <Control label="Country" className="w-full max-w-sm" box="h-11" />
         {hasMeasureToggle && <Control label="Measure" className="w-52" box="h-13.5" />}
       </div>

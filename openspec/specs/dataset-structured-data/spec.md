@@ -88,5 +88,11 @@ Every category page with live data, `/data-sources/` and `/privacy/` SHALL serve
 
 #### Scenario: Placeholder category
 
-- **WHEN** the raw HTML of `/reforestation/` is fetched
+- **GIVEN** a category without live data (a test double; none ships today)
+- **WHEN** its page renders
 - **THEN** it has no JSON-LD block
+
+#### Scenario: Reforestation
+
+- **WHEN** the raw HTML of `/reforestation/` is fetched
+- **THEN** it has one `BreadcrumbList` whose second item is `Reforestation` at `{siteUrl}/reforestation/`

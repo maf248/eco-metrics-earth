@@ -3,6 +3,7 @@ import {
   formatTwh,
   formatCompact,
   formatPerCapita,
+  formatThousandHectaresValue,
   formatTotal,
   formatTwoDecimals,
   TINY_PER_CAPITA_LABEL,
@@ -78,5 +79,18 @@ describe('formatTwoDecimals', () => {
     [0, '0.00'],
   ])('should format %p as %p', (value, expected) => {
     expect(formatTwoDecimals(value)).toBe(expected);
+  });
+});
+
+describe('formatThousandHectaresValue', () => {
+  it.each([
+    [0, '0'],
+    [0.41, '0.4'],
+    [9.96, '10.0'],
+    [10, '10'],
+    [1250, '1,250'],
+    [-0.4, '-0.4'],
+  ])('should format %p as %p', (value, expected) => {
+    expect(formatThousandHectaresValue(value)).toBe(expected);
   });
 });

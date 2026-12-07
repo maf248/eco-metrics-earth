@@ -6,6 +6,7 @@ import { AppConfigModule } from '../config/app-config.module';
 
 import { CopernicusClimatePulseHealthIndicator } from './copernicus-climate-pulse.health-indicator';
 import { DependenciesHealthController } from './dependencies-health.controller';
+import { FaostatHealthIndicator } from './faostat.health-indicator';
 import { GbifHealthIndicator } from './gbif.health-indicator';
 import { HealthController } from './health.controller';
 import { NoaaLsaHealthIndicator } from './noaa-lsa.health-indicator';
@@ -25,6 +26,7 @@ import { WorldBankHealthIndicator } from './world-bank.health-indicator';
     WorldBankHealthIndicator,
     WgmsHealthIndicator,
     NsidcHealthIndicator,
+    FaostatHealthIndicator,
   ],
 })
 export class HealthModule {}

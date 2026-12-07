@@ -21,6 +21,7 @@ module.exports = {
         { input: './src/modules/air-quality/data', output: 'data', glob: '**/*' },
         { input: './src/modules/glacier-melting/data', output: 'data', glob: '**/*' },
         { input: './src/modules/plastic-pollution/data', output: 'data', glob: '**/*' },
+        { input: './src/modules/reforestation/data', output: 'data', glob: '**/*' },
       ],
       optimization: false,
       outputHashing: 'none',

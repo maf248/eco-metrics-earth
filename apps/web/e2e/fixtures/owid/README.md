@@ -98,3 +98,23 @@ is populated and the API passes its 150-country check.
 
 Hand edits: Africa and High-income rows were added to the first CSV and the per person value of Nauru
 was blanked in the second, to exercise the allowlist and the blank-value path.
+
+## Reforestation (FAO FRA 2025 table 1d)
+
+Copies of the API test fixtures in `apps/api/__tests__/fixtures/reforestation/`, captured by hand on
+6 Dec 2026 from the exact URLs the API reads (`https://ourworldindata.org/grapher/<slug>.csv` with
+`csvType=filtered`, `useColumnShortNames=true`, `tab=chart` and an explicit `country` allowlist, and
+`https://api.ourworldindata.org/v1/indicators/<id>.metadata.json`; the query string is ignored by the
+fixture server). They hold the real values of the five FRA 2025 reporting periods (the OWID years
+1990, 2000, 2010, 2015 and 2020) for 127 to 139 countries, no World and no region, so the API passes
+its check of 100 countries and 50 per period.
+
+- `annual-forest-expansion.csv` (`_1d_expansion`), `annual-afforestation.csv` (`_1d_afforestation`)
+  and `annual-deforestation.csv` (`_1d_deforestation`), hectares per year. Brazil reports 0 expansion
+  from 2010-2015 and Algeria has a value in every period; Angola, Australia, Azerbaijan, Bangladesh
+  and others appear in only some periods, which exercises the missing-period path.
+- `indicator-1129222-metadata.json`, `indicator-1129224-metadata.json` and
+  `indicator-1129225-metadata.json` (`https://api.ourworldindata.org/v1/indicators/<id>.metadata.json`,
+  `updatedAt` 2026-08-12): the unit `hectares per year` the API checks, plus `origins`.
+
+No hand edits.

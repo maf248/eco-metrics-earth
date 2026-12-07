@@ -23,8 +23,26 @@ import { FOREST_PAYLOAD, TREE_COVER_LOSS_PAYLOAD } from '../../fixtures/deforest
 import { ENERGY_FIXTURE, ENERGY_META } from '../../fixtures/energySources';
 import { TEMPERATURE_FIXTURE, TEMPERATURE_META } from '../../fixtures/globalTemperature';
 import { WASTE_FIXTURE, WASTE_META } from '../../fixtures/wasteRecycling';
+import { PLACEHOLDER_CATEGORY } from '../../fixtures/withoutCategory';
 
 jest.mock('@sentry/nextjs', () => ({ captureException: jest.fn() }));
+// A "coming soon" placeholder exists only as a test double: the registry and the skeleton record
+// leave out one category, so the placeholder behavior stays covered with every real category live.
+jest.mock('@/lib/categoryPages', () => {
+  const actual = jest.requireActual<typeof import('@/lib/categoryPages')>('@/lib/categoryPages');
+  const { withoutCategory } = jest.requireActual<typeof import('../../fixtures/withoutCategory')>(
+    '../../fixtures/withoutCategory',
+  );
+  return { ...actual, CATEGORY_PAGES: withoutCategory(actual.CATEGORY_PAGES) };
+});
+jest.mock('@/lib/categorySkeletons', () => {
+  const actual =
+    jest.requireActual<typeof import('@/lib/categorySkeletons')>('@/lib/categorySkeletons');
+  const { withoutCategory } = jest.requireActual<typeof import('../../fixtures/withoutCategory')>(
+    '../../fixtures/withoutCategory',
+  );
+  return { ...actual, CATEGORY_SKELETONS: withoutCategory(actual.CATEGORY_SKELETONS) };
+});
 jest.mock('@/lib/waterFootprint', () => ({
   getWaterFootprint: jest.fn().mockResolvedValue({
     products: [
@@ -225,7 +243,7 @@ describe('generateMetadata', () => {
     const metadata = await generateMetadata({
       params: Promise.resolve({ category: 'reforestation' }),
     });
-    expect(metadata.title).toBe('Reforestation');
+    expect(metadata.title).toBe('Reforestation Data by Country');
   });
 
   it('should mark a placeholder category as noindex, follow', async () => {
@@ -333,7 +351,7 @@ describe('generateMetadata', () => {
     const metadata = await generateMetadata({
       params: Promise.resolve({ category: 'reforestation' }),
     });
-    expect(metadata.openGraph?.title).toBe('Reforestation');
+    expect(metadata.openGraph?.title).toBe('Reforestation Data by Country');
   });
 
   it('should include openGraph url matching the canonical URL for reforestation', async () => {
@@ -355,7 +373,7 @@ describe('generateMetadata', () => {
       {
         ...OG_IMAGE,
         url: '/reforestation/og-image.png',
-        alt: 'eco-metrics earth | Reforestation',
+        alt: 'eco-metrics earth | Reforestation Data by Country',
       },
     ]);
   });
@@ -432,23 +450,8 @@ describe('generateStaticParams', () => {
     });
   });
 
-  it('should return every category except the ones with a registry entry', async () => {
-    const params = await generateStaticParams();
-    expect(params).toHaveLength(1);
-    expect(params).not.toContainEqual({ category: ECO_CATEGORIES.WATER_FOOTPRINT });
-    expect(params).not.toContainEqual({ category: ECO_CATEGORIES.CO2_EMISSIONS });
-    expect(params).not.toContainEqual({ category: ECO_CATEGORIES.GLOBAL_TEMPERATURE });
-    expect(params).not.toContainEqual({ category: ECO_CATEGORIES.ENERGY_SOURCES });
-    expect(params).not.toContainEqual({ category: ECO_CATEGORIES.WASTE_RECYCLING });
-    expect(params).not.toContainEqual({ category: ECO_CATEGORIES.DEFORESTATION });
-    expect(params).not.toContainEqual({ category: ECO_CATEGORIES.OCEAN_HEALTH });
-    expect(params).not.toContainEqual({ category: ECO_CATEGORIES.AIR_QUALITY });
-    expect(params).not.toContainEqual({ category: ECO_CATEGORIES.ENDANGERED_SPECIES });
-    expect(params).not.toContainEqual({ category: ECO_CATEGORIES.GLACIER_MELTING });
-  });
-
-  it('should never be empty, because the route needs one param to pre-render without the BFF', async () => {
-    expect((await generateStaticParams()).length).toBeGreaterThan(0);
+  it('should list the categories without a registry entry', async () => {
+    expect(await generateStaticParams()).toEqual([{ category: PLACEHOLDER_CATEGORY }]);
   });
 });
 

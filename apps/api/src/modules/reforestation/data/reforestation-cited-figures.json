@@ -1,0 +1,131 @@
+{
+  "fra": {
+    "values": [
+      { "measure": "expansion", "period": "2015-2025", "millionHectaresPerYear": 6.78 },
+      { "measure": "expansion", "period": "2000-2015", "millionHectaresPerYear": 9.88 },
+      { "measure": "deforestation", "period": "2015-2025", "millionHectaresPerYear": 10.9 },
+      { "measure": "deforestation", "period": "1990-2000", "millionHectaresPerYear": 17.6 },
+      { "measure": "netLoss", "period": "2015-2025", "millionHectaresPerYear": 4.12 },
+      { "measure": "netLoss", "period": "1990-2000", "millionHectaresPerYear": 10.7 }
+    ],
+    "origin": {
+      "producer": "Food and Agriculture Organization of the United Nations",
+      "title": "Global Forest Resources Assessment 2025",
+      "url": "https://www.fao.org/forest-resources-assessment/en",
+      "license": {
+        "name": "CC BY 4.0",
+        "url": "https://www.fao.org/contact-us/terms/db-terms-of-use/en"
+      },
+      "notice": "FAO. 2025. Global Forest Resources Assessment 2025. https://www.fao.org/forest-resources-assessment/en. Licence: CC-BY-4.0. Figure cited from the source, not modified.",
+      "citation": "Food and Agriculture Organization of the United Nations (2025). Global Forest Resources Assessment 2025. Rome. https://www.fao.org/forest-resources-assessment/en",
+      "disclaimer": "The FAO has not participated in, sponsored, approved or endorsed this use of its data."
+    }
+  },
+  "pledges": {
+    "documentedMillionHectares": 252,
+    "documentedCountries": 149,
+    "pledgedMillionHectares": 1000,
+    "documentedShare": 0.25,
+    "largestCountry": { "name": "China", "code": "CHN", "millionHectares": 127.4 },
+    "bonnChallenge": { "millionHectares": 350, "year": 2030 },
+    "reportDate": "2026-10-29",
+    "origin": {
+      "producer": "UNEP, FAO and the CBD Secretariat",
+      "title": "Restoration Progress Report: Nature's Comeback",
+      "url": "https://www.unep.org/en/publications/report/restoration-progress-report-natures-comeback-scaling-ecosystem-restoration",
+      "license": {
+        "name": "Publisher terms (UNEP)",
+        "url": "https://www.unep.org/en/publications/report/restoration-progress-report-natures-comeback-scaling-ecosystem-restoration"
+      },
+      "notice": "Figure cited from the source, not modified. The Bonn Challenge target (350 million hectares by 2030) is the one stated by the Bonn Challenge.",
+      "citation": "United Nations Environment Programme, Food and Agriculture Organization of the United Nations and Secretariat of the Convention on Biological Diversity (2026). Restoration Progress Report: Nature's Comeback. 29 October 2026."
+    }
+  },
+  "potential": {
+    "millionHectares": 215,
+    "gigatonnesCarbon": 23.4,
+    "gigatonnesCarbonRange": [21.1, 25.7],
+    "years": 30,
+    "topCountriesShare": 0.52,
+    "topCountries": ["Brazil", "Indonesia", "China", "Mexico", "Colombia"],
+    "origin": {
+      "producer": "Williams et al.",
+      "title": "Global potential for natural regeneration in deforested tropical regions",
+      "url": "https://doi.org/10.1038/s41586-024-08106-4",
+      "license": {
+        "name": "CC BY-NC-ND 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc-nd/4.0/"
+      },
+      "notice": "Figure cited from the source, not modified",
+      "citation": "Williams, B. A., Beyer, H. L., Fagan, M. E., Chazdon, R. L., Schmoeller, M., Sprenkle-Hyppolite, S., Griscom, B. W., Watson, J. E. M., Tedesco, A. M., Gonzalez-Roglich, M., Daldegan, G. A., Bodin, B., Celentano, D., Wilson, S. J., Rhodes, J. R., Alexandre, N. S., Kim, D. H., Bastos, D. and Crouzeilles, R. et al. (2024). Global potential for natural regeneration in deforested tropical regions. Nature 636, 131-137. doi:10.1038/s41586-024-08106-4."
+    }
+  },
+  "carbon": {
+    "grossRemovals": 15.6,
+    "grossEmissions": 8.1,
+    "netSink": 7.6,
+    "startYear": 2001,
+    "endYear": 2019,
+    "removalsUncertainty": 49,
+    "origin": {
+      "producer": "Harris et al.",
+      "title": "Global maps of twenty-first century forest carbon fluxes",
+      "url": "https://doi.org/10.1038/s41558-020-00976-6",
+      "license": {
+        "name": "Publisher terms (Springer Nature)",
+        "url": "https://doi.org/10.1038/s41558-020-00976-6"
+      },
+      "notice": "Figure cited from the source, not modified",
+      "citation": "Harris, N. L., Gibbs, D. A., Baccini, A., Birdsey, R. A., de Bruin, S., Farina, M., Fatoyinbo, L., Hansen, M. C. et al. (2021). Global maps of twenty-first century forest carbon fluxes. Nature Climate Change 11, 234-240. doi:10.1038/s41558-020-00976-6."
+    }
+  },
+  "recovery": {
+    "percent": 78,
+    "percentRange": [33, 100],
+    "years": 20,
+    "origin": {
+      "producer": "Poorter et al.",
+      "title": "Multidimensional tropical forest recovery",
+      "url": "https://doi.org/10.1126/science.abh3629",
+      "license": {
+        "name": "Publisher terms (AAAS)",
+        "url": "https://doi.org/10.1126/science.abh3629"
+      },
+      "notice": "Figure cited from the source, not modified",
+      "citation": "Poorter, L., Craven, D., Jakovac, C. C., van der Sande, M. T., Amissah, L., Bongers, F., Chazdon, R. L., Farrior, C. E. et al. (2021). Multidimensional tropical forest recovery. Science 374, 1370-1376. doi:10.1126/science.abh3629."
+    }
+  },
+  "plantations": {
+    "plantationShare": 0.45,
+    "naturalForestGigatonnesCarbon": 42,
+    "pledgedMixGigatonnesCarbon": 16,
+    "year": 2100,
+    "origin": {
+      "producer": "Lewis et al.",
+      "title": "Restoring natural forests is the best way to remove atmospheric carbon",
+      "url": "https://doi.org/10.1038/d41586-019-01026-8",
+      "license": {
+        "name": "Publisher terms (Springer Nature)",
+        "url": "https://doi.org/10.1038/d41586-019-01026-8"
+      },
+      "notice": "Figure cited from the source, not modified. The 45% is the share of the restoration commitments assessed that is given to plantations.",
+      "citation": "Lewis, S. L., Wheeler, C. E., Mitchard, E. T. A. and Koch, A. (2019). Restoring natural forests is the best way to remove atmospheric carbon. Nature 568, 25-28. doi:10.1038/d41586-019-01026-8."
+    }
+  },
+  "trees": {
+    "trees": 3040000000000,
+    "perPerson": 422,
+    "declinePercent": 46,
+    "origin": {
+      "producer": "Crowther et al.",
+      "title": "Mapping tree density at a global scale",
+      "url": "https://doi.org/10.1038/nature14967",
+      "license": {
+        "name": "Publisher terms (Springer Nature)",
+        "url": "https://doi.org/10.1038/nature14967"
+      },
+      "notice": "Figure cited from the source, not modified",
+      "citation": "Crowther, T. W., Glick, H. B., Covey, K. R., Bettigole, C., Maynard, D. S., Thomas, S. M., Smith, J. R., Hintler, G., Duguid, M. C., Amatulli, G. et al. (2015). Mapping tree density at a global scale. Nature 525, 201-205. doi:10.1038/nature14967."
+    }
+  }
+}

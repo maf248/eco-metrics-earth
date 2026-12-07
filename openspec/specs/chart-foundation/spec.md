@@ -115,7 +115,7 @@ A Client Component `LazyEChart` SHALL import `EChart` on demand, on the client o
 
 #### Scenario: Other routes do not load ECharts
 
-- **WHEN** the production build output of a placeholder category route (e.g. `/reforestation/`) is inspected
+- **WHEN** the production build output of a route that renders no chart (e.g. `/privacy/`) is inspected
 - **THEN** it references no chunk that contains `echarts`
 
 ### Requirement: Mobile-safe, accessible option defaults

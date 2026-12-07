@@ -124,30 +124,6 @@ export const TREE_COVER_LOSS_COLUMNS = Object.fromEntries(
 ) as Record<TreeCoverLossDriverId, string>;
 
 /**
- * Producer of the forest area values (FAO FRA 2025, licensed CC BY 4.0 under the FAO database
- * terms of use). The credit follows the format those terms prescribe; the access date is left
- * out because a static constant has none. The share chart also holds estimates from other
- * sources before 1990, which this site does not use: the citation says so, since an origin has
- * no description field.
- */
-export const FAO_FRA_ORIGIN: DataSourceOrigin = {
-  producer: 'Food and Agriculture Organization of the United Nations',
-  title: 'Global Forest Resources Assessment 2025',
-  url: 'https://www.fao.org/forest-resources-assessment/en',
-  license: {
-    name: 'CC BY 4.0',
-    url: 'https://www.fao.org/contact-us/terms/db-terms-of-use/en',
-  },
-  notice:
-    'FAO. 2025. Global Forest Resources Assessment 2025. ' +
-    'https://www.fao.org/forest-resources-assessment/en. Licence: CC-BY-4.0.',
-  citation:
-    'Food and Agriculture Organization of the United Nations. 2025. Global Forest Resources ' +
-    'Assessment 2025. Rome. The republished share-of-land series also holds estimates from other ' +
-    'sources before 1990; this site uses only 1990 onwards.',
-};
-
-/**
  * Producer of the tree cover loss values (WRI and Google DeepMind, dataset record
  * `wri_google_tree_cover_loss_drivers` of the Global Forest Watch Data API, license CC BY 4.0).
  * The notice is the credit that record asks for when the data are displayed.

@@ -1,5 +1,4 @@
 import { CATEGORY_DESCRIPTIONS, getCategoryMetadataTitle } from '@/lib/categoryMetadata';
-import { getCategoryTitle } from '@/lib/categoryTitle';
 import { SITE_DESCRIPTION } from '@/lib/socialMetadata';
 import { ECO_CATEGORIES, type EcoCategory } from '@eco-metrics/shared';
 
@@ -13,6 +12,7 @@ const LIVE = [
   ECO_CATEGORIES.WASTE_RECYCLING,
   ECO_CATEGORIES.OCEAN_HEALTH,
   ECO_CATEGORIES.DEFORESTATION,
+  ECO_CATEGORIES.REFORESTATION,
   ECO_CATEGORIES.ENDANGERED_SPECIES,
   ECO_CATEGORIES.GLACIER_MELTING,
   ECO_CATEGORIES.PLASTIC_POLLUTION,
@@ -33,8 +33,8 @@ describe('CATEGORY_DESCRIPTIONS', () => {
     expect(values).not.toContain(SITE_DESCRIPTION);
   });
 
-  it('should have exactly 1 honest placeholder', () => {
-    expect(PLACEHOLDERS).toEqual(['reforestation']);
+  it('should have no placeholder left, every category describing live content', () => {
+    expect(PLACEHOLDERS).toEqual([]);
   });
 
   it('should describe the live CO2 emissions content', () => {
@@ -163,8 +163,8 @@ describe('CATEGORY_DESCRIPTIONS', () => {
     }
   });
 
-  it.each(PLACEHOLDERS)('should state that the data is coming for placeholder %s', (slug) => {
-    expect(CATEGORY_DESCRIPTIONS[slug]).toMatch(/coming soon|coming to eco-metrics earth/);
+  it.each(CATEGORIES)('should not announce data as coming for %s', (slug) => {
+    expect(CATEGORY_DESCRIPTIONS[slug]).not.toMatch(/coming soon|coming to eco-metrics earth/);
   });
 });
 
@@ -193,8 +193,4 @@ describe('getCategoryMetadataTitle', () => {
       );
     },
   );
-
-  it.each(PLACEHOLDERS)('should return the category name for %s', (slug) => {
-    expect(getCategoryMetadataTitle(slug)).toBe(getCategoryTitle(slug));
-  });
 });

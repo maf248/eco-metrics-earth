@@ -9,6 +9,7 @@ import { waitForUrl } from './readiness.ts';
 import {
   E2E_API_SENTRY_ENV,
   E2E_COPERNICUS_CLIMATE_PULSE_BASE_URL,
+  E2E_FAOSTAT_BULK_BASE_URL,
   E2E_GBIF_BASE_URL,
   E2E_INTERNAL_API_KEY,
   E2E_NOAA_LSA_BASE_URL,
@@ -383,6 +384,7 @@ async function startApi(manager: ServerManager): Promise<void> {
     NOAA_LSA_BASE_URL: E2E_NOAA_LSA_BASE_URL,
     WGMS_BASE_URL: E2E_WGMS_BASE_URL,
     NSIDC_BASE_URL: E2E_NSIDC_BASE_URL,
+    FAOSTAT_BULK_BASE_URL: E2E_FAOSTAT_BULK_BASE_URL,
     GBIF_BASE_URL: E2E_GBIF_BASE_URL,
     WORLD_BANK_BASE_URL: E2E_WORLD_BANK_BASE_URL,
     // NODE_ENV is unset here, so the API would log every request at debug through pino-pretty.

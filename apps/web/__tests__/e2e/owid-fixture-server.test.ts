@@ -390,6 +390,42 @@ describe('respondWithFixture', () => {
   });
 });
 
+describe('reforestation routes', () => {
+  it.each([
+    ['annual-forest-expansion', '_1d_expansion'],
+    ['annual-afforestation', '_1d_afforestation'],
+    ['annual-deforestation', '_1d_deforestation'],
+  ])('should serve the FRA chart %s with no World row', (slug, column) => {
+    const { status, body } = respond(`/grapher/${slug}.csv?tab=chart`);
+
+    expect(status).toBe(200);
+    expect(body.split('\n')[0]).toBe(`entity,code,year,${column}`);
+    expect(body).not.toContain('OWID_WRL');
+    expect(body).toContain(',BRA,2020,');
+  });
+
+  it.each([1129222, 1129224, 1129225])('should serve the metadata of indicator %s', (id) => {
+    const { status, body } = respond(`/v1/indicators/${id}.metadata.json`);
+
+    expect(status).toBe(200);
+    expect((JSON.parse(body) as { unit: string }).unit).toBe('hectares per year');
+  });
+
+  it('should serve the FAOSTAT zip as bytes with its Last-Modified header', () => {
+    const response = respond('/faostat/Inputs_LandUse_E_All_Data_(Normalized).zip');
+
+    expect(response.status).toBe(200);
+    expect(response.contentType).toBe('application/x-zip-compressed');
+    expect(response.headers).toEqual({ 'Last-Modified': 'Fri, 02 Oct 2026 08:15:20 GMT' });
+    expect(response.bytes?.subarray(0, 2).toString('latin1')).toBe('PK');
+    expect(response.body).toBe('');
+  });
+
+  it('should not serve a Global Mangrove Watch route, because the data is bundled', () => {
+    expect(respond('/gmw/anything').status).toBe(404);
+  });
+});
+
 describe('startOwidFixtureServer', () => {
   let server: Server | undefined;
 
@@ -425,6 +461,22 @@ describe('startOwidFixtureServer', () => {
 
     expect(response.status).toBe(200);
     expect(await response.text()).toBe('');
+  });
+
+  it('should serve the FAOSTAT zip over HTTP, and HEAD with the same headers', async () => {
+    server = await startOwidFixtureServer(0, FIXTURES_DIR);
+    const { port } = server.address() as AddressInfo;
+    const url = `http://localhost:${port}/faostat/Inputs_LandUse_E_All_Data_(Normalized).zip`;
+
+    const head = await fetch(url, { method: 'HEAD' });
+    const get = await fetch(url);
+
+    expect(head.headers.get('last-modified')).toBe('Fri, 02 Oct 2026 08:15:20 GMT');
+    expect(get.headers.get('last-modified')).toBe('Fri, 02 Oct 2026 08:15:20 GMT');
+    expect(head.headers.get('content-length')).toBe(get.headers.get('content-length'));
+    expect(new Uint8Array(await get.arrayBuffer()).subarray(0, 2)).toEqual(
+      new Uint8Array([0x50, 0x4b]),
+    );
   });
 
   it('should reject when the port is already taken', async () => {

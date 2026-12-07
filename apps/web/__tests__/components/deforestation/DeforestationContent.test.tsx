@@ -46,6 +46,7 @@ describe('DeforestationContent', () => {
       'Forest area',
       'Forest change since 1990',
       'Tree cover loss by cause',
+      'Related topics',
     ]);
     for (const [before, after] of [
       [intro, figures],

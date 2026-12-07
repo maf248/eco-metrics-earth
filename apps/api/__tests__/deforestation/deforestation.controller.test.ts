@@ -9,9 +9,9 @@ import {
   listCountryEntityCodes,
 } from '@eco-metrics/shared';
 
+import { FAO_FRA_ORIGIN } from '../../src/common/origins/fao';
 import { SNAPSHOT_STORE } from '../../src/common/snapshots/snapshot-store';
 import {
-  FAO_FRA_ORIGIN,
   FOREST_AREA_SNAPSHOT_KEY,
   GFW_DRIVERS_ORIGIN,
   TREE_COVER_LOSS_SNAPSHOT_KEY,
@@ -118,7 +118,10 @@ describe('GET /api/v1/deforestation', () => {
       const listed = owid[0].origins.find(
         ({ producer, title }) => producer === origin.producer && title === origin.title,
       );
-      expect(listed).toMatchObject({ ...origin, categories: ['deforestation'] });
+      expect(listed).toMatchObject({
+        ...origin,
+        categories: expect.arrayContaining(['deforestation']),
+      });
     }
   });
 
@@ -133,6 +136,7 @@ describe('GET /api/v1/deforestation', () => {
       'world-bank',
       'wgms',
       'nsidc',
+      'faostat',
     ]);
   });
 

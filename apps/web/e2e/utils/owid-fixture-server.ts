@@ -8,14 +8,22 @@ const GBIF_DATASET_KEY = '19491596-35ae-4a91-9a98-85cf505f1bd3';
 interface FixtureRoute {
   file: string;
   contentType: string;
+  /** The file is binary (a zip): it is served as bytes, never decoded as text. */
+  binary?: boolean;
+  /** Extra response headers, such as the `Last-Modified` the API reads from the FAOSTAT zip. */
+  headers?: Readonly<Record<string, string>>;
 }
+
+/** What the FAOSTAT bulk server answered when the zip was captured (see `fixtures/faostat/README.md`). */
+const FAOSTAT_ZIP_LAST_MODIFIED = 'Fri, 02 Oct 2026 08:15:20 GMT';
 
 /**
  * The provider endpoints the API uses, mapped to committed fixtures (`file` is relative to
  * `e2e/fixtures/`). The query string is ignored. Our World in Data is served under `/grapher` and
  * `/v1`, Copernicus Climate Pulse under `/copernicus`, the NOAA Laboratory for Satellite
  * Altimetry under `/noaa-lsa`, the World Glacier Monitoring Service under `/wgms`, the NSIDC Sea Ice
- * Index under `/nsidc`, the World Bank under `/world-bank` and GBIF under `/gbif` (its
+ * Index under `/nsidc`, FAOSTAT under `/faostat` (a binary zip with a `Last-Modified` header), the
+ * World Bank under `/world-bank` and GBIF under `/gbif` (its
  * species search is the one route that depends on the query, see `gbifSearchFixture`). Every file
  * keeps the real format, so the real parsers run in E2E.
  */
@@ -156,6 +164,36 @@ export const OWID_FIXTURE_ROUTES: Readonly<Record<string, FixtureRoute>> = {
     file: 'owid/indicator-1104660-metadata.json',
     contentType: 'application/json',
   },
+  '/grapher/annual-forest-expansion.csv': {
+    file: 'owid/annual-forest-expansion.csv',
+    contentType: 'text/csv; charset=utf-8',
+  },
+  '/grapher/annual-afforestation.csv': {
+    file: 'owid/annual-afforestation.csv',
+    contentType: 'text/csv; charset=utf-8',
+  },
+  '/grapher/annual-deforestation.csv': {
+    file: 'owid/annual-deforestation.csv',
+    contentType: 'text/csv; charset=utf-8',
+  },
+  '/v1/indicators/1129222.metadata.json': {
+    file: 'owid/indicator-1129222-metadata.json',
+    contentType: 'application/json',
+  },
+  '/v1/indicators/1129224.metadata.json': {
+    file: 'owid/indicator-1129224-metadata.json',
+    contentType: 'application/json',
+  },
+  '/v1/indicators/1129225.metadata.json': {
+    file: 'owid/indicator-1129225-metadata.json',
+    contentType: 'application/json',
+  },
+  '/faostat/Inputs_LandUse_E_All_Data_(Normalized).zip': {
+    file: 'faostat/Inputs_LandUse_E_All_Data_(Normalized).zip',
+    contentType: 'application/x-zip-compressed',
+    binary: true,
+    headers: { 'Last-Modified': FAOSTAT_ZIP_LAST_MODIFIED },
+  },
   '/copernicus/era5_daily_series_sst_60S-60N_ocean.csv': {
     file: 'copernicus/era5_daily_series_sst_60S-60N_ocean.csv',
     contentType: 'text/csv; charset=utf-8',
@@ -251,6 +289,9 @@ export function respondWithFixture(
   status: number;
   contentType: string;
   body: string;
+  /** The bytes of a binary route; `body` is empty then. */
+  bytes?: Buffer;
+  headers?: Readonly<Record<string, string>>;
 } {
   const { pathname, searchParams } = new URL(url ?? '/', 'http://fixture.local');
 
@@ -265,10 +306,13 @@ export function respondWithFixture(
   if (!route) {
     return { status: 404, contentType: 'text/plain', body: 'not found' };
   }
+  const path = join(fixturesDir, route.file);
   return {
     status: 200,
     contentType: route.contentType,
-    body: readFileSync(join(fixturesDir, route.file), 'utf8'),
+    body: route.binary ? '' : readFileSync(path, 'utf8'),
+    ...(route.binary && { bytes: readFileSync(path) }),
+    ...(route.headers && { headers: route.headers }),
   };
 }
 
@@ -276,9 +320,12 @@ export function respondWithFixture(
 export function startOwidFixtureServer(port: number, fixturesDir: string): Promise<Server> {
   return new Promise((resolve, reject) => {
     const server = createServer((request, response) => {
-      const { status, contentType, body } = respondWithFixture(request.url, fixturesDir);
-      response.writeHead(status, { 'Content-Type': contentType });
-      response.end(body);
+      const { status, contentType, body, bytes, headers } = respondWithFixture(
+        request.url,
+        fixturesDir,
+      );
+      response.writeHead(status, { 'Content-Type': contentType, ...headers });
+      response.end(bytes ?? body);
     });
     server.once('error', reject);
     server.listen(port, () => {

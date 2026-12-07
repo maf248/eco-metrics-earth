@@ -4,6 +4,7 @@ import { HealthCheckResult, HealthCheckService } from '@nestjs/terminus';
 import type { Response } from 'express';
 
 import { CopernicusClimatePulseHealthIndicator } from './copernicus-climate-pulse.health-indicator';
+import { FaostatHealthIndicator } from './faostat.health-indicator';
 import { GbifHealthIndicator } from './gbif.health-indicator';
 import { NoaaLsaHealthIndicator } from './noaa-lsa.health-indicator';
 import { NsidcHealthIndicator } from './nsidc.health-indicator';
@@ -28,6 +29,7 @@ export class DependenciesHealthController {
     private readonly worldBank: WorldBankHealthIndicator,
     private readonly wgms: WgmsHealthIndicator,
     private readonly nsidc: NsidcHealthIndicator,
+    private readonly faostat: FaostatHealthIndicator,
   ) {}
 
   @Get('dependencies')
@@ -51,6 +53,7 @@ export class DependenciesHealthController {
           'world-bank': { status: 'up' },
           wgms: { status: 'up' },
           nsidc: { status: 'up' },
+          faostat: { status: 'up' },
         },
         error: {},
         details: {
@@ -61,6 +64,7 @@ export class DependenciesHealthController {
           'world-bank': { status: 'up' },
           wgms: { status: 'up' },
           nsidc: { status: 'up' },
+          faostat: { status: 'up' },
         },
       },
     },
@@ -76,6 +80,7 @@ export class DependenciesHealthController {
         () => this.worldBank.check(),
         () => this.wgms.check(),
         () => this.nsidc.check(),
+        () => this.faostat.check(),
       ]);
     } catch (error) {
       // Terminus signals failure with a ServiceUnavailableException whose response is the

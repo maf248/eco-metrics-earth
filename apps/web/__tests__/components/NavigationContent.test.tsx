@@ -4,6 +4,17 @@ import { useEffect } from 'react';
 import { NavigationContent } from '@/components/NavigationContent';
 import { usePendingNavigation } from '@/components/PendingNavigation';
 
+// A "coming soon" placeholder exists only as a test double: the skeleton record leaves out one
+// category, so the placeholder behavior stays covered with every real category live.
+jest.mock('@/lib/categorySkeletons', () => {
+  const actual =
+    jest.requireActual<typeof import('@/lib/categorySkeletons')>('@/lib/categorySkeletons');
+  const { withoutCategory } = jest.requireActual<typeof import('../fixtures/withoutCategory')>(
+    '../fixtures/withoutCategory',
+  );
+  return { ...actual, CATEGORY_SKELETONS: withoutCategory(actual.CATEGORY_SKELETONS) };
+});
+
 const mockUsePathname = jest.fn(() => '/air-quality/');
 
 jest.mock('next/navigation', () => ({ usePathname: () => mockUsePathname() }));

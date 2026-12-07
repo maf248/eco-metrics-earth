@@ -62,3 +62,33 @@ export const OECD_PUBLISHER: DataSourcePublisher = {
   license: 'CC BY 4.0',
   sourceUrl: 'https://www.oecd.org/termsandconditions',
 };
+
+/**
+ * FAOSTAT, the statistical database of the Food and Agriculture Organization of the United
+ * Nations, the single definition of its name and license. Its datasets are CC BY 4.0 under the FAO
+ * Statistical Database terms of use, which forbid using them to promote a commercial enterprise
+ * or to suggest an FAO endorsement.
+ */
+export const FAOSTAT_PUBLISHER: DataSourcePublisher = {
+  provider: 'FAOSTAT (Food and Agriculture Organization of the United Nations)',
+  license: 'CC BY 4.0',
+  sourceUrl: 'https://www.fao.org/faostat/',
+};
+
+/** Global Mangrove Watch, the single definition of its name and license (CC BY 4.0). */
+export const GLOBAL_MANGROVE_WATCH_PUBLISHER: DataSourcePublisher = {
+  provider: 'Global Mangrove Watch',
+  license: 'CC BY 4.0',
+  sourceUrl: 'https://www.globalmangrovewatch.org/',
+};
+
+/**
+ * The bundled `restoration` section: the Potapov et al. tree cover change dataset (CC BY 4.0,
+ * accessed through Global Nature Watch) and figures cited from reports and papers, each under its
+ * own terms, credited next to the figure.
+ */
+export const REFORESTATION_RESTORATION_PUBLISHER: DataSourcePublisher = {
+  provider: 'Potapov et al. (through Global Nature Watch) and cited publications',
+  license: "CC BY 4.0 for the tree cover dataset; cited figures under their publishers' terms",
+  sourceUrl: 'https://www.globalforestwatch.org/',
+};

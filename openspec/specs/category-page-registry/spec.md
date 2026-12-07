@@ -18,7 +18,7 @@ Dispatch category pages with live data through a registry, so new categories onl
 
 #### Scenario: Unregistered category renders the placeholder
 
-- **WHEN** the page renders a category with no entry (e.g. `reforestation`)
+- **WHEN** the page renders a category with no entry (none ships today; the unit test uses a registry that omits one)
 - **THEN** the "coming soon" placeholder is rendered and no `load` is called
 
 #### Scenario: Fetch failure propagates
@@ -30,7 +30,7 @@ Dispatch category pages with live data through a registry, so new categories onl
 #### Scenario: Water-footprint and CO2 are registered
 
 - **WHEN** `CATEGORY_PAGES` is inspected
-- **THEN** it has entries for exactly `water-footprint`, `co2-emissions`, `global-temperature`, `energy-sources`, `waste-recycling`, `ocean-health`, `deforestation`, `endangered-species`, `air-quality`, `glacier-melting` and `plastic-pollution`
+- **THEN** it has entries for exactly `water-footprint`, `co2-emissions`, `global-temperature`, `energy-sources`, `waste-recycling`, `ocean-health`, `deforestation`, `endangered-species`, `air-quality`, `glacier-melting`, `plastic-pollution` and `reforestation`
 
 #### Scenario: Energy sources renders through the registry
 
@@ -78,15 +78,27 @@ Dispatch category pages with live data through a registry, so new categories onl
 - **WHEN** the categories with a home card summary are compared in a unit test with the categories that have a skeleton
 - **THEN** they are the same set
 
+#### Scenario: Reforestation renders through a sectioned registry entry
+
+- **GIVEN** the `reforestation` entry built with `defineSectionedProviderCategoryPage` with the sections `composition`, `expansion`, `restoration` and `mangroves`
+- **WHEN** the page renders `reforestation`
+- **THEN** `ReforestationContent` is rendered with the map of section states inside the container `mt-8 w-full flex justify-center`, below the common header
+
 ### Requirement: Static params follow the registry
 
-`generateStaticParams` SHALL return every `ECO_CATEGORIES` slug without a registry entry, so that registering a category removes it from build-time pre-rendering without editing a second list.
+`generateStaticParams` SHALL return every `ECO_CATEGORIES` slug without a registry entry and, when every category has one, the single fallback slug `__fallback__` (which is not an `ECO_CATEGORIES` value and renders a 404 shell through the page's `notFound()`), so that registering a category removes it from build-time pre-rendering without editing a second list.
 
 #### Scenario: Registering a category removes it from static params
 
 - **GIVEN** a registry with `water-footprint`, `co2-emissions`, `global-temperature` and `energy-sources`
 - **WHEN** `generateStaticParams()` is called
 - **THEN** none of those slugs is returned and the other 8 are
+
+#### Scenario: A complete registry returns the fallback slug
+
+- **GIVEN** a registry that covers every `ECO_CATEGORIES` slug
+- **WHEN** `generateStaticParams()` is called
+- **THEN** it returns exactly `[{ category: '__fallback__' }]`, never an empty array
 
 ### Requirement: The recipe for new categories is documented
 
