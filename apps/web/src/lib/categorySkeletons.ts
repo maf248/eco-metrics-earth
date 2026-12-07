@@ -420,7 +420,7 @@ export const CATEGORY_SKELETONS: Partial<Record<EcoCategory, readonly SkeletonBl
           label: 'Restoration documented vs pledged',
           value: '25%',
           lines: ['252 of about 1,000 Mha pledged is documented', 'In 149 countries'],
-          note: 'Figures of the UNEP, FAO and CBD report, cited as published.',
+          note: 'Areas from the UNEP, FAO and CBD report; the share is computed here.',
           source: 'Source: UNEP, FAO and the CBD Secretariat, 2026',
         },
         {

@@ -2,7 +2,7 @@
 
 ## Purpose
 
-TBD - created by archiving change add-plastic-pollution-module. Update Purpose after archive.
+Serve the `/plastic-pollution/` data from five independent read-only endpoints: plastics use, waste, leakage and the 2060 outlook from a bundled OECD dataset and cited figures, and plastic pollution by country (Cottom et al. 2020) live from OWID with a snapshot, each with its origin, plus the repeatable OECD generation script, its monthly dataflow check and the catalog entries.
 
 ## Requirements
 

@@ -31,14 +31,14 @@
     "reportDate": "2026-10-29",
     "origin": {
       "producer": "UNEP, FAO and the CBD Secretariat",
-      "title": "Restoration Progress Report: Nature's Comeback",
+      "title": "Restoration Progress Report: Nature's Comeback – Scaling Ecosystem Restoration for People and Planet",
       "url": "https://www.unep.org/en/publications/report/restoration-progress-report-natures-comeback-scaling-ecosystem-restoration",
       "license": {
         "name": "Publisher terms (UNEP)",
         "url": "https://www.unep.org/en/publications/report/restoration-progress-report-natures-comeback-scaling-ecosystem-restoration"
       },
-      "notice": "Figure cited from the source, not modified. The Bonn Challenge target (350 million hectares by 2030) is the one stated by the Bonn Challenge.",
-      "citation": "United Nations Environment Programme, Food and Agriculture Organization of the United Nations and Secretariat of the Convention on Biological Diversity (2026). Restoration Progress Report: Nature's Comeback. 29 October 2026."
+      "notice": "Figure cited from the source, not modified. The documented share (252 of about 1,000 million hectares committed) is computed here; the report itself compares the documented area with a Target 2 benchmark of about 738 million hectares. The Bonn Challenge target (350 million hectares by 2030) is the one stated by the Bonn Challenge, not by this report.",
+      "citation": "United Nations Environment Programme, Food and Agriculture Organization of the United Nations and Secretariat of the Convention on Biological Diversity (2026). Restoration Progress Report: Nature's Comeback – Scaling Ecosystem Restoration for People and Planet. 29 October 2026."
     }
   },
   "potential": {

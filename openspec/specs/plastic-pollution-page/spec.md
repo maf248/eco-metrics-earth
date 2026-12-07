@@ -2,7 +2,7 @@
 
 ## Purpose
 
-TBD - created by archiving change add-plastic-pollution-module. Update Purpose after archive.
+Render the `/plastic-pollution/` page: key figures, plastics use, waste fates by region, leakage, the by-country map and ranking, and the 2060 outlook scenarios, in five independently degrading sections loaded server-side, with a methodology note, attribution, SEO, accessibility and lazy charts.
 
 ## Requirements
 

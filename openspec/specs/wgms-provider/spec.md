@@ -2,7 +2,7 @@
 
 ## Purpose
 
-TBD - created by archiving change add-glacier-melting-module. Update Purpose after archive.
+Read the WGMS reference glacier mass balance CSV through a cached client with a strict parser, declare WGMS once as a live data source, and report its reachability as one dependency indicator.
 
 ## Requirements
 
