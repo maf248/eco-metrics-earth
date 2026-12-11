@@ -175,7 +175,6 @@ Lista de hallazgos del análisis de repositorio, ordenados por prioridad (más c
 
 - **I03.** `legacy-peer-deps=true` en `.npmrc` — workaround porque `eslint-plugin-jsx-a11y@6.10.2` no declara ESLint 10 en sus peer deps. PR [#1081](https://github.com/jsx-eslint/eslint-plugin-jsx-a11y/pull/1081) sigue abierto (revisado el 5 Dic 2026; la última versión, 6.10.2, admite hasta ESLint 9). Eliminar cuando se publique un release con soporte.
 - **I04.** Sin Storybook ni documentación visual de componentes. Hay 150 componentes, 133 sin contar los 17 íconos (5 Dic 2026), por encima del umbral de ~40 fijado para reconsiderarlo; muchas piezas genéricas (explorador por país, panel de chart, tablas, atribución) ya tienen tests unitarios. Reevaluar si el overhead de configuración y mantenimiento se justifica.
-- **I17.** El aviso de OpenSpec de `.husky/pre-commit` no se ve nunca: el bloque termina en `" 2>/dev/null`, que descarta la salida de `console.warn` (stderr), así que ni "Specs completed but NOT archived" ni "Open specs with pending tasks" se imprimen. Quitar esa redirección final y dejar `2>/dev/null` solo del lado de `openspec list`. Implementación directa.
 
 ### 🟡 Datos / Proveedores
 
@@ -202,4 +201,4 @@ Lista de hallazgos del análisis de repositorio, ordenados por prioridad (más c
 - **I07.** Reevaluar un subagente `designer` — se descartó porque solo haría "leer `docs/design-system.md` y aplicarlo", que ya hace `@coder` (ver _Tooling note_ en ese doc). Reconsiderarlo solo si el doc deja de ser barato de leer entero (recetas por tipo de chart, inventario de componentes, después de las categorías restantes) y hay evidencia de algo que `@coder` + `@reviewer` con el doc no cubran. Baja prioridad; si no se justifica, no se hace.
 - **I15.** Categoría de agricultura — evaluada y descartada por ahora: sumaría más deuda técnica que valor. Había datos comerciales (FAOSTAT, CC BY 4.0: tierra agrícola, fertilizante y pesticidas por hectárea, emisiones del sistema agroalimentario por país); HYDE es CC BY-NC y Poore & Nemecek no declara licencia. Reconsiderarla solo si sobra espacio después de las categorías planeadas.
 
-**Última actualización:** 5 Dic 2026
+**Última actualización:** 11 Dic 2026
