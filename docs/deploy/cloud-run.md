@@ -135,7 +135,7 @@ In the GitHub repo, go to **Settings → Secrets and variables → Actions → V
 
 > The workflow escapes commas and backslashes in these values automatically before passing them to `deploy-cloudrun`, so store the raw value in the GitHub variable (no manual escaping).
 >
-> The four GCP/WIF variables are shared by both targets. The pre-flight step checks only the variables the selected target needs: `CORS_ORIGIN` for `production`, `CORS_ORIGIN_DEV` for `development`. Repository variables (not GitHub Environments) are used because environment-scoped variables are unavailable for private repositories on GitHub Free.
+> The four GCP/WIF variables are shared by both targets. The pre-flight step checks only the variables the selected target needs: `CORS_ORIGIN` for `production`, `CORS_ORIGIN_DEV` for `development`. Repository variables (not GitHub Environments) are used because environment-scoped variables were unavailable while the repository was private on GitHub Free; moving to Environments is evaluated in ROADMAP I09.
 
 ## 9. Create the internal API key secret (before the first deploy of this change)
 

@@ -178,7 +178,16 @@ Lista de hallazgos del análisis de repositorio, ordenados por prioridad (más c
 
 ### 🟢 CI/CD
 
-- **I09.** Analizar GitHub Environments (`production` / `development`) para el deploy de la API, disponibles gratis desde que el repo es público. Ventajas posibles: que GitHub restrinja el deploy a producción a `main`, aprobación manual opcional antes de producción, variables por entorno en vez del sufijo `_DEV` e historial de deploys en el repo. Solo evaluar; adoptarlo requiere spec.
+- **I09.** Analizar GitHub Environments para el deploy de la API. Hoy cualquier workflow del repo, desde cualquier rama, puede autenticarse en GCP: la condición de Workload Identity solo mira `assertion.repository`, y producción y desarrollo usan la misma cuenta `github-deployer`. Lo único que frena un deploy a producción desde otra rama son los chequeos de rama de `ci.yml` y `deploy-api.yml`, y esos archivos se pueden editar en la misma rama. Qué suman los environments, en orden de valor:
+  - GCP puede exigir el environment (`assertion.environment`) para la cuenta de producción, mejor si cada entorno tiene su propia cuenta. Un workflow editado en otra rama ya no podría deployar a producción.
+  - GitHub restringe el environment de producción a `main` (deployment branches).
+  - Variables por entorno en lugar del sufijo `_DEV`.
+  - Aprobación manual opcional antes de producción. Si se activa, el deploy web a producción también espera esa aprobación, porque Vercel espera el check del deploy de la API.
+
+  **Depende de que el repo siga público.** Los environments son gratis en repos públicos. Si el repo vuelve a ser privado en GitHub Free, dejan de estar disponibles: las variables por entorno no llegan al deploy y GCP rechaza el login, así que hay que revertir el cambio. Con GitHub Pro se conservan las variables y la restricción de ramas, pero no la aprobación manual. **Alternativa que no depende de eso:** una cuenta de servicio por entorno, y en GCP la de producción limitada a `assertion.ref == 'refs/heads/main'`. Da la mayor parte de la protección; en `deploy-api.yml` solo cambia qué cuenta usa cada entorno.
+
+  Al implementarlo: llamarlos `api-production` y `api-development`, porque Vercel ya creó `Production` y `Preview` y GitHub no distingue mayúsculas en los nombres. Actualizar también la spec `api-cloud-run-deploy`, `AGENTS.md` y `docs/deploy/cloud-run.md`, que hoy explican el uso de variables con sufijo `_DEV` (la spec todavía lo justifica con el repo privado). Requiere spec. Dificultad: 3/10.
+
 - **I14.** Dominio `dev.eco-metrics.earth` para `develop`. Antes de agregarlo, pasar la Deployment Protection del proyecto de `all_except_custom_domains` a Standard Protection: hoy los dominios propios quedan públicos y `dev.` sería indexable como copia de producción. Después: dominio en Preview con rama `develop`, `NEXT_PUBLIC_SITE_URL` de Preview solo para `develop` y el origen en `CORS_ORIGIN_DEV`. Opcional: que `scripts/vercel-ignore.sh` permita forzar un build, porque hoy un Redeploy del mismo commit siempre se cancela (diff vacío) y un cambio de variable `NEXT_PUBLIC_*` espera al próximo commit que toque la web. Sin apuro: la URL fija de la rama ya existe y está protegida. Dificultad: 2/10.
 
 ### 🟢 Configuración / Build
