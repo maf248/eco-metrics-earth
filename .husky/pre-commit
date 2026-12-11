@@ -28,4 +28,4 @@ npx openspec list --json 2>/dev/null | node -e "
   } catch (_) {
     process.exit(0);
   }
-" 2>/dev/null
+"
