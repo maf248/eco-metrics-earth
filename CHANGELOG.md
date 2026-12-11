@@ -1,3 +1,9 @@
+## [2.35.2](https://github.com/maf248/eco-metrics-earth/compare/v2.35.1...v2.35.2) (2026-12-11)
+
+### Bug Fixes
+
+* **tooling:** show the openspec status warnings in the pre-commit hook ([faf6019](https://github.com/maf248/eco-metrics-earth/commit/faf6019a2624e4aafa3213cee65032be821bc347))
+
 ## [2.35.1](https://github.com/maf248/eco-metrics-earth/compare/v2.35.0...v2.35.1) (2026-12-07)
 
 ### Bug Fixes
