@@ -1,3 +1,9 @@
+## [2.28.0](https://github.com/maf248/eco-metrics-earth/compare/api-v2.27.2...api-v2.28.0) (2026-12-13)
+
+### Features
+
+* **api:** warm start provider snapshots and clarify failure signals ([89ca9b5](https://github.com/maf248/eco-metrics-earth/commit/89ca9b52bdc9f74d49f9877dacfbbe80b47cbac0))
+
 ## [2.27.2](https://github.com/maf248/eco-metrics-earth/compare/api-v2.27.1...api-v2.27.2) (2026-12-13)
 
 ## [2.27.1](https://github.com/maf248/eco-metrics-earth/compare/api-v2.27.0...api-v2.27.1) (2026-12-07)
