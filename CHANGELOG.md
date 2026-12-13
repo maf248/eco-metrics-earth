@@ -1,3 +1,9 @@
+## [2.35.3](https://github.com/maf248/eco-metrics-earth/compare/v2.35.2...v2.35.3) (2026-12-13)
+
+### Bug Fixes
+
+* **deps:** override css-what and minimatch to patched versions ([931acd1](https://github.com/maf248/eco-metrics-earth/commit/931acd144ea7a5a32b3c886aaac11fdfe9e41c10))
+
 ## [2.35.2](https://github.com/maf248/eco-metrics-earth/compare/v2.35.1...v2.35.2) (2026-12-11)
 
 ### Bug Fixes
