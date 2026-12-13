@@ -28,7 +28,7 @@ const APPROXIMATION_NOTE =
   'Detection methods improved between 2011 and 2015, which may make recent years look higher ' +
   'than earlier ones.';
 
-const TABLE_NOTE = 'A dash means the source lists no loss for that cause.';
+const TABLE_NOTE = 'A dash means the source has no value for that cause and year.';
 
 interface EntityProps {
   entity: TreeCoverLossEntity;

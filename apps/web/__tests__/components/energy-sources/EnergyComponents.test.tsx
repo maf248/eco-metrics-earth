@@ -417,7 +417,7 @@ describe('energy sources components', () => {
       expect(note).toHaveTextContent('electricity generation only, not total (primary) energy');
       expect(note).toHaveTextContent('geothermal, wave and tidal');
       expect(note).toHaveTextContent('starts in 2023');
-      expect(note).toHaveTextContent('blank value means the source reported no generation');
+      expect(note).toHaveTextContent('means the provider has no value for that source and year');
     });
   });
 });

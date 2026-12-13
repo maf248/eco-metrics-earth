@@ -105,5 +105,5 @@ export function buildPlasticIntro(waste: PlasticWasteData): string | undefined {
     share < PLASTIC_INTRO_SHARE_THRESHOLD
       ? 'less than 1 tonne in 10 is recycled'
       : `${Math.round(share)}% is recycled`;
-  return `Of the plastic we throw away, ${recycled}. The rest is buried, burned or ends up in nature, and some of it ends up in the ocean.`;
+  return `Of the plastic we throw away, ${recycled}. The rest is buried, burned or leaked into nature, and some of it reaches the ocean.`;
 }

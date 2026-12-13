@@ -300,7 +300,7 @@ describe('TreeCoverLossSection', () => {
     // Shifting cultivation and wildfire have no value in 2020: dashes, and a total of the rest.
     expect(cells).toEqual(['3', '40', '4', '—', '800', '—', '45', '892']);
     expect(screen.getByTestId('tree-cover-loss-table-note')).toHaveTextContent(
-      'A dash means the source lists no loss for that cause.',
+      'A dash means the source has no value for that cause and year.',
     );
   });
 

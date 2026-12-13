@@ -42,7 +42,8 @@ export function EnergySourcesContent({ data: { data, meta } }: EnergySourcesCont
         sources shown, computed by this site from the generation values. Bioenergy &amp; other
         renewables is the sum of bioenergy and other renewables, which include geothermal, wave and
         tidal; this sum is a change made by this site to the provider&rsquo;s series. The data
-        starts in {data.startYear}. A blank value means the source reported no generation.
+        starts in {data.startYear}. A dash (&mdash;) means the provider has no value for that source
+        and year.
       </p>
 
       <DataAttribution

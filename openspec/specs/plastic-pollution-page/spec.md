@@ -35,13 +35,13 @@ Render the `/plastic-pollution/` page: key figures, plastics use, waste fates by
 
 ### Requirement: The intro sentence is derived from the waste payload
 
-The page SHALL open with one two-sentence paragraph built from the `waste` payload, never hard-coded: "Of the plastic we throw away, less than 1 tonne in 10 is recycled. The rest is buried, burned or ends up in nature, and some of it ends up in the ocean." The recycled share SHALL be the world recycled waste of the last year divided by the world total of the four fates; below 10% the first clause reads "less than 1 tonne in 10 is recycled", otherwise "{N}% is recycled" with the whole percent. With no shown `waste` payload no intro SHALL be rendered.
+The page SHALL open with one two-sentence paragraph built from the `waste` payload, never hard-coded: "Of the plastic we throw away, less than 1 tonne in 10 is recycled. The rest is buried, burned or leaked into nature, and some of it reaches the ocean." The recycled share SHALL be the world recycled waste of the last year divided by the world total of the four fates; below 10% the first clause reads "less than 1 tonne in 10 is recycled", otherwise "{N}% is recycled" with the whole percent. With no shown `waste` payload no intro SHALL be rendered.
 
 #### Scenario: Under a tenth
 
 - **GIVEN** the real `waste` payload (recycled 32.8 of 353.3 Mt in 2019)
 - **WHEN** the intro is built
-- **THEN** it reads "Of the plastic we throw away, less than 1 tonne in 10 is recycled. The rest is buried, burned or ends up in nature, and some of it ends up in the ocean."
+- **THEN** it reads "Of the plastic we throw away, less than 1 tonne in 10 is recycled. The rest is buried, burned or leaked into nature, and some of it reaches the ocean."
 
 #### Scenario: A tenth or more
 

@@ -290,7 +290,7 @@ export const CATEGORY_SKELETONS: Partial<Record<EcoCategory, readonly SkeletonBl
   [ECO_CATEGORIES.PLASTIC_POLLUTION]: [
     {
       kind: 'intro',
-      text: 'Of the plastic we throw away, less than 1 tonne in 10 is recycled. The rest is buried, burned or ends up in nature, and some of it ends up in the ocean.',
+      text: 'Of the plastic we throw away, less than 1 tonne in 10 is recycled. The rest is buried, burned or leaked into nature, and some of it reaches the ocean.',
     },
     {
       kind: 'figureGrid',
