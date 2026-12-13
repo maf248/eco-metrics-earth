@@ -138,7 +138,7 @@ export const CATEGORY_SKELETONS: Partial<Record<EcoCategory, readonly SkeletonBl
       kind: 'intro',
       text: 'Compare the water footprint of everyday products — from food and textiles to technology, manufactured goods and computing.',
       noteHeading: WATER_FOOTPRINT_HEADINGS.comparability,
-      note: 'Entries are measured on different bases — see the “Water type” column. Blue-water values count freshwater withdrawals only, green + blue values also count rainwater, green + blue + grey values add the water needed to dilute pollution, and life-cycle values differ by whether they include the water embodied in electricity. Values of different water types are not directly comparable.',
+      note: 'Entries are measured on different bases — see the “Water type” column. Blue-water values count only fresh surface and groundwater (for most foods, the water withdrawn), green + blue values also count rainwater, green + blue + grey values add the water needed to dilute pollution, and life-cycle values differ by whether they include the water embodied in electricity. Values of different water types are not directly comparable.',
     },
     {
       kind: 'productList',
@@ -290,7 +290,7 @@ export const CATEGORY_SKELETONS: Partial<Record<EcoCategory, readonly SkeletonBl
   [ECO_CATEGORIES.PLASTIC_POLLUTION]: [
     {
       kind: 'intro',
-      text: 'Of the plastic we throw away, less than 1 tonne in 10 is recycled. The rest is buried, burned or ends up in nature, and some of it ends up in the ocean.',
+      text: 'Of the plastic we throw away, less than 1 tonne in 10 is recycled. The rest is buried, burned or leaked into nature, and some of it reaches the ocean.',
     },
     {
       kind: 'figureGrid',
@@ -424,7 +424,7 @@ export const CATEGORY_SKELETONS: Partial<Record<EcoCategory, readonly SkeletonBl
           source: 'Source: UNEP, FAO and the CBD Secretariat, 2026',
         },
         {
-          label: 'Forests’ net carbon sink, 2001-2019',
+          label: 'Forests’ net carbon sink, 2001–2019',
           value: '7.6 GtCO2e a year',
           lines: ['Gross removals 15.6 and gross emissions 8.1 GtCO2e a year'],
           note: 'Average of the period; the gross removals are uncertain (plus or minus 49%).',

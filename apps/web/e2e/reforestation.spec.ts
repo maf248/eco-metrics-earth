@@ -37,7 +37,7 @@ const FIGURES = {
     /In\s149\scountries/,
   ],
   'reforestation-key-figure-carbon': [
-    /Forests'\snet\scarbon\ssink,\s2001-2019/,
+    /Forests’\snet\scarbon\ssink,\s2001–2019/,
     /7\.6\sGtCO2e\sa\syear/,
     /Gross\sremovals\s15\.6\sand\sgross\semissions\s8\.1\sGtCO2e\sa\syear/,
   ],

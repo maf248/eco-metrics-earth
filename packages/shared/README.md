@@ -56,7 +56,7 @@ type WaterFootprintCategory =
 // Measurement scope of the value. Entries of different water types are NOT
 // directly comparable — see docs/data-sources/water-footprint.md.
 type WaterFootprintWaterType =
-  | 'blue' // freshwater withdrawals only
+  | 'blue' // fresh surface and groundwater only
   | 'green-blue' // rainwater + blue, pollution not counted
   | 'green-blue-grey' // rainwater + blue + dilution water for pollution
   | 'lifecycle-onsite' // LCA, direct water at the facility (scope 1)

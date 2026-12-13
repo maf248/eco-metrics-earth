@@ -109,7 +109,7 @@ export function deriveCarbonFigure(
   const { carbon } = restoration;
   return {
     id: 'carbon',
-    label: `Forests' net carbon sink, ${carbon.startYear}-${carbon.endYear}`,
+    label: `Forests’ net carbon sink, ${carbon.startYear}–${carbon.endYear}`,
     value: `${formatOneDecimal(carbon.netSink)}${NBSP}GtCO2e a year`,
     lines: [
       `Gross removals ${formatOneDecimal(carbon.grossRemovals)} and gross emissions ${formatOneDecimal(carbon.grossEmissions)}${NBSP}GtCO2e a year`,

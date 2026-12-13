@@ -7,6 +7,7 @@ import { formatUtcDate } from '@/lib/formatUtcDate';
 import { LINK_CLASS_NAME } from '@/lib/linkClassName';
 import { siteUrl } from '@/lib/siteUrl';
 import type { WaterFootprintPayload } from '@/lib/waterFootprint';
+import { BATHTUB_LITERS, SHOWER_LITERS } from '@/lib/waterFootprintEquivalents';
 import { WATER_FOOTPRINT_HEADINGS } from '@/lib/waterFootprintHeadings';
 import { buildWaterFootprintDatasetJsonLd } from '@/lib/waterFootprintStructuredData';
 import { ECO_CATEGORIES } from '@eco-metrics/shared';
@@ -53,10 +54,10 @@ export function WaterFootprintContent({ data: { products, meta } }: WaterFootpri
       )}
       <p className="mb-6 text-center text-sm text-fg-muted">
         Entries are measured on different bases — see the &ldquo;Water type&rdquo; column.
-        Blue-water values count freshwater withdrawals only, green + blue values also count
-        rainwater, green + blue + grey values add the water needed to dilute pollution, and
-        life-cycle values differ by whether they include the water embodied in electricity. Values
-        of different water types are not directly comparable.
+        Blue-water values count only fresh surface and groundwater (for most foods, the water
+        withdrawn), green + blue values also count rainwater, green + blue + grey values add the
+        water needed to dilute pollution, and life-cycle values differ by whether they include the
+        water embodied in electricity. Values of different water types are not directly comparable.
       </p>
 
       {!hasProducts && (
@@ -70,8 +71,8 @@ export function WaterFootprintContent({ data: { products, meta } }: WaterFootpri
           </h2>
           <WaterFootprintTable products={products} />
           <p className="mt-6 text-sm text-fg-muted">
-            Equivalents are illustrative references: one average shower ≈ 65 L, one full bathtub ≈
-            150 L. They are not part of the cited dataset.
+            Equivalents are illustrative references: one average shower ≈ {SHOWER_LITERS} L, one
+            full bathtub ≈ {BATHTUB_LITERS} L. They are not part of the cited dataset.
           </p>
           <p className="mb-8 mt-2 text-sm text-fg-muted">
             {meta && (

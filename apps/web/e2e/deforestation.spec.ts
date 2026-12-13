@@ -696,7 +696,7 @@ test.describe('Deforestation page', () => {
       expect(cells[3]).toBe('\u2014');
       expect(cells[0]).not.toBe('\u2014');
       await expect(page.getByTestId('tree-cover-loss-table-note')).toHaveText(
-        'A dash means the source lists no loss for that cause.',
+        'A dash means the source has no value for that cause and year.',
       );
     });
 
