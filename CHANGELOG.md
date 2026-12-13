@@ -1,3 +1,10 @@
+## [2.36.0](https://github.com/maf248/eco-metrics-earth/compare/v2.35.3...v2.36.0) (2026-12-13)
+
+### Features
+
+* **api:** warm start provider snapshots and clarify failure signals ([89ca9b5](https://github.com/maf248/eco-metrics-earth/commit/89ca9b52bdc9f74d49f9877dacfbbe80b47cbac0))
+* **web:** tag sections without data by cause and guard chart resize ([a0880be](https://github.com/maf248/eco-metrics-earth/commit/a0880be534762aefaca3bb6a23b364bf7ea560c5))
+
 ## [2.35.3](https://github.com/maf248/eco-metrics-earth/compare/v2.35.2...v2.35.3) (2026-12-13)
 
 ### Bug Fixes
