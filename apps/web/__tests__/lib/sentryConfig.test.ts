@@ -57,12 +57,13 @@ describe('buildSentryInitOptions', () => {
     ]);
   });
 
-  it('should ignore the ResizeObserver messages and deny extension scripts', () => {
+  it('should ignore the ResizeObserver and aborted transition messages and deny extension scripts', () => {
     const options = buildSentryInitOptions({ NEXT_PUBLIC_SENTRY_DSN: DSN });
     expect(options?.ignoreErrors).toEqual(
       expect.arrayContaining([
         'ResizeObserver loop limit exceeded',
         'ResizeObserver loop completed with undelivered notifications.',
+        'Transition was aborted because of invalid state',
       ]),
     );
     for (const url of [

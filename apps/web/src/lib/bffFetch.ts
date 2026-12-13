@@ -3,6 +3,7 @@ import 'server-only';
 import { randomBytes } from 'node:crypto';
 
 import { apiBaseUrl } from '@/lib/apiBaseUrl';
+import { BffProviderError, BffShapeError, BffStatusError } from '@/lib/bffErrors';
 import { internalApiHeaders } from '@/lib/internalApiHeaders';
 import type { ApiResponseMeta } from '@eco-metrics/shared';
 
@@ -80,12 +81,6 @@ function isMeta(meta: unknown): meta is ApiResponseMeta {
   return [provider, license, sourceUrl, lastUpdated].every(isString);
 }
 
-/** The BFF answered, but with a body this version of the web does not accept. */
-class BffShapeError extends Error {}
-
-/** The BFF answered `502` with its own provider-error body: the data provider is down. */
-class BffProviderError extends Error {}
-
 /** True for the BFF's provider-error body; a gateway's HTML `502` page is not one. */
 async function isProviderErrorBody(response: Response): Promise<boolean> {
   try {
@@ -132,7 +127,7 @@ async function fetchEnvelope<T>(
     if (response.status === 502 && (await isProviderErrorBody(response))) {
       throw new BffProviderError('BFF reported that the data provider is unavailable');
     }
-    throw new Error(`BFF responded with HTTP ${response.status}`);
+    throw new BffStatusError(response.status);
   }
 
   const payload = (await response.json()) as {

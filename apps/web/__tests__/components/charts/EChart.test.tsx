@@ -7,7 +7,7 @@ import { clearTokens, declareTokens, stubCanvasContext } from './canvasStub';
 
 const calls: string[] = [];
 let chartInstance: EChartsType | undefined;
-let resizeCallback: (() => void) | undefined;
+let resizeCallback: ((width?: number, height?: number) => void) | undefined;
 
 jest.mock('../../../src/components/charts/echartsSetup', () => {
   const actual = jest.requireActual('../../../src/components/charts/echartsSetup');
@@ -48,7 +48,8 @@ describe('EChart', () => {
     declareTokens();
     global.ResizeObserver = class implements ResizeObserver {
       constructor(callback: ResizeObserverCallback) {
-        resizeCallback = () => callback([], this);
+        resizeCallback = (width = 400, height = 300) =>
+          callback([{ contentRect: { width, height } } as ResizeObserverEntry], this);
       }
       observe() {}
       unobserve() {}
@@ -282,6 +283,27 @@ describe('EChart', () => {
     act(() => resizeCallback?.());
 
     expect(calls).toContain('resize');
+  });
+
+  it.each([
+    [0, 0],
+    [400, 0],
+    [0, 300],
+  ])('should not resize a container hidden at %i × %i', (width, height) => {
+    render(<EChart option={OPTION} initSize={{ width: 400, height: 300 }} />);
+
+    act(() => resizeCallback?.(width, height));
+
+    expect(calls).not.toContain('resize');
+  });
+
+  it('should not resize a disposed chart', () => {
+    render(<EChart option={OPTION} initSize={{ width: 400, height: 300 }} />);
+    act(() => chartInstance?.dispose());
+
+    act(() => resizeCallback?.());
+
+    expect(calls).not.toContain('resize');
   });
 
   it('should apply only the new option, not the theme, when the option changes', () => {

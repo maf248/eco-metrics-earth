@@ -1,5 +1,6 @@
 import { inspect } from 'node:util';
 
+import { BffStatusError } from '@/lib/bffErrors';
 import { fetchFromBff } from '@/lib/bffFetch';
 
 type FetchInit = RequestInit & { next?: { revalidate: number } };
@@ -124,6 +125,17 @@ describe('fetchFromBff', () => {
       const error: unknown = await request().catch((caught: unknown) => caught);
 
       expect((error as Error).cause).toBe(lastFailure);
+    });
+
+    it('should carry the status of an error answer in the cause', async () => {
+      const failed = async () => ({ ok: false, status: 500, json: async () => null });
+      mockFetch(failed, failed);
+
+      const error: unknown = await request().catch((caught: unknown) => caught);
+
+      const cause = (error as Error).cause;
+      expect(cause).toBeInstanceOf(BffStatusError);
+      expect(cause).toMatchObject({ status: 500, message: 'BFF responded with HTTP 500' });
     });
   });
 
