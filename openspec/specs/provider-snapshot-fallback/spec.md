@@ -45,7 +45,7 @@ When `load()` succeeds, `resolve` SHALL return its result with `stale: false` an
 
 ### Requirement: The snapshot is written only when content changed or the stored one is old
 
-After a successful `load()`, `resolve` SHALL compute a SHA-256 content hash of the payload and persist it per this policy, so the store receives at most about one write per key per day regardless of cold starts. On the first success of a key in a process it SHALL call `stat(key)` and write when nothing is stored, the stored hash differs, or the stored `fetchedAt` is 24 hours old or more; otherwise it SHALL write nothing. On later successes in the same process it SHALL write when the hash differs from the last persisted one or the last persisted time is 24 hours old or more. `stat` SHALL be attempted at most once per key per process, whatever its outcome; when it fails or times out the write proceeds as if nothing were stored. After a failed or timed-out write the key SHALL NOT be written again for 1 hour, including when the content changed in the meantime; the first success after that window SHALL try again. The whole persistence step SHALL be awaited within a single 5 second timeout, however many store calls the policy makes. `resolve` SHALL NOT download a payload on a successful path.
+After a successful `load()`, `resolve` SHALL compute a SHA-256 content hash of the payload and persist it per this policy, so the store receives at most about one write per key per day regardless of cold starts. On the first success of a key in a process it SHALL call `stat(key)` and write when nothing is stored, the stored hash differs, or the stored `fetchedAt` is 24 hours old or more; otherwise it SHALL write nothing. On later successes in the same process it SHALL write when the hash differs from the last persisted one or the last persisted time is 24 hours old or more. `stat` SHALL be attempted at most once per key per process, whatever its outcome; when it fails or times out the write proceeds as if nothing were stored. After a failed or timed-out write the key SHALL NOT be written again for 1 hour, including when the content changed in the meantime; the first success after that window SHALL try again. The whole persistence step SHALL be awaited within a single 5 second timeout, however many store calls the policy makes. Apart from the one read of a key's warm start, `resolve` SHALL NOT download a payload on a successful path.
 
 #### Scenario: Nothing stored yet
 
@@ -107,52 +107,6 @@ After a successful `load()`, `resolve` SHALL compute a SHA-256 content hash of t
 - **WHEN** `resolve` succeeds
 - **THEN** it returns the fresh result after a single 5 second timeout, not one timeout per store call
 
-### Requirement: The snapshot is read lazily and only when the provider fails
-
-When `load()` throws a `ProviderError` and the key has no in-memory last good value, `resolve` SHALL call `store.read(key)`, remember a found snapshot in memory for the life of the instance, and, if a snapshot exists, return its payload with `stale: true` and the stored `fetchedAt`, logging a warning. If no snapshot exists it SHALL rethrow the original `ProviderError`, and SHALL remember "nothing stored" for 1 hour (a failed or timed-out read for 1 minute) so that an outage costs one read per window rather than one per request. Errors that are not `ProviderError` SHALL be rethrown unchanged and SHALL NOT trigger a read. `resolve` SHALL apply no age threshold.
-
-#### Scenario: Provider fails and a snapshot exists
-
-- **GIVEN** `load` throws a `ProviderError` and the store holds a snapshot with `fetchedAt` 10 days ago
-- **WHEN** `resolve` runs
-- **THEN** it returns the stored payload with `stale: true` and `fetchedAt` 10 days ago, and exactly one `read` happened
-
-#### Scenario: Provider fails and nothing is stored
-
-- **GIVEN** `load` throws a `ProviderError` and the store has no snapshot
-- **WHEN** `resolve` runs
-- **THEN** the original `ProviderError` is rethrown
-
-#### Scenario: Second failure does not read again
-
-- **GIVEN** a stale result was served from a stored snapshot
-- **WHEN** `load` fails again in the same process
-- **THEN** the in-memory snapshot is served and `read` is not called again
-
-#### Scenario: Healthy cold start never reads
-
-- **GIVEN** `load` succeeds
-- **WHEN** `resolve` runs
-- **THEN** `read` is never called
-
-#### Scenario: Programming errors are not masked
-
-- **GIVEN** `load` throws a plain `Error` and a snapshot exists
-- **WHEN** `resolve` runs
-- **THEN** the plain `Error` is rethrown and the store is not read
-
-#### Scenario: An empty read is remembered
-
-- **GIVEN** `load` throws a `ProviderError` repeatedly and the store holds no snapshot
-- **WHEN** `resolve` runs five times within an hour
-- **THEN** `read` was called once, and it is called again after the hour passes
-
-#### Scenario: A failed read is retried sooner
-
-- **GIVEN** `load` throws a `ProviderError` and `read` rejects
-- **WHEN** `resolve` runs again within a minute, and again after a minute
-- **THEN** `read` is not called in the first case and is called once more in the second
-
 ### Requirement: Storage failures never break a response or liveness
 
 Every `SnapshotStore` call made by `ProviderSnapshotService` SHALL be guarded by a timeout and a catch that logs a warning (key, operation, error name and message, never the payload) and treats the call as "nothing stored" or "write skipped". A storage failure SHALL NOT change the outcome of a successful `load()`. The GCS client SHALL be created lazily on first use and SHALL NOT be touched at application boot or by `GET /api/v1/health`.
@@ -173,7 +127,7 @@ Every `SnapshotStore` call made by `ProviderSnapshotService` SHALL be guarded by
 
 - **GIVEN** `load` throws a `ProviderError` and `read` rejects
 - **WHEN** `resolve` runs
-- **THEN** the original `ProviderError` is rethrown and a warning is logged
+- **THEN** a `ProviderUnavailableError` whose `cause` is the original `ProviderError` is thrown and a warning is logged
 
 #### Scenario: Slow storage is cut off
 
@@ -264,7 +218,7 @@ The API SHALL validate `SNAPSHOT_BUCKET` (optional, empty allowed, a valid GCS b
 
 #### Scenario: Provider down with a snapshot
 
-- **GIVEN** the transport stub failing every request and a stub store holding a snapshot fetched 3 days ago
+- **GIVEN** the transport stub failing every request and a stub store holding a snapshot fetched 10 days ago (older than the warm start window)
 - **WHEN** `GET /api/v1/energy-sources` is called
 - **THEN** the response is `200`, `success: true`, `meta.stale: true`, `meta.fetchedAt` is that snapshot's time and `data` equals the stored payload
 
@@ -390,7 +344,7 @@ Each of the three endangered-species services SHALL use its own fixed snapshot k
 
 ### Requirement: A snapshot served for a failed provider is reported
 
-When `resolve` serves a snapshot because `load()` threw a `ProviderError`, it SHALL report the key, the error and the snapshot's `fetchedAt` to `ProviderFallbackReporter` before returning, and SHALL keep logging its warning. It SHALL NOT report a successful load, an error it rethrows, or an error that is not a `ProviderError`.
+When `resolve` serves a snapshot because `load()` threw a `ProviderError` within the time limit, it SHALL report the key, the error and the snapshot's `fetchedAt` to `ProviderFallbackReporter` before returning, and SHALL keep logging its warning. When it serves a snapshot because the time limit passed, it SHALL report only if the pending load later rejects with a `ProviderError` (that error, with the snapshot's `fetchedAt`); a later success SHALL only be logged as `INFO` and a later non-provider error as a warning. It SHALL NOT report a successful load, an error it throws, or an error that is not a `ProviderError`.
 
 #### Scenario: Stale result is reported
 
@@ -402,28 +356,40 @@ When `resolve` serves a snapshot because `load()` threw a `ProviderError`, it SH
 
 - **GIVEN** `load` throws a `ProviderError` and the store has no snapshot
 - **WHEN** `resolve` runs
-- **THEN** the error is rethrown and the reporter is not called, because the exception filter captures it
+- **THEN** a `ProviderUnavailableError` is thrown and the reporter is not called, because the exception filter captures it
 
 #### Scenario: Success and programming errors are not reported
 
 - **WHEN** `load` succeeds, or throws a plain `Error`
 - **THEN** the reporter is not called
 
+#### Scenario: A slow load that finishes is not reported
+
+- **GIVEN** the time limit passed, a snapshot was served, and the pending load then resolves
+- **WHEN** it settles
+- **THEN** the reporter is not called and an `INFO` entry says the load finished after the limit
+
+#### Scenario: A slow load that fails is reported when it fails
+
+- **GIVEN** the time limit passed, a snapshot was served, and the pending load then rejects with a `ProviderError`
+- **WHEN** it settles
+- **THEN** the reporter receives the key, that error and the snapshot's `fetchedAt` once
+
 ### Requirement: A provider load has a total time limit
 
-`resolve` SHALL wait at most 7 seconds for `load()`, whatever number of requests and retries it makes, and SHALL then treat it as failed with a `ProviderError`, so that a snapshot normally reaches the web before its 10 second read timeout (a bucket that is slow at the same time can exceed it). It SHALL NOT change the outcome of a load that ends within the limit, and a load that ends after it SHALL NOT cause an unhandled rejection.
+`resolve` SHALL wait at most 7 seconds for `load()`, whatever number of requests and retries it makes, and SHALL then treat it as failed with a `ProviderLoadTimeoutError` (a `ProviderError` whose message names the limit), so that a snapshot normally reaches the web before its 10 second read timeout (a bucket that is slow at the same time can exceed it). It SHALL NOT change the outcome of a load that ends within the limit, and a load that ends after it SHALL NOT cause an unhandled rejection.
 
 #### Scenario: Hung provider with a snapshot
 
 - **GIVEN** `load` never settles and the store holds a snapshot
 - **WHEN** 7 seconds pass
-- **THEN** the snapshot is returned with `stale: true` and the failure is reported
+- **THEN** the snapshot is returned with `stale: true` and nothing is reported yet
 
 #### Scenario: Hung provider without a snapshot
 
 - **GIVEN** `load` never settles and nothing is stored
 - **WHEN** 7 seconds pass
-- **THEN** a `ProviderError` that names the limit is thrown
+- **THEN** a `ProviderUnavailableError` is thrown whose `cause` is a `ProviderLoadTimeoutError` that names the limit
 
 #### Scenario: Slow load within the limit
 
@@ -435,7 +401,7 @@ When `resolve` serves a snapshot because `load()` threw a `ProviderError`, it SH
 
 - **GIVEN** a snapshot was served because the limit passed
 - **WHEN** `load` rejects later
-- **THEN** the rejection is handled and nothing else is reported
+- **THEN** the rejection is handled, and it is reported only when it is a `ProviderError`
 
 ### Requirement: Each live air quality section keeps its own snapshot
 
@@ -540,3 +506,133 @@ A load that exceeds the 7 s limit SHALL count as a provider failure without abor
 - **GIVEN** a FAOSTAT load that takes longer than the limit
 - **WHEN** the next request starts
 - **THEN** the parsed file that already arrived is served from the cache and not requested again
+
+### Requirement: The stored snapshot is read at a key's warm start and when the provider fails
+
+The first `resolve` of a key in a process SHALL read the store once (its warm start), shared by concurrent first calls and never repeated in that process, and SHALL keep a found snapshot in memory. On a `ProviderError` from `load()`, `resolve` SHALL serve the in-memory last good value, else read the store (unless an empty read in the last hour or a failed read in the last minute), serve a found snapshot with `stale: true` and its `fetchedAt` with a warning, and otherwise throw a `ProviderUnavailableError` that names the key, with the error as its `cause`. Other errors SHALL be rethrown without a read. The stale path SHALL apply no age threshold.
+
+#### Scenario: Provider fails and a snapshot exists
+
+- **GIVEN** `load` throws a `ProviderError` and the store holds a snapshot with `fetchedAt` 10 days ago
+- **WHEN** `resolve` runs
+- **THEN** it returns the stored payload with `stale: true` and `fetchedAt` 10 days ago, and exactly one `read` happened
+
+#### Scenario: Provider fails and nothing is stored
+
+- **GIVEN** `load` throws a `ProviderError` and the store has no snapshot
+- **WHEN** `resolve` runs
+- **THEN** a `ProviderUnavailableError` with that key and the original error as `cause` is thrown, and exactly one `read` happened
+
+#### Scenario: Second failure does not read again
+
+- **GIVEN** a stale result was served from a stored snapshot
+- **WHEN** `load` fails again in the same process
+- **THEN** the in-memory snapshot is served and `read` is not called again
+
+#### Scenario: A healthy key reads once per process
+
+- **GIVEN** `load` succeeds and the store holds nothing
+- **WHEN** `resolve` runs three times for the same key
+- **THEN** `read` was called exactly once
+
+#### Scenario: Concurrent first calls share the read
+
+- **GIVEN** a store whose `read` takes a while
+- **WHEN** two `resolve` calls of the same key start together
+- **THEN** `read` was called exactly once and both calls get the same result
+
+#### Scenario: Programming errors are not masked
+
+- **GIVEN** `load` throws a plain `Error` and the store holds a snapshot older than the warm start window
+- **WHEN** `resolve` runs
+- **THEN** the plain `Error` is rethrown
+
+#### Scenario: An empty read is remembered
+
+- **GIVEN** `load` throws a `ProviderError` repeatedly and the store holds no snapshot
+- **WHEN** `resolve` runs five times within an hour
+- **THEN** `read` was called once, and it is called again after the hour passes
+
+#### Scenario: A failed read is retried sooner
+
+- **GIVEN** `load` throws a `ProviderError` and `read` rejects
+- **WHEN** `resolve` runs again within a minute, and again after a minute
+- **THEN** `read` is not called in the first case and is called once more in the second
+
+### Requirement: A recent snapshot is served at a cold start
+
+When a key's warm start finds a snapshot at most 7 days old (`SNAPSHOT_WARM_START_MAX_AGE_MS`, the web's silent window for stale data), `resolve` SHALL return it with `stale: false` and the stored `fetchedAt` without waiting for `load()`, and SHALL start one background refresh. A `fetchedAt` in the future SHALL count as age 0 and an unparseable one as not recent. An older snapshot, no snapshot or a failed read SHALL leave `resolve` on its usual path. The stale scenarios of the category requirements apply after a key's warm start, or to snapshots older than the window.
+
+#### Scenario: Recent snapshot at a cold start
+
+- **GIVEN** the store holds a snapshot of the key fetched 2 days ago and `load` never settles
+- **WHEN** the first `resolve` of the key runs
+- **THEN** it returns the stored payload with `stale: false` and the stored `fetchedAt` without waiting for `load`, and `load` was called once
+
+#### Scenario: An old snapshot is not served fresh
+
+- **GIVEN** the store holds a snapshot fetched 8 days ago and `load` succeeds
+- **WHEN** the first `resolve` of the key runs
+- **THEN** it waits for `load` and returns its payload with `stale: false` and `fetchedAt` now
+
+#### Scenario: An old snapshot still covers a failure without a second read
+
+- **GIVEN** the store holds a snapshot fetched 8 days ago and `load` throws a `ProviderError`
+- **WHEN** the first `resolve` of the key runs
+- **THEN** the snapshot is returned with `stale: true` and `read` was called exactly once
+
+#### Scenario: A failed read falls back to the provider
+
+- **GIVEN** a store whose `read` rejects and `load` succeeds
+- **WHEN** the first `resolve` of the key runs
+- **THEN** the fresh payload is returned
+
+#### Scenario: A future fetchedAt counts as recent
+
+- **GIVEN** the store holds a snapshot whose `fetchedAt` is one hour in the future
+- **WHEN** the first `resolve` of the key runs
+- **THEN** the snapshot is returned with `stale: false` and a refresh starts
+
+### Requirement: A cold start refresh replaces the served snapshot or reports its failure
+
+While a key's background refresh runs and its last good value is within the warm start window, `resolve` of that key SHALL return that value with `stale: false` and SHALL NOT start another load; past the window it SHALL take the usual path. A successful refresh SHALL become the last good value with `fetchedAt` now and SHALL be persisted under the write policy. A `ProviderError` SHALL be logged as a warning and reported to `ProviderFallbackReporter` with the snapshot's `fetchedAt`; any other error SHALL only be logged as a warning. A refresh SHALL never cause an unhandled rejection.
+
+#### Scenario: Requests during the refresh do not load again
+
+- **GIVEN** a warm start served a snapshot and its refresh is still running
+- **WHEN** `resolve` of the same key runs again
+- **THEN** it returns the same payload with `stale: false` and `load` is not called again
+
+#### Scenario: A hung refresh does not keep an old snapshot fresh
+
+- **GIVEN** a warm start served a snapshot whose refresh never settles
+- **WHEN** `resolve` of the same key runs after the snapshot passed the warm start window
+- **THEN** `load` is called again and the usual path decides the result
+
+#### Scenario: A successful refresh becomes the last good value
+
+- **GIVEN** a warm start served a snapshot and its refresh resolves a new payload
+- **WHEN** `resolve` of the key runs after the refresh and `load` then fails with a `ProviderError`
+- **THEN** the refreshed payload is served with `stale: true` and the `fetchedAt` of the refresh, and the persist step ran for the refreshed payload
+
+#### Scenario: A failed refresh is reported
+
+- **GIVEN** a warm start served a snapshot and its refresh throws a `ProviderError`
+- **WHEN** the refresh settles
+- **THEN** the reporter receives the key, that error and the snapshot's `fetchedAt` once, and no rejection is unhandled
+
+#### Scenario: A programming error in the refresh is only logged
+
+- **GIVEN** a warm start served a snapshot and its refresh throws a plain `Error`
+- **WHEN** the refresh settles
+- **THEN** a warning is logged, the reporter is not called and no rejection is unhandled
+
+### Requirement: A failure with nothing to serve names its snapshot key
+
+When `resolve` has no snapshot to serve for a `ProviderError`, it SHALL throw a `ProviderUnavailableError` (a `ProviderError`) whose `snapshotKey` is the key, whose `cause` is the original error and whose message is `No data to serve for "<key>": <cause name>: <cause message>`. The endpoint answer SHALL stay the constant `502` body.
+
+#### Scenario: The 502 names the section
+
+- **GIVEN** the provider of `ocean-health-sea-level` fails and nothing is stored
+- **WHEN** `GET /api/v1/ocean-health/sea-level` is called
+- **THEN** the response is the constant `502` body, and the error handled by the filter is a `ProviderUnavailableError` with `snapshotKey` `ocean-health-sea-level`

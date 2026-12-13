@@ -503,7 +503,7 @@ describe('GET /api/v1/energy-sources snapshot fallback', () => {
     const response = await supertest(app.getHttpServer()).get('/api/v1/energy-sources');
 
     expect(response.status).toBe(500);
-    expect(store.count('read')).toBe(0);
+    expect(store.count('read')).toBe(1);
     await app.close();
   });
 

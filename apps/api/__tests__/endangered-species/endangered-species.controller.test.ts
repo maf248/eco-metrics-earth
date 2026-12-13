@@ -501,7 +501,7 @@ describe('GET /api/v1/endangered-species snapshot fallback', () => {
     const response = await supertest(app.getHttpServer()).get(`${BASE}/red-list`);
 
     expect(response.status).toBe(500);
-    expect(store.count('read')).toBe(0);
+    expect(store.count('read')).toBe(1);
     await app.close();
   });
 

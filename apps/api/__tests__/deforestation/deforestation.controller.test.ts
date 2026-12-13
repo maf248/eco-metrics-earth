@@ -469,7 +469,7 @@ describe('GET /api/v1/deforestation snapshots', () => {
     const response = await supertest(app.getHttpServer()).get(LOSS);
 
     expect(response.status).toBe(500);
-    expect(store.count('read')).toBe(0);
+    expect(store.count('read')).toBe(1);
     await app.close();
   });
 });

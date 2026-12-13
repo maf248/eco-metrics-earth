@@ -21,3 +21,23 @@ export class ProviderDataError extends ProviderError {
     this.name = 'ProviderDataError';
   }
 }
+
+/** A provider load took longer than the total time a load may take. */
+export class ProviderLoadTimeoutError extends ProviderError {
+  constructor(readonly limitMs: number) {
+    super(`Provider load timed out after ${limitMs} ms`);
+    this.name = 'ProviderLoadTimeoutError';
+  }
+}
+
+/** A provider failed and no stored snapshot of the key could be served in its place. */
+export class ProviderUnavailableError extends ProviderError {
+  constructor(
+    readonly snapshotKey: string,
+    cause: unknown,
+  ) {
+    const reason = cause instanceof Error ? `${cause.name}: ${cause.message}` : String(cause);
+    super(`No data to serve for "${snapshotKey}": ${reason}`, { cause });
+    this.name = 'ProviderUnavailableError';
+  }
+}

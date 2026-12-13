@@ -49,7 +49,11 @@ async function runMain(appConfig: FakeAppConfig) {
   (NestFactory.create as jest.Mock).mockResolvedValue(app);
 
   let applyGlobalPipeline: jest.Mock | undefined;
+  let log: jest.SpyInstance | undefined;
   await jest.isolateModulesAsync(async () => {
+    // main.ts logs through this isolated registry's Logger, so the spy is set on it.
+    const { Logger } = await import('@nestjs/common');
+    log = jest.spyOn(Logger.prototype, 'log').mockImplementation(() => undefined);
     await import('../../src/main');
     // Same isolated registry as main.ts, so this is the spy main.ts actually called.
     applyGlobalPipeline = (
@@ -60,7 +64,7 @@ async function runMain(appConfig: FakeAppConfig) {
   });
   await new Promise<void>((resolve) => setImmediate(resolve));
 
-  return { app, calls, applyGlobalPipeline };
+  return { app, calls, applyGlobalPipeline, log: log! };
 }
 
 describe('main bootstrap', () => {
@@ -149,6 +153,25 @@ describe('main bootstrap', () => {
 
     expect(app.useLogger).toHaveBeenCalledTimes(1);
     expect(calls.indexOf('useLogger')).toBeLessThan(calls.indexOf('listen'));
+  });
+
+  it('should log once how long the process took to become ready, after listen', async () => {
+    const { calls, log } = await runMain({
+      corsOrigins: [],
+      swaggerEnabled: false,
+      port: 3001,
+      trustProxyHops: 1,
+    });
+    const ready = log.mock.calls.filter(([, message]) =>
+      String(message).startsWith('API ready in'),
+    );
+
+    expect(calls).toContain('listen');
+    expect(ready).toHaveLength(1);
+    const [fields, message] = ready[0] as [{ processUptimeMs: number }, string];
+    expect(Number.isInteger(fields.processUptimeMs)).toBe(true);
+    expect(fields.processUptimeMs).toBeGreaterThanOrEqual(0);
+    expect(message).toBe(`API ready in ${fields.processUptimeMs} ms`);
   });
 
   describe('bootstrap failure', () => {

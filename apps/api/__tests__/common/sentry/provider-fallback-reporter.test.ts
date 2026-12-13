@@ -36,7 +36,7 @@ describe('ProviderFallbackReporter', () => {
     expect(captureException).toHaveBeenCalledTimes(1);
     expect(captureException).toHaveBeenCalledWith(error, {
       fingerprint: ['provider-fallback', 'ocean-health-sea-level'],
-      level: 'error',
+      level: 'warning',
       tags: { snapshotKey: 'ocean-health-sea-level' },
       extra: { snapshotFetchedAt: FETCHED_AT },
     });

@@ -468,7 +468,7 @@ describe('GET /api/v1/co2-emissions snapshot fallback', () => {
     const response = await supertest(app.getHttpServer()).get('/api/v1/co2-emissions');
 
     expect(response.status).toBe(500);
-    expect(store.count('read')).toBe(0);
+    expect(store.count('read')).toBe(1);
     await app.close();
   });
 

@@ -9,7 +9,7 @@ import {
 import * as Sentry from '@sentry/nestjs';
 import { Request, Response } from 'express';
 
-import { ProviderError } from '../errors/provider-error';
+import { ProviderError, ProviderUnavailableError } from '../errors/provider-error';
 import { SENTRY_FLUSH_TIMEOUT_MS } from '../sentry/sentry-flush';
 import {
   DEFAULT_GROUP_WINDOW_MS,
@@ -138,14 +138,17 @@ export class AllExceptionsFilter implements ExceptionFilter {
   private async reportToSentry(exception: unknown, status: number): Promise<void> {
     try {
       if (exception instanceof ProviderError) {
-        if (!this.throttle.admit(PROVIDER_EVENT_GROUP, PROVIDER_GROUP_WINDOW_MS)) {
+        const key =
+          exception instanceof ProviderUnavailableError ? exception.snapshotKey : undefined;
+        const group = key === undefined ? PROVIDER_EVENT_GROUP : `${PROVIDER_EVENT_GROUP}:${key}`;
+        if (!this.throttle.admit(group, PROVIDER_GROUP_WINDOW_MS)) {
           return;
         }
         Sentry.captureException(exception, {
-          fingerprint: [PROVIDER_EVENT_GROUP],
-          // Sentry only emails for high priority issues, and `warning` is medium priority.
+          fingerprint: key === undefined ? [PROVIDER_EVENT_GROUP] : [PROVIDER_EVENT_GROUP, key],
+          // A section was left without data: `error` is high priority, which sends the alert email.
           level: 'error',
-          tags: { status: String(status) },
+          tags: { status: String(status), ...(key === undefined ? {} : { snapshotKey: key }) },
         });
       } else {
         const group =

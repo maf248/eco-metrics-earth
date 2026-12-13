@@ -43,7 +43,7 @@ The Sentry options SHALL set `sendDefaultPii: false` and SHALL NOT set `tracesSa
 
 ### Requirement: AllExceptionsFilter is the single Sentry capture point for 5xx
 
-`AllExceptionsFilter` SHALL call `Sentry.captureException` exactly once for each response with status 500 or above, and never for a status below 500. Outside the filter only `ProviderFallbackReporter` SHALL capture, for a provider failure hidden by a snapshot. The API SHALL NOT register `SentryModule`, `SentryGlobalFilter` or `@SentryExceptionCaptured`. The existing Cloud Logging error entry and the response body SHALL be unchanged.
+`AllExceptionsFilter` SHALL call `Sentry.captureException` exactly once for each response with status 500 or above, and never for a status below 500. Outside the filter only `ProviderFallbackReporter` SHALL capture, for a provider failure hidden by a snapshot. A `ProviderUnavailableError` SHALL be captured with fingerprint `['provider-unavailable', <snapshot key>]` and the tag `snapshotKey`; any other `ProviderError` with `['provider-unavailable']`. The API SHALL NOT register `SentryModule`, `SentryGlobalFilter` or `@SentryExceptionCaptured`. The existing Cloud Logging error entry and the response body SHALL be unchanged.
 
 #### Scenario: Unexpected error is captured once
 
@@ -57,12 +57,17 @@ The Sentry options SHALL set `sendDefaultPii: false` and SHALL NOT set `tracesSa
 
 #### Scenario: Provider failure is captured with a fixed fingerprint
 
-- **WHEN** the filter handles a `ProviderError`
-- **THEN** `captureException` is called once with fingerprint `['provider-unavailable']` and level `error`, and the response is the unchanged `502`
+- **WHEN** the filter handles a `ProviderUnavailableError` for the key `ocean-health-sea-level`
+- **THEN** `captureException` is called once with fingerprint `['provider-unavailable', 'ocean-health-sea-level']`, level `error` and the tag `snapshotKey`, and the response is the unchanged `502`
+
+#### Scenario: A provider error without a key keeps the shared fingerprint
+
+- **WHEN** the filter handles a plain `ProviderError`
+- **THEN** `captureException` is called once with fingerprint `['provider-unavailable']` and level `error`
 
 ### Requirement: Captures are throttled per event group to protect the monthly quota
 
-A throttle SHALL key each 5xx by its event group: `provider-unavailable` for every `ProviderError`, else `name: message`. It SHALL admit a group at most once per 6 hours for `provider-unavailable` and once per 5 minutes for any other group. A suppressed capture SHALL still log and respond as before. The throttle SHALL take an injectable clock and keep its state in memory.
+A throttle SHALL key each 5xx by its event group: `provider-unavailable:<snapshot key>` for a `ProviderUnavailableError`, `provider-unavailable` for any other `ProviderError`, else `name: message`. It SHALL admit a group at most once per 6 hours for the provider groups and once per 5 minutes for any other group. A suppressed capture SHALL still log and respond as before. The throttle SHALL take an injectable clock and keep its state in memory.
 
 #### Scenario: Repeated provider outage is collapsed
 
@@ -78,6 +83,11 @@ A throttle SHALL key each 5xx by its event group: `provider-unavailable` for eve
 #### Scenario: A repeat after the window is admitted
 
 - **WHEN** the same unexpected error is handled at T and again at T + 5 minutes
+- **THEN** both are admitted
+
+#### Scenario: Sections without data do not hide each other
+
+- **WHEN** `ProviderUnavailableError`s for two different keys are handled within 6 hours
 - **THEN** both are admitted
 
 ### Requirement: Events are flushed before the response and never break it
@@ -150,12 +160,12 @@ Jest and the Playwright E2E servers SHALL run with no Sentry DSN, so the SDK is 
 
 ### Requirement: A provider failure hidden by a snapshot is reported to Sentry
 
-`ProviderFallbackReporter` SHALL capture the provider error of a snapshot served in its place with fingerprint `['provider-fallback', <snapshot key>]`, level `error` (high priority, which sends the alert email), the key as the tag `snapshotKey` and the snapshot's `fetchedAt` as extra data. It SHALL admit a key at most once per 6 hours per instance, SHALL await a `Sentry.flush` bounded to 2000 ms only for an admitted report, and SHALL never throw.
+`ProviderFallbackReporter` SHALL capture the provider error of a snapshot served in its place with fingerprint `['provider-fallback', <snapshot key>]`, level `warning` (medium priority: visible in Sentry, no alert email, because the visitor still got data), the key as the tag `snapshotKey` and the snapshot's `fetchedAt` as extra data. It SHALL admit a key at most once per 6 hours per instance, SHALL await a `Sentry.flush` bounded to 2000 ms only for an admitted report, and SHALL never throw.
 
 #### Scenario: A hidden failure is captured
 
 - **WHEN** a failure of the key `ocean-sea-level` is reported
-- **THEN** `captureException` is called once with that error, fingerprint `['provider-fallback', 'ocean-sea-level']` and level `error`, and `flush` is awaited with 2000
+- **THEN** `captureException` is called once with that error, fingerprint `['provider-fallback', 'ocean-sea-level']` and level `warning`, and `flush` is awaited with 2000
 
 #### Scenario: Repeats within the window are suppressed
 

@@ -10,7 +10,7 @@ const FALLBACK_EVENT_GROUP = 'provider-fallback';
 /**
  * Reports to Sentry a provider failure that a stored snapshot hid: the response is a `200`, so
  * the exception filter never sees it. Each snapshot key is its own issue, reported at most once
- * per window, and its level is `error` because Sentry only emails for high priority issues.
+ * per window. Its level is `warning` (medium priority, no alert email): the visitor still got data.
  */
 export class ProviderFallbackReporter {
   constructor(private readonly throttle: SentryThrottle = new SentryThrottle()) {}
@@ -26,7 +26,7 @@ export class ProviderFallbackReporter {
       }
       Sentry.captureException(error, {
         fingerprint: [FALLBACK_EVENT_GROUP, key],
-        level: 'error',
+        level: 'warning',
         tags: { snapshotKey: key },
         extra: { snapshotFetchedAt: fetchedAt },
       });

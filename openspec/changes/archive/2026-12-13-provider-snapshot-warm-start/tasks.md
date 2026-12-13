@@ -1,0 +1,12 @@
+## Tasks
+
+API only. No payload, shared type or web change.
+
+- [x] 1. `provider-snapshot.service.ts`: add `SNAPSHOT_WARM_START_MAX_AGE_MS` (7 days) and the single-flight warm start of section 1 of the design (one read per key and process, empty and failed reads remembered as on the failure path, found snapshot kept in memory, age rules of the web). Scenarios: A healthy key reads once per process, Concurrent first calls share the read, Recent snapshot at a cold start, An old snapshot is not served fresh, An old snapshot still covers a failure without a second read, A failed read falls back to the provider, A future fetchedAt counts as recent.
+- [x] 2. Same file: the background refresh of section 2 (per-key in-flight map, success updates the last good value and persists, `ProviderError` warns and reports, other errors warn, never an unhandled rejection) and the in-flight short-circuit in `resolve`. Scenarios: Requests during the refresh do not load again, A successful refresh becomes the last good value, A failed refresh is reported, A programming error in the refresh is only logged.
+- [x] 3. Update `apps/api/__tests__/common/snapshots/provider-snapshot.service.test.ts`: replace the "healthy cold start never reads" cases with the read-once cases, keep every write-policy and failure case green, and add one test per new scenario. No real timers beyond what the file already uses.
+- [x] 4. Run the API suite and update category controller tests whose stored snapshot is younger than 7 days at their frozen clock, so each stale scenario keeps testing the stale path (snapshot older than the window). Never weaken an assertion. Scenario: Provider down with a snapshot (10 days ago).
+- [x] 5. `main.ts`: log `API ready in <n> ms` with `processUptimeMs` after `app.listen`, through the Nest `Logger`. Cover it where the bootstrap is already tested, else with a focused test. Scenario: Ready entry after listen.
+- [x] 6. `Dockerfile`: `CMD ["node", "--enable-source-maps", "--trace-warnings", "main.js"]`; update any test or doc that pins the `CMD`. Scenario: The image starts with both flags.
+- [x] 7. Docs: `AGENTS.md` (Provider snapshots paragraph: warm start, 7-day window, refresh; the `CMD` note in Error tracking), `docs/deploy/cloud-run.md` (snapshot section: operations per cold start and the free-tier math), `ROADMAP.md` (boot-time item with the startup CPU boost to evaluate).
+- [x] 8. Gates: `npm run lint`, `npm run typecheck`, `npm run build`, full `npm run test`, and the E2E specs that exercise stale data (`--skipNxCache`, the API changed).

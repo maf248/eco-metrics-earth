@@ -1,6 +1,7 @@
 // Must stay the first import: Sentry is initialized before any framework module loads.
 import './instrument';
 
+import { Logger as NestLogger } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 import { NestExpressApplication } from '@nestjs/platform-express';
 import { SwaggerModule, DocumentBuilder } from '@nestjs/swagger';
@@ -56,6 +57,9 @@ async function bootstrap() {
   app.enableShutdownHooks();
 
   await app.listen(appConfig.port);
+
+  const processUptimeMs = Math.round(process.uptime() * 1000);
+  new NestLogger('Bootstrap').log({ processUptimeMs }, `API ready in ${processUptimeMs} ms`);
 }
 
 bootstrap().catch((err: unknown) => {
