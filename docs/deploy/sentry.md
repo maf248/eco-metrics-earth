@@ -12,9 +12,9 @@ The click paths below are those of the Sentry UI at the time of writing. If a la
 
 ## What is sent and what is not
 
-- Sent: API 5xx (one capture per event group per window, see below), provider failures (a `provider-fallback` issue per snapshot key, or the grouped `provider-unavailable` issue; see [Provider alerts](#3-provider-alerts)), web server render errors (through Next's `onRequestError`) and client render errors (`error.tsx`, `global-error.tsx`).
-- Never sent: any 4xx, handled `provider-unavailable` pages on the web (they do not throw), errors whose Next `digest` shows the server already reported them, `ResizeObserver` noise and browser-extension scripts.
-- `AllExceptionsFilter` is the only API capture point of 5xx, and `ProviderFallbackReporter` the only one of a provider failure hidden by a snapshot (a `200`). Both throttle in memory: `provider-unavailable` and each `provider-fallback` key once per 6 hours per instance, any other `name: message` once per 5 minutes.
+- Sent: API 5xx (one capture per event group per window, see below), provider failures (a `provider-fallback` or `provider-unavailable` issue per snapshot key; see [Provider alerts](#3-provider-alerts)), web sections rendered without data (`section-data-missing`, one issue per section), web server render errors (through Next's `onRequestError`) and client render errors (`error.tsx`, `global-error.tsx`).
+- Never sent: any 4xx, handled `provider-unavailable` pages on the web (they do not throw), errors whose Next `digest` shows the server already reported them, `ResizeObserver` noise, View Transitions aborted in a hidden tab, and browser-extension scripts. Each provider request attempt that fails, recovers or is slow goes only to Cloud Logging (`OutboundHttpClient`).
+- `AllExceptionsFilter` is the only API capture point of 5xx, and `ProviderFallbackReporter` the only one of a provider failure hidden by a snapshot (a `200`). Both throttle in memory: each `provider-unavailable` and `provider-fallback` key once per 6 hours per instance, any other `name: message` once per 5 minutes.
 
 ## Variables and secrets
 
@@ -53,12 +53,15 @@ Per project, under **Monitors → Alerts**. All email the owner (the only member
 
 ## 3. Provider alerts
 
-| Issue                             | When                                                                     | What the page shows                                      |
-| --------------------------------- | ------------------------------------------------------------------------ | -------------------------------------------------------- |
-| `provider-fallback`, one per key  | A provider failed or sent unusable data and a stored snapshot was served | The last good data, with a stale notice as it gets older |
-| `provider-unavailable`, one issue | A provider failed and there was no snapshot (`502`)                      | The unavailable state                                    |
+| Issue                                   | Level     | When                                                                                                                                                           | What the page shows                                      |
+| --------------------------------------- | --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
+| `provider-unavailable`, one per key     | `error`   | A provider failed and there was no snapshot (`502`)                                                                                                            | The unavailable state                                    |
+| `section-data-missing`, one per section | `error`   | The web got no usable answer from the API for a section (tag `cause`: `api-timeout`, `api-status-<n>`, `api-unexpected-payload`, `api-unreachable`, `unknown`) | The section without data, or the last good page          |
+| `provider-fallback`, one per key        | `warning` | A provider failed or sent unusable data and a stored snapshot was served                                                                                       | The last good data, with a stale notice as it gets older |
 
-The tag `snapshotKey` of a `provider-fallback` event names the category or section. Both use level `error` because Sentry derives the priority from the level (`error` is high, `warning` is medium) and only a new high priority issue triggers the email rule above.
+The tag `snapshotKey` names the category or section. Sentry derives the priority from the level (`error` is high, `warning` is medium) and only a new high priority issue triggers the email rule above: a section without data emails, a failure covered by a snapshot is only listed. A load that passes the 7 s limit and is covered by a snapshot is reported only if it then fails; one that finishes late is only logged.
+
+Earlier versions grouped every `502` in one `provider-unavailable` issue and reported `provider-fallback` at level `error`; resolve those old issues once, since the new fingerprints and levels open new ones.
 
 The failure is detected when the API tries to refresh the data, so it can lag by as long as the provider cache lasts (by default up to a week, for NOAA LSA). A provider that feeds several sections opens one issue for each.
 

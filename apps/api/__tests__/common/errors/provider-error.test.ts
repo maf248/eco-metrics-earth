@@ -1,4 +1,9 @@
-import { ProviderDataError, ProviderError } from '../../../src/common/errors/provider-error';
+import {
+  ProviderDataError,
+  ProviderError,
+  ProviderLoadTimeoutError,
+  ProviderUnavailableError,
+} from '../../../src/common/errors/provider-error';
 import {
   OutboundHttpStatusError,
   OutboundNetworkError,
@@ -44,5 +49,34 @@ describe('provider errors', () => {
     expect(error.name).toBe('ProviderDataError');
     expect(error.message).toBe('World entity missing');
     expect(error.cause).toBe(cause);
+  });
+
+  it('should name the limit of a load that timed out', () => {
+    const error = new ProviderLoadTimeoutError(7000);
+
+    expect(error).toBeInstanceOf(ProviderError);
+    expect(error.name).toBe('ProviderLoadTimeoutError');
+    expect(error.message).toBe('Provider load timed out after 7000 ms');
+    expect(error.limitMs).toBe(7000);
+  });
+
+  it('should name the snapshot key and keep the cause of a failure with nothing to serve', () => {
+    const cause = new OutboundTimeoutError('https://example.test/x');
+
+    const error = new ProviderUnavailableError('ocean-health-sea-level', cause);
+
+    expect(error).toBeInstanceOf(ProviderError);
+    expect(error.name).toBe('ProviderUnavailableError');
+    expect(error.snapshotKey).toBe('ocean-health-sea-level');
+    expect(error.cause).toBe(cause);
+    expect(error.message).toBe(
+      `No data to serve for "ocean-health-sea-level": ${cause.name}: ${cause.message}`,
+    );
+  });
+
+  it('should describe a non-Error cause as text', () => {
+    expect(new ProviderUnavailableError('key', 'down').message).toBe(
+      'No data to serve for "key": down',
+    );
   });
 });

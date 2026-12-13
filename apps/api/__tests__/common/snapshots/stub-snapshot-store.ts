@@ -6,6 +6,13 @@ import type {
 
 export type StoreOperation = 'stat' | 'read' | 'write';
 
+const PAST_WARM_START_MS = 8 * 24 * 60 * 60 * 1000;
+
+/** A copy of `snapshot` too old to be served fresh at a cold start, so a failure serves it stale. */
+export function pastWarmStart<T>(snapshot: StoredSnapshot<T>): StoredSnapshot<T> {
+  return { ...snapshot, fetchedAt: new Date(Date.now() - PAST_WARM_START_MS).toISOString() };
+}
+
 /**
  * In-memory `SnapshotStore` for tests: records every call, can hold seeded
  * snapshots and can be told to reject or never settle per operation.

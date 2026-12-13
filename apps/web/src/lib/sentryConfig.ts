@@ -20,10 +20,11 @@ export interface SentryWebInitOptions {
   integrations: <T extends { name: string }>(defaults: T[]) => T[];
 }
 
-/** Browser noise that says nothing about the app: harmless ResizeObserver notifications. */
+/** Browser noise that says nothing about the app: ResizeObserver notifications, hidden-tab transitions. */
 const IGNORED_ERRORS = [
   'ResizeObserver loop limit exceeded',
   'ResizeObserver loop completed with undelivered notifications.',
+  'Transition was aborted because of invalid state',
 ];
 
 /** Scripts injected by browser extensions. */

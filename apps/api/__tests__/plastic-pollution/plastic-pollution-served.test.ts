@@ -5,7 +5,7 @@ import type { ApiResponse } from '@eco-metrics/shared';
 import { SNAPSHOT_STORE } from '../../src/common/snapshots/snapshot-store';
 import { PlasticPollutionDatasetsService } from '../../src/modules/plastic-pollution/plastic-pollution-datasets.service';
 import { PLASTIC_COUNTRIES_SNAPSHOT_KEY } from '../../src/modules/plastic-pollution/plastic-pollution.constants';
-import { StubSnapshotStore } from '../common/snapshots/stub-snapshot-store';
+import { pastWarmStart, StubSnapshotStore } from '../common/snapshots/stub-snapshot-store';
 
 import { createApp, fixture, okRoutes, silenceLogger } from './helpers';
 
@@ -223,7 +223,9 @@ describe('plastic pollution countries snapshot', () => {
       (builder) => {
         builder
           .overrideProvider(SNAPSHOT_STORE)
-          .useValue(new StubSnapshotStore().seed(PLASTIC_COUNTRIES_SNAPSHOT_KEY, stored!));
+          .useValue(
+            new StubSnapshotStore().seed(PLASTIC_COUNTRIES_SNAPSHOT_KEY, pastWarmStart(stored!)),
+          );
       },
     );
     for (const section of ['plastics-use', 'waste', 'leakage', 'countries', 'outlook']) {

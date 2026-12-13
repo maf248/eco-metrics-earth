@@ -4,7 +4,7 @@ import supertest from 'supertest';
 
 import { SNAPSHOT_STORE } from '../../src/common/snapshots/snapshot-store';
 import { PLASTIC_COUNTRIES_SNAPSHOT_KEY } from '../../src/modules/plastic-pollution/plastic-pollution.constants';
-import { StubSnapshotStore } from '../common/snapshots/stub-snapshot-store';
+import { pastWarmStart, StubSnapshotStore } from '../common/snapshots/stub-snapshot-store';
 
 import { type Route, createApp, failing, okRoutes, silenceLogger } from './helpers';
 
@@ -152,7 +152,10 @@ describe('GET /api/v1/plastic-pollution provider failure', () => {
     expect(first.status).toBe(200);
     expect(stored).toBeDefined();
 
-    const store = new StubSnapshotStore().seed(PLASTIC_COUNTRIES_SNAPSHOT_KEY, stored!);
+    const store = new StubSnapshotStore().seed(
+      PLASTIC_COUNTRIES_SNAPSHOT_KEY,
+      pastWarmStart(stored!),
+    );
     const { app } = await appWith(() => new Response('unavailable', { status: 503 }), store);
     const response = await supertest(app.getHttpServer()).get(`${BASE}/countries`);
 

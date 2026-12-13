@@ -92,7 +92,14 @@ export function EChart({
     applyTheme(chart);
     onReadyRef.current?.(chart);
 
-    const resizeObserver = new ResizeObserver(() => chart.resize());
+    // A container hidden during a client navigation measures 0 × 0, and laying a chart out in no
+    // space makes ECharts throw.
+    const resizeObserver = new ResizeObserver(([entry]) => {
+      const { width, height } = entry.contentRect;
+      if (!chart.isDisposed() && width > 0 && height > 0) {
+        chart.resize();
+      }
+    });
     resizeObserver.observe(element);
 
     const themeObserver = new MutationObserver(() => {

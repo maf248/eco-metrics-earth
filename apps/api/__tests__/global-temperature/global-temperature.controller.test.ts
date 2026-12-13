@@ -613,7 +613,7 @@ describe('GET /api/v1/global-temperature snapshot fallback', () => {
     const response = await supertest(app.getHttpServer()).get('/api/v1/global-temperature');
 
     expect(response.status).toBe(500);
-    expect(store.count('read')).toBe(0);
+    expect(store.count('read')).toBe(1);
     await app.close();
   });
 

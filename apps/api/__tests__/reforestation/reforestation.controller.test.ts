@@ -4,7 +4,7 @@ import supertest from 'supertest';
 
 import { SNAPSHOT_STORE } from '../../src/common/snapshots/snapshot-store';
 import { REFORESTATION_SNAPSHOT_KEYS } from '../../src/modules/reforestation/reforestation.constants';
-import { StubSnapshotStore } from '../common/snapshots/stub-snapshot-store';
+import { pastWarmStart, StubSnapshotStore } from '../common/snapshots/stub-snapshot-store';
 
 import {
   FAOSTAT_ZIP_LIMITS,
@@ -234,7 +234,7 @@ describe('GET /api/v1/reforestation provider failure', () => {
       expect(first.status).toBe(200);
       expect(stored).toBeDefined();
 
-      const store = new StubSnapshotStore().seed(key, stored!);
+      const store = new StubSnapshotStore().seed(key, pastWarmStart(stored!));
       const { app } = await appWith(failing(urlPart), store);
       const response = await supertest(app.getHttpServer()).get(`${BASE}/${section}`);
       const bundled = await supertest(app.getHttpServer()).get(`${BASE}/mangroves`);

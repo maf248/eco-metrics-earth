@@ -2,7 +2,12 @@ import { createHash } from 'crypto';
 
 import { Logger } from '@nestjs/common';
 
-import { ProviderDataError, ProviderError } from '../../../src/common/errors/provider-error';
+import {
+  ProviderDataError,
+  ProviderError,
+  ProviderLoadTimeoutError,
+  ProviderUnavailableError,
+} from '../../../src/common/errors/provider-error';
 import { ProviderFallbackReporter } from '../../../src/common/sentry/provider-fallback-reporter';
 import {
   PROVIDER_LOAD_TIMEOUT_MS,
@@ -11,6 +16,7 @@ import {
   SNAPSHOT_FAILED_READ_RETRY_MS,
   SNAPSHOT_REFRESH_INTERVAL_MS,
   SNAPSHOT_STORE_TIMEOUT_MS,
+  SNAPSHOT_WARM_START_MAX_AGE_MS,
   SNAPSHOT_WRITE_BACKOFF_MS,
 } from '../../../src/common/snapshots/provider-snapshot.service';
 
@@ -42,10 +48,12 @@ describe('ProviderSnapshotService', () => {
   let reporter: ProviderFallbackReporter;
   let reportSpy: jest.SpyInstance;
   let warnSpy: jest.SpyInstance;
+  let logSpy: jest.SpyInstance;
 
   beforeEach(() => {
     jest.useFakeTimers({ now: NOW });
     warnSpy = jest.spyOn(Logger.prototype, 'warn').mockImplementation(() => undefined);
+    logSpy = jest.spyOn(Logger.prototype, 'log').mockImplementation(() => undefined);
     store = new StubSnapshotStore();
     reporter = new ProviderFallbackReporter();
     reportSpy = jest.spyOn(reporter, 'report').mockResolvedValue(undefined);
@@ -54,6 +62,7 @@ describe('ProviderSnapshotService', () => {
 
   afterEach(() => {
     warnSpy.mockRestore();
+    logSpy.mockRestore();
     jest.useRealTimers();
   });
 
@@ -75,6 +84,190 @@ describe('ProviderSnapshotService', () => {
         expect(store.calls).toEqual([]);
       },
     );
+  });
+
+  describe('warm start at a cold start', () => {
+    const hung = () => new Promise<never>(() => undefined);
+
+    function deferred<T>(): { promise: Promise<T>; resolve: (value: T) => void } {
+      let resolve: (value: T) => void = () => undefined;
+      const promise = new Promise<T>((done) => {
+        resolve = done;
+      });
+      return { promise, resolve };
+    }
+
+    it('should serve a recent snapshot as fresh without waiting for the provider', async () => {
+      store.seed('cat', { fetchedAt: hoursAgo(48), contentHash: 'h', payload: PAYLOAD });
+      const load = jest.fn(hung);
+
+      const result = await service.resolve('cat', load);
+
+      expect(result).toEqual({ payload: PAYLOAD, fetchedAt: hoursAgo(48), stale: false });
+      expect(load).toHaveBeenCalledTimes(1);
+    });
+
+    it('should read the store once per key and process', async () => {
+      for (let i = 0; i < 3; i += 1) {
+        await service.resolve('cat', succeeding(PAYLOAD));
+      }
+
+      expect(store.count('read')).toBe(1);
+    });
+
+    it('should share one read between concurrent first requests', async () => {
+      store.seed('cat', { fetchedAt: hoursAgo(48), contentHash: 'h', payload: PAYLOAD });
+      const load = jest.fn(hung);
+
+      const [first, second] = await Promise.all([
+        service.resolve('cat', load),
+        service.resolve('cat', load),
+      ]);
+
+      expect(store.count('read')).toBe(1);
+      expect(first).toEqual(second);
+      expect(load).toHaveBeenCalledTimes(1);
+    });
+
+    it('should not load again while the refresh is running', async () => {
+      store.seed('cat', { fetchedAt: hoursAgo(48), contentHash: 'h', payload: PAYLOAD });
+      const load = jest.fn(hung);
+      await service.resolve('cat', load);
+
+      const second = await service.resolve('cat', load);
+
+      expect(second).toEqual({ payload: PAYLOAD, fetchedAt: hoursAgo(48), stale: false });
+      expect(load).toHaveBeenCalledTimes(1);
+    });
+
+    it('should load again once a hung refresh left the snapshot past the window', async () => {
+      store.seed('cat', { fetchedAt: hoursAgo(48), contentHash: 'h', payload: PAYLOAD });
+      await service.resolve('cat', jest.fn(hung));
+      jest.setSystemTime(new Date(NOW.getTime() + 6 * 24 * HOUR_MS));
+      const load = succeeding(PAYLOAD);
+
+      const result = await service.resolve('cat', load);
+
+      expect(load).toHaveBeenCalledTimes(1);
+      expect(result.stale).toBe(false);
+      expect(result.fetchedAt).toBe(new Date(NOW.getTime() + 6 * 24 * HOUR_MS).toISOString());
+    });
+
+    it('should treat a refresh that throws synchronously like a failed one', async () => {
+      store.seed('cat', { fetchedAt: hoursAgo(48), contentHash: 'h', payload: PAYLOAD });
+      const error = new ProviderError('sync');
+
+      const result = await service.resolve('cat', () => {
+        throw error;
+      });
+      await jest.advanceTimersByTimeAsync(0);
+      const load = succeeding(PAYLOAD);
+      await service.resolve('cat', load);
+
+      expect(result.stale).toBe(false);
+      expect(reportSpy).toHaveBeenCalledWith('cat', error, hoursAgo(48));
+      expect(load).toHaveBeenCalledTimes(1);
+    });
+
+    it('should keep and persist a successful refresh as the last good value', async () => {
+      store.seed('cat', {
+        fetchedAt: hoursAgo(48),
+        contentHash: hashOf(PAYLOAD),
+        payload: PAYLOAD,
+      });
+      const fresh = { ...PAYLOAD, data: { answer: 43 } };
+      const refresh = deferred<typeof fresh>();
+      await service.resolve('cat', () => refresh.promise);
+
+      refresh.resolve(fresh);
+      await jest.advanceTimersByTimeAsync(0);
+      const afterOutage = await service.resolve('cat', failing());
+
+      expect(afterOutage).toEqual({ payload: fresh, fetchedAt: NOW.toISOString(), stale: true });
+      expect(store.stored('cat')?.payload).toEqual(fresh);
+    });
+
+    it('should report a refresh that fails because of its provider', async () => {
+      const unhandled = jest.fn();
+      process.on('unhandledRejection', unhandled);
+      store.seed('cat', { fetchedAt: hoursAgo(48), contentHash: 'h', payload: PAYLOAD });
+      const error = new ProviderError('provider down');
+
+      await service.resolve('cat', failing(error));
+      await jest.advanceTimersByTimeAsync(0);
+      jest.useRealTimers();
+      await new Promise((resolve) => setImmediate(resolve));
+      process.off('unhandledRejection', unhandled);
+
+      expect(reportSpy).toHaveBeenCalledTimes(1);
+      expect(reportSpy).toHaveBeenCalledWith('cat', error, hoursAgo(48));
+      expect(warnSpy).toHaveBeenCalledWith(expect.stringContaining('Background refresh of "cat"'));
+      expect(unhandled).not.toHaveBeenCalled();
+    });
+
+    it('should only log a programming error of the refresh', async () => {
+      const unhandled = jest.fn();
+      process.on('unhandledRejection', unhandled);
+      store.seed('cat', { fetchedAt: hoursAgo(48), contentHash: 'h', payload: PAYLOAD });
+
+      await service.resolve('cat', failing(new TypeError('bug')));
+      await jest.advanceTimersByTimeAsync(0);
+      jest.useRealTimers();
+      await new Promise((resolve) => setImmediate(resolve));
+      process.off('unhandledRejection', unhandled);
+
+      expect(unhandled).not.toHaveBeenCalled();
+      expect(reportSpy).not.toHaveBeenCalled();
+      expect(warnSpy).toHaveBeenCalledWith(expect.stringContaining('TypeError: bug'));
+    });
+
+    it('should wait for the provider when the snapshot is older than the window', async () => {
+      store.seed('cat', { fetchedAt: hoursAgo(8 * 24), contentHash: 'h', payload: {} });
+
+      const result = await service.resolve('cat', succeeding(PAYLOAD));
+
+      expect(result).toEqual({ payload: PAYLOAD, fetchedAt: NOW.toISOString(), stale: false });
+    });
+
+    it('should serve a snapshot exactly at the window as fresh', async () => {
+      store.seed('cat', {
+        fetchedAt: new Date(NOW.getTime() - SNAPSHOT_WARM_START_MAX_AGE_MS).toISOString(),
+        contentHash: 'h',
+        payload: PAYLOAD,
+      });
+
+      expect((await service.resolve('cat', jest.fn(hung))).stale).toBe(false);
+    });
+
+    it('should cover a failure with an old snapshot without a second read', async () => {
+      store.seed('cat', { fetchedAt: hoursAgo(8 * 24), contentHash: 'h', payload: PAYLOAD });
+
+      const result = await service.resolve('cat', failing());
+
+      expect(result).toEqual({ payload: PAYLOAD, fetchedAt: hoursAgo(8 * 24), stale: true });
+      expect(store.count('read')).toBe(1);
+    });
+
+    it('should fall back to the provider when the read fails', async () => {
+      store.failures.set('read', new Error('boom'));
+
+      const result = await service.resolve('cat', succeeding(PAYLOAD));
+
+      expect(result).toEqual({ payload: PAYLOAD, fetchedAt: NOW.toISOString(), stale: false });
+    });
+
+    it.each([
+      ['in the future', new Date(NOW.getTime() + HOUR_MS).toISOString(), false],
+      ['unparseable', 'not a date', true],
+    ])('should treat a fetchedAt %s by the web rules', async (_, fetchedAt, waits) => {
+      store.seed('cat', { fetchedAt, contentHash: 'h', payload: PAYLOAD });
+      const load = jest.fn(() => Promise.resolve(PAYLOAD));
+
+      const result = await service.resolve('cat', load);
+
+      expect(result.fetchedAt === NOW.toISOString()).toBe(waits);
+      expect(load).toHaveBeenCalledTimes(1);
+    });
   });
 
   describe('reporting a failure hidden by a snapshot', () => {
@@ -118,7 +311,7 @@ describe('ProviderSnapshotService', () => {
   describe('the total time limit of a load', () => {
     const hung = () => new Promise<never>(() => undefined);
 
-    it('should serve and report the stored snapshot when the load hangs', async () => {
+    it('should serve the stored snapshot when the load hangs, and report nothing yet', async () => {
       store.seed('cat', { fetchedAt: hoursAgo(240), contentHash: 'x', payload: PAYLOAD });
 
       const resolving = service.resolve('cat', hung);
@@ -131,16 +324,18 @@ describe('ProviderSnapshotService', () => {
         fetchedAt: hoursAgo(240),
         stale: true,
       });
-      expect(reportSpy).toHaveBeenCalledWith('cat', expect.any(ProviderError), hoursAgo(240));
+      expect(reportSpy).not.toHaveBeenCalled();
     });
 
-    it('should throw a provider error when the load hangs and nothing is stored', async () => {
+    it('should throw an unavailable error caused by the time limit when nothing is stored', async () => {
       const outcome = service.resolve('cat', hung).catch((error: unknown) => error);
       await jest.advanceTimersByTimeAsync(PROVIDER_LOAD_TIMEOUT_MS);
 
-      const error = await outcome;
-      expect(error).toBeInstanceOf(ProviderError);
-      expect((error as Error).message).toBe('Provider load timed out after 7000 ms');
+      const error = (await outcome) as ProviderUnavailableError;
+      expect(error).toBeInstanceOf(ProviderUnavailableError);
+      expect(error.snapshotKey).toBe('cat');
+      expect(error.cause).toBeInstanceOf(ProviderLoadTimeoutError);
+      expect((error.cause as Error).message).toBe('Provider load timed out after 7000 ms');
     });
 
     it('should return a load that ends just before the limit as fresh, and leave no timer', async () => {
@@ -157,16 +352,17 @@ describe('ProviderSnapshotService', () => {
       expect(jest.getTimerCount()).toBe(0);
     });
 
-    it('should ignore a load that fails after the limit', async () => {
+    it('should report a load that fails after the limit when it fails', async () => {
       const unhandled = jest.fn();
       process.on('unhandledRejection', unhandled);
       store.seed('cat', { fetchedAt: hoursAgo(240), contentHash: 'x', payload: PAYLOAD });
+      const late = new ProviderError('late');
 
       const resolving = service.resolve(
         'cat',
         () =>
           new Promise<never>((_, reject) => {
-            setTimeout(() => reject(new ProviderError('late')), PROVIDER_LOAD_TIMEOUT_MS * 2);
+            setTimeout(() => reject(late), PROVIDER_LOAD_TIMEOUT_MS * 2);
           }),
       );
       await jest.advanceTimersByTimeAsync(PROVIDER_LOAD_TIMEOUT_MS * 2);
@@ -177,6 +373,53 @@ describe('ProviderSnapshotService', () => {
 
       expect(unhandled).not.toHaveBeenCalled();
       expect(reportSpy).toHaveBeenCalledTimes(1);
+      expect(reportSpy).toHaveBeenCalledWith('cat', late, hoursAgo(240));
+    });
+
+    it('should only log a programming error that ends a load after the limit', async () => {
+      store.seed('cat', { fetchedAt: hoursAgo(240), contentHash: 'x', payload: PAYLOAD });
+
+      const resolving = service.resolve(
+        'cat',
+        () =>
+          new Promise<never>((_, reject) => {
+            setTimeout(() => reject(new TypeError('bug')), PROVIDER_LOAD_TIMEOUT_MS * 2);
+          }),
+      );
+      await jest.advanceTimersByTimeAsync(PROVIDER_LOAD_TIMEOUT_MS * 2);
+
+      expect((await resolving).stale).toBe(true);
+      expect(reportSpy).not.toHaveBeenCalled();
+      expect(warnSpy).toHaveBeenCalledWith(expect.stringContaining('TypeError: bug'));
+    });
+
+    it('should serve the snapshot when a ProviderError is thrown synchronously', async () => {
+      store.seed('cat', { fetchedAt: hoursAgo(240), contentHash: 'x', payload: PAYLOAD });
+      const error = new ProviderError('sync');
+
+      const result = await service.resolve('cat', () => {
+        throw error;
+      });
+
+      expect(result.stale).toBe(true);
+      expect(reportSpy).toHaveBeenCalledWith('cat', error, hoursAgo(240));
+    });
+
+    it('should only log a load that finishes after the limit', async () => {
+      store.seed('cat', { fetchedAt: hoursAgo(240), contentHash: 'x', payload: PAYLOAD });
+
+      const resolving = service.resolve(
+        'cat',
+        () =>
+          new Promise((resolve) => {
+            setTimeout(() => resolve(PAYLOAD), PROVIDER_LOAD_TIMEOUT_MS * 2);
+          }),
+      );
+      await jest.advanceTimersByTimeAsync(PROVIDER_LOAD_TIMEOUT_MS * 2);
+
+      expect((await resolving).stale).toBe(true);
+      expect(reportSpy).not.toHaveBeenCalled();
+      expect(logSpy).toHaveBeenCalledWith(expect.stringContaining('finished after the time limit'));
     });
   });
 
@@ -186,7 +429,6 @@ describe('ProviderSnapshotService', () => {
 
       expect(result.stale).toBe(false);
       expect(result.fetchedAt).toBe(NOW.toISOString());
-      expect(store.count('read')).toBe(0);
     });
 
     it('should serve the first payload as stale when a later load fails in the same instance', async () => {
@@ -218,6 +460,7 @@ describe('ProviderSnapshotService', () => {
       store.seed('cat', { fetchedAt: hoursAgo(2), contentHash: hashOf(PAYLOAD), payload: PAYLOAD });
 
       await service.resolve('cat', succeeding(PAYLOAD));
+      await jest.advanceTimersByTimeAsync(0);
 
       expect(store.count('stat')).toBe(1);
       expect(store.count('write')).toBe(0);
@@ -227,6 +470,8 @@ describe('ProviderSnapshotService', () => {
       store.seed('cat', { fetchedAt: hoursAgo(2), contentHash: 'other', payload: {} });
 
       await service.resolve('cat', succeeding(PAYLOAD));
+      // A recent stored snapshot is warm-started: its write comes from the background refresh.
+      await jest.advanceTimersByTimeAsync(0);
 
       expect(store.count('write')).toBe(1);
     });
@@ -239,6 +484,8 @@ describe('ProviderSnapshotService', () => {
       });
 
       await service.resolve('cat', succeeding(PAYLOAD));
+      // A recent stored snapshot is warm-started: its write comes from the background refresh.
+      await jest.advanceTimersByTimeAsync(0);
 
       expect(store.count('write')).toBe(1);
       expect(store.stored('cat')?.fetchedAt).toBe(NOW.toISOString());
@@ -252,6 +499,8 @@ describe('ProviderSnapshotService', () => {
       });
 
       await service.resolve('cat', succeeding(PAYLOAD));
+      // A recent stored snapshot is warm-started: its write comes from the background refresh.
+      await jest.advanceTimersByTimeAsync(0);
 
       expect(store.count('write')).toBe(1);
     });
@@ -278,6 +527,7 @@ describe('ProviderSnapshotService', () => {
     it('should not stat again after a first success that skipped the write', async () => {
       store.seed('cat', { fetchedAt: hoursAgo(2), contentHash: hashOf(PAYLOAD), payload: PAYLOAD });
       await service.resolve('cat', succeeding(PAYLOAD));
+      await jest.advanceTimersByTimeAsync(0);
       store.calls.length = 0;
 
       await service.resolve('cat', succeeding(PAYLOAD));
@@ -313,8 +563,10 @@ describe('ProviderSnapshotService', () => {
       await service.resolve('second', succeeding(PAYLOAD));
 
       expect(store.calls.map(({ operation, key }) => `${operation}:${key}`)).toEqual([
+        'read:first',
         'stat:first',
         'write:first',
+        'read:second',
         'stat:second',
         'write:second',
       ]);
@@ -331,12 +583,13 @@ describe('ProviderSnapshotService', () => {
       expect(store.count('write')).toBe(1);
     });
 
-    it('should never download a payload on the success path', async () => {
-      store.seed('cat', { fetchedAt: hoursAgo(30), contentHash: 'other', payload: {} });
+    it('should download a payload only at the warm start of a key', async () => {
+      store.seed('cat', { fetchedAt: hoursAgo(240), contentHash: 'other', payload: {} });
 
       await service.resolve('cat', succeeding(PAYLOAD));
+      await service.resolve('cat', succeeding(PAYLOAD));
 
-      expect(store.count('read')).toBe(0);
+      expect(store.count('read')).toBe(1);
     });
   });
 
@@ -353,21 +606,31 @@ describe('ProviderSnapshotService', () => {
     });
 
     it('should serve a ProviderDataError the same way', async () => {
-      store.seed('cat', { fetchedAt: hoursAgo(3), contentHash: 'h', payload: PAYLOAD });
+      store.seed('cat', { fetchedAt: hoursAgo(240), contentHash: 'h', payload: PAYLOAD });
 
       const result = await service.resolve('cat', failing(new ProviderDataError('no rows')));
 
       expect(result.stale).toBe(true);
     });
 
-    it('should rethrow the original ProviderError when nothing is stored', async () => {
+    it('should throw an unavailable error naming the key when nothing is stored', async () => {
       const error = new ProviderError('provider down');
 
-      await expect(service.resolve('cat', failing(error))).rejects.toBe(error);
+      const thrown = await service
+        .resolve('cat', failing(error))
+        .catch((reason: unknown) => reason);
+
+      expect(thrown).toBeInstanceOf(ProviderUnavailableError);
+      expect(thrown).toMatchObject({
+        snapshotKey: 'cat',
+        cause: error,
+        message: 'No data to serve for "cat": ProviderError: provider down',
+      });
+      expect(store.count('read')).toBe(1);
     });
 
     it('should not read the store again after serving a stored snapshot', async () => {
-      store.seed('cat', { fetchedAt: hoursAgo(3), contentHash: 'h', payload: PAYLOAD });
+      store.seed('cat', { fetchedAt: hoursAgo(240), contentHash: 'h', payload: PAYLOAD });
       await service.resolve('cat', failing());
 
       const second = await service.resolve('cat', failing());
@@ -376,21 +639,13 @@ describe('ProviderSnapshotService', () => {
       expect(store.count('read')).toBe(1);
     });
 
-    it('should never read on a healthy cold start', async () => {
-      store.seed('cat', { fetchedAt: hoursAgo(3), contentHash: 'h', payload: {} });
-
-      await service.resolve('cat', succeeding(PAYLOAD));
-
-      expect(store.count('read')).toBe(0);
-    });
-
-    it('should rethrow a plain Error untouched without reading the store', async () => {
-      store.seed('cat', { fetchedAt: hoursAgo(3), contentHash: 'h', payload: PAYLOAD });
+    it('should rethrow a plain Error untouched, without a read beyond the warm start', async () => {
+      store.seed('cat', { fetchedAt: hoursAgo(240), contentHash: 'h', payload: PAYLOAD });
       const bug = new TypeError('bug');
 
       await expect(service.resolve('cat', failing(bug))).rejects.toBe(bug);
 
-      expect(store.count('read')).toBe(0);
+      expect(store.count('read')).toBe(1);
     });
   });
 
@@ -509,11 +764,16 @@ describe('ProviderSnapshotService', () => {
       expect(warnSpy).toHaveBeenCalledWith(expect.stringContaining('stat failed for "cat"'));
     });
 
-    it('should rethrow the ProviderError and warn when the read fails', async () => {
+    it('should throw an unavailable error caused by the ProviderError when the read fails', async () => {
       store.failures.set('read', new Error('boom'));
       const error = new ProviderError('provider down');
 
-      await expect(service.resolve('cat', failing(error))).rejects.toBe(error);
+      const thrown = await service
+        .resolve('cat', failing(error))
+        .catch((reason: unknown) => reason);
+
+      expect(thrown).toBeInstanceOf(ProviderUnavailableError);
+      expect(thrown).toMatchObject({ cause: error });
 
       expect(warnSpy).toHaveBeenCalledWith(expect.stringContaining('read failed for "cat"'));
     });
@@ -551,12 +811,14 @@ describe('ProviderSnapshotService', () => {
       },
     );
 
-    it('should rethrow the ProviderError after the timeout when read never settles', async () => {
+    it('should throw after the store timeout when read never settles', async () => {
       store.hanging.add('read');
       const error = new ProviderError('provider down');
 
       const pending = service.resolve('cat', failing(error));
-      const assertion = expect(pending).rejects.toBe(error);
+      const assertion = expect(pending).rejects.toEqual(
+        expect.objectContaining({ name: 'ProviderUnavailableError', cause: error }),
+      );
       await jest.advanceTimersByTimeAsync(SNAPSHOT_STORE_TIMEOUT_MS);
 
       await assertion;

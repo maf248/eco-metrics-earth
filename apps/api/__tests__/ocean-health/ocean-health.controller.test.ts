@@ -280,6 +280,15 @@ describe('GET /api/v1/ocean-health provider independence', () => {
     }
   }, 20_000);
 
+  it('should name the snapshot key of the section behind its 502', async () => {
+    await statuses(failing(NOAA_URL));
+
+    const [fields, message] = spies[0].mock.calls[0] as [Record<string, unknown>, string];
+    expect(fields).toMatchObject({ status: 502, errorName: 'ProviderUnavailableError' });
+    expect(fields.errorMessage).toContain(`"${OCEAN_HEALTH_SNAPSHOT_KEYS.seaLevel}"`);
+    expect(message).toContain('ProviderUnavailableError');
+  }, 20_000);
+
   it('should answer 502 only for the sea level when NOAA LSA is down', async () => {
     const result = await statuses(failing(NOAA_URL));
 
@@ -436,7 +445,7 @@ describe('GET /api/v1/ocean-health snapshot fallback', () => {
     const response = await supertest(app.getHttpServer()).get(`${BASE}/sea-surface-temperature`);
 
     expect(response.status).toBe(500);
-    expect(store.count('read')).toBe(0);
+    expect(store.count('read')).toBe(1);
     await app.close();
   });
 

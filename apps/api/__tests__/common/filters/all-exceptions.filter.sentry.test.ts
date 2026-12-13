@@ -1,7 +1,11 @@
 import { HttpException, HttpStatus, Logger } from '@nestjs/common';
 import * as Sentry from '@sentry/nestjs';
 
-import { ProviderDataError, ProviderError } from '../../../src/common/errors/provider-error';
+import {
+  ProviderDataError,
+  ProviderError,
+  ProviderUnavailableError,
+} from '../../../src/common/errors/provider-error';
 import { AllExceptionsFilter } from '../../../src/common/filters/all-exceptions.filter';
 import { SentryThrottle } from '../../../src/common/sentry/sentry-throttle';
 
@@ -91,7 +95,33 @@ describe('AllExceptionsFilter Sentry capture', () => {
     expect(response.status).toHaveBeenCalledWith(status);
   });
 
-  it('should capture a ProviderError with a fixed fingerprint and level error', async () => {
+  it('should capture a section without data per snapshot key, at level error', async () => {
+    const error = new ProviderUnavailableError('ocean-health-sea-level', new ProviderError('down'));
+
+    await filter.catch(error, host);
+
+    expect(captureException).toHaveBeenCalledTimes(1);
+    expect(captureException).toHaveBeenCalledWith(error, {
+      fingerprint: ['provider-unavailable', 'ocean-health-sea-level'],
+      level: 'error',
+      tags: { status: '502', snapshotKey: 'ocean-health-sea-level' },
+    });
+    expect(response.status).toHaveBeenCalledWith(HttpStatus.BAD_GATEWAY);
+  });
+
+  it('should not let one section without data hide another within the window', async () => {
+    await filter.catch(new ProviderUnavailableError('first-key', new ProviderError('a')), host);
+    current += 10 * 60 * 1000;
+    await filter.catch(new ProviderUnavailableError('second-key', new ProviderError('b')), host);
+    await filter.catch(new ProviderUnavailableError('first-key', new ProviderError('c')), host);
+
+    expect(captureException.mock.calls.map(([, context]) => context.fingerprint)).toEqual([
+      ['provider-unavailable', 'first-key'],
+      ['provider-unavailable', 'second-key'],
+    ]);
+  });
+
+  it('should capture a ProviderError without a key with the shared fingerprint and level error', async () => {
     const error = new ProviderDataError('No World entity');
 
     await filter.catch(error, host);
