@@ -19,7 +19,9 @@ export type WaterFootprintCategory =
  * differ by orders of magnitude between these bases. Values of different
  * water types are NOT directly comparable.
  *
- * - `blue` — surface and groundwater consumed (freshwater withdrawals only).
+ * - `blue` — fresh surface and groundwater only: consumption or withdrawal
+ *   depending on the source (withdrawals for the Poore & Nemecek foods and the
+ *   EPA fracking figure, consumption for the Gerbens-Leenes materials).
  * - `green-blue` — rainwater (green) plus blue, for studies that do not count
  *   pollution.
  * - `green-blue-grey` — total water footprint: rainwater (green) plus blue
