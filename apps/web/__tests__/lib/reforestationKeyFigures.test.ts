@@ -73,7 +73,7 @@ describe('reforestation key figures', () => {
     const figure = deriveCarbonFigure(RESTORATION);
 
     expect(figure.value).toBe('7.6\u00a0GtCO2e a year');
-    expect(figure.label).toBe("Forests' net carbon sink, 2001-2019");
+    expect(figure.label).toBe('Forests’ net carbon sink, 2001–2019');
     expect(figure.lines[0]).toContain('15.6');
     expect(figure.lines[0]).toContain('8.1');
     expect(figure.method).toContain('uncertain');

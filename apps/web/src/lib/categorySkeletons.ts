@@ -424,7 +424,7 @@ export const CATEGORY_SKELETONS: Partial<Record<EcoCategory, readonly SkeletonBl
           source: 'Source: UNEP, FAO and the CBD Secretariat, 2026',
         },
         {
-          label: 'Forests’ net carbon sink, 2001-2019',
+          label: 'Forests’ net carbon sink, 2001–2019',
           value: '7.6 GtCO2e a year',
           lines: ['Gross removals 15.6 and gross emissions 8.1 GtCO2e a year'],
           note: 'Average of the period; the gross removals are uncertain (plus or minus 49%).',
