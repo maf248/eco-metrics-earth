@@ -1,3 +1,10 @@
+## [2.32.1](https://github.com/maf248/eco-metrics-earth/compare/web-v2.32.0...web-v2.32.1) (2026-12-13)
+
+### Bug Fixes
+
+* **web:** clarify blue water wording and reuse equivalent constants ([1e69b9c](https://github.com/maf248/eco-metrics-earth/commit/1e69b9c86df44ba72e93c887c597736d53e5f330))
+* **web:** correct missing-value notes and plastic intro copy ([2dd69eb](https://github.com/maf248/eco-metrics-earth/commit/2dd69eb8f02451029e3cf04f9382bfcf65f86af5))
+
 ## [2.32.0](https://github.com/maf248/eco-metrics-earth/compare/web-v2.31.2...web-v2.32.0) (2026-12-13)
 
 ### Features
