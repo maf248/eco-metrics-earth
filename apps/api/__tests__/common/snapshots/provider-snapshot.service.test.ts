@@ -8,6 +8,11 @@ import {
   ProviderLoadTimeoutError,
   ProviderUnavailableError,
 } from '../../../src/common/errors/provider-error';
+import {
+  OutboundHttpStatusError,
+  OutboundNetworkError,
+  OutboundTimeoutError,
+} from '../../../src/common/http/outbound-http-errors';
 import { ProviderFallbackReporter } from '../../../src/common/sentry/provider-fallback-reporter';
 import {
   PROVIDER_LOAD_TIMEOUT_MS,
@@ -25,6 +30,7 @@ import { StubSnapshotStore } from './stub-snapshot-store';
 const NOW = new Date('2026-10-28T12:00:00.000Z');
 const HOUR_MS = 60 * 60 * 1000;
 const PAYLOAD = { data: { answer: 42 }, lastUpdated: '2026-10-27T00:00:00.000Z' };
+const PROVIDER_URL = 'https://provider.test/data.csv';
 
 function hashOf(payload: unknown): string {
   return createHash('sha256').update(JSON.stringify(payload)).digest('hex');
@@ -203,6 +209,52 @@ describe('ProviderSnapshotService', () => {
       expect(reportSpy).toHaveBeenCalledWith('cat', error, hoursAgo(48));
       expect(warnSpy).toHaveBeenCalledWith(expect.stringContaining('Background refresh of "cat"'));
       expect(unhandled).not.toHaveBeenCalled();
+    });
+
+    it.each([
+      ['network error', new OutboundNetworkError(PROVIDER_URL)],
+      ['HTTP status error', new OutboundHttpStatusError(PROVIDER_URL, 503)],
+    ])('should still report a refresh that fails with a %s', async (_kind, error) => {
+      store.seed('cat', { fetchedAt: hoursAgo(48), contentHash: 'h', payload: PAYLOAD });
+
+      await service.resolve('cat', failing(error));
+      await jest.advanceTimersByTimeAsync(0);
+
+      expect(reportSpy).toHaveBeenCalledTimes(1);
+      expect(reportSpy).toHaveBeenCalledWith('cat', error, hoursAgo(48));
+    });
+
+    it('should only log a refresh that times out', async () => {
+      const unhandled = jest.fn();
+      process.on('unhandledRejection', unhandled);
+      store.seed('cat', { fetchedAt: hoursAgo(48), contentHash: 'h', payload: PAYLOAD });
+
+      await service.resolve('cat', failing(new OutboundTimeoutError(PROVIDER_URL)));
+      await jest.advanceTimersByTimeAsync(0);
+      jest.useRealTimers();
+      await new Promise((resolve) => setImmediate(resolve));
+      process.off('unhandledRejection', unhandled);
+
+      expect(reportSpy).not.toHaveBeenCalled();
+      expect(warnSpy).toHaveBeenCalledWith(
+        expect.stringContaining('Background refresh of "cat" failed: OutboundTimeoutError'),
+      );
+      expect(unhandled).not.toHaveBeenCalled();
+    });
+
+    it('should report the next request of a key whose refresh timed out', async () => {
+      store.seed('cat', { fetchedAt: hoursAgo(48), contentHash: 'h', payload: PAYLOAD });
+      await service.resolve('cat', failing(new OutboundTimeoutError(PROVIDER_URL)));
+      await jest.advanceTimersByTimeAsync(0);
+      const error = new ProviderError('provider down');
+      const load = failing(error);
+
+      const result = await service.resolve('cat', load);
+
+      expect(load).toHaveBeenCalledTimes(1);
+      expect(result).toEqual({ payload: PAYLOAD, fetchedAt: hoursAgo(48), stale: true });
+      expect(reportSpy).toHaveBeenCalledTimes(1);
+      expect(reportSpy).toHaveBeenCalledWith('cat', error, hoursAgo(48));
     });
 
     it('should only log a programming error of the refresh', async () => {
