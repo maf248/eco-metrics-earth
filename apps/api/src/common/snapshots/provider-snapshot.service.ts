@@ -7,6 +7,7 @@ import {
   ProviderLoadTimeoutError,
   ProviderUnavailableError,
 } from '../errors/provider-error';
+import { OutboundTimeoutError } from '../http/outbound-http-errors';
 import { ProviderFallbackReporter } from '../sentry/provider-fallback-reporter';
 
 import { SNAPSHOT_STORE, type SnapshotStore, type StoredSnapshot } from './snapshot-store';
@@ -224,7 +225,9 @@ export class ProviderSnapshotService {
         (payload) => this.remember(key, payload, new Date()),
         async (error: unknown) => {
           this.logger.warn(`Background refresh of "${key}" failed: ${describeError(error)}`);
-          if (error instanceof ProviderError) {
+          // Runs after the response on a throttled CPU, so a timeout only means late timers;
+          // the key's next request reports a real outage.
+          if (error instanceof ProviderError && !(error instanceof OutboundTimeoutError)) {
             await this.fallbackReporter.report(key, error, servedFetchedAt);
           }
         },

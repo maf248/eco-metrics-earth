@@ -81,12 +81,12 @@ Country flags appear in the country combobox. Flags are images, so they are outs
 
 | Candidate                            | License | Outcome                                                                                                                 |
 | ------------------------------------ | ------- | ----------------------------------------------------------------------------------------------------------------------- |
-| **flag-icons 7.6.0**                 | MIT     | **Chosen.** SVG flags through CSS classes (`fi fi-ar`); includes `xk` (Kosovo); the browser fetches only rendered flags |
+| **flag-icons 7.9.0**                 | MIT     | **Chosen.** SVG flags through CSS classes (`fi fi-ar`); includes `xk` (Kosovo); the browser fetches only rendered flags |
 | `circle-flags`, `country-flag-icons` | MIT     | Not evaluated — remain candidates if asset weight becomes a problem                                                     |
 
-**Measured weights of `flag-icons` 7.6.0:** stylesheet 28 KB minified (about 8.5 KB gzipped in the production build); 271 4:3 SVGs, 1.93 MB raw and about 610 KB gzipped as an archive; largest file `rs.svg`, 181 KB (`bo.svg` and `mx.svg` follow). The production build emits both the 4:3 and the 1:1 variants referenced by the stylesheet as hashed static media (542 files), but only the variants of rendered elements are requested. The package has no `exports` map, so `flag-icons/css/flag-icons.min.css` resolves directly.
+**Measured weights of `flag-icons` 7.9.0:** stylesheet 29 KB minified (about 8.7 KB gzipped in the production build); 278 4:3 SVGs, 2.17 MB raw and about 685 KB gzipped as an archive; largest file `sh-ta.svg`, 188 KB (`rs.svg` and `bo.svg` follow). The production build emits both the 4:3 and the 1:1 variants referenced by the stylesheet as hashed static media (556 files), but only the variants of rendered elements are requested. The package has no `exports` map, so `flag-icons/css/flag-icons.min.css` resolves directly.
 
-**Trap:** opening a listbox with every flag rendered would request all of them (about 1.9 MB), so `CountryFlag` renders a flag in a list only when its row intersects the listbox viewport. The stylesheet is imported by the component, but Next bundles CSS per route entry, so it also ships with the other `[category]` pages (about 8.5 KB gzipped); it does not load on the home or data-sources pages.
+**Trap:** opening a listbox with every flag rendered would request all of them (about 2.2 MB), so `CountryFlag` renders a flag in a list only when its row intersects the listbox viewport. The stylesheet is imported by the component, but Next bundles CSS per route entry, so it also ships with the other `[category]` pages (about 8.7 KB gzipped); it does not load on the home or data-sources pages.
 
 ## Tables
 
