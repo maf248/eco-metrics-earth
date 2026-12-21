@@ -297,12 +297,13 @@ describe('EChart', () => {
     expect(calls).not.toContain('resize');
   });
 
-  it('should not resize a disposed chart', () => {
-    render(<EChart option={OPTION} initSize={{ width: 400, height: 300 }} />);
-    act(() => chartInstance?.dispose());
+  it('should not resize a chart disposed on unmount when a resize was already queued', () => {
+    const { unmount } = render(<EChart option={OPTION} initSize={{ width: 400, height: 300 }} />);
+    unmount();
 
     act(() => resizeCallback?.());
 
+    expect(chartInstance?.isDisposed()).toBe(true);
     expect(calls).not.toContain('resize');
   });
 
