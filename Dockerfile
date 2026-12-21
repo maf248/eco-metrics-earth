@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 
-FROM node:24-alpine@sha256:06d7adf3e0ef61a13f1d28682726366f97a15aa1888c934d3ecec86c33918b53 AS builder
+FROM node:24-alpine@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f AS builder
 
 WORKDIR /repo
 ENV NX_DAEMON=false
@@ -31,7 +31,7 @@ RUN npx nx sync && npx nx run api:prune
 RUN cd apps/api/dist && npm ci --omit=dev --ignore-scripts --no-audit --no-fund
 
 # --- Runtime stage ---
-FROM node:24-alpine@sha256:06d7adf3e0ef61a13f1d28682726366f97a15aa1888c934d3ecec86c33918b53
+FROM node:24-alpine@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f
 
 # The runtime only runs `node main.js`; dependencies are installed in the
 # builder. Removing the bundled package managers drops their CVEs from the image.
