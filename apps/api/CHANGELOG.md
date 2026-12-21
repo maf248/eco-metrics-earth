@@ -1,3 +1,9 @@
+## [2.28.1](https://github.com/maf248/eco-metrics-earth/compare/api-v2.28.0...api-v2.28.1) (2026-12-21)
+
+### Bug Fixes
+
+* **api:** stop reporting background refresh timeouts to sentry ([903b8e1](https://github.com/maf248/eco-metrics-earth/commit/903b8e1e74c883350fabeab87ce5eca84a8458c8))
+
 ## [2.28.0](https://github.com/maf248/eco-metrics-earth/compare/api-v2.27.2...api-v2.28.0) (2026-12-13)
 
 ### Features
