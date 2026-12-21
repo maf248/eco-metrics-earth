@@ -8,6 +8,7 @@ import { MeasureToggle } from '@/components/MeasureToggle';
 import { OriginCredit } from '@/components/OriginCredit';
 import { YearDataTable } from '@/components/YearDataTable';
 import { formatHeatContent } from '@/lib/formatNumber';
+import { deriveOceanHeatPace } from '@/lib/oceanHealthKeyFigures';
 import {
   buildOceanHeatOption,
   describeSources,
@@ -31,6 +32,7 @@ export function OceanHeatContentSection({ data: { data, meta } }: OceanHeatConte
   const [depthId, setDepthId] = useState(depths[0].id);
   const depth = depths.find((entry) => entry.id === depthId) ?? depths[0];
   const option = useMemo(() => buildOceanHeatOption(depth, data), [depth, data]);
+  const pace = deriveOceanHeatPace(data);
 
   const columns = orderedSources(depth.sources).map((source) => {
     const span = sourceSpan(source, startYear);
@@ -48,6 +50,12 @@ export function OceanHeatContentSection({ data: { data, meta } }: OceanHeatConte
         joules), down to {depth.label.replace('–', ' to ')}. Each line is one research group&rsquo;s
         estimate: {describeSources(depth.sources)}.
       </p>
+      {pace && (
+        <p className="mt-2 text-sm text-fg-secondary" data-testid="ocean-heat-pace">
+          Down to 2,000&nbsp;m, NOAA’s data show the ocean gaining heat more than{' '}
+          {pace.multipleText} since {pace.splitYear} as in {pace.firstYear}–{pace.splitYear}.
+        </p>
+      )}
       <p className="mt-2 text-sm text-fg-secondary" data-testid="ocean-heat-caveat">
         Each source covers a different period and uses its own reference period, so compare the
         shape and the trend of the lines, not their level.

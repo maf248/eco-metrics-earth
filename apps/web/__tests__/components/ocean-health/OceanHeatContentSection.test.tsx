@@ -2,7 +2,11 @@ import { fireEvent, render, screen, within } from '@testing-library/react';
 
 import { OceanHeatContentSection } from '@/components/ocean-health/OceanHeatContentSection';
 
-import { OCEAN_HEAT_FIXTURE, OWID_OCEAN_META } from '../../fixtures/oceanHealth';
+import {
+  OCEAN_HEAT_FIXTURE,
+  OCEAN_HEAT_PACE_FIXTURE,
+  OWID_OCEAN_META,
+} from '../../fixtures/oceanHealth';
 
 const chartOptions: { series: { name: string }[] }[] = [];
 
@@ -88,6 +92,22 @@ describe('OceanHeatContentSection', () => {
     for (const group of ['IAP', 'NOAA', 'MRI/JMA', 'CSIRO']) {
       expect(text).toContain(group);
     }
+  });
+
+  it('should state the pace of the heating in one sentence, whatever the depth selected', () => {
+    renderSection(OCEAN_HEAT_PACE_FIXTURE);
+    const sentence =
+      'Down to 2,000 m, NOAA’s data show the ocean gaining heat more than twice as fast since 2005 as in 1957–2005.';
+
+    expect(screen.getByTestId('ocean-heat-pace')).toHaveTextContent(sentence);
+    fireEvent.click(screen.getByRole('radio', { name: '0–2000 m' }));
+    expect(screen.getByTestId('ocean-heat-pace')).toHaveTextContent(sentence);
+  });
+
+  it('should not state a pace the data do not support', () => {
+    renderSection();
+
+    expect(screen.queryByTestId('ocean-heat-pace')).not.toBeInTheDocument();
   });
 
   it('should credit NOAA NCEI and the EPA from the payload', () => {

@@ -259,7 +259,7 @@ describe('respondWithFixture', () => {
     expect(southClimatology.body.split('\n').length).toBeGreaterThan(300);
   });
 
-  it('should serve the NOAA file with the trend line and three missions with values', () => {
+  it('should serve the NOAA file with the trend line and values for the five missions', () => {
     const { status, body } = respond('/noaa-lsa/slr_sla_gbl_free_ref_90.csv');
 
     expect(status).toBe(200);
@@ -269,7 +269,7 @@ describe('respondWithFixture', () => {
     const filled = [1, 2, 3, 4, 5].filter((column) =>
       rows.some((row) => row.split(',')[column].trim() !== ''),
     );
-    expect(filled).toEqual([1, 4, 5]);
+    expect(filled).toEqual([1, 2, 3, 4, 5]);
   });
 
   it('should serve the GBIF dataset record and the overall search for a query without taxon keys', () => {

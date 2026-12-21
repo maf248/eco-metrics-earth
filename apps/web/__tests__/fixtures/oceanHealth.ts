@@ -174,6 +174,30 @@ export const OCEAN_HEAT_FIXTURE: OceanHeatContentData = {
   origins: [NOAA_NCEI_ORIGIN, EPA_ORIGIN],
 };
 
+/** NOAA gains 0.5 a year in 1957–2005 (24) and 1.25 in 2005–2025 (25): 2.5 times as fast. */
+export const OCEAN_HEAT_PACE_FIXTURE: OceanHeatContentData = {
+  ...OCEAN_HEAT_FIXTURE,
+  startYear: 1955,
+  endYear: 2025,
+  depths: [
+    OCEAN_HEAT_FIXTURE.depths[0],
+    {
+      ...OCEAN_HEAT_FIXTURE.depths[1],
+      sources: [
+        {
+          id: 'noaa',
+          name: 'NOAA',
+          values: Array.from({ length: 2025 - 1955 + 1 }, (_, index) => {
+            const year = 1955 + index;
+            if (year < 1957) return null;
+            return year <= 2005 ? (year - 1957) * 0.5 : 24 + (year - 2005) * 1.25;
+          }),
+        },
+      ],
+    },
+  ],
+};
+
 /** A 1992–2025 year-aligned array with the given values and `null` elsewhere. */
 function annualValues(byYear: Record<number, number>): (number | null)[] {
   return Array.from({ length: 2025 - 1992 + 1 }, (_, index) => byYear[1992 + index] ?? null);
@@ -231,6 +255,17 @@ export const OCEAN_SEA_LEVEL_FIXTURE: OceanSeaLevelData = {
     ],
   },
   origin: NOAA_LSA_ORIGIN,
+};
+
+/** Every month of 1993–2024 on a parabola: 2.7 mm a year at first, 4.4 at the end, +0.08 a year. */
+export const OCEAN_SEA_LEVEL_PACE_FIXTURE: OceanSeaLevelData = {
+  ...OCEAN_SEA_LEVEL_FIXTURE,
+  missions: Array.from({ length: 2024 - 1993 + 1 }, (_, index) => ({
+    id: `mission-${index}`,
+    name: `Mission ${index}`,
+    dates: monthlyDates(1993 + index),
+    values: Array<number>(12).fill(2.3 * index + 0.04 * index ** 2),
+  })),
 };
 
 export const OCEAN_PH_FIXTURE: OceanPhData = {

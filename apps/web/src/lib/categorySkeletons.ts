@@ -211,10 +211,31 @@ export const CATEGORY_SKELETONS: Partial<Record<EcoCategory, readonly SkeletonBl
           source: 'Source: Met Office Hadley Centre, via Our World in Data',
         },
         {
+          label: 'Ocean heat is building up faster',
+          value: 'Over 2×',
+          lines: [
+            'Since 2005 the ocean has gained heat more than twice as fast as in 1957–2005.',
+            '2025 holds the most heat on record.',
+          ],
+          note: 'Average heat gained per year down to 2,000\u00a0m. Values before 2005 are five-year averages.',
+          source:
+            'Source: NOAA National Centers for Environmental Information, via Our World in Data',
+        },
+        {
           label: 'Sea level rise',
           value: '+10 cm',
           lines: ['Global mean sea level, 1993 average to 2024 average', 'Trend: 3.11 mm/year'],
           note: 'First and last complete years of satellite data, annual signal removed. Trend note: no glacial isostatic adjustment correction.',
+          source: 'Source: NOAA Laboratory for Satellite Altimetry',
+        },
+        {
+          label: 'Sea level is rising faster',
+          value: '2.7 → 3.7',
+          lines: [
+            'mm per year, 1993–2002 compared with 2015–2024',
+            'Each year the sea rises about 0.08 mm faster than the year before.',
+          ],
+          note: 'Calculated by this site from the yearly averages of NOAA’s satellite data.',
           source: 'Source: NOAA Laboratory for Satellite Altimetry',
         },
         {

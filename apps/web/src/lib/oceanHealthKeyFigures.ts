@@ -1,5 +1,13 @@
-import { formatAnomaly, formatSignedWhole } from '@/lib/formatNumber';
+import {
+  formatAnomaly,
+  formatOneDecimal,
+  formatSignedWhole,
+  formatTwoDecimals,
+} from '@/lib/formatNumber';
+import { linearSlope, mean, quadraticAcceleration, type YearValue } from '@/lib/leastSquares';
 import type {
+  DataSourceOrigin,
+  OceanHeatContentData,
   OceanPhData,
   OceanSeaLevelData,
   OceanSstAnomalyData,
@@ -157,17 +165,12 @@ export interface SeaLevelRise {
   changeCmText: string;
 }
 
-const average = (values: number[]): number =>
-  values.reduce((sum, value) => sum + value, 0) / values.length;
-
 /**
  * The average sea level of every complete calendar year, in order. A year is complete when some
  * mission observed each of its 12 months, and its average is the mean of its monthly means, so a
  * month with more observations (or with two missions) does not weigh more than the others.
  */
-function completeYearAverages(
-  missions: OceanSeaLevelData['missions'],
-): { year: number; value: number }[] {
+function completeYearAverages(missions: OceanSeaLevelData['missions']): YearValue[] {
   const valuesByMonth = new Map<string, number[]>();
   for (const { dates, values } of missions) {
     dates.forEach((date, index) => {
@@ -179,12 +182,12 @@ function completeYearAverages(
   const monthlyMeansByYear = new Map<number, number[]>();
   for (const [month, values] of valuesByMonth) {
     const year = yearOf(month);
-    monthlyMeansByYear.set(year, [...(monthlyMeansByYear.get(year) ?? []), average(values)]);
+    monthlyMeansByYear.set(year, [...(monthlyMeansByYear.get(year) ?? []), mean(values)]);
   }
 
   return [...monthlyMeansByYear]
     .filter(([, monthlyMeans]) => monthlyMeans.length === MONTHS_PER_YEAR)
-    .map(([year, monthlyMeans]) => ({ year, value: average(monthlyMeans) }))
+    .map(([year, monthlyMeans]) => ({ year, value: mean(monthlyMeans) }))
     .sort((a, b) => a.year - b.year);
 }
 
@@ -208,6 +211,134 @@ export function deriveSeaLevelRise({
     lastYear: last.year,
     changeMm,
     changeCmText: formatSignedWhole(Math.round(changeMm / 10)),
+  };
+}
+
+/** Length of each period the sea level pace compares. */
+const PACE_YEARS = 10;
+
+interface PacePeriod {
+  startYear: number;
+  endYear: number;
+  /** Average rise in millimetres per year, and its text with one decimal: `2.7`. */
+  rate: number;
+  rateText: string;
+}
+
+export interface SeaLevelPace {
+  early: PacePeriod;
+  late: PacePeriod;
+  /** Millimetres per year gained each year, with two decimals: `0.08`. */
+  accelerationText: string;
+}
+
+/** The pace over some consecutive years, or `undefined` when one is missing. */
+function pacePeriod(years: readonly YearValue[]): PacePeriod | undefined {
+  const startYear = years[0].year;
+  const endYear = years[years.length - 1].year;
+  if (endYear - startYear !== years.length - 1) {
+    return undefined;
+  }
+
+  const rate = linearSlope(years);
+  return { startYear, endYear, rate, rateText: formatOneDecimal(rate) };
+}
+
+/**
+ * The pace of the sea level rise in the first and the last ten complete years of the record, and its
+ * acceleration over all of them. `undefined` when the periods overlap or miss a year, or when the
+ * decimals shown would not back the claim that the sea is rising faster.
+ */
+export function deriveSeaLevelPace({
+  missions,
+}: Pick<OceanSeaLevelData, 'missions'>): SeaLevelPace | undefined {
+  const years = completeYearAverages(missions);
+  if (years.length < 2 * PACE_YEARS) {
+    return undefined;
+  }
+
+  const early = pacePeriod(years.slice(0, PACE_YEARS));
+  const late = pacePeriod(years.slice(-PACE_YEARS));
+  if (!early || !late) {
+    return undefined;
+  }
+
+  const acceleration = quadraticAcceleration(years);
+  const earlyTenths = Math.round(early.rate * 10);
+  const speedsUp =
+    earlyTenths > 0 &&
+    Math.round(late.rate * 10) > earlyTenths &&
+    Math.round(acceleration * 100) > 0;
+  if (!speedsUp) {
+    return undefined;
+  }
+
+  return { early, late, accelerationText: formatTwoDecimals(acceleration) };
+}
+
+/** Where the two heat periods meet: NOAA's 0–2000 m values are five-year averages before it. */
+const HEAT_PACE_SPLIT_YEAR = 2005;
+/** The smallest multiple worth a headline: "more than twice as fast". */
+const MIN_HEAT_MULTIPLE = 2;
+
+export interface OceanHeatPace {
+  /** First year of the series, and the year the two periods meet. */
+  firstYear: number;
+  splitYear: number;
+  /** The largest whole number the ratio between the two paces exceeds. */
+  multiple: number;
+  /** Reads after "more than": `twice as fast`, `3 times as fast`. */
+  multipleText: string;
+  /** The year with the most heat (a tie names the most recent year). */
+  recordYear: number;
+  /** Producer of the series, to credit it. */
+  origin: DataSourceOrigin;
+}
+
+/**
+ * How many times as fast the ocean has gained heat since 2005 as before, from the NOAA series at
+ * 0–2000 m, the only one still updated. `undefined` without that series or its credit, or when it is
+ * not more than twice as fast.
+ */
+export function deriveOceanHeatPace({
+  startYear,
+  depths,
+  origins,
+}: Pick<OceanHeatContentData, 'startYear' | 'depths' | 'origins'>): OceanHeatPace | undefined {
+  const values = depths
+    .find(({ id }) => id === '2000m')
+    ?.sources.find(({ id }) => id === 'noaa')?.values;
+  const present = (values ?? [])
+    .map((value, index) => ({ year: startYear + index, value }))
+    .filter((entry): entry is YearValue => entry.value !== null);
+  const split = present.find(({ year }) => year === HEAT_PACE_SPLIT_YEAR);
+  const origin = origins.find(({ producer }) => producer.startsWith('NOAA'));
+  if (!split || !origin) {
+    return undefined;
+  }
+
+  const first = present[0];
+  const last = present[present.length - 1];
+  if (first === split || last === split) {
+    return undefined;
+  }
+
+  const rate = (from: YearValue, to: YearValue): number =>
+    (to.value - from.value) / (to.year - from.year);
+  const before = rate(first, split);
+  // The largest whole number strictly below the ratio, so "more than" always holds.
+  const multiple = before > 0 ? Math.ceil(rate(split, last) / before) - 1 : 0;
+  if (multiple < MIN_HEAT_MULTIPLE) {
+    return undefined;
+  }
+
+  return {
+    firstYear: first.year,
+    splitYear: split.year,
+    multiple,
+    multipleText: multiple === 2 ? 'twice as fast' : `${multiple} times as fast`,
+    recordYear: present.reduce((best, entry) => (entry.value >= best.value ? entry : best)).year,
+    origin,
   };
 }
 

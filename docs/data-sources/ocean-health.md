@@ -46,6 +46,7 @@ The live page (`/ocean-health/`) uses three providers, one BFF endpoint each (`/
 - **Limitations:**
   - The annual series are capped at the previous UTC year by the API (the current year is partial).
   - Each ocean heat content source covers a different span and uses its **own reference period** (OWID states none): compare shape and trend, not level. In the captured data CSIRO ends in 2015, IAP and MRI/JMA in 2020 and NOAA continues.
+  - NOAA's 0–2000 m values **before 2005 are five-year averages** (its yearly file starts in 2005); OWID joins both. The page compares the pace of heating before and since 2005, from this series only, and says so.
   - The OWID pH series **ends in December 2024** at the time of writing.
   - One monitoring site (Station ALOHA, north of Hawaii) is not a global average.
 
@@ -68,6 +69,7 @@ The live page (`/ocean-health/`) uses three providers, one BFF endpoint each (`/
 - **Limitations:**
   - **NOAA STAR labels its data and images "for experimental use only"** (not official operational NOAA products); the page shows that disclaimer next to the chart.
   - **The feed ended in February 2025**: the file was last modified on 19 Feb 2025 and its last observation is from mid-February 2025. The page derives its end-date note from the data, so it stays true if NOAA resumes updating.
+  - The file publishes a trend but **no acceleration**: the page calculates it, with the pace of the first and the last ten complete years, from the yearly averages (`apps/web/src/lib/oceanHealthKeyFigures.ts`). With the February 2025 file: 2.7 mm/year in 1993–2002, 3.7 in 2015–2024 and 0.08 mm/year faster each year.
   - The file has no timestamp, so the API reports the retrieval time as the data's date (`lastUpdatedBasis: 'retrieval'`).
   - The parser requires the `#trend` line and the `year` header: a changed layout is a provider error, never a mislabelled chart.
 
@@ -218,13 +220,13 @@ The live page (`/ocean-health/`) uses three providers, one BFF endpoint each (`/
 
 ### In use
 
-| Metric                                                                | Provider                                                   |
-| --------------------------------------------------------------------- | ---------------------------------------------------------- |
-| Daily sea surface temperature, 60°S–60°N, with climatology and record | Copernicus Climate Pulse                                   |
-| Annual SST anomaly (World and hemispheres, 1861–1890 baseline)        | Our World in Data (HadSST, Met Office)                     |
-| Ocean heat content 0–700 m and 0–2000 m, per source                   | Our World in Data (NOAA NCEI, US EPA; IAP, MRI/JMA, CSIRO) |
-| Global mean sea level per altimetry mission and trend                 | NOAA Laboratory for Satellite Altimetry                    |
-| Ocean pH at Hawaii (monthly and rolling yearly average)               | Our World in Data (Hawaii Ocean Time-series)               |
+| Metric                                                                                | Provider                                                   |
+| ------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
+| Daily sea surface temperature, 60°S–60°N, with climatology and record                 | Copernicus Climate Pulse                                   |
+| Annual SST anomaly (World and hemispheres, 1861–1890 baseline)                        | Our World in Data (HadSST, Met Office)                     |
+| Ocean heat content 0–700 m and 0–2000 m, per source, and derived pace of heating      | Our World in Data (NOAA NCEI, US EPA; IAP, MRI/JMA, CSIRO) |
+| Global mean sea level per altimetry mission, trend, and derived pace and acceleration | NOAA Laboratory for Satellite Altimetry                    |
+| Ocean pH at Hawaii (monthly and rolling yearly average)                               | Our World in Data (Hawaii Ocean Time-series)               |
 
 ### Candidates (not integrated)
 

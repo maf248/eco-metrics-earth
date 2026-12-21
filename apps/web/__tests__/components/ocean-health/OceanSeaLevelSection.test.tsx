@@ -3,7 +3,12 @@ import { render, screen, within } from '@testing-library/react';
 import { OceanSeaLevelSection } from '@/components/ocean-health/OceanSeaLevelSection';
 import type { OceanSeaLevelData } from '@eco-metrics/shared';
 
-import { monthlyDates, NOAA_LSA_META, OCEAN_SEA_LEVEL_FIXTURE } from '../../fixtures/oceanHealth';
+import {
+  monthlyDates,
+  NOAA_LSA_META,
+  OCEAN_SEA_LEVEL_FIXTURE,
+  OCEAN_SEA_LEVEL_PACE_FIXTURE,
+} from '../../fixtures/oceanHealth';
 
 const chartOptions: { series: { name: string }[] }[] = [];
 
@@ -77,6 +82,20 @@ describe('OceanSeaLevelSection', () => {
     expect(screen.getByTestId('ocean-sea-level-trend')).toBeInTheDocument();
     expect(screen.getByTestId('ocean-sea-level-end-note')).toBeInTheDocument();
     expect(screen.getByTestId('chart-stub')).toBeInTheDocument();
+  });
+
+  it('should say in one sentence that the rise is speeding up', () => {
+    renderSection({ missions: OCEAN_SEA_LEVEL_PACE_FIXTURE.missions });
+
+    expect(screen.getByTestId('ocean-sea-level-pace').textContent?.replace(/\u00a0/g, ' ')).toBe(
+      'The rise is speeding up: from 2.7 mm per year in 1993–2002 to 4.4 mm per year in 2015–2024.',
+    );
+  });
+
+  it('should not say the rise is speeding up when the data do not support it', () => {
+    renderSection();
+
+    expect(screen.queryByTestId('ocean-sea-level-pace')).not.toBeInTheDocument();
   });
 
   it('should say the file is not current and name the month the data end', () => {
