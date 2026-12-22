@@ -1,3 +1,9 @@
+## [2.37.0](https://github.com/maf248/eco-metrics-earth/compare/v2.36.2...v2.37.0) (2026-12-22)
+
+### Features
+
+* **web:** show how fast sea level and ocean heat are rising ([ed025ea](https://github.com/maf248/eco-metrics-earth/commit/ed025ea87d478098f376e81cf7fe3be13a66d3e7))
+
 ## [2.36.2](https://github.com/maf248/eco-metrics-earth/compare/v2.36.1...v2.36.2) (2026-12-21)
 
 ### Bug Fixes
