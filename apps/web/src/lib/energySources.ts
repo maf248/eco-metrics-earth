@@ -5,6 +5,7 @@ import {
   hasStrings,
   isDataSourceOrigin,
   isNumberOrNullArray,
+  isRecord,
   isYearAlignedCountryData,
 } from '@/lib/payloadGuards';
 import { ENERGY_SOURCE_IDS } from '@eco-metrics/shared';
@@ -17,12 +18,7 @@ export interface EnergySourcesPayload {
 
 /** True for a `generation` object with one aligned array per source. */
 function isGeneration(value: unknown, length: number): boolean {
-  if (typeof value !== 'object' || value === null) {
-    return false;
-  }
-  return ENERGY_SOURCE_IDS.every((id) =>
-    isNumberOrNullArray((value as Record<string, unknown>)[id], length),
-  );
+  return isRecord(value) && ENERGY_SOURCE_IDS.every((id) => isNumberOrNullArray(value[id], length));
 }
 
 /**

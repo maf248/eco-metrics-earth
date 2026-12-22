@@ -7,7 +7,10 @@ import {
   isCreditedOrigin,
   isIsoDate,
   isIsoDateArray,
+  isNonEmptyArray,
   isNumberOrNullArray,
+  isRecord,
+  yearLength,
 } from '@/lib/payloadGuards';
 import type {
   ApiResponseMeta,
@@ -25,25 +28,6 @@ export interface OceanPayload<T> {
 
 /** The daily series has one slot per calendar day of a leap year. */
 const DAILY_SLOTS = 366;
-
-type Fields = Record<string, unknown>;
-
-function isRecord(value: unknown): value is Fields {
-  return typeof value === 'object' && value !== null;
-}
-
-function isNonEmptyArray(value: unknown): value is unknown[] {
-  return Array.isArray(value) && value.length > 0;
-}
-
-/** True for a numeric, non-inverted year range; the aligned arrays are as long as it is. */
-function yearLength(value: Fields): number | undefined {
-  const { startYear, endYear } = value;
-  if (typeof startYear !== 'number' || typeof endYear !== 'number' || endYear < startYear) {
-    return undefined;
-  }
-  return endYear - startYear + 1;
-}
 
 function isDailyPoint(value: unknown): boolean {
   if (!isRecord(value)) {

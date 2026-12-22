@@ -6,6 +6,9 @@ import type {
   PlasticGarbagePatch,
 } from '@eco-metrics/shared';
 
+import { fail, requireDate, requireList, requireRecord } from '../../common/validation/assertions';
+import { isFiniteNumber } from '../../common/validation/type-guards';
+
 import {
   PLASTIC_APPLICATIONS,
   PLASTIC_ENVIRONMENT_YEAR,
@@ -83,35 +86,7 @@ export interface CitedFiguresFile {
   openBurningShare: number;
 }
 
-const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
-
 type Json = Record<string, unknown>;
-
-function isRecord(value: unknown): value is Json {
-  return typeof value === 'object' && value !== null && !Array.isArray(value);
-}
-
-function isFiniteNumber(value: unknown): value is number {
-  return typeof value === 'number' && Number.isFinite(value);
-}
-
-function fail(message: string): never {
-  throw new Error(message);
-}
-
-function record(value: unknown, name: string): Json {
-  return isRecord(value) ? value : fail(`${name} is not an object`);
-}
-
-function list(value: unknown, name: string): unknown[] {
-  return Array.isArray(value) ? value : fail(`${name} is not a list`);
-}
-
-function date(value: unknown, name: string): string {
-  return typeof value === 'string' && DATE_PATTERN.test(value)
-    ? value
-    : fail(`${name} is not a YYYY-MM-DD date`);
-}
 
 /** A series of finite, non-negative numbers over exactly `years`. */
 function series(value: unknown, name: string, years: { startYear: number; endYear: number }) {
@@ -152,18 +127,18 @@ function fates(waste: OecdWasteRegion, position: number): number[] {
  * Baseline's 2019 leakage within 0.01 Mt.
  */
 export function parseOecdFile(value: unknown): OecdFile {
-  const file = record(value, 'the file');
-  date(file.lastUpdated, 'lastUpdated');
-  date(file.retrieved, 'retrieved');
-  list(file.sources, 'sources');
+  const file = requireRecord(value, 'the file');
+  requireDate(file.lastUpdated, 'lastUpdated');
+  requireDate(file.retrieved, 'retrieved');
+  requireList(file.sources, 'sources');
 
-  const use = record(file.plasticsUse, 'plasticsUse');
+  const use = requireRecord(file.plasticsUse, 'plasticsUse');
   years(use, PLASTIC_USE_YEARS, 'plasticsUse');
   for (const key of ['use', 'primary', 'secondary'] as const) {
     series(use[key], `plasticsUse.${key}`, PLASTIC_USE_YEARS);
   }
-  const applications = list(use.applications, 'plasticsUse.applications').map((item, index) =>
-    record(item, `plasticsUse.applications[${index}]`),
+  const applications = requireList(use.applications, 'plasticsUse.applications').map(
+    (item, index) => requireRecord(item, `plasticsUse.applications[${index}]`),
   );
   ids(
     applications,
@@ -174,10 +149,10 @@ export function parseOecdFile(value: unknown): OecdFile {
     series(application.values, `application ${String(application.id)}`, PLASTIC_USE_YEARS),
   );
 
-  const waste = record(file.waste, 'waste');
+  const waste = requireRecord(file.waste, 'waste');
   years(waste, PLASTIC_WASTE_YEARS, 'waste');
-  const wasteRegions = list(waste.regions, 'waste.regions').map((item, index) =>
-    record(item, `waste.regions[${index}]`),
+  const wasteRegions = requireList(waste.regions, 'waste.regions').map((item, index) =>
+    requireRecord(item, `waste.regions[${index}]`),
   );
   ids(wasteRegions, PLASTIC_PAYLOAD_REGION_IDS, 'waste.regions');
   for (const region of wasteRegions) {
@@ -186,10 +161,10 @@ export function parseOecdFile(value: unknown): OecdFile {
     }
   }
 
-  const leakage = record(file.leakage, 'leakage');
+  const leakage = requireRecord(file.leakage, 'leakage');
   years(leakage, PLASTIC_WASTE_YEARS, 'leakage');
-  const leakageRegions = list(leakage.regions, 'leakage.regions').map((item, index) =>
-    record(item, `leakage.regions[${index}]`),
+  const leakageRegions = requireList(leakage.regions, 'leakage.regions').map((item, index) =>
+    requireRecord(item, `leakage.regions[${index}]`),
   );
   ids(leakageRegions, PLASTIC_PAYLOAD_REGION_IDS, 'leakage.regions');
   for (const region of leakageRegions) {
@@ -197,12 +172,12 @@ export function parseOecdFile(value: unknown): OecdFile {
       series(region[key], `leakage ${String(region.id)} ${key}`, PLASTIC_WASTE_YEARS);
     }
   }
-  const environment = record(leakage.environment, 'leakage.environment');
+  const environment = requireRecord(leakage.environment, 'leakage.environment');
   if (environment.year !== PLASTIC_ENVIRONMENT_YEAR) {
     fail(`leakage.environment is not the year ${PLASTIC_ENVIRONMENT_YEAR}`);
   }
-  const environmentRegions = list(environment.regions, 'leakage.environment.regions').map(
-    (item, index) => record(item, `leakage.environment.regions[${index}]`),
+  const environmentRegions = requireList(environment.regions, 'leakage.environment.regions').map(
+    (item, index) => requireRecord(item, `leakage.environment.regions[${index}]`),
   );
   ids(environmentRegions, PLASTIC_PAYLOAD_REGION_IDS, 'leakage.environment.regions');
   for (const region of environmentRegions) {
@@ -211,10 +186,10 @@ export function parseOecdFile(value: unknown): OecdFile {
     }
   }
 
-  const outlook = record(file.outlook, 'outlook');
+  const outlook = requireRecord(file.outlook, 'outlook');
   years(outlook, PLASTIC_OUTLOOK_YEARS, 'outlook');
-  const scenarios = list(outlook.scenarios, 'outlook.scenarios').map((item, index) =>
-    record(item, `outlook.scenarios[${index}]`),
+  const scenarios = requireList(outlook.scenarios, 'outlook.scenarios').map((item, index) =>
+    requireRecord(item, `outlook.scenarios[${index}]`),
   );
   ids(scenarios, PLASTIC_SCENARIO_IDS, 'outlook.scenarios');
   for (const scenario of scenarios) {
@@ -262,8 +237,8 @@ function checkConsistency({ waste, leakage, outlook }: OecdFile): void {
 }
 
 function origin(value: unknown, name: string): DataSourceOrigin {
-  const item = record(value, `${name}.origin`);
-  const license = record(item.license, `${name}.origin.license`);
+  const item = requireRecord(value, `${name}.origin`);
+  const license = requireRecord(item.license, `${name}.origin.license`);
   for (const key of ['producer', 'title', 'url', 'citation']) {
     if (typeof item[key] !== 'string' || item[key] === '') {
       fail(`${name}.origin.${key} is not a text`);
@@ -299,10 +274,10 @@ function yearPair(value: unknown, name: string): [number, number] {
 
 /** Validates the cited figures or throws naming the figure. */
 export function parseCitedFigures(value: unknown): CitedFiguresFile {
-  const file = record(value, 'the file');
+  const file = requireRecord(value, 'the file');
 
-  const patch = record(file.garbagePatch, 'garbagePatch');
-  const range = list(patch.rangeTonnes, 'garbagePatch.rangeTonnes');
+  const patch = requireRecord(file.garbagePatch, 'garbagePatch');
+  const range = requireList(patch.rangeTonnes, 'garbagePatch.rangeTonnes');
   const mass = positive(patch.massTonnes, 'garbagePatch.massTonnes');
   if (
     range.length !== 2 ||
@@ -318,7 +293,7 @@ export function parseCitedFigures(value: unknown): CitedFiguresFile {
   yearPair(patch.years, 'garbagePatch.years');
   origin(patch.origin, 'garbagePatch');
 
-  const floating = record(file.floatingPlastic, 'floatingPlastic');
+  const floating = requireRecord(file.floatingPlastic, 'floatingPlastic');
   positive(floating.massTonnes, 'floatingPlastic.massTonnes');
   if (!Number.isInteger(floating.year)) {
     fail('floatingPlastic.year is not a year');

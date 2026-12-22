@@ -4,7 +4,7 @@ import { GlobalMassSection } from '@/components/glacier-melting/GlobalMassSectio
 import { ReferenceGlaciersSection } from '@/components/glacier-melting/ReferenceGlaciersSection';
 import { SeaIceSection } from '@/components/glacier-melting/SeaIceSection';
 import { JsonLd } from '@/components/JsonLd';
-import type { ProviderPayload, SectionState } from '@/components/ProviderBackedContent';
+import { shownPayload } from '@/components/ProviderBackedContent';
 import { ProviderSection } from '@/components/ProviderSection';
 import { CATEGORY_CONTENT_CLASS_NAME } from '@/lib/cardClassNames';
 import type { SectionStates } from '@/lib/categoryPages';
@@ -37,11 +37,6 @@ export type GlacierMeltingPayloads = {
 
 interface GlacierMeltingContentProps {
   states: SectionStates<GlacierMeltingPayloads>;
-}
-
-/** The payload of a section whose data is shown (fresh, or under a stale notice). */
-function shownPayload<P extends ProviderPayload>(state: SectionState<P>): P | undefined {
-  return state.kind === 'fresh' || state.kind === 'stale-notice' ? state.payload : undefined;
 }
 
 /**

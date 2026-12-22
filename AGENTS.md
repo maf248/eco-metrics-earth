@@ -22,11 +22,11 @@ eco-metrics earth is an environmental metrics dashboard monorepo built with NX.
 
 All non-trivial changes — new features, significant refactors, API contracts — **must follow the Spec-Driven Development (SDD) workflow**:
 
-1. **Propose** — generate a proposal + specs + design + tasks using `openspec-propose` before writing any code.
+1. **Propose** — generate a proposal + specs + design + tasks using `/opsx:propose` before writing any code.
 2. **Review** — the user reviews and approves the OpenSpec artifacts in `openspec/changes/`.
-3. **Implement** — code is written strictly based on the approved spec, delegated to `@coder`.
-4. **Validate** — `@tester` writes/updates tests and runs the gates (lint + build + unit tests, plus E2E when the change warrants it per the spec, scoped as in "Local test runs"); `@reviewer` does the final quality audit.
-5. **Close & Final Approval (mandatory checkpoint)** — verify Definition of Done, run `/opsx:archive` to move the change folder to `openspec/changes/archive/`, then **STOP and present the full summary to the user**: green gates (lint + build + unit tests + E2E when applicable), reviewer verdict, archived change folder, and a `git status`/diff overview of everything that will be committed. **No commit and no push until the user explicitly approves at this checkpoint.** This checkpoint is mandatory for every change — SDD or direct implementation — with no exceptions. Only after approval: commit (Commitizen format), and push only if separately authorized.
+3. **Implement** — code is written strictly based on the approved spec, directly (`/opsx:apply`) or by `@coder` when the change is large enough to repay a subagent.
+4. **Validate** — `@tester` writes/updates tests and runs the gates (lint + typecheck + build + unit tests, plus E2E when the change warrants it per the spec, scoped as in "Local test runs"); `@reviewer` does the final quality audit.
+5. **Close & Final Approval (mandatory checkpoint)** — verify Definition of Done, run `/opsx:archive` to move the change folder to `openspec/changes/archive/`, then **STOP and present the full summary to the user**: green gates (lint + typecheck + build + unit tests + E2E when applicable), reviewer verdict, archived change folder, and a `git status`/diff overview of everything that will be committed. **No commit and no push until the user explicitly approves at this checkpoint.** This checkpoint is mandatory for every change — SDD or direct implementation — with no exceptions. Only after approval: commit (Commitizen format), and push only if separately authorized.
 
 ### Presentation docs for UI-bearing changes
 
@@ -179,7 +179,7 @@ npx nx build api
 - **A test that reads files outside its project** (e.g. `scripts/`, `.github/workflows/`) must list them in that project's `test` target `inputs` (`nx.targets.test.inputs` in its `package.json`, which replaces the `targetDefaults.test.inputs` of `nx.json`, so keep those entries too). Otherwise Nx serves a stale cached pass when only those files change, and `nx affected` (the `pre-push` hook) skips the test.
 - **Tests must produce zero errors and zero warnings.** A passing test that emits `console.error` or `console.warn` is not acceptable — the warning is a symptom of a real problem and must be fixed at the root.
 - If a test warning or error appears, investigate the cause and apply the cleanest, most idiomatic fix (e.g., use the right render strategy, fix the component structure, use proper async handling). Do **not** suppress or silence output as a workaround.
-- If the correct fix is unclear or multiple approaches exist, **ask before implementing** — prefer the most standard/best-practice solution.
+- When several fixes would work, use the most standard one. **Ask first** when the choice is an important one (see "Who decides" in Engineering Principles), such as a fix that changes product behavior, weakens a test or makes the suite noticeably slower.
 
 #### Coverage thresholds
 
@@ -201,7 +201,7 @@ npx nx e2e web -- e2e/<spec>.spec.ts --project=chromium-desktop --trace=off --ma
 npx nx e2e web -- --last-failed --project=chromium-desktop --trace=off   # rerun the failures
 ```
 
-- **Before closing a change:** `npm run lint`, `npm run build`, the full `npm run test` (with coverage: the thresholds are enforced here, so never pass `--coverage=false` to this gate) and the affected E2E specs, complete: `npx nx e2e web -- e2e/<spec>.spec.ts --project=chromium-desktop --trace=off`.
+- **Before closing a change:** `npm run lint`, `npm run typecheck`, `npm run build`, the full `npm run test` (with coverage: the thresholds are enforced here, so never pass `--coverage=false` to this gate) and the affected E2E specs, complete: `npx nx e2e web -- e2e/<spec>.spec.ts --project=chromium-desktop --trace=off`.
 - **Full local E2E** (all projects: `npx nx e2e web -- --trace=off`), once at the end, for cross-cutting changes: root layout, shared components or styles, `next.config.ts`, API bootstrap or common code, E2E infrastructure, dependency or toolchain upgrades. When unsure which specs are affected, run the full suite.
 - **Render or layout changes** also run the `@smoke` tests of the affected specs in every project: `npx nx e2e web -- e2e/<spec>.spec.ts --grep=@smoke --trace=off`. A browser that cannot start on the local machine is left to CI and reported as not run.
 - **One heavy run at a time:** never start a build, a full Jest run or an E2E run while another one (from any agent or terminal) is in progress; check with `pgrep -af '[.]bin/(jest|playwright test|next build)|^next-build'`, run as its own command, and wait. Run the gates one after the other, not in parallel.
@@ -297,7 +297,7 @@ eco-metrics-earth/
 │   │       ├── app/             # AppModule, global pipeline helper
 │   │       ├── health/          # Liveness (GET /api/v1/health) + dependencies check (GET /api/v1/health/dependencies, one Terminus `HEAD`/`GET` indicator per provider: OWID, Copernicus Climate Pulse, NOAA LSA, GBIF, World Bank, WGMS, NSIDC, FAOSTAT: eight providers)
 │   │       ├── modules/         # Per-category eco modules (`water-footprint`, `co2-emissions`, `global-temperature`, `energy-sources`, `waste-recycling`: a static World Bank dataset bundled as JSON, `ocean-health`: five endpoints, one per section and provider, `air-quality`: two OWID-backed endpoints (PM2.5 and emissions, each with its own snapshot) and three bundled datasets (years of life lost from AQLI, population above PM2.5 thresholds from SatPM, sources of PM2.5 from McDuffie et al. 2021), `deforestation`: two endpoints, one per source: forest area from FAO FRA 2025 and tree cover loss by cause from Global Forest Watch, both through OWID, `endangered-species`: three endpoints, one per provider and section: the IUCN Red List counts from GBIF, the Living Planet Index from OWID and the threatened species by country from the World Bank, `plastic-pollution`: five endpoints, four sections from one bundled OECD dataset (plastics use, waste by fate, leakage, outlook to 2060, plus cited figures of Lebreton et al. and Kaandorp et al.) and the live Cottom et al. countries through OWID with its own snapshot, `glacier-melting`: four endpoints, `global-mass-change` and `regions` from the bundled GlaMBIE dataset (always fresh) and `reference-glaciers` (WGMS) and `sea-ice` (NSIDC) from live providers, `reforestation`: four endpoints, `forest-composition` (FAOSTAT planted and naturally regenerating forest) and `forest-expansion` (FAO FRA 2025 table 1d through OWID, three charts, by reporting period) live with their own snapshots, `restoration` (cited figures and the Potapov et al. net tree cover change) and `mangroves` (Global Mangrove Watch) from three bundled JSON files, always fresh) + `providers/owid` client and `OwidProviderStatus`, `providers/copernicus-climate-pulse`, `providers/noaa-lsa`, `providers/gbif`, `providers/world-bank`, `providers/wgms`, `providers/nsidc` and `providers/faostat` (a bulk zip read by a streaming reader, `fflate`; each a cached client, a pure parser and a status class declaring its own data-source entry) + `data-sources` catalog
-│   │       ├── common/          # Outbound HTTP client (`getBytes` for binary downloads such as the FAOSTAT zip; `outbound-networking.ts` raises Node's happy-eyeballs per-attempt timeout to 1000 ms at bootstrap, so a distant IPv4 host such as wgms.ch is not aborted on a network without IPv6 routing), `errors/` (`ProviderError` -> 502), `series/` (`buildYearAlignedEntities`, `roundTo`, `valueYearRange`), `parsing/` (`isIsoCalendarDate`, `parseFiniteNumber`: CSV cell checks shared by the provider parsers), `envelope/` (`buildProviderEnvelope`: the `ApiResponse` of any provider-backed endpoint, which `buildOwidEnvelope` delegates to), `snapshots/` (`ProviderSnapshotService.resolve`, `SnapshotStore` port with GCS and disabled stores; `SNAPSHOT_BUCKET` / `SNAPSHOT_PREFIX`), catch-all 404 fallback, global exception filter, `origins/` (`FAO_FRA_ORIGIN`, shared by `deforestation` and `reforestation`), `internal-key/` (`InternalKeyGuard`, `@AllowKeyless()`, `isKeyedRequest` + `buildThrottlerOptions` for the two throttler tiers), `logging/` (`AppLoggingModule` and the nestjs-pino options: Cloud Logging severity, request id, trace correlation, redaction), `sentry/` (`buildSentryOptions`, the `SentryThrottle` event-group throttle, `ProviderFallbackReporter`), publisher resolver
+│   │       ├── common/          # Outbound HTTP client (`getBytes` for binary downloads such as the FAOSTAT zip; `outbound-networking.ts` raises Node's happy-eyeballs per-attempt timeout to 1000 ms at bootstrap, so a distant IPv4 host such as wgms.ch is not aborted on a network without IPv6 routing), `errors/` (`ProviderError` -> 502), `series/` (`buildYearAlignedEntities`, `roundTo`, `valueYearRange`), `parsing/` (`isIsoCalendarDate`, `parseFiniteNumber`: CSV cell checks shared by the provider parsers), `validation/` (`type-guards.ts`: `isRecord`, `isFiniteNumber`, `isIsoDate`; shared by the bundled datasets and the JSON parsers; `assertions.ts`: `fail`, `requireRecord`, `requireList`, `requireDate`, the throwing checks of the bundled datasets), `envelope/` (`buildProviderEnvelope`: the `ApiResponse` of any provider-backed endpoint, which `buildOwidEnvelope` delegates to), `snapshots/` (`ProviderSnapshotService.resolve`, `SnapshotStore` port with GCS and disabled stores; `SNAPSHOT_BUCKET` / `SNAPSHOT_PREFIX`), catch-all 404 fallback, global exception filter, `origins/` (`FAO_FRA_ORIGIN`, shared by `deforestation` and `reforestation`; `citationYear`), `internal-key/` (`InternalKeyGuard`, `@AllowKeyless()`, `isKeyedRequest` + `buildThrottlerOptions` for the two throttler tiers), `logging/` (`AppLoggingModule` and the nestjs-pino options: Cloud Logging severity, request id, trace correlation, redaction), `sentry/` (`buildSentryOptions`, the `SentryThrottle` event-group throttle, `ProviderFallbackReporter`), publisher resolver
 │   │       ├── config/          # AppConfigService (typed env vars)
 │   │       ├── instrument.ts    # Sentry init (first import of `main.ts`); reads `process.env` directly
 │   │       └── main.ts          # Bootstrap — port 3001, prefix /api/v1
@@ -306,7 +306,7 @@ eco-metrics-earth/
 │       └── src/
 │           ├── app/             # Routes, layouts, pages (App Router); `privacy/`: static privacy page (what the site stores and measures)
 │           ├── components/      # Reusable UI components (`charts/`: ECharts wrapper, theme adapter, lazy loading, `ChartPanel` (`deferred` and `chartKey` for below-the-fold and series-changing charts), muted series role (`mutedSeries.ts`), world choropleth `ChoroplethMap` + `MapLegend` on the lazy `LazyMapEChart` entry (sequential, `divergent` and `guideline` ramps), `LazyColumnEChart` for stacked columns,  `YearSlider` (optional playback button, `useYearPlayback`); `air-quality/` (key figures, map and country card sharing one selection in `AirPollutionExplorer`, change lists, emissions, sources, methodology); `co2-emissions/`; `global-temperature/`; `energy-sources/`; `deforestation/` (a two-source page: key figures sentence, forest area explorer, change map with `ForestRankingTable`, tree cover loss by cause, methodology note); `ocean-health/` (a multi-provider page: key figures, daily overlay chart, anomaly, heat content, sea level and pH sections in `ProviderSection` cards); `glacier-melting/` (a multi-provider page with two bundled sections: key figures, global loss, regions ranking, reference glaciers and sea ice sections in `ProviderSection` cards); `endangered-species/` (a multi-provider page: key figures, IUCN category donut with its legend table, species group bars, Living Planet Index chart and the 2022 map of threatened species by country; the three GBIF blocks share one provider state); `reforestation/` (a four-section page: key figures strip, planted vs natural stacked area with its unit toggle, forest expansion ranking and per-period view, pledge meter (`PledgeProgress`), cited cards, satellite net tree cover ranking, mangroves, closing line about trees; each section has its own country or period selector); generic `CountryExplorer`, `MeasureToggle`, `YearDataTable`, `RowDataTable` (date-keyed rows), `DataAttribution`; `CountryCombobox`, `CountryFlag`; `ProviderBackedContent`, `ProviderSection` (the card with its own `<h2>` and provider state of the sectioned pages), `StaleDataNotice`, `DataUnavailable` for provider outages; `NavigationContent`, `PendingNavigation`, `NavigationLink`, `CategoryHeader`, `CategoryDataSkeleton` for client navigation; `SmoothAnchor` for an animated in-page anchor; `TypewriterText` for the CSS-only typed headline)
-│           └── lib/             # Utilities and helpers (`bffFetch.ts`: server-side BFF reads with retry and shape validation; `categoryPages.tsx`: per-category page registry with `defineProviderCategoryPage` and `defineSectionedProviderCategoryPage` (one provider state per section); `glacierMelting.ts`: the four server-side reads of the glacier melting sections, with `glacierMelting*.ts`, `glacierMassChartOption.ts`, `glacierRegions*.ts`, `dailyOverlayChartOption.ts` (the daily overlay chart shared by the ocean and sea ice charts), `referenceGlaciersChartOption.ts` and `seaIce*.ts`: key figures, structured data, regions ranking, sea ice helpers and the pure chart option builders; `oceanHealth.ts`: the five server-side reads of the ocean health sections with their shape guards, with `oceanHealth*.ts` / `ocean*ChartOption.ts`: key figures, structured data and the pure chart option builders; `categorySkeletons.ts`: skeleton blocks per category; `categoryFromHref.ts`: category of a link; `unknownCategoryRewrite.ts`: the unknown-slug rewrite for documents only; `providerFreshness.ts`: stale/unavailable thresholds; `worldGeometry.ts`: fetch and register the world map once; `co2MapOption.ts` / `co2Ranking.ts`: CO2 map option and ranking; `endangeredSpecies.ts`: the three server-side reads with shape guards, with `redListFigures.ts` (the percent-threatened formula, key figures, legend and group rows), `threatenedSpecies.ts` (total rule, class breaks, ranking), `livingPlanetIndexFigures.ts`, `endangeredSpeciesStructuredData.ts` and the option builders `iucnCategoryDonutOption.ts`, `speciesGroupBarOption.ts`, `livingPlanetIndexChartOption.ts` and `threatenedSpeciesMapOption.ts`; `airQuality.ts`: the five server-side reads with shape guards, with `airPollution.ts` (measures, classes, ranking), `airQualityFigures.ts` (sentences, change lists), `airEmissions.ts`, `pm25Sources.ts`, `airPollutionMapOption.ts`, `airPollutionTrendOption.ts` and `airQualityStructuredData.ts`; `textSegments.ts`: sentences with emphasized parts; `leastSquares.ts`: mean, slope and acceleration of yearly values; `deforestation.ts`: the two server-side reads with shape guards, with `forestChange.ts` (net change, percentage change, map classes, ranking with its 1 million ha threshold), `deforestationKeyFigures.ts`, `deforestationStructuredData.ts`, `forestAreaChartOption.ts`, `forestChangeMapOption.ts` and `treeCoverLossChartOption.ts`; `reforestation.ts`: the four server-side reads with shape guards, with `forestComposition.ts`, `forestExpansion.ts`, `mangroves.ts`, `treeCoverChange.ts`, `reforestationKeyFigures.ts`, `reforestationStructuredData.ts` and the option builders `forestCompositionChartOption.ts`, `forestExpansionRankingOption.ts`, `forestExpansionPeriodOption.ts`, `mangroveExtentChartOption.ts`, `mangroveChangeChartOption.ts` and `treeCoverChangeChartOption.ts`; `prerenderFallback.ts`: the `__fallback__` static param; `cardClassNames.ts`: data column, card, key-figures, bleed and table-region classes shared by the category content and its skeleton; `liveCategories.ts`: which categories have live data, in navigation order, and their home card summaries; `siteStructuredData.ts`: `WebSite` + `Organization` JSON-LD of the home, breadcrumbs and the `DataCatalog`; `sentryConfig.ts`: Sentry init options and ingest origin; `contentSecurityPolicy.ts`: the CSP builder used by `next.config.ts`; `analyticsEnabled.ts`: gate of Vercel Web Analytics and Speed Insights, `VERCEL_ENV === 'production'`). Sentry hooks at `src/`: `instrumentation.ts` (server init + `onRequestError`), `instrumentation-client.ts`; `app/global-error.tsx` is the root fallback
+│           └── lib/             # Utilities and helpers (`bffFetch.ts`: server-side BFF reads with retry and shape validation; `payloadGuards.ts`: type guards shared by the payload shape checks; `categoryPages.tsx`: per-category page registry with `defineProviderCategoryPage` and `defineSectionedProviderCategoryPage` (one provider state per section); `glacierMelting.ts`: the four server-side reads of the glacier melting sections, with `glacierMelting*.ts`, `glacierMassChartOption.ts`, `glacierRegions*.ts`, `dailyOverlayChartOption.ts` (the daily overlay chart shared by the ocean and sea ice charts), `referenceGlaciersChartOption.ts` and `seaIce*.ts`: key figures, structured data, regions ranking, sea ice helpers and the pure chart option builders; `oceanHealth.ts`: the five server-side reads of the ocean health sections with their shape guards, with `oceanHealth*.ts` / `ocean*ChartOption.ts`: key figures, structured data and the pure chart option builders; `categorySkeletons.ts`: skeleton blocks per category; `categoryFromHref.ts`: category of a link; `unknownCategoryRewrite.ts`: the unknown-slug rewrite for documents only; `providerFreshness.ts`: stale/unavailable thresholds; `worldGeometry.ts`: fetch and register the world map once; `co2MapOption.ts` / `co2Ranking.ts`: CO2 map option and ranking; `endangeredSpecies.ts`: the three server-side reads with shape guards, with `redListFigures.ts` (the percent-threatened formula, key figures, legend and group rows), `threatenedSpecies.ts` (total rule, class breaks, ranking), `livingPlanetIndexFigures.ts`, `endangeredSpeciesStructuredData.ts` and the option builders `iucnCategoryDonutOption.ts`, `speciesGroupBarOption.ts`, `livingPlanetIndexChartOption.ts` and `threatenedSpeciesMapOption.ts`; `airQuality.ts`: the five server-side reads with shape guards, with `airPollution.ts` (measures, classes, ranking), `airQualityFigures.ts` (sentences, change lists), `airEmissions.ts`, `pm25Sources.ts`, `airPollutionMapOption.ts`, `airPollutionTrendOption.ts` and `airQualityStructuredData.ts`; `textSegments.ts`: sentences with emphasized parts; `leastSquares.ts`: mean, slope and acceleration of yearly values; `deforestation.ts`: the two server-side reads with shape guards, with `forestChange.ts` (net change, percentage change, map classes, ranking with its 1 million ha threshold), `deforestationKeyFigures.ts`, `deforestationStructuredData.ts`, `forestAreaChartOption.ts`, `forestChangeMapOption.ts` and `treeCoverLossChartOption.ts`; `reforestation.ts`: the four server-side reads with shape guards, with `forestComposition.ts`, `forestExpansion.ts`, `mangroves.ts`, `treeCoverChange.ts`, `reforestationKeyFigures.ts`, `reforestationStructuredData.ts` and the option builders `forestCompositionChartOption.ts`, `forestExpansionRankingOption.ts`, `forestExpansionPeriodOption.ts`, `mangroveExtentChartOption.ts`, `mangroveChangeChartOption.ts` and `treeCoverChangeChartOption.ts`; `prerenderFallback.ts`: the `__fallback__` static param; `cardClassNames.ts`: data column, card, key-figures, bleed and table-region classes shared by the category content and its skeleton; `liveCategories.ts`: which categories have live data, in navigation order, and their home card summaries; `siteStructuredData.ts`: `WebSite` + `Organization` JSON-LD of the home, breadcrumbs and the `DataCatalog`; `sentryConfig.ts`: Sentry init options and ingest origin; `contentSecurityPolicy.ts`: the CSP builder used by `next.config.ts`; `analyticsEnabled.ts`: gate of Vercel Web Analytics and Speed Insights, `VERCEL_ENV === 'production'`). Sentry hooks at `src/`: `instrumentation.ts` (server init + `onRequestError`), `instrumentation-client.ts`; `app/global-error.tsx` is the root fallback
 ├── packages/
 │   └── shared/                  # @eco-metrics/shared
 │       └── src/lib/
@@ -350,7 +350,7 @@ eco-metrics-earth/
 
 ### Adding an OWID-backed category (end to end)
 
-`co2-emissions` was the reference implementation, `global-temperature` the first to follow it and `energy-sources` the first composition (stacked area + donut, semantic palette); start from the generic pieces they share instead of copying either one: `buildYearAlignedEntities` / `roundTo` / `latestTimestamp` (`apps/api/src/common/series/`), `buildOwidEnvelope` (`providers/owid/`), `CountryExplorer` + `ChartPanel` + `YearDataTable` + `DataAttribution` + `OriginCredit` + `RenderWhenVisible` (`apps/web/src/components/`), `buildDatasetJsonLd` with `buildProviderWork` and `buildOriginWork` for its `isBasedOn` sources (provider and producers, each with its license, which the page's `license` adds up), typed `CreativeWork` so Google does not validate them as Dataset items (`lib/datasetJsonLd.ts`), `isYearAlignedCountryData` (`lib/payloadGuards.ts`) and `fetchProviderPayloadFromBff` (`lib/bffFetch.ts`). A provider-backed category adds these pieces and nothing else:
+Start from the generic pieces the OWID-backed categories share instead of copying one of them (`energy-sources` is the example of a composition: stacked area + donut, semantic palette): `buildYearAlignedEntities` / `roundTo` / `latestTimestamp` (`apps/api/src/common/series/`), `buildOwidEnvelope` (`providers/owid/`), `CountryExplorer` + `ChartPanel` + `YearDataTable` + `DataAttribution` + `OriginCredit` + `RenderWhenVisible` (`apps/web/src/components/`), `buildDatasetJsonLd` with `buildProviderWork` and `buildOriginWork` for its `isBasedOn` sources (provider and producers, each with its license, which the page's `license` adds up), typed `CreativeWork` so Google does not validate them as Dataset items (`lib/datasetJsonLd.ts`), `isYearAlignedCountryData` (`lib/payloadGuards.ts`) and `fetchProviderPayloadFromBff` (`lib/bffFetch.ts`). A provider-backed category adds these pieces and nothing else:
 
 1. **Shared wire types** in `packages/shared/src/lib/<category>.ts`, exported from the root. Keep the payload compact (year-aligned arrays rather than per-point objects) when it carries many entities.
 2. **API module** `apps/api/src/modules/<category>/`: a service on `OwidClient` (explicit `column`, explicit `country` allowlist, a pure exported builder function for the assembly), `registerCategory(category, origins)` on `OwidProviderStatus` in its constructor (the static `DataSourceOrigin` constants of the upstream producers: the same constants feed the catalog and the payload's `data.origin`) and `recordProviderUpdate(...)` after each success — never build the OWID data-source entry in the category module (a second `owid` entry crashes the boot) — a controller documented with `@ApiOkResponse` and `@ApiBadGatewayResponse`, the module importing `OwidModule` and `SnapshotsModule`, and the import in `AppModule`. The service's public method returns `ProviderSnapshotService.resolve(<category slug>, () => this.assemble())` (the assembly stays a private method; `recordProviderUpdate` is called inside it, so only for fresh results) and the controller passes the result's `fetchedAt` and `stale` to `buildOwidEnvelope`. That is the whole resilience story: when OWID fails and a stored snapshot exists, the endpoint answers `200` with `meta.stale: true` and the snapshot's `meta.fetchedAt`; without one it is the `502` below.
@@ -414,15 +414,15 @@ npx nx affected --target=build
 # Lint all
 npm run lint
 
-# Type check via build
-npx nx run-many --target=build --all
+# Type check (covers the test files too; the build does not)
+npm run typecheck
 
 # Format check
 npm run format:check
 
 ```
 
-Pre-PR checklist: `npm run lint`, `npm run build`, `npm run test` and the E2E scope defined in "Local test runs" (Testing Conventions) must all pass with zero errors. CI runs the full E2E suite and must be green before merging.
+Pre-PR checklist: `npm run lint`, `npm run typecheck`, `npm run build`, `npm run test` and the E2E scope defined in "Local test runs" (Testing Conventions) must all pass with zero errors. CI runs the full E2E suite and must be green before merging.
 
 ---
 
@@ -454,10 +454,15 @@ Pre-PR checklist: `npm run lint`, `npm run build`, `npm run test` and the E2E sc
 
 ## Engineering Principles
 
-- **Always apply best practices.** Prefer idiomatic, well-established patterns over clever or novel solutions.
-- **If it feels hacky, it probably is.** Before implementing a workaround, shortcut, or non-standard approach, stop and ask. There is almost always a cleaner solution.
+- **Choose the best solution, not the first that works.** When there is more than one reasonable approach, compare them on correctness, fit with the patterns already in this repo, simplicity and maintenance cost, and say in a sentence why the best one wins. Who makes the final choice depends on "Who decides" below. Prefer idiomatic, well-established patterns over clever or novel ones.
+- **Leave the code clean.** Look for an existing helper, component or type to reuse before writing a new one. Give each unit one responsibility and a name that says what it does. Leave no dead code, duplicated logic, commented-out code or debugging leftovers; comments explain why, not what. When the clean solution needs a restructure of the code being changed, do it; report unrelated problems instead of fixing them in the same change.
+- **If it feels hacky, it probably is.** Look for the clean solution first. If only a workaround is left, stop and ask before using one that suppresses an error, weakens a test, check or threshold, or changes a contract; any other workaround needs a comment saying why it is there and a mention in the summary.
 - **Correctness over convenience.** Never silence, suppress, or work around an error/warning without understanding and fixing the root cause.
-- **Ask when uncertain.** If two valid approaches exist and the tradeoffs are non-trivial, present the options and ask before proceeding.
+- **Who decides.** The user is a developer and makes the important decisions, technical ones included; the AI proposes and debates them.
+  - **Important, the user decides:** anything that changes product behavior or a contract (API, shared types); affects the whole site or several modules (architecture, rendering, caching, shared components or helpers); affects the time or reliability of tests (E2E above all), CI, builds or deploys; reaches beyond end users (developer workflow, infrastructure, observability, security, cost); adds, replaces or removes a dependency or tool; or is hard to undo. Before writing it into a spec or into code, present the realistic alternatives with their tradeoffs and a recommendation, then **stop and wait for the choice**. Expect a discussion: answer objections on their merits instead of just giving in.
+  - **Simple, the AI decides:** choices local to the code being changed and easy to reverse (naming, internal structure, which existing helper to use, routine fixes). Decide with the criteria above and mention it only if it is not obvious.
+  - Skip the question when the user already chose or an approved spec settles it. When unsure which kind a decision is, treat it as important. Group related decisions into one round of questions.
+  - A subagent cannot ask the user: it stops and returns the open decision, with alternatives and a recommendation, to the orchestrator, who asks.
 
 ## SEO Guidelines
 
@@ -469,72 +474,22 @@ Pre-PR checklist: `npm run lint`, `npm run build`, `npm run test` and the E2E sc
 
 ---
 
-<!-- nx configuration start-->
-<!-- Leave the start & end comments to automatically receive updates. -->
+## Working with Nx
 
-## General Guidelines for working with Nx
-
-- For navigating/exploring the workspace, invoke the `nx-workspace` skill first - it has patterns for querying projects, targets, and dependencies
-- When running tasks (for example build, lint, test, e2e, etc.), always prefer running the task through `nx` (i.e. `nx run`, `nx run-many`, `nx affected`) instead of using the underlying tooling directly
-- Prefix nx commands with the workspace's package manager (e.g., `npm exec nx build`, `npm exec nx test`) - avoids using globally installed CLI
-- You have access to the Nx MCP server and its tools, use them to help the user
-- For Nx plugin best practices, check `node_modules/@nx/<plugin>/PLUGIN.md`. Not all plugins have this file - proceed without it if unavailable.
-- NEVER guess CLI flags - always check nx_docs or `--help` first when unsure
-
-## Scaffolding & Generators
-
-- For scaffolding tasks (creating apps, libs, project structure, setup), ALWAYS invoke the `nx-generate` skill FIRST before exploring or calling MCP tools
-
-## When to use nx_docs
-
-- USE for: advanced config options, unfamiliar flags, migration guides, plugin configuration, edge cases
-- DON'T USE for: basic generator syntax (`nx g @nx/react:app`), standard commands, things you already know
-- The `nx-generate` skill handles generator discovery internally - don't call nx_docs just to look up generator syntax
-
-<!-- nx configuration end-->
+- Run tasks through Nx (`npm run <script>`, or `npx nx run`, `run-many`, `affected`), not the underlying tool: that is what gives caching and the right task order.
+- Inspect the workspace with `npx nx show projects` and `npx nx show project <name> --json`.
+- Check `--help` before using a flag you are not sure of.
+- To scaffold, list the generators with `npx nx list <plugin>`, read the options with `npx nx g <plugin>:<generator> --help`, preview with `--dry-run`, and make the result match the conventions here.
 
 ---
 
 ## AI Agent Model Configuration
 
-Agent models are centralized in `opencode.json` under the `agent` key. The `.md` files in `.opencode/agents/` define agent behavior (prompts, tools, permissions) but **not** models.
-
-### Overriding models per developer
-
-Each developer can use their own models without modifying tracked files.
-
-**Option A — Environment variable (recommended)**
-
-Use `OPENCODE_CONFIG_CONTENT` to override models already defined in the project config.
-This has the highest priority and beats all other config sources:
-
-```bash
-OPENCODE_CONFIG_CONTENT='{"agent":{"orchestrator":{"model":"opencode-go/kimi-k2.6"}}}' opencode
-```
-
-Wrap it in a shell alias for convenience:
-
-```bash
-alias opencode='OPENCODE_CONFIG_CONTENT='\''{"agent":{"orchestrator":{"model":"opencode-go/kimi-k2.6"}}}'\'' opencode'
-```
-
-**Option B — Global config (for new defaults only)**
-
-Create `~/.config/opencode/opencode.json` with your preferred models:
-
-```json
-{
-  "agent": {
-    "orchestrator": { "model": "anthropic/claude-sonnet-4-20250514" },
-    "coder": { "model": "openrouter/deepseek/deepseek-chat-v3" }
-  }
-}
-```
-
-This is deep-merged with the project config, but **the project config wins for conflicting keys**.
-Useful only for keys the project does not define — does NOT override existing agent models.
-
-> **Rule:** Never change `opencode.json` model values just because you prefer a different model. Use `OPENCODE_CONFIG_CONTENT` instead. Changes to `opencode.json` models should only happen when the team agrees on a new default.
+- **Claude Code** (in use): each subagent's model is the `model` field of its file in `.claude/agents/`.
+- **opencode** (kept available, not in daily use; `.opencode/` may lag behind `.claude/`). These notes apply only when running in opencode:
+  - Models live in `opencode.json` under `agent`, never in `.opencode/agents/*.md`. Change them there only to set a new team default. For a personal override, which wins over the project config: `OPENCODE_CONFIG_CONTENT='{"agent":{"coder":{"model":"<provider>/<model>"}}}' opencode`.
+  - The Nx MCP server (`opencode.json`) and the `nx-*` skills (`.opencode/skills/`) are available there: use them to explore the workspace and scaffold.
+  - If a turn fails with "This model does not support assistant message prefill", the output was cut off by its size: write files with the `write`/`edit` tools instead of heredocs, and split the work into fewer file writes per turn.
 
 ---
 
@@ -567,16 +522,3 @@ The user must **explicitly authorize** every `git commit` and every `git push`. 
 ### Next's fetch Data Cache outlives deployments and holds old BFF contracts
 
 The web reads the BFF with `next: { revalidate: 86400 }`, under the `use cache` of `loadCategoryData`, which is in-memory on serverless and declares the lifetime with `cacheLife`. The Data Cache is what persists across deployments and dev restarts (`apps/web/.next/dev/cache/fetch-cache` locally), so after a BFF payload contract change cached responses can fail the new strict payload guard on both attempts and the page throws ("BFF payload does not match the expected response shape"). `fetchEnvelopeFromBff` heals this: a shape mismatch makes the retry use `cache: 'no-store'`. Still: deploy the API before the web for every payload change, and if a dev server misbehaves after a contract change, deleting `.next/dev/cache` is safe. A stale-snapshot payload (`meta.stale: true`) is a normal `200` and is cached like any other, so after the provider recovers the notice can linger for up to one more revalidation window; only a provider `502` is kept off the 24 h slot (`fetchProviderPayloadFromBff` retries it with `revalidate: 300`). `bffFetch` correlates with the API logs through a fresh W3C `traceparent` per attempt (the API logs its trace id as `requestId`), never a custom header such as `X-Request-ID`: Next leaves only `traceparent` and `tracestate` out of the fetch Data Cache key, so a per-request custom header would make every read a cache miss and defeat `revalidate`.
-
-### "This model does not support assistant message prefill"
-
-This error is thrown when the model's response is cut off mid-generation and the runtime tries to resume with a prefill. It happens consistently when a single tool call produces too much inline content.
-
-**Hard rules — never break these:**
-
-- **Never use `cat << 'EOF' ... EOF` (bash heredoc) to write files.** Use the `Write` tool for creating or overwriting files entirely.
-- **Never use `bash` to write more than ~10 lines of file content inline.** Even short heredocs are risky if the total assistant turn is large.
-- **Use the `Edit` tool for modifications** to existing files — targeted replacements, not full rewrites via heredoc.
-- **Use `python3` scripts (via `bash`) for bulk or repetitive transforms** across multiple files — never inline each file as a heredoc.
-- **Cap each assistant turn at ~3–4 tool calls when writing files.** If more writes are needed, split across multiple turns with a status update in between.
-- **Always end every assistant turn with a plain-text sentence** after the last tool call block — never end mid-code-block or with only a tool call result.

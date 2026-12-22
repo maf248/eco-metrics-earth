@@ -8,7 +8,7 @@ import { PlasticMethodologyNote } from '@/components/plastic-pollution/PlasticMe
 import { PlasticOutlookSection } from '@/components/plastic-pollution/PlasticOutlookSection';
 import { PlasticsUseSection } from '@/components/plastic-pollution/PlasticsUseSection';
 import { PlasticWasteSection } from '@/components/plastic-pollution/PlasticWasteSection';
-import type { ProviderPayload, SectionState } from '@/components/ProviderBackedContent';
+import { shownPayload } from '@/components/ProviderBackedContent';
 import { ProviderSection } from '@/components/ProviderSection';
 import { RelatedCategoryLinks } from '@/components/RelatedCategoryLinks';
 import { CATEGORY_CONTENT_CLASS_NAME } from '@/lib/cardClassNames';
@@ -41,11 +41,6 @@ export type PlasticPollutionPayloads = {
 
 interface PlasticPollutionContentProps {
   states: SectionStates<PlasticPollutionPayloads>;
-}
-
-/** The payload of a section whose data is shown (fresh, or under a stale notice). */
-function shownPayload<P extends ProviderPayload>(state: SectionState<P>): P | undefined {
-  return state.kind === 'fresh' || state.kind === 'stale-notice' ? state.payload : undefined;
 }
 
 /** The leakage section's body: it also reads the waste figures of the funnel's first two steps. */

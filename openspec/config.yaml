@@ -59,7 +59,7 @@ context: |
   - **EcoCategory**: one of 12 environmental categories:
     `waste-recycling`, `air-quality`, `endangered-species`, `global-temperature`,
     `deforestation`, `ocean-health`, `co2-emissions`, `reforestation`,
-    `glacier-melting`, `plastic-pollution`, `energy-sources`
+    `glacier-melting`, `plastic-pollution`, `energy-sources`, `water-footprint`
   - **ApiResponse<T>**: generic BFF response wrapper discriminated union `{ success: true; data: T } | { success: false; error: string }`
   - The API is a BFF — it aggregates external data sources and serves the web app
   - Category pages live at `apps/web/src/app/[category]/page.tsx`
@@ -70,6 +70,10 @@ context: |
 rules:
   proposal:
     - Always include a "Non-Goals" section to prevent scope creep
+  design:
+    - Compare the realistic alternatives on correctness, fit with existing patterns, simplicity and maintenance cost; recommend the best one, not the quickest, and state why. The user makes the important decisions ("Who decides" in AGENTS.md); record the option they chose
+    - Name the existing helpers, components and types the change reuses
   tasks:
     - Each task must be independently verifiable
-    - Include a verification task (build + test) at the end of every implementation group
+    - Include a verification task (typecheck + affected tests) at the end of every implementation group
+    - End with the full gates (lint, typecheck, build, unit tests with coverage), plus an E2E task when the change is user-facing, behavioral or cross-cutting, scoped as in "Local test runs" in AGENTS.md; when in doubt, ask the user

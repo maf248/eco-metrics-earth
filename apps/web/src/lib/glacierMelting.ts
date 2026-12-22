@@ -5,8 +5,14 @@ import {
   hasStrings,
   isBaseline,
   isCreditedOrigin,
+  isFiniteNumber,
   isIsoDate,
+  isNonEmptyArray,
+  isNumberArray,
   isNumberOrNullArray,
+  isPublication,
+  isRecord,
+  yearLength,
 } from '@/lib/payloadGuards';
 import { SEA_ICE_HEMISPHERE_IDS } from '@eco-metrics/shared';
 import type {
@@ -25,33 +31,6 @@ export interface GlacierPayload<T> {
 /** The sea ice series has one slot per calendar day of a leap year. */
 const DAILY_SLOTS = 366;
 
-type Fields = Record<string, unknown>;
-
-function isRecord(value: unknown): value is Fields {
-  return typeof value === 'object' && value !== null;
-}
-
-function isNonEmptyArray(value: unknown): value is unknown[] {
-  return Array.isArray(value) && value.length > 0;
-}
-
-function isNumberArray(value: unknown, length: number): boolean {
-  return Array.isArray(value) && value.length === length && value.every(isFinite32);
-}
-
-function isFinite32(value: unknown): boolean {
-  return typeof value === 'number' && Number.isFinite(value);
-}
-
-/** The number of years of a numeric, non-inverted range; the aligned arrays are as long as it is. */
-function yearLength(value: Fields): number | undefined {
-  const { startYear, endYear } = value;
-  if (typeof startYear !== 'number' || typeof endYear !== 'number' || endYear < startYear) {
-    return undefined;
-  }
-  return endYear - startYear + 1;
-}
-
 /** A year range stated by its own fields, as `annual` and `september` of the sea ice payload do. */
 function isYearAlignedBlock(value: unknown, keys: readonly string[]): boolean {
   if (!isRecord(value)) {
@@ -65,8 +44,8 @@ function isSeaIceDay(value: unknown): boolean {
   return (
     isRecord(value) &&
     isIsoDate(value.date) &&
-    isFinite32(value.extent) &&
-    isFinite32(value.climatology)
+    isFiniteNumber(value.extent) &&
+    isFiniteNumber(value.climatology)
   );
 }
 
@@ -114,10 +93,6 @@ function isSeaIceData(data: unknown): data is SeaIceData {
     ) &&
     isCreditedOrigin(origin)
   );
-}
-
-function isPublication(value: unknown): boolean {
-  return hasStrings(value, ['title', 'citation']);
 }
 
 /** The global series: three year-aligned arrays of finite numbers and the publication. */

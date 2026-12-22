@@ -10,8 +10,9 @@ import { JsonLd } from '@/components/JsonLd';
 import { OriginCredit } from '@/components/OriginCredit';
 import {
   ProviderBackedContent,
-  type SectionState,
   type ProviderPayload,
+  type SectionState,
+  shownPayload,
 } from '@/components/ProviderBackedContent';
 import { RelatedCategoryLinks } from '@/components/RelatedCategoryLinks';
 import {
@@ -34,11 +35,6 @@ export type DeforestationPayloads = {
 
 interface DeforestationContentProps {
   states: SectionStates<DeforestationPayloads>;
-}
-
-/** The payload of a section whose data is shown (fresh, or under a stale notice). */
-function shownPayload<P extends ProviderPayload>(state: SectionState<P>): P | undefined {
-  return state.kind === 'fresh' || state.kind === 'stale-notice' ? state.payload : undefined;
 }
 
 type ForestAreaPayload = DeforestationPayloads['forestArea'];

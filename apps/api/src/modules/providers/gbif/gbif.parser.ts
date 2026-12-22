@@ -1,6 +1,7 @@
 import { IUCN_CATEGORY_CODES, type IucnCategoryCounts } from '@eco-metrics/shared';
 
 import { ProviderDataError } from '../../../common/errors/provider-error';
+import { isRecord } from '../../../common/validation/type-guards';
 
 import { GBIF_EXPECTED_LICENSE, GBIF_STATUS_CODES } from './gbif.constants';
 
@@ -29,10 +30,6 @@ export interface GbifThreatCounts {
    */
   total: number;
   counts: IucnCategoryCounts;
-}
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
 function isNonNegativeInteger(value: unknown): value is number {

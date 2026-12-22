@@ -1,5 +1,5 @@
 import { fetchFromBff } from '@/lib/bffFetch';
-import { isDataSourceOrigin } from '@/lib/payloadGuards';
+import { isDataSourceOrigin, isRecord } from '@/lib/payloadGuards';
 import { ECO_CATEGORIES } from '@eco-metrics/shared';
 import type { DataSourcesCatalog } from '@eco-metrics/shared';
 
@@ -18,18 +18,14 @@ function isOrigin(value: unknown): boolean {
 
 /** A live provider must list its origins (possibly none): an older payload is rejected. */
 function isLiveProvider(value: unknown): boolean {
-  if (typeof value !== 'object' || value === null) {
-    return false;
-  }
-  const { origins } = value as Record<string, unknown>;
-  return Array.isArray(origins) && origins.every(isOrigin);
+  return isRecord(value) && Array.isArray(value.origins) && value.origins.every(isOrigin);
 }
 
 function isDataSourcesCatalog(data: unknown): data is DataSourcesCatalog {
-  if (typeof data !== 'object' || data === null) {
+  if (!isRecord(data)) {
     return false;
   }
-  const { providers, datasets } = data as Record<string, unknown>;
+  const { providers, datasets } = data;
 
   return Array.isArray(providers) && providers.every(isLiveProvider) && Array.isArray(datasets);
 }

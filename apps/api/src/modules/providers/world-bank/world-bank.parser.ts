@@ -6,6 +6,7 @@ import {
 } from '@eco-metrics/shared';
 
 import { ProviderDataError } from '../../../common/errors/provider-error';
+import { isFiniteNumber, isRecord } from '../../../common/validation/type-guards';
 
 import { THREATENED_SPECIES_YEAR, WORLD_BANK_KOSOVO_CODE } from './world-bank.constants';
 
@@ -28,10 +29,6 @@ export interface WorldBankThreatenedSpecies {
   countries: WorldBankCountry[];
   /** The latest `meta.lastupdated` of the four indicators. */
   lastUpdated: string;
-}
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
 /** The entity code of a country row, or `undefined` for an aggregate (region, income group, world). */
@@ -77,7 +74,7 @@ export function parseWorldBankIndicator(json: unknown, where: string): WorldBank
         `World Bank ${where} response has a row for "${String(date)}", expected "${THREATENED_SPECIES_YEAR}"`,
       );
     }
-    if (value !== null && (typeof value !== 'number' || !Number.isFinite(value) || value < 0)) {
+    if (value !== null && (!isFiniteNumber(value) || value < 0)) {
       throw new ProviderDataError(
         `World Bank ${where} response has a value that is not a non-negative number or null`,
       );

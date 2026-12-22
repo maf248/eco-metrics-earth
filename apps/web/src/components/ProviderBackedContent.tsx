@@ -28,6 +28,11 @@ export type ProviderPageState<P extends ProviderPayload> =
  */
 export type SectionState<P extends ProviderPayload> = ProviderPageState<P> | { kind: 'failed' };
 
+/** The payload of a section whose data is shown (fresh, or under a stale notice). */
+export function shownPayload<P extends ProviderPayload>(state: SectionState<P>): P | undefined {
+  return state.kind === 'fresh' || state.kind === 'stale-notice' ? state.payload : undefined;
+}
+
 interface ProviderBackedContentProps<P extends ProviderPayload> {
   state: SectionState<P>;
   /** The category's own content, rendered for fresh and stale data. */

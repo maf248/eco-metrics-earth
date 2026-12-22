@@ -2,10 +2,14 @@ import 'server-only';
 
 import { fetchProviderPayloadFromBff, type ProviderPayloadResult } from '@/lib/bffFetch';
 import {
+  hasNumbers,
   hasStrings,
   isCreditedOrigin,
   isDataSourceOrigin,
+  isFiniteNumber,
+  isNonEmptyArray,
   isNumberOrNullArray,
+  isRecord,
   isYearAlignedCountryData,
 } from '@/lib/payloadGuards';
 import { FOREST_EXPANSION_PERIOD_IDS, WORLD_ENTITY_CODE } from '@eco-metrics/shared';
@@ -34,19 +38,6 @@ export const RESTORATION_PROVIDER_NAME =
 export const MANGROVES_PROVIDER_NAME = 'Global Mangrove Watch';
 
 type Fields = Record<string, unknown>;
-
-function isRecord(value: unknown): value is Fields {
-  return typeof value === 'object' && value !== null && !Array.isArray(value);
-}
-
-function isFiniteNumber(value: unknown): value is number {
-  return typeof value === 'number' && Number.isFinite(value);
-}
-
-/** True when the record has a finite number under every key. */
-function hasNumbers(value: unknown, keys: readonly string[]): boolean {
-  return isRecord(value) && keys.every((key) => isFiniteNumber(value[key]));
-}
 
 /** True for a pair of finite numbers (a range). */
 function isNumberPair(value: unknown): boolean {
@@ -82,15 +73,13 @@ function isForestExpansionData(data: unknown): data is ForestExpansionData {
     typeof unit !== 'string' ||
     !hasStrings(dataset, ['name', 'version']) ||
     !isCreditedOrigin(origin) ||
-    !Array.isArray(periods) ||
-    periods.length === 0 ||
-    !Array.isArray(entities) ||
-    entities.length === 0
+    !isNonEmptyArray(periods) ||
+    !isNonEmptyArray(entities)
   ) {
     return false;
   }
   const knownPeriods = periods.every(
-    (period: unknown) =>
+    (period) =>
       isRecord(period) &&
       FOREST_EXPANSION_PERIOD_IDS.some((id) => id === period.id) &&
       isFiniteNumber(period.startYear) &&
@@ -100,7 +89,7 @@ function isForestExpansionData(data: unknown): data is ForestExpansionData {
   return (
     knownPeriods &&
     entities.every(
-      (entity: unknown) =>
+      (entity) =>
         isRecord(entity) &&
         hasStrings(entity, ['code', 'name']) &&
         entity.code !== WORLD_ENTITY_CODE &&
@@ -224,10 +213,9 @@ function isTreeCoverChange(value: unknown): boolean {
   }
   const { countries } = value;
   return (
-    Array.isArray(countries) &&
-    countries.length > 0 &&
+    isNonEmptyArray(countries) &&
     countries.every(
-      (country: unknown) =>
+      (country) =>
         isRecord(country) &&
         hasStrings(country, ['code', 'name']) &&
         hasNumbers(country, ['extent2000', 'gain', 'loss', 'net']),
