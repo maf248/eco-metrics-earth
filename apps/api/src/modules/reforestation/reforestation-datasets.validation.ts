@@ -18,6 +18,8 @@ import {
   listCountryEntityCodes,
 } from '@eco-metrics/shared';
 
+import { fail, requireDate, requireList, requireRecord } from '../../common/validation/assertions';
+import { isFiniteNumber } from '../../common/validation/type-guards';
 import { FAOSTAT_ENTITY_NAMES } from '../providers/faostat/faostat.constants';
 
 import {
@@ -77,30 +79,9 @@ export interface ReforestationFiles {
 /** A net-gain country needs at least this much tree extent in 2000 and a net gain above zero. */
 export const MIN_BASELINE_HA = 100_000;
 
-const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 const CITATION_YEAR = /\(\d{4}\)/;
 
 type Json = Record<string, unknown>;
-
-function isRecord(value: unknown): value is Json {
-  return typeof value === 'object' && value !== null && !Array.isArray(value);
-}
-
-function isFiniteNumber(value: unknown): value is number {
-  return typeof value === 'number' && Number.isFinite(value);
-}
-
-function fail(message: string): never {
-  throw new Error(message);
-}
-
-function record(value: unknown, name: string): Json {
-  return isRecord(value) ? value : fail(`${name} is not an object`);
-}
-
-function list(value: unknown, name: string): unknown[] {
-  return Array.isArray(value) ? value : fail(`${name} is not a list`);
-}
 
 function text(value: unknown, name: string): string {
   return typeof value === 'string' && value.trim() !== '' ? value : fail(`${name} is not a text`);
@@ -125,14 +106,8 @@ function share(value: unknown, name: string): number {
   return number >= 0 && number <= 1 ? number : fail(`${name} is not a share from 0 to 1`);
 }
 
-function date(value: unknown, name: string): string {
-  return typeof value === 'string' && DATE_PATTERN.test(value)
-    ? value
-    : fail(`${name} is not a YYYY-MM-DD date`);
-}
-
 function range(value: unknown, name: string): [number, number] {
-  const items = list(value, name);
+  const items = requireList(value, name);
   const [low, high] = items.map((item, index) => num(item, `${name}[${index}]`));
   if (items.length !== 2 || low > high) {
     fail(`${name} is not a [low, high] range`);
@@ -142,8 +117,8 @@ function range(value: unknown, name: string): [number, number] {
 
 /** An origin with every field a credit needs, and the year of its citation in parentheses. */
 function origin(value: unknown, name: string): DataSourceOrigin {
-  const item = record(value, `${name}.origin`);
-  const license = record(item.license, `${name}.origin.license`);
+  const item = requireRecord(value, `${name}.origin`);
+  const license = requireRecord(item.license, `${name}.origin.license`);
   for (const key of ['producer', 'title', 'url', 'notice', 'citation']) {
     text(item[key], `${name}.origin.${key}`);
   }
@@ -159,11 +134,11 @@ const FRA_MEASURES = ['expansion', 'deforestation', 'netLoss'];
 
 /** Validates the hand-maintained cited figures: every number finite, every origin complete. */
 export function parseCitedFigures(value: unknown): CitedFiguresFile {
-  const file = record(value, 'cited figures');
+  const file = requireRecord(value, 'cited figures');
 
-  const fra = record(file.fra, 'fra');
-  list(fra.values, 'fra.values').forEach((item, index) => {
-    const row = record(item, `fra.values[${index}]`);
+  const fra = requireRecord(file.fra, 'fra');
+  requireList(fra.values, 'fra.values').forEach((item, index) => {
+    const row = requireRecord(item, `fra.values[${index}]`);
     if (!FRA_MEASURES.includes(row.measure as string)) {
       fail(`fra.values[${index}].measure is not one of ${FRA_MEASURES.join(', ')}`);
     }
@@ -177,34 +152,34 @@ export function parseCitedFigures(value: unknown): CitedFiguresFile {
   // The FAO terms require the no-endorsement disclaimer wherever FAO data is shown.
   text((fra.origin as Json).disclaimer, 'fra.origin.disclaimer');
 
-  const pledges = record(file.pledges, 'pledges');
+  const pledges = requireRecord(file.pledges, 'pledges');
   for (const key of ['documentedMillionHectares', 'pledgedMillionHectares']) {
     nonNegative(pledges[key], `pledges.${key}`);
   }
   integer(pledges.documentedCountries, 'pledges.documentedCountries');
   share(pledges.documentedShare, 'pledges.documentedShare');
-  const largest = record(pledges.largestCountry, 'pledges.largestCountry');
+  const largest = requireRecord(pledges.largestCountry, 'pledges.largestCountry');
   text(largest.name, 'pledges.largestCountry.name');
   text(largest.code, 'pledges.largestCountry.code');
   nonNegative(largest.millionHectares, 'pledges.largestCountry.millionHectares');
-  const bonn = record(pledges.bonnChallenge, 'pledges.bonnChallenge');
+  const bonn = requireRecord(pledges.bonnChallenge, 'pledges.bonnChallenge');
   nonNegative(bonn.millionHectares, 'pledges.bonnChallenge.millionHectares');
   integer(bonn.year, 'pledges.bonnChallenge.year');
-  date(pledges.reportDate, 'pledges.reportDate');
+  requireDate(pledges.reportDate, 'pledges.reportDate');
   origin(pledges.origin, 'pledges');
 
-  const potential = record(file.potential, 'potential');
+  const potential = requireRecord(file.potential, 'potential');
   nonNegative(potential.millionHectares, 'potential.millionHectares');
   nonNegative(potential.gigatonnesCarbon, 'potential.gigatonnesCarbon');
   range(potential.gigatonnesCarbonRange, 'potential.gigatonnesCarbonRange');
   integer(potential.years, 'potential.years');
   share(potential.topCountriesShare, 'potential.topCountriesShare');
-  list(potential.topCountries, 'potential.topCountries').forEach((item, index) =>
+  requireList(potential.topCountries, 'potential.topCountries').forEach((item, index) =>
     text(item, `potential.topCountries[${index}]`),
   );
   origin(potential.origin, 'potential');
 
-  const carbon = record(file.carbon, 'carbon');
+  const carbon = requireRecord(file.carbon, 'carbon');
   for (const key of ['grossRemovals', 'grossEmissions', 'netSink', 'removalsUncertainty']) {
     nonNegative(carbon[key], `carbon.${key}`);
   }
@@ -212,13 +187,13 @@ export function parseCitedFigures(value: unknown): CitedFiguresFile {
   integer(carbon.endYear, 'carbon.endYear');
   origin(carbon.origin, 'carbon');
 
-  const recovery = record(file.recovery, 'recovery');
+  const recovery = requireRecord(file.recovery, 'recovery');
   nonNegative(recovery.percent, 'recovery.percent');
   range(recovery.percentRange, 'recovery.percentRange');
   integer(recovery.years, 'recovery.years');
   origin(recovery.origin, 'recovery');
 
-  const plantations = record(file.plantations, 'plantations');
+  const plantations = requireRecord(file.plantations, 'plantations');
   share(plantations.plantationShare, 'plantations.plantationShare');
   nonNegative(
     plantations.naturalForestGigatonnesCarbon,
@@ -228,7 +203,7 @@ export function parseCitedFigures(value: unknown): CitedFiguresFile {
   integer(plantations.year, 'plantations.year');
   origin(plantations.origin, 'plantations');
 
-  const trees = record(file.trees, 'trees');
+  const trees = requireRecord(file.trees, 'trees');
   nonNegative(trees.trees, 'trees.trees');
   nonNegative(trees.perPerson, 'trees.perPerson');
   if (nonNegative(trees.declinePercent, 'trees.declinePercent') > 100) {
@@ -251,11 +226,11 @@ function countryCodes(): ReadonlySet<string> {
 
 /** Validates the generated Potapov file, including the recorded net-gain count. */
 export function parsePotapov(value: unknown): PotapovFile {
-  const file = record(value, 'Potapov file');
-  const dataset = record(file.dataset, 'dataset');
+  const file = requireRecord(value, 'Potapov file');
+  const dataset = requireRecord(file.dataset, 'dataset');
   text(dataset.name, 'dataset.name');
   text(dataset.version, 'dataset.version');
-  date(file.retrieved, 'retrieved');
+  requireDate(file.retrieved, 'retrieved');
   integer(file.startYear, 'startYear');
   integer(file.endYear, 'endYear');
   text(file.unit, 'unit');
@@ -266,12 +241,12 @@ export function parsePotapov(value: unknown): PotapovFile {
 
   const allowed = countryCodes();
   const seen = new Set<string>();
-  const countries = list(file.countries, 'countries');
+  const countries = requireList(file.countries, 'countries');
   if (countries.length === 0) {
     fail('countries is empty');
   }
   countries.forEach((item, index) => {
-    const row = record(item, `countries[${index}]`);
+    const row = requireRecord(item, `countries[${index}]`);
     const code = text(row.code, `countries[${index}].code`);
     if (!allowed.has(code)) {
       fail(`countries[${index}].code ${code} is not in the country allowlist`);
@@ -315,7 +290,7 @@ function series(
   length: number,
   { nullable }: { nullable: boolean },
 ): (number | null)[] {
-  const items = list(value, name);
+  const items = requireList(value, name);
   if (items.length !== length) {
     fail(`${name} has ${items.length} items, expected ${length}`);
   }
@@ -332,9 +307,9 @@ function series(
  * Mangrove Atlas writes `México`, the site writes `Mexico`).
  */
 export function parseMangroves(value: unknown): MangrovesFile {
-  const file = record(value, 'mangroves file');
+  const file = requireRecord(value, 'mangroves file');
   text(file.version, 'version');
-  date(file.retrieved, 'retrieved');
+  requireDate(file.retrieved, 'retrieved');
   const startYear = integer(file.startYear, 'startYear');
   const endYear = integer(file.endYear, 'endYear');
   if (startYear !== MANGROVES_START_YEAR || endYear < startYear) {
@@ -344,9 +319,9 @@ export function parseMangroves(value: unknown): MangrovesFile {
 
   const allowed = countryCodes();
   const seen = new Set<string>();
-  const items = list(file.entities, 'entities');
+  const items = requireList(file.entities, 'entities');
   const entities = items.map((item, index) => {
-    const row = record(item, `entities[${index}]`);
+    const row = requireRecord(item, `entities[${index}]`);
     const code = text(row.code, `entities[${index}].code`);
     if (index === 0 ? code !== WORLD_ENTITY_CODE : !allowed.has(code)) {
       fail(
@@ -374,7 +349,7 @@ export function parseMangroves(value: unknown): MangrovesFile {
 
   let restoration: MangroveRestoration | null = null;
   if (file.restoration !== null) {
-    const item = record(file.restoration, 'restoration');
+    const item = requireRecord(file.restoration, 'restoration');
     restoration = {
       year: integer(item.year, 'restoration.year'),
       restorableHectares: nonNegative(item.restorableHectares, 'restoration.restorableHectares'),

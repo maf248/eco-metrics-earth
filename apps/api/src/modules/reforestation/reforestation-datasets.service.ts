@@ -11,6 +11,7 @@ import type {
   RestorationData,
 } from '@eco-metrics/shared';
 
+import { citationYear } from '../../common/origins/citation-year';
 import {
   GLOBAL_MANGROVE_WATCH_PUBLISHER,
   REFORESTATION_RESTORATION_PUBLISHER,
@@ -43,15 +44,6 @@ export const REFORESTATION_DATA_DIR = Symbol('REFORESTATION_DATA_DIR');
 
 /** The folder of the files that ship with the module (copied beside the bundle on build). */
 export const DEFAULT_REFORESTATION_DATA_DIR = join(__dirname, 'data');
-
-/** The year in parentheses a citation carries. */
-function citationYear({ citation }: DataSourceOrigin): number {
-  const year = /\((\d{4})\)/.exec(citation ?? '')?.[1];
-  if (year === undefined) {
-    throw new Error(`The citation "${citation}" has no year in parentheses.`);
-  }
-  return Number(year);
-}
 
 function assertCitationYear(origin: DataSourceOrigin, year: number): void {
   if (citationYear(origin) !== year) {

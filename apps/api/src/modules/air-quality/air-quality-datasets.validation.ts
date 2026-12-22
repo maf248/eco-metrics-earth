@@ -6,6 +6,8 @@ import {
   WORLD_ENTITY_CODE,
 } from '@eco-metrics/shared';
 
+import { isFiniteNumber, isIsoDate, isRecord } from '../../common/validation/type-guards';
+
 /** The dates every generated file carries. */
 export interface DatasetDates {
   /** Last update of the source files, `YYYY-MM-DD`. */
@@ -19,29 +21,15 @@ export type LifeExpectancyFile = DatasetDates & Omit<LifeExpectancyData, 'datase
 export type ExposureFile = DatasetDates & Omit<Pm25ExposureData, 'dataset'>;
 export type SourcesFile = DatasetDates & Omit<Pm25SourcesData, 'dataset' | 'sources'>;
 
-const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
-
 type Json = Record<string, unknown>;
 
-function isRecord(value: unknown): value is Json {
-  return typeof value === 'object' && value !== null && !Array.isArray(value);
-}
-
-function isNumber(value: unknown): value is number {
-  return typeof value === 'number' && Number.isFinite(value);
-}
-
-function isDate(value: unknown): boolean {
-  return typeof value === 'string' && DATE_PATTERN.test(value);
-}
-
 function hasDates(value: Json): boolean {
-  return isDate(value.lastUpdated) && isDate(value.retrieved);
+  return isIsoDate(value.lastUpdated) && isIsoDate(value.retrieved);
 }
 
 /** Number of years of the file, or 0 when its range is not valid. */
 function yearCount({ startYear, endYear }: Json): number {
-  return isNumber(startYear) && isNumber(endYear) && startYear <= endYear
+  return isFiniteNumber(startYear) && isFiniteNumber(endYear) && startYear <= endYear
     ? endYear - startYear + 1
     : 0;
 }
@@ -73,10 +61,10 @@ export function isLifeExpectancyFile(value: unknown): value is LifeExpectancyFil
     isEntityList(
       value.entities,
       ({ population, yearsLost }) =>
-        isNumber(population) &&
+        isFiniteNumber(population) &&
         Array.isArray(yearsLost) &&
         yearsLost.length === length &&
-        yearsLost.every((years) => years === null || isNumber(years)),
+        yearsLost.every((years) => years === null || isFiniteNumber(years)),
     )
   );
 }
@@ -89,7 +77,7 @@ export function isExposureFile(value: unknown): value is ExposureFile {
   return (
     length > 0 &&
     [value.aboveGuideline, value.aboveExtreme].every(
-      (shares) => Array.isArray(shares) && shares.length === length && shares.every(isNumber),
+      (shares) => Array.isArray(shares) && shares.length === length && shares.every(isFiniteNumber),
     )
   );
 }
@@ -98,13 +86,13 @@ export function isSourcesFile(value: unknown): value is SourcesFile {
   return (
     isRecord(value) &&
     hasDates(value) &&
-    isNumber(value.year) &&
+    isFiniteNumber(value.year) &&
     isEntityList(
       value.entities,
       ({ shares }) =>
         isRecord(shares) &&
         Object.keys(shares).length === PM25_SOURCE_IDS.length &&
-        PM25_SOURCE_IDS.every((id) => isNumber(shares[id])),
+        PM25_SOURCE_IDS.every((id) => isFiniteNumber(shares[id])),
     )
   );
 }

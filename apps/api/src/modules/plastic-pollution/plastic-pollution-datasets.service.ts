@@ -13,6 +13,7 @@ import type {
   PlasticsUseData,
 } from '@eco-metrics/shared';
 
+import { citationYear } from '../../common/origins/citation-year';
 import { OECD_PUBLISHER } from '../../common/publishers/publishers';
 import {
   DataSourceContribution,
@@ -47,19 +48,8 @@ import {
 
 function loadFile<T>(file: string, parse: (value: unknown) => T): T {
   const filePath = join(__dirname, 'data', file);
-
-  let parsed: unknown;
   try {
-    parsed = JSON.parse(readFileSync(filePath, 'utf8'));
-  } catch (error: unknown) {
-    const message = error instanceof Error ? error.message : String(error);
-    throw new Error(`Failed to load plastic pollution data from ${filePath}: ${message}`, {
-      cause: error,
-    });
-  }
-
-  try {
-    return parse(parsed);
+    return parse(JSON.parse(readFileSync(filePath, 'utf8')));
   } catch (error: unknown) {
     const message = error instanceof Error ? error.message : String(error);
     throw new Error(`Failed to load plastic pollution data from ${filePath}: ${message}`, {
@@ -73,15 +63,6 @@ function assertCitationYear(citation: string, year: number): void {
   if (!citation.includes(`(${year})`)) {
     throw new Error(`The citation "${citation}" does not carry its year (${year}) in parentheses.`);
   }
-}
-
-/** The publication year of a cited origin: the year in parentheses of its citation. */
-function citationYear({ citation }: DataSourceOrigin): number {
-  const year = /\((\d{4})\)/.exec(citation ?? '')?.[1];
-  if (year === undefined) {
-    throw new Error(`The citation "${citation}" has no year in parentheses.`);
-  }
-  return Number(year);
 }
 
 /**
