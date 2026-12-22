@@ -7,22 +7,22 @@ tags: [workflow, archive, experimental]
 
 Archive a completed change in the experimental workflow.
 
-**Input**: Optionally specify a change name after `/opsx:archive` (e.g., `/opsx:archive add-auth`). If omitted, check if it can be inferred from conversation context. If vague or ambiguous you MUST prompt for available changes.
+**Input**: Optionally specify a change name after `/opsx:archive` (e.g., `/opsx:archive add-auth`). If omitted, use the change this conversation has been working on, if there is exactly one, and announce it. Otherwise prompt for available changes.
 
 **Steps**
 
-1. **If no change name provided, prompt for selection**
+1. **If neither the input nor the conversation identifies one change, prompt for selection**
 
-   Run `openspec list --json` to get available changes. Use the **AskUserQuestion tool** to let the user select.
+   Run `npx openspec list --json` to get available changes. Use the **AskUserQuestion tool** to let the user select.
 
    Show only active changes (not already archived).
    Include the schema used for each change if available.
 
-   **IMPORTANT**: Do NOT guess or auto-select a change. Always let the user choose.
+   Do not guess: when more than one change could be meant, let the user choose.
 
 2. **Check artifact completion status**
 
-   Run `openspec status --change "<name>" --json` to check artifact completion.
+   Run `npx openspec status --change "<name>" --json` to check artifact completion.
 
    Parse the JSON to understand:
    - `schemaName`: The workflow being used
@@ -110,8 +110,8 @@ Review the archive if this was not intentional.
 
 **Guardrails**
 
-- Always prompt for change selection if not provided
-- Use artifact graph (openspec status --json) for completion checking
+- Prompt for change selection when the change is not identified by the input or the conversation
+- Use artifact graph (`npx openspec status --json`) for completion checking
 - Don't block archive on warnings - just inform and confirm
 - Preserve .openspec.yaml when moving to archive (it moves with the directory)
 - Show clear summary of what happened

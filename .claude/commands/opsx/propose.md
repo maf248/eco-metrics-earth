@@ -23,7 +23,7 @@ When ready to implement, run /opsx:apply
 
 1. **If no input provided, ask what they want to build**
 
-   Use the **AskUserQuestion tool** (open-ended, no preset options) to ask:
+   Ask in plain text, as an open question:
 
    > "What change do you want to work on? Describe what you want to build or fix."
 
@@ -34,7 +34,7 @@ When ready to implement, run /opsx:apply
 2. **Create the change directory**
 
    ```bash
-   openspec new change "<name>"
+   npx openspec new change "<name>"
    ```
 
    This creates a scaffolded change at `openspec/changes/<name>/` with `.openspec.yaml`.
@@ -42,23 +42,25 @@ When ready to implement, run /opsx:apply
 3. **Get the artifact build order**
 
    ```bash
-   openspec status --change "<name>" --json
+   npx openspec status --change "<name>" --json
    ```
 
    Parse the JSON to get:
    - `applyRequires`: array of artifact IDs needed before implementation (e.g., `["tasks"]`)
    - `artifacts`: list of all artifacts with their status and dependencies
 
-4. **Create artifacts in sequence until apply-ready**
+4. **Settle the important decisions with the user**
 
-   Use the **TodoWrite tool** to track progress through the artifacts.
+   Read the code the change touches and list the decisions it needs. For each important one the user has not already made ("Who decides" in `AGENTS.md`), present the realistic alternatives, their tradeoffs and your recommendation, then **stop and wait for the choice**. Settle simple ones yourself. If there are none, go straight on.
+
+5. **Create artifacts in sequence until apply-ready**
 
    Loop through artifacts in dependency order (artifacts with no pending dependencies first):
 
    a. **For each artifact that is `ready` (dependencies satisfied)**:
    - Get instructions:
      ```bash
-     openspec instructions <artifact-id> --change "<name>" --json
+     npx openspec instructions <artifact-id> --change "<name>" --json
      ```
    - The instructions JSON includes:
      - `context`: Project background (constraints for you - do NOT include in output)
@@ -73,17 +75,18 @@ When ready to implement, run /opsx:apply
    - Show brief progress: "Created <artifact-id>"
 
    b. **Continue until all `applyRequires` artifacts are complete**
-   - After creating each artifact, re-run `openspec status --change "<name>" --json`
+   - After creating each artifact, re-run `npx openspec status --change "<name>" --json`
    - Check if every artifact ID in `applyRequires` has `status: "done"` in the artifacts array
    - Stop when all `applyRequires` artifacts are done
+   - Then run `npx openspec validate "<name>" --strict --no-interactive` and fix what it reports
 
-   c. **If an artifact requires user input** (unclear context):
-   - Use **AskUserQuestion tool** to clarify
+   c. **If an artifact requires user input** (unclear context, or an important decision that only now appears):
+   - Use **AskUserQuestion tool** to clarify, or plain text when the options need explaining
    - Then continue with creation
 
-5. **Show final status**
+6. **Show final status**
    ```bash
-   openspec status --change "<name>"
+   npx openspec status --change "<name>"
    ```
 
 **Output**
@@ -92,12 +95,12 @@ After completing all artifacts, summarize:
 
 - Change name and location
 - List of artifacts created with brief descriptions
-- What's ready: "All artifacts created! Ready for implementation."
-- Prompt: "Run `/opsx:apply` to start implementing."
+- The important decisions as the user made them, and any notable choice you made yourself, with its reason
+- What's next: the artifacts are ready for the user's review; implementation (`/opsx:apply`) starts only after they approve
 
 **Artifact Creation Guidelines**
 
-- Follow the `instruction` field from `openspec instructions` for each artifact type
+- Follow the `instruction` field from `npx openspec instructions` for each artifact type
 - The schema defines what each artifact should contain - follow it
 - Read dependency artifacts for context before creating new ones
 - Use `template` as the structure for your output file - fill in its sections
@@ -109,6 +112,6 @@ After completing all artifacts, summarize:
 
 - Create ALL artifacts needed for implementation (as defined by schema's `apply.requires`)
 - Always read dependency artifacts before creating a new one
-- If context is critically unclear, ask the user - but prefer making reasonable decisions to keep momentum
+- Ask the user when context is critically unclear or a decision is important; make the simple decisions yourself to keep momentum
 - If a change with that name already exists, ask if user wants to continue it or create a new one
 - Verify each artifact file exists after writing before proceeding to next

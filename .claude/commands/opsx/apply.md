@@ -16,14 +16,14 @@ Implement tasks from an OpenSpec change.
    If a name is provided, use it. Otherwise:
    - Infer from conversation context if the user mentioned a change
    - Auto-select if only one active change exists
-   - If ambiguous, run `openspec list --json` to get available changes and use the **AskUserQuestion tool** to let the user select
+   - If ambiguous, run `npx openspec list --json` to get available changes and use the **AskUserQuestion tool** to let the user select
 
    Always announce: "Using change: <name>" and how to override (e.g., `/opsx:apply <other>`).
 
 2. **Check status to understand the schema**
 
    ```bash
-   openspec status --change "<name>" --json
+   npx openspec status --change "<name>" --json
    ```
 
    Parse the JSON to understand:
@@ -33,7 +33,7 @@ Implement tasks from an OpenSpec change.
 3. **Get apply instructions**
 
    ```bash
-   openspec instructions apply --change "<name>" --json
+   npx openspec instructions apply --change "<name>" --json
    ```
 
    This returns:
@@ -43,8 +43,8 @@ Implement tasks from an OpenSpec change.
    - Dynamic instruction based on current state
 
    **Handle states:**
-   - If `state: "blocked"` (missing artifacts): show message, suggest using `/opsx:continue`
-   - If `state: "all_done"`: congratulate, suggest archive
+   - If `state: "blocked"` (missing artifacts): show message, suggest creating them with `/opsx:propose <name>`
+   - If `state: "all_done"`: say so and go on to Validation (step 5 of the workflow in `CLAUDE.md`)
    - Otherwise: proceed to implementation
 
 4. **Read context files**
@@ -66,15 +66,16 @@ Implement tasks from an OpenSpec change.
 
    For each pending task:
    - Show which task is being worked on
-   - Make the code changes required
-   - Keep changes minimal and focused
+   - Make the code changes required, to the quality bar in "Engineering Principles" (`AGENTS.md`)
+   - Keep changes focused on the task
    - Mark task complete in the tasks file: `- [ ]` → `- [x]`
    - Continue to next task
 
    **Pause if:**
    - Task is unclear → ask for clarification
    - Implementation reveals a design issue → suggest updating artifacts
-   - Error or blocker encountered → report and wait for guidance
+   - An important decision comes up that the artifacts don't settle ("Who decides" in `AGENTS.md`) → present alternatives with a recommendation and wait for the choice
+   - An error or blocker remains after you investigated its cause → report what you found and wait for guidance
    - User interrupts
 
 7. **On completion or pause, show status**
@@ -82,7 +83,7 @@ Implement tasks from an OpenSpec change.
    Display:
    - Tasks completed this session
    - Overall progress: "N/M tasks complete"
-   - If all done: suggest archive
+   - If all done: go on to Validation; archive only after its gates are green
    - If paused: explain why and wait for guidance
 
 **Output During Implementation**
@@ -113,7 +114,7 @@ Working on task 4/7: <task description>
 - [x] Task 2
 ...
 
-All tasks complete! You can archive this change with `/opsx:archive`.
+All tasks complete. Next: validation (gates, tester and reviewer), then `/opsx:archive`.
 ```
 
 **Output On Pause (Issue Encountered)**
@@ -142,9 +143,9 @@ What would you like to do?
 - Always read context files before starting (from the apply instructions output)
 - If task is ambiguous, pause and ask before implementing
 - If implementation reveals issues, pause and suggest artifact updates
-- Keep code changes minimal and scoped to each task
+- Keep code changes scoped to each task
 - Update task checkbox immediately after completing each task
-- Pause on errors, blockers, or unclear requirements - don't guess
+- Investigate errors yourself first; pause on unclear requirements or blockers you can't resolve - don't guess
 - Use contextFiles from CLI output, don't assume specific file names
 
 **Fluid Workflow Integration**
