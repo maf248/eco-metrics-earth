@@ -1,7 +1,7 @@
 import type { ComponentType } from 'react';
 
 import { JsonLd } from '@/components/JsonLd';
-import type { ProviderPayload, SectionState } from '@/components/ProviderBackedContent';
+import { shownPayload } from '@/components/ProviderBackedContent';
 import { ProviderSection } from '@/components/ProviderSection';
 import { ForestCompositionSection } from '@/components/reforestation/ForestCompositionSection';
 import { ForestExpansionSection } from '@/components/reforestation/ForestExpansionSection';
@@ -37,11 +37,6 @@ export type ReforestationPayloads = {
 
 interface ReforestationContentProps {
   states: SectionStates<ReforestationPayloads>;
-}
-
-/** The payload of a section whose data is shown (fresh, or under a stale notice). */
-function shownPayload<P extends ProviderPayload>(state: SectionState<P>): P | undefined {
-  return state.kind === 'fresh' || state.kind === 'stale-notice' ? state.payload : undefined;
 }
 
 /** The composition section's body: it also shows the cited plantation figure when it has it. */

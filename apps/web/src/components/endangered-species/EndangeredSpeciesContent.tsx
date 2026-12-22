@@ -12,6 +12,7 @@ import {
   ProviderBackedContent,
   type ProviderPayload,
   type SectionState,
+  shownPayload,
 } from '@/components/ProviderBackedContent';
 import { StaleDataNotice } from '@/components/StaleDataNotice';
 import { CARD_CLASS_NAME, CATEGORY_CONTENT_CLASS_NAME } from '@/lib/cardClassNames';
@@ -35,11 +36,6 @@ export type EndangeredSpeciesPayloads = {
 
 interface EndangeredSpeciesContentProps {
   states: SectionStates<EndangeredSpeciesPayloads>;
-}
-
-/** The payload of a section whose data is shown (fresh, or under a stale notice). */
-function shownPayload<P extends ProviderPayload>(state: SectionState<P>): P | undefined {
-  return state.kind === 'fresh' || state.kind === 'stale-notice' ? state.payload : undefined;
 }
 
 type RedListPayload = EndangeredSpeciesPayloads['redList'];

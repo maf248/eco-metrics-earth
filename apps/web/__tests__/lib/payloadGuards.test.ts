@@ -1,12 +1,19 @@
 import {
+  hasNumbers,
   hasStrings,
   isBaseline,
   isCreditedOrigin,
   isDataSourceOrigin,
+  isFiniteNumber,
   isIsoDate,
   isIsoDateArray,
+  isNonEmptyArray,
+  isNumberArray,
   isNumberOrNullArray,
+  isPublication,
+  isRecord,
   isYearAlignedCountryData,
+  yearLength,
 } from '@/lib/payloadGuards';
 import { listYears } from '@/lib/yearRange';
 
@@ -14,6 +21,68 @@ const world = { code: 'OWID_WRL', iso2: null, name: 'World', anomaly: [0.1, null
 const argentina = { code: 'ARG', iso2: 'AR', name: 'Argentina', anomaly: [-0.1, 0, null] };
 
 const valid = { startYear: 2000, endYear: 2002, entities: [world, argentina] };
+
+describe('isRecord', () => {
+  it('should accept an object only', () => {
+    expect(isRecord({})).toBe(true);
+    expect([null, undefined, 'text', 1].some(isRecord)).toBe(false);
+  });
+
+  it('should reject an array', () => {
+    expect(isRecord([])).toBe(false);
+  });
+});
+
+describe('isFiniteNumber', () => {
+  it('should accept finite numbers only', () => {
+    expect([0, -1, 2.5].every(isFiniteNumber)).toBe(true);
+    expect([Number.NaN, Number.POSITIVE_INFINITY, '1', null].some(isFiniteNumber)).toBe(false);
+  });
+});
+
+describe('isNonEmptyArray', () => {
+  it('should accept an array with items only', () => {
+    expect(isNonEmptyArray([null])).toBe(true);
+    expect(isNonEmptyArray([])).toBe(false);
+    expect(isNonEmptyArray({ length: 1 })).toBe(false);
+  });
+});
+
+describe('isNumberArray', () => {
+  it('should accept only finite numbers of the right length', () => {
+    expect(isNumberArray([1, 2], 2)).toBe(true);
+    expect(isNumberArray([1, 2], 3)).toBe(false);
+    expect(isNumberArray([1, null], 2)).toBe(false);
+  });
+});
+
+describe('hasNumbers', () => {
+  it('should require a finite number under every key', () => {
+    expect(hasNumbers({ a: 1, b: 0 }, ['a', 'b'])).toBe(true);
+    expect(hasNumbers({ a: 1 }, ['a', 'b'])).toBe(false);
+    expect(hasNumbers(null, ['a'])).toBe(false);
+  });
+});
+
+describe('isPublication', () => {
+  it('should require a title and a citation', () => {
+    expect(isPublication({ title: 'Outlook', citation: 'OECD (2022)' })).toBe(true);
+    expect(isPublication({ title: 'Outlook' })).toBe(false);
+  });
+});
+
+describe('yearLength', () => {
+  it('should count both ends of the range', () => {
+    expect(yearLength({ startYear: 2000, endYear: 2002 })).toBe(3);
+    expect(yearLength({ startYear: 2000, endYear: 2000 })).toBe(1);
+  });
+
+  it('should be undefined for an inverted or non-numeric range', () => {
+    expect(yearLength({ startYear: 2002, endYear: 2000 })).toBeUndefined();
+    expect(yearLength({ startYear: '2000', endYear: 2002 })).toBeUndefined();
+    expect(yearLength({ startYear: 2000 })).toBeUndefined();
+  });
+});
 
 describe('isNumberOrNullArray', () => {
   it('should accept numbers and nulls of the right length', () => {

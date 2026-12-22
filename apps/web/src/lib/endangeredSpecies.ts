@@ -4,8 +4,11 @@ import { fetchProviderPayloadFromBff, type ProviderPayloadResult } from '@/lib/b
 import {
   hasStrings,
   isCreditedOrigin,
-  isNumberOrNullArray,
   isDataSourceOrigin,
+  isNonEmptyArray,
+  isNumberOrNullArray,
+  isRecord,
+  yearLength,
 } from '@/lib/payloadGuards';
 import { IUCN_CATEGORY_CODES, SPECIES_GROUP_IDS, THREATENED_GROUP_IDS } from '@eco-metrics/shared';
 import type {
@@ -25,10 +28,6 @@ export interface EndangeredSpeciesPayload<T> {
 export const THREATENED_SPECIES_YEAR = 2022;
 
 type Fields = Record<string, unknown>;
-
-function isRecord(value: unknown): value is Fields {
-  return typeof value === 'object' && value !== null;
-}
 
 function isCount(value: unknown): value is number {
   return typeof value === 'number' && Number.isInteger(value) && value >= 0;
@@ -81,21 +80,14 @@ export function isLivingPlanetIndexData(data: unknown): data is LivingPlanetInde
   if (!isRecord(data)) {
     return false;
   }
-  const { startYear, endYear, baseYear, unit, regions, origin } = data;
-  if (
-    typeof startYear !== 'number' ||
-    typeof endYear !== 'number' ||
-    typeof baseYear !== 'number' ||
-    endYear < startYear ||
-    typeof unit !== 'string' ||
-    !Array.isArray(regions) ||
-    regions.length === 0
-  ) {
-    return false;
-  }
-  const length = endYear - startYear + 1;
+  const length = yearLength(data);
+  const { baseYear, unit, regions, origin } = data;
   return (
-    regions.every((region: unknown) => isLivingPlanetIndexRegion(region, length)) &&
+    length !== undefined &&
+    typeof baseYear === 'number' &&
+    typeof unit === 'string' &&
+    isNonEmptyArray(regions) &&
+    regions.every((region) => isLivingPlanetIndexRegion(region, length)) &&
     (regions[0] as Fields).code === 'world' &&
     isCreditedOrigin(origin)
   );
@@ -117,11 +109,9 @@ export function isThreatenedByCountryData(data: unknown): data is ThreatenedByCo
   const { year, countries, origins } = data;
   return (
     year === THREATENED_SPECIES_YEAR &&
-    Array.isArray(countries) &&
-    countries.length > 0 &&
+    isNonEmptyArray(countries) &&
     countries.every(isThreatenedCountry) &&
-    Array.isArray(origins) &&
-    origins.length > 0 &&
+    isNonEmptyArray(origins) &&
     origins.every(isDataSourceOrigin)
   );
 }

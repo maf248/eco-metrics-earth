@@ -5,11 +5,7 @@ import { OceanPhSection } from '@/components/ocean-health/OceanPhSection';
 import { OceanSeaLevelSection } from '@/components/ocean-health/OceanSeaLevelSection';
 import { OceanSstAnomalySection } from '@/components/ocean-health/OceanSstAnomalySection';
 import { OceanSstDailySection } from '@/components/ocean-health/OceanSstDailySection';
-import {
-  ProviderBackedContent,
-  type SectionState,
-  type ProviderPayload,
-} from '@/components/ProviderBackedContent';
+import { ProviderBackedContent, shownPayload } from '@/components/ProviderBackedContent';
 import { ProviderSection } from '@/components/ProviderSection';
 import { RelatedCategoryLinks } from '@/components/RelatedCategoryLinks';
 import { CATEGORY_CONTENT_CLASS_NAME } from '@/lib/cardClassNames';
@@ -40,11 +36,6 @@ export type OceanHealthPayloads = {
 
 interface OceanHealthContentProps {
   states: SectionStates<OceanHealthPayloads>;
-}
-
-/** The payload of a section whose data is shown (fresh, or under a stale notice). */
-function shownPayload<P extends ProviderPayload>(state: SectionState<P>): P | undefined {
-  return state.kind === 'fresh' || state.kind === 'stale-notice' ? state.payload : undefined;
 }
 
 /**

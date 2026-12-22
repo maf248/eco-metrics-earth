@@ -13,6 +13,7 @@ import {
   ProviderBackedContent,
   type ProviderPayload,
   type SectionState,
+  shownPayload,
 } from '@/components/ProviderBackedContent';
 import { AIR_EMISSIONS_TITLE } from '@/lib/airEmissions';
 import { AIR_POLLUTION_TITLE, AIR_QUALITY_INTRO } from '@/lib/airPollution';
@@ -45,11 +46,6 @@ export type AirQualityPayloads = {
 
 interface AirQualityContentProps {
   states: SectionStates<AirQualityPayloads>;
-}
-
-/** The payload of a section whose data is shown (fresh, or under a stale notice). */
-function shownPayload<P extends ProviderPayload>(state: SectionState<P>): P | undefined {
-  return state.kind === 'fresh' || state.kind === 'stale-notice' ? state.payload : undefined;
 }
 
 interface AttributionProps {

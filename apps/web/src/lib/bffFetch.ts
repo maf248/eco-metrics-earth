@@ -5,6 +5,7 @@ import { randomBytes } from 'node:crypto';
 import { apiBaseUrl } from '@/lib/apiBaseUrl';
 import { BffProviderError, BffShapeError, BffStatusError } from '@/lib/bffErrors';
 import { internalApiHeaders } from '@/lib/internalApiHeaders';
+import { hasStrings, isRecord } from '@/lib/payloadGuards';
 import type { ApiResponseMeta } from '@eco-metrics/shared';
 
 // A Cloud Run cold start takes several seconds: the first attempt wakes the
@@ -59,26 +60,19 @@ function newTraceparent(): Traceparent {
   return { header: `00-${traceId}-${spanId}-00`, traceId };
 }
 
-const isString = (value: unknown): value is string => typeof value === 'string';
-
 function isMeta(meta: unknown): meta is ApiResponseMeta {
-  if (typeof meta !== 'object' || meta === null) {
+  if (!isRecord(meta)) {
     return false;
   }
-  const { source, fetchedAt, stale } = meta as {
-    source?: unknown;
-    fetchedAt?: unknown;
-    stale?: unknown;
-  };
-  if (typeof source !== 'object' || source === null || !isString(fetchedAt)) {
-    return false;
-  }
+  const { source, fetchedAt, stale } = meta;
   // Absent means fresh (payloads cached before the flag existed); any non-boolean is malformed.
   if (stale !== undefined && typeof stale !== 'boolean') {
     return false;
   }
-  const { provider, license, sourceUrl, lastUpdated } = source as Record<string, unknown>;
-  return [provider, license, sourceUrl, lastUpdated].every(isString);
+  return (
+    typeof fetchedAt === 'string' &&
+    hasStrings(source, ['provider', 'license', 'sourceUrl', 'lastUpdated'])
+  );
 }
 
 /** True for the BFF's provider-error body; a gateway's HTML `502` page is not one. */

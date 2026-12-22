@@ -1,7 +1,17 @@
 import 'server-only';
 
 import { fetchProviderPayloadFromBff, type ProviderPayloadResult } from '@/lib/bffFetch';
-import { hasStrings, isCreditedOrigin, isDataSourceOrigin } from '@/lib/payloadGuards';
+import {
+  hasStrings,
+  isCreditedOrigin,
+  isDataSourceOrigin,
+  isFiniteNumber,
+  isNonEmptyArray,
+  isNumberArray,
+  isPublication,
+  isRecord,
+  yearLength,
+} from '@/lib/payloadGuards';
 import {
   PLASTIC_FATE_IDS,
   PLASTIC_SCENARIO_IDS,
@@ -27,36 +37,6 @@ export const OECD_PROVIDER_NAME = 'OECD';
 
 type Fields = Record<string, unknown>;
 
-function isRecord(value: unknown): value is Fields {
-  return typeof value === 'object' && value !== null && !Array.isArray(value);
-}
-
-function isFiniteNumber(value: unknown): value is number {
-  return typeof value === 'number' && Number.isFinite(value);
-}
-
-/** True for exactly `length` finite numbers: the bundled series have no gaps. */
-function isNumberArray(value: unknown, length: number): value is number[] {
-  return Array.isArray(value) && value.length === length && value.every(isFiniteNumber);
-}
-
-/** The number of years of a numeric, non-inverted range, or `undefined`. */
-function yearLength(value: Fields): number | undefined {
-  const { startYear, endYear } = value;
-  if (!isFiniteNumber(startYear) || !isFiniteNumber(endYear) || endYear < startYear) {
-    return undefined;
-  }
-  return endYear - startYear + 1;
-}
-
-function isPublication(value: unknown): boolean {
-  return hasStrings(value, ['title', 'citation']);
-}
-
-function isNonEmptyList(value: unknown): value is unknown[] {
-  return Array.isArray(value) && value.length > 0;
-}
-
 /** The fields every OECD payload carries: a year range, the unit, the publication and the credit. */
 function isOecdBase(data: unknown): data is Fields {
   return (
@@ -79,7 +59,7 @@ function isPlasticsUseData(data: unknown): data is PlasticsUseData {
     isNumberArray(world.use, length) &&
     isNumberArray(world.primary, length) &&
     isNumberArray(world.secondary, length) &&
-    isNonEmptyList(applications) &&
+    isNonEmptyArray(applications) &&
     applications.every(
       (application) =>
         isRecord(application) &&
@@ -92,7 +72,7 @@ function isPlasticsUseData(data: unknown): data is PlasticsUseData {
 function isWasteRegions(data: Fields, length: number): boolean {
   const { regions } = data;
   return (
-    isNonEmptyList(regions) &&
+    isNonEmptyArray(regions) &&
     isRecord(regions[0]) &&
     regions[0].id === PLASTIC_WORLD_REGION_ID &&
     regions.every(
@@ -115,7 +95,7 @@ function isLeakageData(data: unknown): data is PlasticLeakageData {
   const length = yearLength(data) as number;
   const { regions, environment, garbagePatch, floatingPlastic } = data;
   return (
-    isNonEmptyList(regions) &&
+    isNonEmptyArray(regions) &&
     isRecord(regions[0]) &&
     regions[0].id === PLASTIC_WORLD_REGION_ID &&
     regions.every(
@@ -128,7 +108,7 @@ function isLeakageData(data: unknown): data is PlasticLeakageData {
     ) &&
     isRecord(environment) &&
     isFiniteNumber(environment.year) &&
-    isNonEmptyList(environment.regions) &&
+    isNonEmptyArray(environment.regions) &&
     environment.regions.some(
       (region) => isRecord(region) && region.id === PLASTIC_WORLD_REGION_ID,
     ) &&
@@ -174,7 +154,7 @@ function isCountriesData(data: unknown): data is PlasticCountriesData {
     hasStrings(dataset, ['name', 'version']) &&
     isCreditedOrigin(origin) &&
     isFiniteNumber(openBurningShare) &&
-    isNonEmptyList(entities) &&
+    isNonEmptyArray(entities) &&
     entities.every(
       (entity) =>
         isRecord(entity) &&

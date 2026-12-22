@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react';
 
 import { DataUnavailable } from '@/components/DataUnavailable';
 import { WarningIcon } from '@/components/icons';
-import { ProviderBackedContent } from '@/components/ProviderBackedContent';
+import { ProviderBackedContent, shownPayload } from '@/components/ProviderBackedContent';
 import { StaleDataNotice } from '@/components/StaleDataNotice';
 import type { ApiResponseMeta } from '@eco-metrics/shared';
 
@@ -186,5 +186,20 @@ describe('DataUnavailable without a provider', () => {
       "We couldn't load this data right now. We're keeping an eye on it and it should be back soon.",
     );
     expect(screen.queryByText(/Last retrieved/)).not.toBeInTheDocument();
+  });
+});
+
+describe('shownPayload', () => {
+  const payload = { meta: META };
+  const provider = { providerName: 'Our World in Data', fetchedAt: META.fetchedAt };
+
+  it('should return the payload of fresh data and of data under a stale notice', () => {
+    expect(shownPayload({ kind: 'fresh', payload })).toBe(payload);
+    expect(shownPayload({ kind: 'stale-notice', payload, ...provider })).toBe(payload);
+  });
+
+  it('should return nothing when the data is not shown, even if a payload exists', () => {
+    expect(shownPayload({ kind: 'unavailable', payload, ...provider })).toBeUndefined();
+    expect(shownPayload({ kind: 'failed' })).toBeUndefined();
   });
 });

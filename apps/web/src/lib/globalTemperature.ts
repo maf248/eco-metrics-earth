@@ -6,7 +6,9 @@ import {
   isBaseline,
   isCreditedOrigin,
   isNumberOrNullArray,
+  isRecord,
   isYearAlignedCountryData,
+  yearLength,
 } from '@/lib/payloadGuards';
 import type { ApiResponseMeta, GlobalTemperatureData } from '@eco-metrics/shared';
 
@@ -17,18 +19,13 @@ export interface GlobalTemperaturePayload {
 
 /** The World series since 1850: aligned mean and bounds, baseline, dataset and origin. */
 function isGlobalSeries(value: unknown): boolean {
-  if (typeof value !== 'object' || value === null) {
+  if (!isRecord(value)) {
     return false;
   }
-  const { startYear, endYear, baseline, mean, lower, upper, dataset, origin } = value as Record<
-    string,
-    unknown
-  >;
-  if (typeof startYear !== 'number' || typeof endYear !== 'number' || endYear < startYear) {
-    return false;
-  }
-  const length = endYear - startYear + 1;
+  const length = yearLength(value);
+  const { baseline, mean, lower, upper, dataset, origin } = value;
   return (
+    length !== undefined &&
     isBaseline(baseline) &&
     isNumberOrNullArray(mean, length) &&
     isNumberOrNullArray(lower, length) &&

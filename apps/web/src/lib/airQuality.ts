@@ -2,10 +2,14 @@ import 'server-only';
 
 import { fetchProviderPayloadFromBff, type ProviderPayloadResult } from '@/lib/bffFetch';
 import {
+  hasNumbers,
   hasStrings,
   isDataSourceOrigin,
-  isNumberOrNullArray,
+  isNumberArray,
+  isPublication,
+  isRecord,
   isYearAlignedCountryData,
+  yearLength,
 } from '@/lib/payloadGuards';
 import { AIR_POLLUTANT_IDS, PM25_SOURCE_IDS, WORLD_ENTITY_CODE } from '@eco-metrics/shared';
 import type {
@@ -31,10 +35,6 @@ function hasLiveDataset(data: unknown): boolean {
     hasStrings(dataset, ['name', 'version']) &&
     isDataSourceOrigin(origin)
   );
-}
-
-function hasPublication(data: unknown): boolean {
-  return hasStrings((data as Record<string, unknown>).dataset, ['title', 'citation']);
 }
 
 /** True for a list of `{ id, ... }` items with the given ids, in order, whose keys are strings. */
@@ -64,7 +64,7 @@ function isAirEmissionsData(data: unknown): data is AirEmissionsData {
 function isLifeExpectancyData(data: unknown): data is LifeExpectancyData {
   return (
     isYearAlignedCountryData(data, ['yearsLost']) &&
-    hasPublication(data) &&
+    isPublication((data as unknown as LifeExpectancyData).dataset) &&
     data.entities.every(
       (entity) => typeof (entity as unknown as Record<string, unknown>).population === 'number',
     )
@@ -72,46 +72,36 @@ function isLifeExpectancyData(data: unknown): data is LifeExpectancyData {
 }
 
 function isExposureData(data: unknown): data is Pm25ExposureData {
-  if (typeof data !== 'object' || data === null) {
+  if (!isRecord(data)) {
     return false;
   }
-  const { startYear, endYear, aboveGuideline, aboveExtreme } = data as Record<string, unknown>;
-  if (typeof startYear !== 'number' || typeof endYear !== 'number') {
-    return false;
-  }
+  const length = yearLength(data);
   return (
-    hasPublication(data) &&
-    [aboveGuideline, aboveExtreme].every(
-      (shares) =>
-        isNumberOrNullArray(shares, endYear - startYear + 1) &&
-        !(shares as (number | null)[]).includes(null),
-    )
+    length !== undefined &&
+    isPublication(data.dataset) &&
+    isNumberArray(data.aboveGuideline, length) &&
+    isNumberArray(data.aboveExtreme, length)
   );
 }
 
 function isSourcesData(data: unknown): data is Pm25SourcesData {
-  if (typeof data !== 'object' || data === null) {
+  if (!isRecord(data)) {
     return false;
   }
-  const { year, sources, entities } = data as Record<string, unknown>;
+  const { year, dataset, sources, entities } = data;
   return (
     typeof year === 'number' &&
-    hasPublication(data) &&
+    isPublication(dataset) &&
     hasItemsInOrder(sources, PM25_SOURCE_IDS, ['name', 'description']) &&
     Array.isArray(entities) &&
-    entities.some((entity: unknown) => (entity as { code?: string })?.code === WORLD_ENTITY_CODE) &&
-    entities.every((entity: unknown) => {
-      if (!hasStrings(entity, ['code', 'name'])) {
-        return false;
-      }
-      const { iso2, shares } = entity as Record<string, unknown>;
-      return (
-        (typeof iso2 === 'string' || iso2 === null) &&
-        typeof shares === 'object' &&
-        shares !== null &&
-        PM25_SOURCE_IDS.every((id) => typeof (shares as Record<string, unknown>)[id] === 'number')
-      );
-    })
+    entities.some((entity: unknown) => isRecord(entity) && entity.code === WORLD_ENTITY_CODE) &&
+    entities.every(
+      (entity: unknown) =>
+        isRecord(entity) &&
+        hasStrings(entity, ['code', 'name']) &&
+        (typeof entity.iso2 === 'string' || entity.iso2 === null) &&
+        hasNumbers(entity.shares, PM25_SOURCE_IDS),
+    )
   );
 }
 

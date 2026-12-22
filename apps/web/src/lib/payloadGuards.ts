@@ -8,6 +8,26 @@ export interface YearAlignedCountryData {
   entities: CountryEntity[];
 }
 
+/** True for a plain JSON object: neither `null` nor an array. */
+export function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+/** True for a number that is neither `NaN` nor an infinity. */
+export function isFiniteNumber(value: unknown): value is number {
+  return typeof value === 'number' && Number.isFinite(value);
+}
+
+/** True for an array with at least one item. */
+export function isNonEmptyArray(value: unknown): value is unknown[] {
+  return Array.isArray(value) && value.length > 0;
+}
+
+/** True for an array of exactly `length` finite numbers: a series without gaps. */
+export function isNumberArray(value: unknown, length: number): value is number[] {
+  return Array.isArray(value) && value.length === length && value.every(isFiniteNumber);
+}
+
 /** True for an array of exactly `length` numbers or `null`s. */
 export function isNumberOrNullArray(value: unknown, length: number): boolean {
   return (
@@ -19,11 +39,28 @@ export function isNumberOrNullArray(value: unknown, length: number): boolean {
 
 /** True for an object whose given keys are all strings. */
 export function hasStrings(value: unknown, keys: string[]): boolean {
-  return (
-    typeof value === 'object' &&
-    value !== null &&
-    keys.every((key) => typeof (value as Record<string, unknown>)[key] === 'string')
-  );
+  return isRecord(value) && keys.every((key) => typeof value[key] === 'string');
+}
+
+/** True for an object with a finite number under every given key. */
+export function hasNumbers(value: unknown, keys: readonly string[]): boolean {
+  return isRecord(value) && keys.every((key) => isFiniteNumber(value[key]));
+}
+
+/** True for the publication a bundled dataset is credited to. */
+export function isPublication(value: unknown): boolean {
+  return hasStrings(value, ['title', 'citation']);
+}
+
+/**
+ * The number of years of a numeric, non-inverted range, or `undefined`. Year-aligned arrays are
+ * as long as it is.
+ */
+export function yearLength({ startYear, endYear }: Record<string, unknown>): number | undefined {
+  if (!isFiniteNumber(startYear) || !isFiniteNumber(endYear) || endYear < startYear) {
+    return undefined;
+  }
+  return endYear - startYear + 1;
 }
 
 /**
@@ -37,36 +74,23 @@ export function isYearAlignedCountryData(
   data: unknown,
   measureKeys: readonly string[],
 ): data is YearAlignedCountryData {
-  if (typeof data !== 'object' || data === null) {
+  if (!isRecord(data)) {
     return false;
   }
-  const { startYear, endYear, entities } = data as Record<string, unknown>;
-  if (
-    typeof startYear !== 'number' ||
-    typeof endYear !== 'number' ||
-    endYear < startYear ||
-    !Array.isArray(entities) ||
-    entities.length === 0
-  ) {
+  const length = yearLength(data);
+  const { entities } = data;
+  if (length === undefined || !isNonEmptyArray(entities)) {
     return false;
   }
-
-  const length = endYear - startYear + 1;
-  const wellFormed = entities.every((entity: unknown) => {
-    if (typeof entity !== 'object' || entity === null || !hasStrings(entity, ['code', 'name'])) {
-      return false;
-    }
-    const { iso2 } = entity as Record<string, unknown>;
-    return (
-      (typeof iso2 === 'string' || iso2 === null) &&
-      measureKeys.every((key) =>
-        isNumberOrNullArray((entity as Record<string, unknown>)[key], length),
-      )
-    );
-  });
 
   return (
-    wellFormed && entities.some((entity: { code: string }) => entity.code === WORLD_ENTITY_CODE)
+    entities.every(
+      (entity) =>
+        isRecord(entity) &&
+        hasStrings(entity, ['code', 'name']) &&
+        (typeof entity.iso2 === 'string' || entity.iso2 === null) &&
+        measureKeys.every((key) => isNumberOrNullArray(entity[key], length)),
+    ) && entities.some((entity) => isRecord(entity) && entity.code === WORLD_ENTITY_CODE)
   );
 }
 
@@ -94,11 +118,7 @@ export function isCreditedOrigin(value: unknown): value is DataSourceOrigin {
 
 /** True for a reference period with numeric, non-inverted years. */
 export function isBaseline(value: unknown): boolean {
-  if (typeof value !== 'object' || value === null) {
-    return false;
-  }
-  const { startYear, endYear } = value as Record<string, unknown>;
-  return typeof startYear === 'number' && typeof endYear === 'number' && startYear <= endYear;
+  return isRecord(value) && yearLength(value) !== undefined;
 }
 
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
