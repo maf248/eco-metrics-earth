@@ -2,7 +2,7 @@ import { DataAttribution } from '@/components/DataAttribution';
 import { OceanSeaLevelChart } from '@/components/ocean-health/OceanSeaLevelChart';
 import { OriginCredit } from '@/components/OriginCredit';
 import { YearDataTable } from '@/components/YearDataTable';
-import { deriveSeaLevelRise } from '@/lib/oceanHealthKeyFigures';
+import { deriveSeaLevelPace, deriveSeaLevelRise } from '@/lib/oceanHealthKeyFigures';
 import { formatSeaLevel, seaLevelEndNote } from '@/lib/oceanSeaLevelChartOption';
 import type { ApiResponseMeta, OceanSeaLevelData } from '@eco-metrics/shared';
 
@@ -19,6 +19,7 @@ export function OceanSeaLevelSection({ data: { data, meta } }: OceanSeaLevelSect
   const { unit, trend, origin, annual } = data;
   const end = seaLevelEndNote(data, meta.fetchedAt);
   const rise = deriveSeaLevelRise(data);
+  const pace = deriveSeaLevelPace(data);
 
   return (
     <>
@@ -44,6 +45,14 @@ export function OceanSeaLevelSection({ data: { data, meta } }: OceanSeaLevelSect
             {Math.abs(rise.changeMm)}&nbsp;mm
           </strong>
           , about {rise.changeCmText.replace(/^[+−]/, '')}&nbsp;cm.
+        </p>
+      )}
+
+      {pace && (
+        <p className="mt-2 text-sm text-fg-secondary" data-testid="ocean-sea-level-pace">
+          The rise is speeding up: from {pace.early.rateText}&nbsp;mm per year in{' '}
+          {pace.early.startYear}–{pace.early.endYear} to {pace.late.rateText}&nbsp;mm per year in{' '}
+          {pace.late.startYear}–{pace.late.endYear}.
         </p>
       )}
 

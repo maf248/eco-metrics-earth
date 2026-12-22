@@ -64,7 +64,7 @@ describe('CategoryDataSkeleton', () => {
       'figureGrid',
       'chart',
     ]);
-    expect(container.querySelectorAll('li')).toHaveLength(4);
+    expect(container.querySelectorAll('li')).toHaveLength(6);
     expect(container.querySelectorAll('[data-testid="chart-skeleton"]')).toHaveLength(1);
     expect(container.textContent).toContain('Daily sea surface temperature since 1979');
     // The method note of a figure and the note under the figures are reserved too.

@@ -13,8 +13,9 @@ const PAGE_URL = '/ocean-health/';
  * The Copernicus fixture ends on 30 Jun 2025 (20.720 °C, anomaly +0.368) and its highest value is
  * 21.091 °C, reached on 1 and on 20 Mar 2024 (a tie names the most recent date), so the record is not in
  * the latest year. The other figures come from the OWID and NOAA fixtures: World anomaly +1.10 °C in
- * 2025 (warmest 2024, +1.21 °C), sea level averages of −19.26 mm (1993) and 81.89 mm (2024), and a
- * yearly pH of 8.109 (1989) and 8.042 (2024), 17% more hydrogen ions.
+ * 2025 (warmest 2024, +1.21 °C), sea level averages of −19.26 mm (1993) and 81.86 mm (2024), a rise of
+ * 2.68 mm a year in 1993–2002 and of 3.65 in 2015–2024, ocean heat gained 2.6 times as fast since 2005 as
+ * before, and a yearly pH of 8.109 (1989) and 8.042 (2024), 17% more hydrogen ions.
  */
 const FIGURES = {
   'ocean-key-figure-sst': [
@@ -29,11 +30,23 @@ const FIGURES = {
     /Warmest year: 2024 \(\+1\.21\s°C\)/,
     /pre-industrial reference period/,
   ],
+  'ocean-key-figure-heat-pace': [
+    /Over 2×/,
+    /Since 2005 the ocean has gained heat more than twice as fast as in 1957–2005\./,
+    /2025 holds the most heat on record\./,
+    /Values before 2005 are five-year averages/,
+  ],
   'ocean-key-figure-sea-level': [
     /\+10\scm/,
     /1993 average to 2024 average/,
     /Trend: 3\.11\smm\/year/,
     /annual signal removed/,
+  ],
+  'ocean-key-figure-sea-level-pace': [
+    /from 2\.7 to 3\.7/,
+    /mm per year, 1993–2002 compared with 2015–2024/,
+    /Each year the sea rises about 0\.08\smm faster than the year before\./,
+    /Calculated by this site/,
   ],
   'ocean-key-figure-acidity': [
     /\+17%/,
@@ -238,7 +251,11 @@ test.describe('Ocean Health page', () => {
           await expect(legend.filter({ hasText: new RegExp(`^${source}$`) })).toHaveCount(1);
         }
 
+        const pace = heat.getByTestId('ocean-heat-pace');
+        await expect(pace).toContainText(/more than twice as fast since 2005 as in 1957–2005/);
+
         await heat.getByText('0–2000 m').click();
+        await expect(pace).toBeVisible();
 
         await expect(
           heat.getByRole('heading', { level: 3, name: /ocean heat content, 0–2000 m/ }),
@@ -280,6 +297,9 @@ test.describe('Ocean Health page', () => {
       await expect(seaLevel.getByTestId('ocean-sea-level-rise')).toContainText(
         /from the 1993 average to the 2024 average, the first and last complete years of the record, the global mean sea level rose 101\smm, about 10\scm\./i,
       );
+      await expect(seaLevel.getByTestId('ocean-sea-level-pace')).toContainText(
+        /speeding up: from 2\.7\smm per year in 1993–2002 to 3\.7\smm per year in 2015–2024\./,
+      );
       const origin = seaLevel.getByTestId('ocean-sea-level-origin');
       await expect(origin).toContainText(
         'Altimetry data are provided by NOAA Laboratory for Satellite Altimetry.',
@@ -290,16 +310,14 @@ test.describe('Ocean Health page', () => {
       await expect(note).toContainText('not current');
     });
 
-    test('should draw one line per mission that has values', async ({ page }) => {
+    test('should draw one line per mission', async ({ page }) => {
       await page.goto(PAGE_URL);
       const seaLevel = await chartOf(page, 'Global mean sea level');
       const legend = seaLevel.locator('svg text');
 
-      for (const mission of ['TOPEX/Poseidon', 'Jason-3', 'Sentinel-6MF']) {
+      for (const mission of ['TOPEX/Poseidon', 'Jason-1', 'Jason-2', 'Jason-3', 'Sentinel-6MF']) {
         await expect(legend.filter({ hasText: new RegExp(`^${mission}$`) })).toHaveCount(1);
       }
-      // Jason-1 and Jason-2 have no values in the fixture, so they are dropped.
-      await expect(legend.filter({ hasText: /^Jason-[12]$/ })).toHaveCount(0);
     });
   });
 
@@ -527,6 +545,31 @@ test.describe('Ocean Health page', () => {
       }
     });
   });
+
+  // 640 px is where the panel changes to two columns, its narrowest ones with the larger value.
+  for (const width of [360, 640]) {
+    test(
+      `should fit every key figure in its column at ${width} px`,
+      { tag: '@smoke' },
+      async ({ page }) => {
+        await page.setViewportSize({ width, height: 780 });
+        await page.goto(PAGE_URL);
+        const list = page.getByTestId('ocean-key-figures').getByRole('list');
+        const figures = list.getByRole('listitem');
+        await expect(figures).toHaveCount(Object.keys(FIGURES).length);
+
+        // The list too: its single column grows with a wide value, and the figure with it.
+        for (const locator of [list, figures]) {
+          const overflowing = await locator.evaluateAll((elements) =>
+            elements
+              .filter((element) => element.scrollWidth > element.clientWidth)
+              .map((element) => element.textContent),
+          );
+          expect(overflowing).toEqual([]);
+        }
+      },
+    );
+  }
 
   test.describe('Narrow viewport (360 px)', () => {
     test.use({ viewport: { width: 360, height: 780 } });

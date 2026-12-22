@@ -1,5 +1,7 @@
 import {
   deriveAcidityFigure,
+  deriveOceanHeatPace,
+  deriveSeaLevelPace,
   deriveSeaLevelRise,
   deriveSstFigure,
   deriveWarmingFigure,
@@ -11,8 +13,12 @@ import type { OceanSstAnomalyRegion, OceanSstDailyPoint } from '@eco-metrics/sha
 
 import {
   monthlyDates,
+  EPA_ORIGIN,
+  NOAA_NCEI_ORIGIN,
+  OCEAN_HEAT_PACE_FIXTURE,
   OCEAN_PH_FIXTURE,
   OCEAN_SEA_LEVEL_FIXTURE,
+  OCEAN_SEA_LEVEL_PACE_FIXTURE,
   OCEAN_SST_ANOMALY_FIXTURE,
 } from '../fixtures/oceanHealth';
 
@@ -195,6 +201,139 @@ describe('deriveSeaLevelRise', () => {
       deriveSeaLevelRise({ missions: [mission(['2000-01-01', '2010-01-01'], [0, 30])] }),
     ).toBeUndefined();
     expect(deriveSeaLevelRise({ missions: [fullYear(2000, 0)] })).toBeUndefined();
+  });
+});
+
+describe('deriveSeaLevelPace', () => {
+  /** Complete years from 1993 on, one per value. */
+  const record = (values: number[]) => ({
+    missions: values.map((value, index) => ({
+      id: `m${index}`,
+      name: `M${index}`,
+      dates: monthlyDates(1993 + index),
+      values: Array<number>(12).fill(value),
+    })),
+  });
+  const yearly = (length: number, valueOf: (index: number) => number) =>
+    record(Array.from({ length }, (_, index) => valueOf(index)));
+
+  it('should compare the first and the last ten complete years and give the acceleration', () => {
+    expect(deriveSeaLevelPace(OCEAN_SEA_LEVEL_PACE_FIXTURE)).toMatchObject({
+      early: { startYear: 1993, endYear: 2002, rateText: '2.7' },
+      late: { startYear: 2015, endYear: 2024, rateText: '4.4' },
+      accelerationText: '0.08',
+    });
+  });
+
+  it('should need twenty complete years, so the two periods do not overlap', () => {
+    expect(deriveSeaLevelPace(yearly(19, (index) => index ** 2))).toBeUndefined();
+    expect(deriveSeaLevelPace(yearly(20, (index) => index ** 2))).toMatchObject({
+      early: { startYear: 1993, endYear: 2002 },
+      late: { startYear: 2003, endYear: 2012 },
+    });
+  });
+
+  it.each([
+    ['first', 1995],
+    ['last', 2020],
+  ])('should return undefined when a year of the %s period is not complete', (_, missing) => {
+    const missions = OCEAN_SEA_LEVEL_PACE_FIXTURE.missions.map((mission) =>
+      mission.dates[0].startsWith(String(missing))
+        ? { ...mission, dates: mission.dates.slice(1), values: mission.values.slice(1) }
+        : mission,
+    );
+
+    expect(deriveSeaLevelPace({ missions })).toBeUndefined();
+  });
+
+  it('should accept an incomplete year between the two periods', () => {
+    const missions = OCEAN_SEA_LEVEL_PACE_FIXTURE.missions.filter(
+      ({ dates }) => !dates[0].startsWith('2008'),
+    );
+
+    expect(deriveSeaLevelPace({ missions })?.accelerationText).toBe('0.08');
+  });
+
+  it.each([
+    ['a steady rise', (index: number) => 3 * index],
+    ['a fall that slows down', (index: number) => -6 * index + 0.04 * index ** 2],
+    ['a rise that slows down', (index: number) => 6 * index - 0.04 * index ** 2],
+    [
+      'a rise that speeds up by less than the decimals shown',
+      (index: number) => 3 * index + 1e-4 * index ** 2,
+    ],
+  ])('should return undefined for %s', (_, valueOf) => {
+    expect(deriveSeaLevelPace(yearly(32, valueOf))).toBeUndefined();
+  });
+});
+
+describe('deriveOceanHeatPace', () => {
+  /** A NOAA 0–2000 m series with the given values by year. */
+  const heat = (byYear: Record<number, number>) => ({
+    startYear: 1955,
+    origins: OCEAN_HEAT_PACE_FIXTURE.origins,
+    depths: [
+      {
+        ...OCEAN_HEAT_PACE_FIXTURE.depths[1],
+        sources: [
+          {
+            id: 'noaa',
+            name: 'NOAA',
+            values: Array.from({ length: 71 }, (_, index) => byYear[1955 + index] ?? null),
+          },
+        ],
+      },
+    ],
+  });
+
+  it('should compare the pace since 2005 with the pace before', () => {
+    expect(deriveOceanHeatPace(OCEAN_HEAT_PACE_FIXTURE)).toEqual({
+      firstYear: 1957,
+      splitYear: 2005,
+      multiple: 2,
+      multipleText: 'twice as fast',
+      recordYear: 2025,
+      origin: NOAA_NCEI_ORIGIN,
+    });
+  });
+
+  it('should give the values of the published series', () => {
+    const figure = deriveOceanHeatPace(heat({ 1957: -10.169, 2005: 10.171, 2025: 32.533 }));
+
+    expect(figure).toMatchObject({ firstYear: 1957, multiple: 2, recordYear: 2025 });
+  });
+
+  it('should write a multiple above two as a number', () => {
+    // 1 a year before and 3.4 after.
+    const figure = deriveOceanHeatPace(heat({ 1995: 0, 2005: 10, 2015: 44 }));
+
+    expect(figure).toMatchObject({ multiple: 3, multipleText: '3 times as fast' });
+  });
+
+  it('should name the year with the most heat when it is not the last', () => {
+    const figure = deriveOceanHeatPace(heat({ 1957: 0, 2005: 10, 2024: 60, 2025: 50 }));
+
+    expect(figure?.recordYear).toBe(2024);
+  });
+
+  it.each([
+    ['there is no value in 2005', { 1957: 0, 2004: 10, 2025: 60 }],
+    ['the series starts in 2005', { 2005: 10, 2025: 60 }],
+    ['the series ends in 2005', { 1957: 0, 2005: 10 }],
+    ['the ocean did not gain heat before 2005', { 1957: 10, 2005: 10, 2025: 60 }],
+    ['the pace is exactly twice, not more', { 1995: 0, 2005: 10, 2015: 30 }],
+  ])('should return undefined when %s', (_, byYear) => {
+    expect(deriveOceanHeatPace(heat(byYear))).toBeUndefined();
+  });
+
+  it('should return undefined without the depth, the NOAA series or its credit', () => {
+    const { startYear, depths, origins } = OCEAN_HEAT_PACE_FIXTURE;
+
+    expect(deriveOceanHeatPace({ startYear, origins, depths: depths.slice(0, 1) })).toBeUndefined();
+    expect(
+      deriveOceanHeatPace({ startYear, origins, depths: [{ ...depths[1], sources: [] }] }),
+    ).toBeUndefined();
+    expect(deriveOceanHeatPace({ startYear, depths, origins: [EPA_ORIGIN] })).toBeUndefined();
   });
 });
 

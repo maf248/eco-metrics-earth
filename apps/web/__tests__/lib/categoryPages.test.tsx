@@ -33,9 +33,9 @@ import { TEMPERATURE_FIXTURE, TEMPERATURE_META } from '../fixtures/globalTempera
 import {
   COPERNICUS_META,
   NOAA_LSA_META,
-  OCEAN_HEAT_FIXTURE,
+  OCEAN_HEAT_PACE_FIXTURE,
   OCEAN_PH_FIXTURE,
-  OCEAN_SEA_LEVEL_FIXTURE,
+  OCEAN_SEA_LEVEL_PACE_FIXTURE,
   OCEAN_SST_ANOMALY_FIXTURE,
   OCEAN_SST_DAILY_FIXTURE,
   OWID_OCEAN_META,
@@ -348,8 +348,12 @@ describe('CATEGORY_PAGES ocean-health entry', () => {
     jest
       .mocked(getOceanSstAnomaly)
       .mockResolvedValue(ok(OCEAN_SST_ANOMALY_FIXTURE, OWID_OCEAN_META));
-    jest.mocked(getOceanHeatContent).mockResolvedValue(ok(OCEAN_HEAT_FIXTURE, OWID_OCEAN_META));
-    jest.mocked(getOceanSeaLevel).mockResolvedValue(ok(OCEAN_SEA_LEVEL_FIXTURE, NOAA_LSA_META));
+    jest
+      .mocked(getOceanHeatContent)
+      .mockResolvedValue(ok(OCEAN_HEAT_PACE_FIXTURE, OWID_OCEAN_META));
+    jest
+      .mocked(getOceanSeaLevel)
+      .mockResolvedValue(ok(OCEAN_SEA_LEVEL_PACE_FIXTURE, NOAA_LSA_META));
     jest.mocked(getOceanPh).mockResolvedValue(ok(OCEAN_PH_FIXTURE, OWID_OCEAN_META));
   });
 
@@ -370,7 +374,7 @@ describe('CATEGORY_PAGES ocean-health entry', () => {
 
     expect(container.firstElementChild).toHaveClass('mt-8', 'w-full', 'flex', 'justify-center');
     expect(within(screen.getByTestId('ocean-key-figures')).getAllByRole('listitem')).toHaveLength(
-      4,
+      6,
     );
     expect(
       screen.getAllByRole('heading', { level: 2 }).map((heading) => heading.textContent),
@@ -413,7 +417,7 @@ describe('CATEGORY_PAGES ocean-health entry', () => {
     expect(screen.getByTestId('ocean-key-figure-sst')).toBeInTheDocument();
     expect(screen.queryByTestId('ocean-key-figure-sea-level')).not.toBeInTheDocument();
     expect(within(screen.getByTestId('ocean-key-figures')).getAllByRole('listitem')).toHaveLength(
-      3,
+      4,
     );
     expect(
       screen.getByRole('heading', { level: 2, name: 'Ocean pH at Hawaii' }),
@@ -433,7 +437,7 @@ describe('CATEGORY_PAGES ocean-health entry', () => {
     expect(screen.getByTestId('data-unavailable')).toHaveTextContent('Copernicus Climate Pulse');
     expect(screen.queryByTestId('ocean-key-figure-sst')).not.toBeInTheDocument();
     expect(within(screen.getByTestId('ocean-key-figures')).getAllByRole('listitem')).toHaveLength(
-      3,
+      5,
     );
     expect(screen.queryByTestId('ocean-sst-daily-attribution')).not.toBeInTheDocument();
     expect(
@@ -537,7 +541,7 @@ describe('CATEGORY_PAGES ocean-health entry', () => {
     if (!definition) throw new Error('missing entry');
 
     expect(definition.lastModified?.(await definition.load())).toBe(
-      OCEAN_SEA_LEVEL_FIXTURE.endDate,
+      OCEAN_SEA_LEVEL_PACE_FIXTURE.endDate,
     );
   });
 

@@ -6,8 +6,10 @@ import type { OceanHealthSections } from '@/lib/oceanHealthStructuredData';
 import {
   COPERNICUS_META,
   NOAA_LSA_META,
+  OCEAN_HEAT_PACE_FIXTURE,
   OCEAN_PH_FIXTURE,
   OCEAN_SEA_LEVEL_FIXTURE,
+  OCEAN_SEA_LEVEL_PACE_FIXTURE,
   OCEAN_SST_ANOMALY_FIXTURE,
   OCEAN_SST_DAILY_FIXTURE,
   OWID_OCEAN_META,
@@ -20,13 +22,20 @@ const ALL: OceanHealthSections = {
   ph: { data: OCEAN_PH_FIXTURE, meta: OWID_OCEAN_META },
 };
 
+/** The same sections with enough years for the two pace figures. */
+const WITH_PACES: OceanHealthSections = {
+  ...ALL,
+  heat: { data: OCEAN_HEAT_PACE_FIXTURE, meta: OWID_OCEAN_META },
+  seaLevel: { data: OCEAN_SEA_LEVEL_PACE_FIXTURE, meta: NOAA_LSA_META },
+};
+
 // Non-breaking spaces between a value and its unit read as spaces in these assertions.
 const text = (testId: string): string =>
   (screen.getByTestId(testId).textContent ?? '').replace(/\u00a0/g, ' ');
 
 describe('OceanKeyFigures', () => {
-  it('should list the four figures in order, each in its own list item', () => {
-    render(<OceanKeyFigures sections={ALL} />);
+  it('should list the six figures in order, each in its own list item', () => {
+    render(<OceanKeyFigures sections={WITH_PACES} />);
 
     const panel = screen.getByRole('region', { name: 'Key figures' });
     expect(
@@ -36,7 +45,9 @@ describe('OceanKeyFigures', () => {
     ).toEqual([
       'ocean-key-figure-sst',
       'ocean-key-figure-warming',
+      'ocean-key-figure-heat-pace',
       'ocean-key-figure-sea-level',
+      'ocean-key-figure-sea-level-pace',
       'ocean-key-figure-acidity',
     ]);
   });
@@ -109,6 +120,43 @@ describe('OceanKeyFigures', () => {
     expect(acidity).toContain('Source: Hawaii Ocean Time-series, via Our World in Data');
   });
 
+  it('should compare the pace of ocean heating, without an energy unit', () => {
+    render(<OceanKeyFigures sections={WITH_PACES} />);
+
+    const heat = text('ocean-key-figure-heat-pace');
+    expect(heat).toContain('Ocean heat is building up faster');
+    expect(heat).toContain('Over 2×');
+    expect(heat).toContain(
+      'Since 2005 the ocean has gained heat more than twice as fast as in 1957–2005.',
+    );
+    expect(heat).toContain('2025 holds the most heat on record.');
+    expect(heat).toContain(
+      'Source: NOAA National Centers for Environmental Information, via Our World in Data',
+    );
+    expect(heat).not.toContain('J');
+  });
+
+  it('should show the pace of the sea level rise, with words for its arrow', () => {
+    render(<OceanKeyFigures sections={WITH_PACES} />);
+
+    const pace = text('ocean-key-figure-sea-level-pace');
+    expect(pace).toContain('Sea level is rising faster');
+    expect(pace).toContain('mm per year, 1993–2002 compared with 2015–2024');
+    expect(pace).toContain('Each year the sea rises about 0.08 mm faster than the year before.');
+    expect(pace).toContain('Source: NOAA Laboratory for Satellite Altimetry');
+    expect(pace).not.toContain('mm/year²');
+    expect(screen.getByText('2.7 → 4.4')).toHaveAttribute('aria-hidden', 'true');
+    expect(screen.getByText('from 2.7 to 4.4')).toHaveClass('sr-only');
+  });
+
+  it('should leave out a pace the data do not support, and keep the sea level rise', () => {
+    render(<OceanKeyFigures sections={ALL} />);
+
+    expect(screen.queryByTestId('ocean-key-figure-heat-pace')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('ocean-key-figure-sea-level-pace')).not.toBeInTheDocument();
+    expect(screen.getByTestId('ocean-key-figure-sea-level')).toBeInTheDocument();
+  });
+
   it('should name a warmest year other than the latest one', () => {
     const [world, ...rest] = OCEAN_SST_ANOMALY_FIXTURE.regions;
     const data = {
@@ -121,10 +169,11 @@ describe('OceanKeyFigures', () => {
     expect(text('ocean-key-figure-warming')).toContain('Warmest year: 2022 (+1.21 °C)');
   });
 
-  it('should leave out the figure of a section without data', () => {
-    render(<OceanKeyFigures sections={{ ...ALL, seaLevel: undefined }} />);
+  it('should leave out the figures of a section without data', () => {
+    render(<OceanKeyFigures sections={{ ...WITH_PACES, seaLevel: undefined }} />);
 
-    expect(screen.getAllByRole('listitem')).toHaveLength(3);
+    expect(screen.getAllByRole('listitem')).toHaveLength(4);
+    expect(screen.queryByTestId('ocean-key-figure-sea-level-pace')).not.toBeInTheDocument();
     expect(screen.queryByTestId('ocean-key-figure-sea-level')).not.toBeInTheDocument();
   });
 
@@ -146,9 +195,17 @@ describe('OceanKeyFigures', () => {
       'ocean-key-figure-sea-level',
       'First and last complete years of satellite data, annual signal removed. Trend note: no glacial isostatic adjustment correction.',
     ],
+    [
+      'ocean-key-figure-heat-pace',
+      'Average heat gained per year down to 2,000 m. Values before 2005 are five-year averages.',
+    ],
+    [
+      'ocean-key-figure-sea-level-pace',
+      'Calculated by this site from the yearly averages of NOAA’s satellite data.',
+    ],
     ['ocean-key-figure-acidity', 'Change in hydrogen ion concentration'],
   ])('should state the method of %s', (testId, note) => {
-    render(<OceanKeyFigures sections={ALL} />);
+    render(<OceanKeyFigures sections={WITH_PACES} />);
 
     expect(text(testId)).toContain(note);
   });

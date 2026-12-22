@@ -3,6 +3,8 @@ import type { ReactNode } from 'react';
 import { KEY_FIGURES_CLASS_NAME } from '@/lib/cardClassNames';
 import {
   deriveAcidityFigure,
+  deriveOceanHeatPace,
+  deriveSeaLevelPace,
   deriveSeaLevelRise,
   deriveSstFigure,
   deriveWarmingFigure,
@@ -14,7 +16,7 @@ interface FigureProps {
   testId: string;
   label: string;
   value: ReactNode;
-  /** One or two short lines under the value: what, when and against what. */
+  /** One or two short lines under the value: its unit if long, when and against what. */
   children: ReactNode;
   /** One line on how the figure is calculated. */
   note: string;
@@ -52,14 +54,14 @@ interface OceanKeyFiguresProps {
 }
 
 /**
- * The headline figures of the page, one per section that has data, each derived from that
- * section's own payload and naming its period, method and source: the latest daily sea surface
- * temperature, the ocean's warming, the sea level rise and the change in acidity. Server-rendered
- * text with the dates in `<time>`, so it is indexable and readable without JavaScript. The copy
- * never says "today": the page is cached for a day and every source lags real time.
+ * The headline figures of the page, each derived from its own section's payload and naming its
+ * period, method and source. A figure is left out when its section has no payload or, for the two
+ * that claim something is speeding up, when the data do not support it. Server-rendered text with
+ * the dates in `<time>`, so it is indexable and readable without JavaScript. The copy never says
+ * "today": the page is cached for a day and every source lags real time.
  */
 export function OceanKeyFigures({ sections }: OceanKeyFiguresProps) {
-  const { sst, anomaly, seaLevel, ph } = sections;
+  const { sst, anomaly, heat, seaLevel, ph } = sections;
   const figures: ReactNode[] = [];
 
   if (sst) {
@@ -123,6 +125,30 @@ export function OceanKeyFigures({ sections }: OceanKeyFiguresProps) {
     );
   }
 
+  const heatPace = heat && deriveOceanHeatPace(heat.data);
+  if (heat && heatPace) {
+    const { firstYear, splitYear, multiple, multipleText, recordYear, origin } = heatPace;
+    figures.push(
+      <Figure
+        key="heat-pace"
+        testId="ocean-key-figure-heat-pace"
+        label="Ocean heat is building up faster"
+        value={`Over ${multiple}×`}
+        note={`Average heat gained per year down to 2,000\u00a0m. Values before ${splitYear} are five-year averages.`}
+        source={sourceOf(origin, heat.meta)}
+      >
+        <p>
+          Since {splitYear} the ocean has gained heat more than {multipleText} as in{' '}
+          <span className="whitespace-nowrap">
+            {firstYear}–{splitYear}
+          </span>
+          .
+        </p>
+        <p>{recordYear} holds the most heat on record.</p>
+      </Figure>,
+    );
+  }
+
   const rise = seaLevel && deriveSeaLevelRise(seaLevel.data);
   if (seaLevel && rise) {
     const { data, meta } = seaLevel;
@@ -141,6 +167,43 @@ export function OceanKeyFigures({ sections }: OceanKeyFiguresProps) {
         <p>
           Trend: {data.trend.value}&nbsp;{data.trend.unit}
         </p>
+      </Figure>,
+    );
+  }
+
+  const pace = seaLevel && deriveSeaLevelPace(seaLevel.data);
+  if (seaLevel && pace) {
+    const { data, meta } = seaLevel;
+    const { early, late, accelerationText } = pace;
+    figures.push(
+      <Figure
+        key="sea-level-pace"
+        testId="ocean-key-figure-sea-level-pace"
+        label="Sea level is rising faster"
+        value={
+          <>
+            <span aria-hidden="true">
+              {early.rateText} → {late.rateText}
+            </span>
+            <span className="sr-only">
+              from {early.rateText} to {late.rateText}
+            </span>
+          </>
+        }
+        note="Calculated by this site from the yearly averages of NOAA’s satellite data."
+        source={sourceOf(data.origin, meta)}
+      >
+        <p>
+          mm per year,{' '}
+          <span className="whitespace-nowrap">
+            {early.startYear}–{early.endYear}
+          </span>{' '}
+          compared with{' '}
+          <span className="whitespace-nowrap">
+            {late.startYear}–{late.endYear}
+          </span>
+        </p>
+        <p>Each year the sea rises about {accelerationText}&nbsp;mm faster than the year before.</p>
       </Figure>,
     );
   }
