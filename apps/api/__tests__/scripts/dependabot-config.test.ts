@@ -77,6 +77,7 @@ describe('dependabot.yml', () => {
     expect(names).toEqual([
       '@types/node',
       'semantic-release',
+      '@semantic-release/*',
       'conventional-changelog-conventionalcommits',
       'keyv',
       'typescript',
@@ -94,6 +95,7 @@ describe('dependabot.yml', () => {
     expect(rules).toEqual([
       ['@types/node', major],
       ['semantic-release', major],
+      ['@semantic-release/*', major],
       ['conventional-changelog-conventionalcommits', major],
       ['keyv', major],
       ['@sentry/*', "'version-update:semver-minor', 'version-update:semver-patch'"],

@@ -207,11 +207,11 @@ The label `spec-required` SHALL exist in the repository, created once by a maint
 
 ### Requirement: Dependabot never proposes updates blocked upstream
 
-The `npm` entry SHALL ignore the updates blocked upstream: the majors of `@types/node`, `semantic-release`, `conventional-changelog-conventionalcommits` and `keyv`, `typescript` 7 and later, and the minors and patches of `@sentry/*`. Each ignore SHALL carry a YAML comment with the reason and the condition to remove it. Sentry majors, TypeScript majors below 7 and `@google-cloud/storage` SHALL NOT be ignored. Ignores SHALL live in `.github/dependabot.yml`, not in `@dependabot ignore` comments.
+The `npm` entry SHALL ignore the majors of `@types/node`, `semantic-release`, `@semantic-release/*`, `conventional-changelog-conventionalcommits` and `keyv`, `typescript` 7 and later, and the minors and patches of `@sentry/*`. Each ignore SHALL carry a YAML comment with the reason and the condition to remove it. Sentry majors, TypeScript majors below 7 and `@google-cloud/storage` SHALL NOT be ignored. Ignores SHALL live in `.github/dependabot.yml`, not in `@dependabot ignore` comments.
 
 #### Scenario: Blocked majors are not proposed
 
-- **GIVEN** newer majors of `semantic-release`, `conventional-changelog-conventionalcommits` and `keyv` exist
+- **GIVEN** newer majors of `semantic-release`, `@semantic-release/*`, `conventional-changelog-conventionalcommits` and `keyv` exist
 - **WHEN** the weekly Dependabot run executes
 - **THEN** no PR is opened for any of them
 
@@ -242,7 +242,7 @@ The `npm` entry SHALL ignore the updates blocked upstream: the majors of `@types
 #### Scenario: The ignore set is pinned
 
 - **WHEN** the `ignore` block of the `npm` entry of `.github/dependabot.yml` is read
-- **THEN** its `dependency-name` values are exactly `@types/node`, `semantic-release`, `conventional-changelog-conventionalcommits`, `keyv`, `typescript` and `@sentry/*`
-- **AND** the first four have `update-types: ['version-update:semver-major']`
+- **THEN** its `dependency-name` values are exactly `@types/node`, `semantic-release`, `@semantic-release/*`, `conventional-changelog-conventionalcommits`, `keyv`, `typescript` and `@sentry/*`
+- **AND** the first five have `update-types: ['version-update:semver-major']`
 - **AND** `typescript` has `versions: ['>= 7.0.0']`, the only `versions` entry of the block
 - **AND** `@sentry/*` has `['version-update:semver-minor', 'version-update:semver-patch']`
