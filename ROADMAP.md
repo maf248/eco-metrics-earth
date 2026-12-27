@@ -90,7 +90,7 @@ Si no estás seguro por dónde empezar, este es el orden recomendado:
 
 1. Sumar las categorías nuevas planeadas, empezando por la más barata: `wildfires` (OWID).
 
-D1 (TypeScript 7) queda en seguimiento hasta que NX la soporte; D7 está decidido (seguir con las skills 1.x) y solo se revisa si el CLI depreca `archive`; D2, D3, D4, D5, D6 y D8 (vulnerabilidades de desarrollo, auditadas el 22 Dic 2026; producción sin advisories) esperan releases de terceros — sin acción por ahora.
+D1 (TypeScript 7) queda en seguimiento hasta que NX la soporte; D7 está decidido (seguir con las skills 1.x) y solo se revisa si el CLI depreca `archive`; D2 y D3 esperan el paso a Node 26 LTS; D4, D5, D6 y D8 (vulnerabilidades de desarrollo, auditadas el 22 Dic 2026; producción sin advisories) esperan releases de terceros — sin acción por ahora.
 
 ---
 
@@ -104,17 +104,17 @@ Solo seguimiento — el salto 6 → 7 es un rewrite del compilador. Ya estamos e
 
 **Estado:** Solo seguimiento (6 Dic 2026)
 
-### D2: semantic-release 26
+### D2: semantic-release 26 y sus plugins
 
-Pide Node ≥ 26.13; usamos Node 24, así que rompería `release.yml` (el CI no corre releases y no lo detecta). Bloqueado hasta pasar a Node 26 LTS. Dependabot lo ignora (`.github/dependabot.yml`): al destrabarlo, borrar esa entrada.
+Piden Node ≥ 26.13, también los majors nuevos de los plugins (`changelog` 8, `commit-analyzer` 14, `git` 12, `release-notes-generator` 15); usamos Node 24, así que pueden romper `release.yml` (el CI no corre releases y no lo detecta). Bloqueado hasta pasar a Node 26 LTS; subirlos juntos, con D3. Dependabot los ignora (`.github/dependabot.yml`): al destrabarlos, borrar esas entradas.
 
-**Estado:** Bloqueado (5 Dic 2026)
+**Estado:** Bloqueado (26 Dic 2026)
 
 ### D3: conventional-changelog-conventionalcommits 10
 
-Con `@semantic-release/release-notes-generator` 14.1.1 (el último) `generateNotes` falla: el preset exige `conventional-changelog-writer` 9. Esperar un release compatible del generator; ojo además con `hidden` → `effect` en los tipos. Dependabot lo ignora (`.github/dependabot.yml`): al destrabarlo, borrar esa entrada.
+Con `@semantic-release/release-notes-generator` 14.1.1 `generateNotes` falla: el preset exige `conventional-changelog-writer` 9. El generator 15 lo trae, pero pide Node 26: subirlo junto con D2. Ojo además con `hidden` → `effect` en los tipos. Dependabot lo ignora (`.github/dependabot.yml`): al destrabarlo, borrar esa entrada.
 
-**Estado:** Bloqueado (5 Dic 2026)
+**Estado:** Bloqueado (26 Dic 2026)
 
 ### D4: @google-cloud/storage 9
 
@@ -227,4 +227,4 @@ Lista de hallazgos del análisis de repositorio, ordenados por prioridad (más c
 - **I07.** Reevaluar un subagente `designer` — se descartó porque solo haría "leer `docs/design-system.md` y aplicarlo", que ya hace `@coder` (ver _Tooling note_ en ese doc). Reconsiderarlo solo si el doc deja de ser barato de leer entero (recetas por tipo de chart, inventario de componentes, después de las categorías restantes) y hay evidencia de algo que `@coder` + `@reviewer` con el doc no cubran. Baja prioridad; si no se justifica, no se hace.
 - **I14.** Categoría de agricultura — evaluada y descartada por ahora: sumaría más deuda técnica que valor. Había datos comerciales (FAOSTAT, CC BY 4.0: tierra agrícola, fertilizante y pesticidas por hectárea, emisiones del sistema agroalimentario por país); HYDE es CC BY-NC y Poore & Nemecek no declara licencia. Reconsiderarla solo si sobra espacio después de las categorías planeadas.
 
-**Última actualización:** 22 Dic 2026
+**Última actualización:** 26 Dic 2026

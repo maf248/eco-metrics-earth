@@ -40,8 +40,13 @@ updates:
       # v26 needs Node >= 26.13 (we run 24). Remove when the project moves to Node 26.
       - dependency-name: semantic-release
         update-types: ['version-update:semver-major']
+      # The plugin majors that follow v26 also need Node >= 26.13, and PR checks never run a
+      # release, so they pass anyway. Remove together with the semantic-release entry.
+      - dependency-name: '@semantic-release/*'
+        update-types: ['version-update:semver-major']
       # v10 needs conventional-changelog-writer 9, which @semantic-release/release-notes-generator
-      # 14.1.1 does not load ("Missing helper"). Remove when a compatible generator ships.
+      # 14.1.1 does not load ("Missing helper"). Generator 15 does, but needs Node 26: remove
+      # together with the @semantic-release/* entry.
       - dependency-name: conventional-changelog-conventionalcommits
         update-types: ['version-update:semver-major']
       # cache-manager 7.2.9 depends on keyv ^5.6.0. Remove when cache-manager accepts keyv 6.
