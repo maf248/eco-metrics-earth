@@ -118,9 +118,9 @@ Con `@semantic-release/release-notes-generator` 14.1.1 `generateNotes` falla: el
 
 ### D4: @google-cloud/storage 9
 
-9.0.0 reintenta sin límite: no respeta `maxRetries` y pasa `totalTimeout` y `maxRetryDelay` (en segundos) a gaxios, que los toma como milisegundos. Ante un `503` del bucket, probado contra un servidor local con el cliente real, hizo unas 570 requests por segundo sin parar, con nuestras opciones y con las por defecto (8.4.0: 2 en el mismo lapso). El fix está en [googleapis/google-cloud-node#9990](https://github.com/googleapis/google-cloud-node/pull/9990), abierto. El 404 sigue llegando en `code` (también en `status`, ya como `GaxiosError`), así que `gcs-snapshot-store.ts` no necesita cambios. Cuando Dependabot ofrezca una 9.x nueva: confirmar que incluye ese fix, repetir la prueba del `503` y verificar contra el bucket real. Dificultad: 2/10.
+9.0.0 reintenta sin límite: no respeta `maxRetries` y pasa `totalTimeout` y `maxRetryDelay` (en segundos) a gaxios, que los toma como milisegundos. Ante un `503` del bucket, probado contra un servidor local con el cliente real, hizo unas 570 requests por segundo sin parar, con nuestras opciones y con las por defecto (8.4.0: 2 en el mismo lapso). El fix está en [googleapis/google-cloud-node#9990](https://github.com/googleapis/google-cloud-node/pull/9990), mergeado el 23 Dic 2026 pero sin publicar: la 9.1.0 (PR #151) sigue fallando, se espera en la 9.1.1. El 404 sigue llegando en `code` (también en `status`, ya como `GaxiosError`), así que `gcs-snapshot-store.ts` no necesita cambios. Cuando Dependabot ofrezca una 9.x nueva: confirmar que incluye ese fix, repetir la prueba del `503` (también en la descarga: con 8.4.0 un `503` en `download()` tumbó el proceso con `ERR_STREAM_UNABLE_TO_PIPE`) y verificar contra el bucket real. Dificultad: 2/10.
 
-**Estado:** Bloqueado (6 Dic 2026)
+**Estado:** Bloqueado (26 Dic 2026)
 
 ### D5: Sentry retenido en 11.16.0
 
