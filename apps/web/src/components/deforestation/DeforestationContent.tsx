@@ -117,6 +117,10 @@ function DeforestationSection<P extends ProviderPayload>({
 
 const RELATED = [
   {
+    category: ECO_CATEGORIES.WILDFIRES,
+    description: 'land burned each year by country, what burns and the CO2 it releases',
+  },
+  {
     category: ECO_CATEGORIES.REFORESTATION,
     description:
       'planted and regrowing forest, forest expansion, restoration pledges and mangroves',

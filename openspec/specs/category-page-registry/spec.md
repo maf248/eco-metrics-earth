@@ -30,7 +30,7 @@ Dispatch category pages with live data through a registry, so new categories onl
 #### Scenario: Water-footprint and CO2 are registered
 
 - **WHEN** `CATEGORY_PAGES` is inspected
-- **THEN** it has entries for exactly `water-footprint`, `co2-emissions`, `global-temperature`, `energy-sources`, `waste-recycling`, `ocean-health`, `deforestation`, `endangered-species`, `air-quality`, `glacier-melting`, `plastic-pollution` and `reforestation`
+- **THEN** it has entries for exactly `water-footprint`, `co2-emissions`, `global-temperature`, `energy-sources`, `waste-recycling`, `ocean-health`, `deforestation`, `endangered-species`, `air-quality`, `glacier-melting`, `plastic-pollution`, `reforestation` and `wildfires`
 
 #### Scenario: Energy sources renders through the registry
 
@@ -83,6 +83,12 @@ Dispatch category pages with live data through a registry, so new categories onl
 - **GIVEN** the `reforestation` entry built with `defineSectionedProviderCategoryPage` with the sections `composition`, `expansion`, `restoration` and `mangroves`
 - **WHEN** the page renders `reforestation`
 - **THEN** `ReforestationContent` is rendered with the map of section states inside the container `mt-8 w-full flex justify-center`, below the common header
+
+#### Scenario: Wildfires renders through a sectioned registry entry
+
+- **GIVEN** the `wildfires` entry with the sections `burnedArea`, `yearToDate`, `landCover` and `emissions`
+- **WHEN** the page renders `wildfires`
+- **THEN** its content is rendered with the map of section states below the common header
 
 ### Requirement: Static params follow the registry
 

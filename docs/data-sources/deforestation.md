@@ -19,7 +19,7 @@ The page is live and reads three Our World in Data (OWID) charts, through the AP
 - **Naming.** GFW now brands its portal "Global Nature Watch".
 - **Licences are per dataset** (see below). The credits shown next to the charts come from the API payload (`data.origin`).
 
-> Note: the gain side of the story, planted and naturally regenerating forest, forest expansion and afforestation by FRA period (`annual-forest-expansion`, `annual-afforestation` and `annual-deforestation` through OWID), restoration pledges, satellite net tree cover change and mangroves, lives in the Reforestation category: see `reforestation.md`. The two pages link to each other.
+> Note: the gain side of the story, planted and naturally regenerating forest, forest expansion and afforestation by FRA period (`annual-forest-expansion`, `annual-afforestation` and `annual-deforestation` through OWID), restoration pledges, satellite net tree cover change and mangroves, lives in the Reforestation category: see `reforestation.md`. The two pages link to each other. Land burned by wildfires is another measure from another producer (GWIS) and has its own page: see `wildfires.md`.
 
 ## Providers
 

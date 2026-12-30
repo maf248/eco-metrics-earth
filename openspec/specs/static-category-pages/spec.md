@@ -8,7 +8,7 @@ The 12 eco-category pages under `[category]` are served from cache and refreshed
 
 ### Requirement: Category pages are served from the ISR cache
 
-The `[category]` route SHALL declare a static params function that returns every slug from `ECO_CATEGORIES` **except** the categories that have an entry in the category page registry (`category-page-registry`; today all twelve) or, when none is left, the single fallback slug `__fallback__`, which is not an `ECO_CATEGORIES` value, and `maxDuration = 30`. Next.js SHALL pre-render the remaining category pages (or the fallback slug) at build time and generate the registered categories' pages on demand after their first request; every page is then served from cache and refreshed in the background at most once per day. The route SHALL declare `ensureStatic = 'navigation'`, so a cold first visit to a registered category waits for the complete page and no visit receives a partial one. Unknown slugs SHALL return a real HTTP 404 status before any response body is streamed and before any data fetch, so that a slug outside `ECO_CATEGORIES` is never a soft 404 (status 200 with `noindex`). `maxDuration = 30` SHALL cover the worst-case data fetch (2 attempts × 10 s, also when a page reads several endpoints in parallel) within the Vercel Hobby function limit.
+The `[category]` route SHALL declare a static params function that returns every slug from `ECO_CATEGORIES` **except** the categories that have an entry in the category page registry (`category-page-registry`; today all thirteen) or, when none is left, the single fallback slug `__fallback__`, which is not an `ECO_CATEGORIES` value, and `maxDuration = 30`. Next.js SHALL pre-render the remaining category pages (or the fallback slug) at build time and generate the registered categories' pages on demand after their first request; every page is then served from cache and refreshed in the background at most once per day. The route SHALL declare `ensureStatic = 'navigation'`, so a cold first visit to a registered category waits for the complete page and no visit receives a partial one. Unknown slugs SHALL return a real HTTP 404 status before any response body is streamed and before any data fetch, so that a slug outside `ECO_CATEGORIES` is never a soft 404 (status 200 with `noindex`). `maxDuration = 30` SHALL cover the worst-case data fetch (2 attempts × 10 s, also when a page reads several endpoints in parallel) within the Vercel Hobby function limit.
 
 The categories without a registry entry SHALL render the unchanged placeholder (icon + title + "coming soon").
 
@@ -20,7 +20,7 @@ The categories without a registry entry SHALL render the unchanged placeholder (
 
 #### Scenario: generateStaticParams with the real registry
 
-- **WHEN** `generateStaticParams()` is called with the registry of the twelve categories
+- **WHEN** `generateStaticParams()` is called with the registry of the thirteen categories
 - **THEN** it returns exactly `[{ category: '__fallback__' }]`
 
 #### Scenario: Static params are never empty
@@ -41,7 +41,7 @@ The categories without a registry entry SHALL render the unchanged placeholder (
 - **WHEN** `npx nx build web` is run, with or without an API server listening
 - **THEN** the build output includes the static 404 shell of the fallback slug and no category page
 - **THEN** the build completes successfully and makes no request to the BFF
-- **THEN** none of the twelve categories is among the fully pre-rendered pages
+- **THEN** none of the thirteen categories is among the fully pre-rendered pages
 
 #### Scenario: Segment configuration
 

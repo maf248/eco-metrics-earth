@@ -76,6 +76,12 @@ test.describe('Data sources page', () => {
           'Tree cover loss by dominant driver (Sims et al., 2025)',
           'CC BY 4.0',
         ],
+        ['Global Wildfire Information System (GWIS)', 'Seasonal wildfire trends', 'CC BY 4.0'],
+        [
+          'Global Wildfire Information System (GWIS)',
+          'Global Yearly Burned Area by Land Cover Type',
+          'CC BY 4.0',
+        ],
         ['Copernicus Climate Change Service (C3S)', 'ERA5 monthly averaged data', 'CC BY 4.0'],
         ['Met Office Hadley Centre', 'HadCRUT5', 'Open Government Licence v3.0'],
       ] as const) {

@@ -1,6 +1,6 @@
 # eco-metrics earth 🌍
 
-An environmental metrics dashboard monorepo — tracking air quality, CO₂ emissions, global temperature, deforestation, ocean health, endangered species, reforestation, glacier melting, plastic pollution, energy sources, waste recycling, and water footprint.
+An environmental metrics dashboard monorepo — tracking air quality, CO₂ emissions, global temperature, deforestation, wildfires, ocean health, endangered species, reforestation, glacier melting, plastic pollution, energy sources, waste recycling, and water footprint.
 
 ## Tech Stack
 
@@ -148,6 +148,7 @@ eco-metrics-earth/
 │   │       │   ├── air-quality/      # Air quality module: two OWID-backed endpoints (PM2.5 and emissions, each with its own snapshot) and three bundled datasets (years of life lost from AQLI, population above PM2.5 thresholds from SatPM, sources of PM2.5 from McDuffie et al. 2021)
 │   │       │   ├── co2-emissions/    # CO2 emissions module (OWID-backed, all countries in one payload)
 │   │       │   ├── deforestation/    # Deforestation module: two endpoints, one per source (FAO forest area, Global Forest Watch tree cover loss by cause), both through OWID, each with its own snapshot
+│   │       │   ├── wildfires/        # Wildfires module: four endpoints, one per section (burned area, year to date, land cover, CO2), all from GWIS through OWID, each with its own snapshot
 │   │       │   ├── endangered-species/ # Endangered species module: three endpoints, one per provider (GBIF Red List counts, OWID Living Planet Index, World Bank threatened species by country), each with its own snapshot
 │   │       │   ├── energy-sources/   # Energy sources module (OWID-backed electricity mix by source since 2000, all countries in one payload)
 │   │       │   ├── global-temperature/ # Global temperature module (OWID-backed, anomaly vs 1991-2020, all countries in one payload)
@@ -165,7 +166,7 @@ eco-metrics-earth/
 │       ├── e2e/                 # Playwright E2E tests
 │       └── src/
 │           ├── app/             # Routes, layouts, pages
-│           ├── components/      # Reusable UI components (charts/, air-quality/, co2-emissions/, global-temperature/, deforestation/, endangered-species/, energy-sources/, glacier-melting/, reforestation/, ocean-health/, waste-recycling/, country explorer, year and row data tables, data attribution)
+│           ├── components/      # Reusable UI components (charts/, air-quality/, co2-emissions/, global-temperature/, deforestation/, wildfires/, endangered-species/, energy-sources/, glacier-melting/, reforestation/, ocean-health/, waste-recycling/, country explorer, year and row data tables, data attribution)
 │           └── lib/             # Utilities and helpers (BFF fetch, category page registry)
 ├── packages/
 │   └── shared/                  # @eco-metrics/shared
@@ -179,6 +180,7 @@ eco-metrics-earth/
 │           ├── data-sources.ts             # Data sources catalog types
 │           ├── eco-category.ts             # EcoCategory type + ECO_CATEGORIES const
 │           ├── deforestation.ts            # Deforestation wire types (forest area and share by country, tree cover loss by driver, driver ids)
+│           ├── wildfires.ts                # Wildfires wire types (burned area and share by country, weekly curves of the latest year, burned land cover, CO2)
 │           ├── endangered-species.ts       # Endangered species wire types (Red List counts by category and group, Living Planet Index, threatened species by country)
 │           ├── energy-sources.ts           # Energy sources wire types (ENERGY_SOURCE_IDS, electricity generation by source)
 │           ├── global-temperature.ts       # Global temperature wire types (anomaly, baseline, upstream origin)
@@ -221,6 +223,10 @@ eco-metrics-earth/
 | `GET`  | `/api/v1/co2-emissions`                            | Annual CO2 emissions (total and per capita) for every country and World since 1950, year-aligned; `502` when the provider is unavailable and no stored snapshot exists (with one: `200` and `meta.stale: true`)                                                                                                                                                                                |
 | `GET`  | `/api/v1/deforestation/forest-area`                | Forest area (hectares) and as a share of land area for every country and the World, 1990 to the latest FAO year, year-aligned; FAO Global Forest Resources Assessment 2025 in `data.origin` (OWID)                                                                                                                                                                                             |
 | `GET`  | `/api/v1/deforestation/tree-cover-loss`            | Tree cover loss (hectares per year) by seven dominant causes for every country and the World since 2001, `null` = no value; WRI and Google DeepMind in `data.origin` (OWID, Global Forest Watch)                                                                                                                                                                                               |
+| `GET`  | `/api/v1/wildfires/burned-area`                    | Hectares burned and share of land burned by country and the World, 2012 to the last complete year, year-aligned, `null` = no value; GWIS in `data.origin`, FAO land area in `data.landAreaOrigin` (GWIS through OWID, live)                                                                                                                                                                    |
+| `GET`  | `/api/v1/wildfires/year-to-date`                   | Hectares burned since January 1 by week (52) for every country and the World: latest year, year before, and the lowest and highest of the earlier years; `lastWeek` is the last week with data (GWIS through OWID, live)                                                                                                                                                                       |
+| `GET`  | `/api/v1/wildfires/land-cover`                     | Hectares burned in the World by type of land since 2002; a different satellite measurement from `burned-area` (GWIS through OWID, live)                                                                                                                                                                                                                                                        |
+| `GET`  | `/api/v1/wildfires/emissions`                      | CO2 released by wildfires (tonnes per year) by country and the World since 2003 (GWIS through OWID, live)                                                                                                                                                                                                                                                                                      |
 | `GET`  | `/api/v1/endangered-species/red-list`              | Species assessed by IUCN Red List category, overall and for eight taxonomic groups, with the dataset identity (GBIF; IUCN credit, DOI and license in `data.origin`)                                                                                                                                                                                                                            |
 | `GET`  | `/api/v1/endangered-species/living-planet-index`   | Living Planet Index 1970-2022 (1970 = 1) for the World and five regions, with its confidence interval (OWID; WWF and ZSL)                                                                                                                                                                                                                                                                      |
 | `GET`  | `/api/v1/endangered-species/threatened-by-country` | Threatened mammals, birds, fish and plants per country for 2022, `null` = not reported (World Bank; IUCN, UNEP-WCMC and FishBase)                                                                                                                                                                                                                                                              |
@@ -378,6 +384,7 @@ const ECO_CATEGORIES = {
   ENDANGERED_SPECIES: 'endangered-species',
   GLOBAL_TEMPERATURE: 'global-temperature',
   DEFORESTATION: 'deforestation',
+  WILDFIRES: 'wildfires',
   OCEAN_HEALTH: 'ocean-health',
   CO2_EMISSIONS: 'co2-emissions',
   REFORESTATION: 'reforestation',

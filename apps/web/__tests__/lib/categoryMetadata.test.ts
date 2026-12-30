@@ -16,6 +16,7 @@ const LIVE = [
   ECO_CATEGORIES.ENDANGERED_SPECIES,
   ECO_CATEGORIES.GLACIER_MELTING,
   ECO_CATEGORIES.PLASTIC_POLLUTION,
+  ECO_CATEGORIES.WILDFIRES,
 ];
 const PLACEHOLDERS = CATEGORIES.filter((slug) => !LIVE.some((live) => live === slug));
 
@@ -26,10 +27,10 @@ describe('CATEGORY_DESCRIPTIONS', () => {
     expect(length).toBeLessThanOrEqual(160);
   });
 
-  it('should have 12 distinct descriptions that differ from the site description', () => {
+  it('should have 13 distinct descriptions that differ from the site description', () => {
     const values = CATEGORIES.map((slug) => CATEGORY_DESCRIPTIONS[slug]);
-    expect(CATEGORIES).toHaveLength(12);
-    expect(new Set(values).size).toBe(12);
+    expect(CATEGORIES).toHaveLength(13);
+    expect(new Set(values).size).toBe(13);
     expect(values).not.toContain(SITE_DESCRIPTION);
   });
 
@@ -97,6 +98,12 @@ describe('CATEGORY_DESCRIPTIONS', () => {
     ]) {
       expect(description).toContain(term);
     }
+  });
+
+  it('should describe the live wildfires content', () => {
+    expect(CATEGORY_DESCRIPTIONS.wildfires).toBe(
+      'Wildfires by country: land burned each year since 2012, the year so far, what burns and the CO2 released. Data from GWIS via Our World in Data.',
+    );
   });
 
   it('should describe the live endangered species content', () => {
@@ -178,6 +185,7 @@ describe('getCategoryMetadataTitle', () => {
     ['waste-recycling', 'Waste Generation & Recycling by Country'],
     ['ocean-health', 'Ocean Temperature, Sea Level & pH Data'],
     ['deforestation', 'Forest Area & Tree Cover Loss by Country'],
+    ['wildfires', 'Wildfire Area Burned by Country'],
     ['endangered-species', 'Endangered Species & IUCN Red List Data'],
     ['glacier-melting', 'Glacier Melting & Sea Ice Data'],
     ['plastic-pollution', 'Plastic Pollution & Ocean Plastic Data'],

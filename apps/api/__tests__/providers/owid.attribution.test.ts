@@ -38,6 +38,7 @@ const ORIGIN_DECLARATIONS = [
   join('apps', 'api', 'src', 'modules', 'providers', 'gbif', 'gbif.constants.ts'),
   join('apps', 'api', 'src', 'modules', 'providers', 'world-bank', 'world-bank.constants.ts'),
   join('apps', 'api', 'src', 'modules', 'waste-recycling', 'waste-recycling.attribution.ts'),
+  join('apps', 'api', 'src', 'modules', 'wildfires', 'wildfires.constants.ts'),
 ];
 
 describe('OWID_PUBLISHER', () => {

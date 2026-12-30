@@ -87,6 +87,7 @@ describe('AppModule', () => {
           'ocean-health',
           'plastic-pollution',
           'reforestation',
+          'wildfires',
         ],
       },
       { id: 'wgms', categories: ['glacier-melting'] },

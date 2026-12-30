@@ -46,6 +46,7 @@ describe('LIVE_CATEGORIES', () => {
       'endangered-species',
       'global-temperature',
       'deforestation',
+      'wildfires',
       'ocean-health',
       'co2-emissions',
       'reforestation',

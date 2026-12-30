@@ -5,8 +5,8 @@ export interface YearDataColumn {
   header: string;
   /** Year-aligned values: index `i` is the year `startYear + i`. */
   values: (number | null)[];
-  /** Text of a present value; a `null` value always shows an em dash. */
-  format: (value: number) => string;
+  /** Text of a present value and its index; a `null` value always shows an em dash. */
+  format: (value: number, index: number) => string;
 }
 
 interface YearDataTableProps {
@@ -76,7 +76,7 @@ export function YearDataTable({
                   const value = values[year - startYear];
                   return (
                     <td key={header} className="px-3 py-2 text-right text-fg-body">
-                      {value === null ? EMPTY_CELL : format(value)}
+                      {value === null ? EMPTY_CELL : format(value, year - startYear)}
                     </td>
                   );
                 })}

@@ -14,6 +14,7 @@ import {
   SiteLogoIcon,
   WasteRecyclingIcon,
   WaterFootprintIcon,
+  WildfiresIcon,
 } from '@/components/icons';
 import type { EcoCategory } from '@eco-metrics/shared';
 
@@ -28,6 +29,7 @@ export const CATEGORY_ICONS: Record<EcoCategory, IconComponent> = {
   'endangered-species': EndangeredSpeciesIcon,
   'global-temperature': GlobalTemperatureIcon,
   deforestation: DeforestationIcon,
+  wildfires: WildfiresIcon,
   'ocean-health': OceanHealthIcon,
   'co2-emissions': Co2EmissionsIcon,
   reforestation: ReforestationIcon,

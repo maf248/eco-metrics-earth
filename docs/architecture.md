@@ -11,7 +11,7 @@ flowchart LR
   subgraph api["apps/api · NestJS"]
     air["air-quality<br/>+ bundled JSON"]
     ocean[ocean-health]
-    direct["co2-emissions<br/>energy-sources<br/>global-temperature<br/>deforestation"]
+    direct["co2-emissions<br/>energy-sources<br/>global-temperature<br/>deforestation<br/>wildfires"]
     species[endangered-species]
     glacier["glacier-melting<br/>+ bundled JSON"]
     plastic["plastic-pollution<br/>+ bundled JSON"]

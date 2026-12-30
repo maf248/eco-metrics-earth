@@ -188,6 +188,66 @@ export const OWID_FIXTURE_ROUTES: Readonly<Record<string, FixtureRoute>> = {
     file: 'owid/indicator-1129225-metadata.json',
     contentType: 'application/json',
   },
+  '/grapher/annual-area-burnt-by-wildfires.csv': {
+    file: 'owid/annual-area-burnt-by-wildfires.csv',
+    contentType: 'text/csv; charset=utf-8',
+  },
+  '/grapher/annual-area-burnt-by-wildfires.metadata.json': {
+    file: 'owid/annual-area-burnt-by-wildfires.metadata.json',
+    contentType: 'application/json',
+  },
+  '/grapher/annual-burned-area-by-landcover.csv': {
+    file: 'owid/annual-burned-area-by-landcover.csv',
+    contentType: 'text/csv; charset=utf-8',
+  },
+  '/grapher/annual-burned-area-by-landcover.metadata.json': {
+    file: 'owid/annual-burned-area-by-landcover.metadata.json',
+    contentType: 'application/json',
+  },
+  '/grapher/annual-carbon-dioxide-emissions.csv': {
+    file: 'owid/annual-carbon-dioxide-emissions.csv',
+    contentType: 'text/csv; charset=utf-8',
+  },
+  '/grapher/annual-carbon-dioxide-emissions.metadata.json': {
+    file: 'owid/annual-carbon-dioxide-emissions.metadata.json',
+    contentType: 'application/json',
+  },
+  '/grapher/cumulative-area-burnt-by-wildfires-by-week.csv': {
+    file: 'owid/cumulative-area-burnt-by-wildfires-by-week.csv',
+    contentType: 'text/csv; charset=utf-8',
+  },
+  '/grapher/cumulative-area-burnt-by-wildfires-by-week.metadata.json': {
+    file: 'owid/cumulative-area-burnt-by-wildfires-by-week.metadata.json',
+    contentType: 'application/json',
+  },
+  '/v1/indicators/1366730.metadata.json': {
+    file: 'owid/indicator-1366730-metadata.json',
+    contentType: 'application/json',
+  },
+  '/v1/indicators/1366795.metadata.json': {
+    file: 'owid/indicator-1366795-metadata.json',
+    contentType: 'application/json',
+  },
+  '/v1/indicators/1366799.metadata.json': {
+    file: 'owid/indicator-1366799-metadata.json',
+    contentType: 'application/json',
+  },
+  '/v1/indicators/1366800.metadata.json': {
+    file: 'owid/indicator-1366800-metadata.json',
+    contentType: 'application/json',
+  },
+  '/v1/indicators/1366906.metadata.json': {
+    file: 'owid/indicator-1366906-metadata.json',
+    contentType: 'application/json',
+  },
+  '/grapher/share-of-the-total-land-area-burnt-by-wildfires-each-year.csv': {
+    file: 'owid/share-of-the-total-land-area-burnt-by-wildfires-each-year.csv',
+    contentType: 'text/csv; charset=utf-8',
+  },
+  '/grapher/share-of-the-total-land-area-burnt-by-wildfires-each-year.metadata.json': {
+    file: 'owid/share-of-the-total-land-area-burnt-by-wildfires-each-year.metadata.json',
+    contentType: 'application/json',
+  },
   '/faostat/Inputs_LandUse_E_All_Data_(Normalized).zip': {
     file: 'faostat/Inputs_LandUse_E_All_Data_(Normalized).zip',
     contentType: 'application/x-zip-compressed',

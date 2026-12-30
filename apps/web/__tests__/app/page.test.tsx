@@ -110,14 +110,15 @@ describe('HomePage — topics', () => {
     );
   });
 
-  it('should place the deforestation card after global temperature, then ocean health and CO2 emissions', () => {
+  it('should place the wildfires card after deforestation, then ocean health and CO2 emissions', () => {
     render(<HomePage />);
     const hrefs = within(topics())
       .getAllByRole('link')
       .map((link) => link.getAttribute('href'));
 
     expect(hrefs.indexOf('/deforestation')).toBe(hrefs.indexOf('/global-temperature') + 1);
-    expect(hrefs.indexOf('/ocean-health')).toBe(hrefs.indexOf('/deforestation') + 1);
+    expect(hrefs.indexOf('/wildfires')).toBe(hrefs.indexOf('/deforestation') + 1);
+    expect(hrefs.indexOf('/ocean-health')).toBe(hrefs.indexOf('/wildfires') + 1);
     expect(hrefs.indexOf('/co2-emissions')).toBe(hrefs.indexOf('/ocean-health') + 1);
   });
 

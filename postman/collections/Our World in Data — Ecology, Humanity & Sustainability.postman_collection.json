@@ -3956,6 +3956,468 @@
           "description": "Perdida de cobertura arborea por causa dominante (Global Forest Watch)"
         },
         {
+          "name": "Area Burnt by Wildfires",
+          "item": [
+            {
+              "name": "Data (CSV)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                      "pm.test(\"Tiempo de respuesta < 30s\", () => pm.expect(pm.response.responseTime).to.be.below(30000));",
+                      "pm.test(\"Tiene contenido CSV\", () => pm.expect(pm.response.text()).to.include(\",\"));"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "User-Agent",
+                    "value": "Postman OWID Collection/1.0"
+                  }
+                ],
+                "url": {
+                  "raw": "{{grapher_base_url}}/annual-area-burnt-by-wildfires.csv?v=1&csvType=filtered&useColumnShortNames=true&tab=chart&country=OWID_WRL~BRA~CHN",
+                  "host": ["{{grapher_base_url}}"],
+                  "path": ["annual-area-burnt-by-wildfires.csv"],
+                  "query": [
+                    {
+                      "key": "v",
+                      "value": "1"
+                    },
+                    {
+                      "key": "csvType",
+                      "value": "filtered"
+                    },
+                    {
+                      "key": "useColumnShortNames",
+                      "value": "true"
+                    },
+                    {
+                      "key": "tab",
+                      "value": "chart"
+                    },
+                    {
+                      "key": "country",
+                      "value": "OWID_WRL~BRA~CHN"
+                    }
+                  ]
+                },
+                "description": "Datos en formato CSV del chart `annual-area-burnt-by-wildfires` (Area quemada por incendios por pais y ano (GWIS)). Se pide con `tab=chart` y `country` como la API del proyecto (World, Brasil y China como ejemplo)."
+              },
+              "response": []
+            },
+            {
+              "name": "Metadata (JSON)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                      "pm.test(\"Tiempo de respuesta < 30s\", () => pm.expect(pm.response.responseTime).to.be.below(30000));",
+                      "pm.test(\"Es JSON valido\", () => { pm.response.to.have.header(\"Content-Type\"); pm.response.json(); });"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "User-Agent",
+                    "value": "Postman OWID Collection/1.0"
+                  }
+                ],
+                "url": {
+                  "raw": "{{grapher_base_url}}/annual-area-burnt-by-wildfires.metadata.json",
+                  "host": ["{{grapher_base_url}}"],
+                  "path": ["annual-area-burnt-by-wildfires.metadata.json"]
+                },
+                "description": "Metadata (titulo, unidades, fuentes, citas) del chart `annual-area-burnt-by-wildfires`."
+              },
+              "response": []
+            }
+          ],
+          "description": "Area quemada por incendios por pais y ano (GWIS)."
+        },
+        {
+          "name": "Share of Land Burnt by Wildfires",
+          "item": [
+            {
+              "name": "Data (CSV)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                      "pm.test(\"Tiempo de respuesta < 30s\", () => pm.expect(pm.response.responseTime).to.be.below(30000));",
+                      "pm.test(\"Tiene contenido CSV\", () => pm.expect(pm.response.text()).to.include(\",\"));"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "User-Agent",
+                    "value": "Postman OWID Collection/1.0"
+                  }
+                ],
+                "url": {
+                  "raw": "{{grapher_base_url}}/share-of-the-total-land-area-burnt-by-wildfires-each-year.csv?v=1&csvType=filtered&useColumnShortNames=true&tab=chart&country=OWID_WRL~BRA~CHN",
+                  "host": ["{{grapher_base_url}}"],
+                  "path": ["share-of-the-total-land-area-burnt-by-wildfires-each-year.csv"],
+                  "query": [
+                    {
+                      "key": "v",
+                      "value": "1"
+                    },
+                    {
+                      "key": "csvType",
+                      "value": "filtered"
+                    },
+                    {
+                      "key": "useColumnShortNames",
+                      "value": "true"
+                    },
+                    {
+                      "key": "tab",
+                      "value": "chart"
+                    },
+                    {
+                      "key": "country",
+                      "value": "OWID_WRL~BRA~CHN"
+                    }
+                  ]
+                },
+                "description": "Datos en formato CSV del chart `share-of-the-total-land-area-burnt-by-wildfires-each-year` (Porcentaje del territorio quemado por pais y ano (GWIS, superficie de FAO)). Se pide con `tab=chart` y `country` como la API del proyecto (World, Brasil y China como ejemplo)."
+              },
+              "response": []
+            },
+            {
+              "name": "Metadata (JSON)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                      "pm.test(\"Tiempo de respuesta < 30s\", () => pm.expect(pm.response.responseTime).to.be.below(30000));",
+                      "pm.test(\"Es JSON valido\", () => { pm.response.to.have.header(\"Content-Type\"); pm.response.json(); });"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "User-Agent",
+                    "value": "Postman OWID Collection/1.0"
+                  }
+                ],
+                "url": {
+                  "raw": "{{grapher_base_url}}/share-of-the-total-land-area-burnt-by-wildfires-each-year.metadata.json",
+                  "host": ["{{grapher_base_url}}"],
+                  "path": [
+                    "share-of-the-total-land-area-burnt-by-wildfires-each-year.metadata.json"
+                  ]
+                },
+                "description": "Metadata (titulo, unidades, fuentes, citas) del chart `share-of-the-total-land-area-burnt-by-wildfires-each-year`."
+              },
+              "response": []
+            }
+          ],
+          "description": "Porcentaje del territorio quemado por pais y ano (GWIS, superficie de FAO)."
+        },
+        {
+          "name": "Cumulative Area Burnt by Week",
+          "item": [
+            {
+              "name": "Data (CSV)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                      "pm.test(\"Tiempo de respuesta < 30s\", () => pm.expect(pm.response.responseTime).to.be.below(30000));",
+                      "pm.test(\"Tiene contenido CSV\", () => pm.expect(pm.response.text()).to.include(\",\"));"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "User-Agent",
+                    "value": "Postman OWID Collection/1.0"
+                  }
+                ],
+                "url": {
+                  "raw": "{{grapher_base_url}}/cumulative-area-burnt-by-wildfires-by-week.csv?v=1&csvType=filtered&useColumnShortNames=true&tab=chart&country=OWID_WRL~BRA~CHN",
+                  "host": ["{{grapher_base_url}}"],
+                  "path": ["cumulative-area-burnt-by-wildfires-by-week.csv"],
+                  "query": [
+                    {
+                      "key": "v",
+                      "value": "1"
+                    },
+                    {
+                      "key": "csvType",
+                      "value": "filtered"
+                    },
+                    {
+                      "key": "useColumnShortNames",
+                      "value": "true"
+                    },
+                    {
+                      "key": "tab",
+                      "value": "chart"
+                    },
+                    {
+                      "key": "country",
+                      "value": "OWID_WRL~BRA~CHN"
+                    }
+                  ]
+                },
+                "description": "Datos en formato CSV del chart `cumulative-area-burnt-by-wildfires-by-week` (Area quemada acumulada por semana; la columna year es la semana (GWIS)). Se pide con `tab=chart` y `country` como la API del proyecto (World, Brasil y China como ejemplo)."
+              },
+              "response": []
+            },
+            {
+              "name": "Metadata (JSON)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                      "pm.test(\"Tiempo de respuesta < 30s\", () => pm.expect(pm.response.responseTime).to.be.below(30000));",
+                      "pm.test(\"Es JSON valido\", () => { pm.response.to.have.header(\"Content-Type\"); pm.response.json(); });"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "User-Agent",
+                    "value": "Postman OWID Collection/1.0"
+                  }
+                ],
+                "url": {
+                  "raw": "{{grapher_base_url}}/cumulative-area-burnt-by-wildfires-by-week.metadata.json",
+                  "host": ["{{grapher_base_url}}"],
+                  "path": ["cumulative-area-burnt-by-wildfires-by-week.metadata.json"]
+                },
+                "description": "Metadata (titulo, unidades, fuentes, citas) del chart `cumulative-area-burnt-by-wildfires-by-week`."
+              },
+              "response": []
+            }
+          ],
+          "description": "Area quemada acumulada por semana; la columna year es la semana (GWIS)."
+        },
+        {
+          "name": "Burned Area by Land Cover",
+          "item": [
+            {
+              "name": "Data (CSV)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                      "pm.test(\"Tiempo de respuesta < 30s\", () => pm.expect(pm.response.responseTime).to.be.below(30000));",
+                      "pm.test(\"Tiene contenido CSV\", () => pm.expect(pm.response.text()).to.include(\",\"));"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "User-Agent",
+                    "value": "Postman OWID Collection/1.0"
+                  }
+                ],
+                "url": {
+                  "raw": "{{grapher_base_url}}/annual-burned-area-by-landcover.csv?v=1&csvType=filtered&useColumnShortNames=true&tab=chart&country=OWID_WRL",
+                  "host": ["{{grapher_base_url}}"],
+                  "path": ["annual-burned-area-by-landcover.csv"],
+                  "query": [
+                    {
+                      "key": "v",
+                      "value": "1"
+                    },
+                    {
+                      "key": "csvType",
+                      "value": "filtered"
+                    },
+                    {
+                      "key": "useColumnShortNames",
+                      "value": "true"
+                    },
+                    {
+                      "key": "tab",
+                      "value": "chart"
+                    },
+                    {
+                      "key": "country",
+                      "value": "OWID_WRL"
+                    }
+                  ]
+                },
+                "description": "Datos en formato CSV del chart `annual-burned-area-by-landcover` (Area quemada por tipo de suelo (GWIS)). Se pide con `tab=chart` y `country` como la API del proyecto (solo World)."
+              },
+              "response": []
+            },
+            {
+              "name": "Metadata (JSON)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                      "pm.test(\"Tiempo de respuesta < 30s\", () => pm.expect(pm.response.responseTime).to.be.below(30000));",
+                      "pm.test(\"Es JSON valido\", () => { pm.response.to.have.header(\"Content-Type\"); pm.response.json(); });"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "User-Agent",
+                    "value": "Postman OWID Collection/1.0"
+                  }
+                ],
+                "url": {
+                  "raw": "{{grapher_base_url}}/annual-burned-area-by-landcover.metadata.json",
+                  "host": ["{{grapher_base_url}}"],
+                  "path": ["annual-burned-area-by-landcover.metadata.json"]
+                },
+                "description": "Metadata (titulo, unidades, fuentes, citas) del chart `annual-burned-area-by-landcover`."
+              },
+              "response": []
+            }
+          ],
+          "description": "Area quemada por tipo de suelo (GWIS)."
+        },
+        {
+          "name": "CO2 Emissions from Wildfires",
+          "item": [
+            {
+              "name": "Data (CSV)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                      "pm.test(\"Tiempo de respuesta < 30s\", () => pm.expect(pm.response.responseTime).to.be.below(30000));",
+                      "pm.test(\"Tiene contenido CSV\", () => pm.expect(pm.response.text()).to.include(\",\"));"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "User-Agent",
+                    "value": "Postman OWID Collection/1.0"
+                  }
+                ],
+                "url": {
+                  "raw": "{{grapher_base_url}}/annual-carbon-dioxide-emissions.csv?v=1&csvType=filtered&useColumnShortNames=true&tab=chart&country=OWID_WRL~BRA~CHN",
+                  "host": ["{{grapher_base_url}}"],
+                  "path": ["annual-carbon-dioxide-emissions.csv"],
+                  "query": [
+                    {
+                      "key": "v",
+                      "value": "1"
+                    },
+                    {
+                      "key": "csvType",
+                      "value": "filtered"
+                    },
+                    {
+                      "key": "useColumnShortNames",
+                      "value": "true"
+                    },
+                    {
+                      "key": "tab",
+                      "value": "chart"
+                    },
+                    {
+                      "key": "country",
+                      "value": "OWID_WRL~BRA~CHN"
+                    }
+                  ]
+                },
+                "description": "Datos en formato CSV del chart `annual-carbon-dioxide-emissions` (CO2 emitido por incendios por pais y ano (GWIS)). Se pide con `tab=chart` y `country` como la API del proyecto (World, Brasil y China como ejemplo)."
+              },
+              "response": []
+            },
+            {
+              "name": "Metadata (JSON)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                      "pm.test(\"Tiempo de respuesta < 30s\", () => pm.expect(pm.response.responseTime).to.be.below(30000));",
+                      "pm.test(\"Es JSON valido\", () => { pm.response.to.have.header(\"Content-Type\"); pm.response.json(); });"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "User-Agent",
+                    "value": "Postman OWID Collection/1.0"
+                  }
+                ],
+                "url": {
+                  "raw": "{{grapher_base_url}}/annual-carbon-dioxide-emissions.metadata.json",
+                  "host": ["{{grapher_base_url}}"],
+                  "path": ["annual-carbon-dioxide-emissions.metadata.json"]
+                },
+                "description": "Metadata (titulo, unidades, fuentes, citas) del chart `annual-carbon-dioxide-emissions`."
+              },
+              "response": []
+            }
+          ],
+          "description": "CO2 emitido por incendios por pais y ano (GWIS)."
+        },
+        {
           "name": "Living Planet Index",
           "item": [
             {

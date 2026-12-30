@@ -5,8 +5,10 @@ import {
   AIR_QUALITY_INTRO,
   PM25_EXPLANATION,
 } from '@/lib/airPollution';
+import { BURNED_CLASS_LABELS, BURNED_MEASURE_NOTES, burnedAreaMapTitle } from '@/lib/burnedArea';
 import { WASTE_INTRO } from '@/lib/wasteCopy';
 import { WATER_FOOTPRINT_HEADINGS } from '@/lib/waterFootprintHeadings';
+import { BURNED_AREA_TITLE, WILDFIRES_INTRO } from '@/lib/wildfiresCopy';
 import { ECO_CATEGORIES } from '@eco-metrics/shared';
 import type { EcoCategory } from '@eco-metrics/shared';
 
@@ -410,6 +412,26 @@ export const CATEGORY_SKELETONS: Partial<Record<EcoCategory, readonly SkeletonBl
       subtitle:
         'Tree cover loss detected by satellite each year, by dominant cause, in million hectares. It is not the same as deforestation: loss from fires and logging is often followed by regrowth.',
       follows: true,
+    },
+  ],
+  [ECO_CATEGORIES.WILDFIRES]: [
+    { kind: 'intro', text: WILDFIRES_INTRO },
+    {
+      kind: 'keyFigures',
+      // A little longer than the real sentence, whose bold figure is wider: both wrap alike.
+      lead: 'In 2025, 265.0 million hectares burned worldwide. In 2024, it was 351.0 million.',
+      details: ['The highest year since 2012 was 2015, with 444 million hectares.'],
+    },
+    {
+      kind: 'map',
+      heading: BURNED_AREA_TITLE,
+      title: burnedAreaMapTitle('share', 2025),
+      subtitle: BURNED_MEASURE_NOTES.share,
+      hasMeasureToggle: true,
+      toggleRows: 1,
+      hasYearSlider: true,
+      legendLabels: [...BURNED_CLASS_LABELS.share, 'No data'],
+      hasTableDisclosure: true,
     },
   ],
   [ECO_CATEGORIES.REFORESTATION]: [

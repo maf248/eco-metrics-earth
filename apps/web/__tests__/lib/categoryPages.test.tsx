@@ -73,7 +73,7 @@ jest.mock('next/cache', () => ({ cacheLife: jest.fn() }));
 jest.mock('@/lib/sectionFailureReporter', () => ({ reportSectionFailure: jest.fn() }));
 
 describe('CATEGORY_PAGES', () => {
-  it('should register exactly the twelve categories with live data', () => {
+  it('should register exactly the thirteen categories with live data', () => {
     expect(Object.keys(CATEGORY_PAGES).sort()).toEqual([
       'air-quality',
       'co2-emissions',
@@ -87,6 +87,7 @@ describe('CATEGORY_PAGES', () => {
       'reforestation',
       'waste-recycling',
       'water-footprint',
+      'wildfires',
     ]);
   });
 

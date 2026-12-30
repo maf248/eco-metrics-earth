@@ -135,7 +135,7 @@ The site description SHALL be defined once, as the string `Explore open data on 
 #### Scenario: Uniqueness
 
 - **WHEN** the unit test collects all category descriptions
-- **THEN** the set has 12 distinct values
+- **THEN** the set has 13 distinct values
 - **AND** none equals the shared site description
 
 #### Scenario: Placeholder descriptions are honest
@@ -227,6 +227,12 @@ The site description SHALL be defined once, as the string `Explore open data on 
 
 - **WHEN** the page title of `/reforestation/` is read
 - **THEN** it is "Reforestation Data by Country | eco-metrics earth" (49 characters) and the `<h1>` and the navigation label remain "Reforestation"
+
+#### Scenario: Wildfires metadata
+
+- **WHEN** the title and description of `/wildfires/` are read
+- **THEN** the title is `Wildfire Area Burned by Country | eco-metrics earth`
+- **AND** the description is "Wildfires by country: land burned each year since 2012, the year so far, what burns and the CO2 released. Data from GWIS via Our World in Data."
 
 ### Requirement: Placeholder category pages are not indexed
 

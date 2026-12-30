@@ -1,0 +1,20 @@
+{
+  "chart": {
+    "title": "Annual CO₂ emissions from wildfires",
+    "citation": "Global Wildfire Information System (2026)",
+    "originalChartUrl": "https://ourworldindata.org/grapher/annual-carbon-dioxide-emissions?v=1&useColumnShortNames=true",
+    "selection": ["World", "United States", "Canada", "Greece", "Brazil", "Indonesia"]
+  },
+  "columns": {
+    "co2": {
+      "titleShort": "Annual carbon dioxide emissions",
+      "unit": "tonnes",
+      "timespan": "2003-2026",
+      "owidVariableId": 1366799,
+      "shortName": "co2",
+      "lastUpdated": "2026-12-10",
+      "citationShort": "Global Wildfire Information System (2026) – with minor processing by Our World in Data"
+    }
+  },
+  "dateDownloaded": "2026-12-30"
+}

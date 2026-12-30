@@ -320,7 +320,11 @@ describe('GET /api/v1/global-temperature global series', () => {
         'Food and Agriculture Organization of the United Nations',
         ['deforestation', 'reforestation'],
       ],
+      ['Food and Agriculture Organization of the United Nations (FAO)', ['wildfires']],
       ['Global Carbon Project', ['co2-emissions']],
+      // Two datasets.
+      ['Global Wildfire Information System (GWIS)', ['wildfires']],
+      ['Global Wildfire Information System (GWIS)', ['wildfires']],
       ['Met Office Hadley Centre', ['global-temperature']],
       ['Met Office Hadley Centre', ['ocean-health']],
       ['NOAA National Centers for Environmental Information', ['ocean-health']],

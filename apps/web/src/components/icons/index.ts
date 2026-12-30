@@ -15,3 +15,4 @@ export { default as SiteLogoIcon } from './SiteLogoIcon';
 export { default as WasteRecyclingIcon } from './WasteRecyclingIcon';
 export { default as WaterFootprintIcon } from './WaterFootprintIcon';
 export { default as WarningIcon } from './WarningIcon';
+export { default as WildfiresIcon } from './WildfiresIcon';

@@ -40,6 +40,7 @@ import {
 } from '@/components/reforestation/ReforestationContent';
 import { WasteRecyclingContent } from '@/components/waste-recycling/WasteRecyclingContent';
 import { WaterFootprintContent } from '@/components/water-footprint/WaterFootprintContent';
+import { WildfiresContent, type WildfiresPayloads } from '@/components/wildfires/WildfiresContent';
 import {
   getAirEmissions,
   getLifeExpectancy,
@@ -87,6 +88,12 @@ import {
 import { reportSectionFailure } from '@/lib/sectionFailureReporter';
 import { getWasteRecycling } from '@/lib/wasteRecycling';
 import { getWaterFootprint } from '@/lib/waterFootprint';
+import {
+  getBurnedArea,
+  getBurnedAreaToDate,
+  getBurnedLandCover,
+  getWildfireEmissions,
+} from '@/lib/wildfires';
 import { ECO_CATEGORIES } from '@eco-metrics/shared';
 import type { EcoCategory } from '@eco-metrics/shared';
 
@@ -400,6 +407,20 @@ export const CATEGORY_PAGES: Partial<Record<EcoCategory, CategoryPageDefinition>
     Content: ({ states }) => (
       <div className="mt-8 w-full flex justify-center">
         <DeforestationContent states={states} />
+      </div>
+    ),
+  }),
+  // Four sections of one provider; each has its own endpoint, snapshot and state.
+  [ECO_CATEGORIES.WILDFIRES]: defineSectionedProviderCategoryPage<WildfiresPayloads>({
+    sections: {
+      burnedArea: { provider: { name: OWID_PROVIDER_NAME }, load: getBurnedArea },
+      yearToDate: { provider: { name: OWID_PROVIDER_NAME }, load: getBurnedAreaToDate },
+      landCover: { provider: { name: OWID_PROVIDER_NAME }, load: getBurnedLandCover },
+      emissions: { provider: { name: OWID_PROVIDER_NAME }, load: getWildfireEmissions },
+    },
+    Content: ({ states }) => (
+      <div className="mt-8 w-full flex justify-center">
+        <WildfiresContent states={states} />
       </div>
     ),
   }),
