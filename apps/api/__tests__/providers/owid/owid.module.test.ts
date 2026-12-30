@@ -47,10 +47,19 @@ describe('OwidModule', () => {
       .compile();
 
     const cache = moduleRef.get<Cache>(CACHE_MANAGER);
-    await cache.set('ttl-test', 'value');
-    expect(await cache.get('ttl-test')).toBe('value');
+    // A fixed clock: the system one can step back, which keeps an expired value alive.
+    const start = Date.now();
+    const now = jest.spyOn(Date, 'now').mockReturnValue(start);
 
-    await new Promise((resolve) => setTimeout(resolve, 150));
-    expect(await cache.get('ttl-test')).toBeUndefined();
+    try {
+      await cache.set('ttl-test', 'value');
+      now.mockReturnValue(start + 99);
+      expect(await cache.get('ttl-test')).toBe('value');
+
+      now.mockReturnValue(start + 101);
+      expect(await cache.get('ttl-test')).toBeUndefined();
+    } finally {
+      now.mockRestore();
+    }
   });
 });
