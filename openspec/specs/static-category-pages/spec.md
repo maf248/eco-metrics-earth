@@ -2,7 +2,7 @@
 
 ## Purpose
 
-The 12 eco-category pages under `[category]` are served from cache and refreshed in the background. Categories in the category page registry are generated on their first request, so the build never depends on the BFF; the rest are pre-rendered with their "coming soon" placeholder. Unknown slugs get a real 404 with the complete not-found page, except percent-encoded unknown slugs and valid categories in another case.
+The eco-category pages under `[category]` are served from cache and refreshed in the background. Categories in the category page registry are generated on their first request, so the build never depends on the BFF; the rest are pre-rendered with their "coming soon" placeholder. Unknown slugs get a real 404 with the complete not-found page, except percent-encoded unknown slugs and valid categories in another case.
 
 ## Requirements
 
