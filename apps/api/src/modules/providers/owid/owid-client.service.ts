@@ -5,6 +5,7 @@ import type { Cache } from 'cache-manager';
 import type { MetricSeries } from '@eco-metrics/shared';
 
 import { OutboundHttpClient } from '../../../common/http/outbound-http-client.service';
+import { isRecord } from '../../../common/validation/type-guards';
 import { AppConfigService } from '../../../config/app-config.service';
 
 import { OwidClientError, OwidInvalidParameterError, OwidParseError } from './owid-errors';
@@ -309,6 +310,26 @@ function parseIndicatorMetadata(data: unknown): OwidIndicatorMetadata {
   };
 }
 
+/** Reads the current indicator id of every column from a chart's metadata. */
+function parseGrapherIndicatorIds(data: unknown): Record<string, number> {
+  const columns = isRecord(data) ? data.columns : undefined;
+  if (!isRecord(columns) || Object.keys(columns).length === 0) {
+    throw new OwidParseError('Malformed chart metadata response: missing or empty columns object.');
+  }
+
+  return Object.fromEntries(
+    Object.entries(columns).map(([column, entry]) => {
+      const id = isRecord(entry) ? entry.owidVariableId : undefined;
+      if (typeof id !== 'number' || !Number.isInteger(id) || id <= 0) {
+        throw new OwidParseError(
+          `Malformed chart metadata response: column "${column}" has no valid indicator id.`,
+        );
+      }
+      return [column, id];
+    }),
+  );
+}
+
 // Sorted and de-duplicated so equivalent selections share one cache entry and
 // one request; an empty list means no country filter, same as omitting it.
 function normalizeCountries(country: string[] | undefined): string[] {
@@ -379,6 +400,30 @@ export class OwidClient {
     });
 
     return structuredClone(payload);
+  }
+
+  /**
+   * The current indicator id of every column of a chart, by column short name. For datasets that
+   * OWID republishes under new ids at each update: a pinned id would keep answering with the
+   * version it was written for. Pass the id to {@link getIndicatorMetadata}.
+   */
+  async getGrapherIndicatorIds(slug: string): Promise<Record<string, number>> {
+    validateSlug(slug);
+
+    const key = `owid:grapher-indicators:${slug}`;
+    const url = `${this.appConfig.owidGrapherBaseUrl}/${slug}.metadata.json?v=1&useColumnShortNames=true`;
+
+    try {
+      const ids = await this.cache.wrap<Record<string, number>>(key, async () =>
+        parseGrapherIndicatorIds(await this.fetchJson(url, `chart "${slug}" metadata`)),
+      );
+      return { ...ids };
+    } catch (error) {
+      if (error instanceof OwidClientError) {
+        throw error.withContext(`OWID chart "${slug}"`);
+      }
+      throw error;
+    }
   }
 
   async getGrapherSeries(

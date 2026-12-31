@@ -4,6 +4,7 @@ export const ECO_CATEGORIES = {
   ENDANGERED_SPECIES: 'endangered-species',
   GLOBAL_TEMPERATURE: 'global-temperature',
   DEFORESTATION: 'deforestation',
+  WILDFIRES: 'wildfires',
   OCEAN_HEALTH: 'ocean-health',
   CO2_EMISSIONS: 'co2-emissions',
   REFORESTATION: 'reforestation',

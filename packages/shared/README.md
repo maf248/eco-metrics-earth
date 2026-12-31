@@ -17,7 +17,7 @@ export type ApiResponse<T> =
 
 ### `EcoCategory` / `ECO_CATEGORIES`
 
-String union type and const map for the twelve ecological categories.
+String union type and const map for the thirteen ecological categories.
 
 ```typescript
 const ECO_CATEGORIES = {
@@ -26,6 +26,7 @@ const ECO_CATEGORIES = {
   ENDANGERED_SPECIES: 'endangered-species',
   GLOBAL_TEMPERATURE: 'global-temperature',
   DEFORESTATION: 'deforestation',
+  WILDFIRES: 'wildfires',
   OCEAN_HEALTH: 'ocean-health',
   CO2_EMISSIONS: 'co2-emissions',
   REFORESTATION: 'reforestation',
@@ -117,6 +118,24 @@ interface ForestAreaEntity extends CountryEntity {
 }
 
 type TreeCoverLossEntity = CountryEntity & Record<TreeCoverLossDriverId, (number | null)[]>;
+```
+
+### `BurnedAreaData` / `BurnedAreaToDateData` / `BurnedLandCoverData` / `WildfireEmissionsData`
+
+Wire types of the wildfires endpoints (`GET /api/v1/wildfires/burned-area`, `/year-to-date`,
+`/land-cover` and `/emissions`). The yearly payloads are year-aligned (index `i` is `startYear + i`)
+and end at the last complete year. `year-to-date` carries four cumulative curves of `WILDFIRE_WEEKS`
+(52) values per place, where index `i` is week `i + 1`: the latest year, the year before, and the
+lowest and highest of the earlier years. `BURNED_LAND_COVER_IDS` fixes the order of the types of
+land. `null` means no value, never zero.
+
+```typescript
+interface BurnedAreaToDateEntity extends CountryEntity {
+  current: (number | null)[]; // hectares since January 1, `null` after `lastWeek`
+  previous: (number | null)[];
+  low: (number | null)[];
+  high: (number | null)[];
+}
 ```
 
 ### `RedListData` / `LivingPlanetIndexData` / `ThreatenedByCountryData`

@@ -189,6 +189,13 @@ test.describe('Client navigation between categories', () => {
         content: 'echart',
       },
       {
+        name: 'Wildfires',
+        slug: 'wildfires',
+        skeleton: 'chart-skeleton',
+        // The map is below the fold on phones, so its card may still hold the placeholder.
+        content: /^(echart|chart-skeleton)$/,
+      },
+      {
         name: 'Ocean Health',
         slug: 'ocean-health',
         skeleton: 'chart-skeleton',

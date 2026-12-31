@@ -1,0 +1,58 @@
+{
+  "chart": {
+    "title": "Wildfire area burned by land cover type",
+    "subtitle": "Total area of land that was burned as a result of wildfires each year. This captures all vegetation burning of a certain size; some planned and agricultural burns are captured, however a lot of cropland burning is too small-scale to detect with satellites.",
+    "note": "For these historical estimates, we rely on data based on the NASA MCD64 MODIS sensor, which, according to the data provider, might underestimate burnt areas and fire occurrences.",
+    "citation": "Global Wildfire Information System (2026)",
+    "originalChartUrl": "https://ourworldindata.org/grapher/annual-burned-area-by-landcover?v=1&useColumnShortNames=true",
+    "selection": ["World", "North America", "Africa", "Europe", "South America", "Oceania"]
+  },
+  "columns": {
+    "other": {
+      "titleShort": "Yearly burned area in other land types",
+      "unit": "hectares",
+      "timespan": "2002-2025",
+      "owidVariableId": 1366737,
+      "shortName": "other",
+      "lastUpdated": "2026-12-10",
+      "citationShort": "Global Wildfire Information System (2026) – with minor processing by Our World in Data"
+    },
+    "croplands": {
+      "titleShort": "Yearly burned area in croplands",
+      "unit": "hectares",
+      "timespan": "2002-2025",
+      "owidVariableId": 1366735,
+      "shortName": "croplands",
+      "lastUpdated": "2026-12-10",
+      "citationShort": "Global Wildfire Information System (2026) – with minor processing by Our World in Data"
+    },
+    "forest": {
+      "titleShort": "Yearly burned area in forests",
+      "unit": "hectares",
+      "timespan": "2002-2025",
+      "owidVariableId": 1366730,
+      "shortName": "forest",
+      "lastUpdated": "2026-12-10",
+      "citationShort": "Global Wildfire Information System (2026) – with minor processing by Our World in Data"
+    },
+    "savannas": {
+      "titleShort": "Yearly burned area in savannas",
+      "unit": "hectares",
+      "timespan": "2002-2025",
+      "owidVariableId": 1366734,
+      "shortName": "savannas",
+      "lastUpdated": "2026-12-10",
+      "citationShort": "Global Wildfire Information System (2026) – with minor processing by Our World in Data"
+    },
+    "shrublands_grasslands": {
+      "titleShort": "Yearly burned area in shrublands and grasslands",
+      "unit": "hectares",
+      "timespan": "2002-2025",
+      "owidVariableId": 1366733,
+      "shortName": "shrublands_grasslands",
+      "lastUpdated": "2026-12-10",
+      "citationShort": "Global Wildfire Information System (2026) – with minor processing by Our World in Data"
+    }
+  },
+  "dateDownloaded": "2026-12-30"
+}

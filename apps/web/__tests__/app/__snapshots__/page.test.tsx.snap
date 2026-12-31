@@ -833,6 +833,506 @@ exports[`HomePage snapshots should match the full page snapshot 1`] = `
                 <svg
                   aria-hidden="true"
                   class="h-full w-full drop-shadow-icon-sm"
+                  viewBox="0 0 1024 1024"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M512 512m-512 0a512 512 0 1 0 1024 0 512 512 0 1 0-1024 0Z"
+                    fill="#9AF4EF"
+                  />
+                  <path
+                    d="M439.07 195.68c-5.98 0-11.63 1.18-17.04 2.88-17.15-24.65-45.6-40.86-77.91-40.86s-60.76 16.21-77.91 40.86c-5.41-1.71-11.06-2.88-17.04-2.88-31.46 0-56.97 25.51-56.97 56.97H496.04c0-31.46-25.51-56.97-56.97-56.97z"
+                    fill="#FFFFFF"
+                  />
+                  <path
+                    d="M721.37 218.7c-3.8 0-7.4 0.75-10.84 1.83-10.91-15.69-29.01-26.0-49.57-26.0-20.56 0-38.66 10.31-49.57 26.0-3.44-1.09-7.04-1.83-10.84-1.83-20.02 0-36.24 16.23-36.24 36.24h193.31c0-20.02-16.23-36.24-36.24-36.24z"
+                    fill="#FFFFFF"
+                  />
+                  <path
+                    d="M413.12 132.31c0-22.19 17.99-40.18 40.18-40.18 3.35 0 6.55 0.53 9.66 1.3 10.48-11.32 25.35-18.52 42-18.52 31.7 0 57.4 25.7 57.4 57.4h-149.25z"
+                    fill="#FFFFFF"
+                  />
+                  <path
+                    d="M619.74 140.31c0-13.45-10.89-24.35-24.31-24.35-2.03 0-3.96 0.32-5.85 0.79-6.34-6.86-15.34-11.23-25.42-11.23-19.18 0-34.74 15.57-34.74 34.79h90.31z"
+                    fill="#FFFFFF"
+                  />
+                  <path
+                    d="M720 194.54c0-15.6 12.63-28.25 28.21-28.25 2.35 0 4.6 0.37 6.78 0.92 7.36-7.96 17.8-13.02 29.48-13.02 22.26 0 40.3 18.07 40.3 40.36H720z"
+                    fill="#FFFFFF"
+                  />
+                  <path
+                    d="M0.06 514.29C1.3 796.0 230.0 1024 512 1024s510.7-228.0 511.94-509.71H0.06z"
+                    fill="#E0AE72"
+                  />
+                  <path
+                    d="M74.14 777.37C193.33 769.14 353.24 871 496 871c283.6 0 321.33-105.69 460.84-105.69 42.28-74.1 66.7-159.7 67.1-251.02H0.06c0.42 96.3 27.45 186.3 74.08 263.09z"
+                    fill="#CF9659"
+                  />
+                  <path
+                    d="M56.85 746.44c121.94-5.09 346.91-16.21 515.42 8.77 142.67 21.14 302.39 0.22 404.09-28.21 30.06-64.75 47.24-136.69 47.57-212.71H0.06c0.37 83.66 20.86 162.54 56.79 232.16z"
+                    fill="#B97F49"
+                  />
+                  <path
+                    d="M24.73 668.92c77.94 41.92 206.56 53.85 359.27 37.86 166.67-17.45 334.73-20.35 456.03-10.9 66.95 5.22 117.97 1.72 150.33-2.45 21.25-55.74 33.3-116 33.58-179.14H0.06a510.42 510.42 0 0 0 24.67 154.64z"
+                    fill="#A06B3E"
+                  />
+                  <g>
+                    <path
+                      d="M216 534L217.14 552.2Q215.05 560 206.5 562.6Q219.8 563.12 226.45 560.52Q235 566.24 243.55 560.52Q250.2 563.12 263.5 562.6Q254.95 560 252.86 552.2L254 534Z"
+                      fill="#805F59"
+                    />
+                    <path
+                      d="M241.65 534L240.7 561.56Q250.2 563.12 263.5 562.6Q254.95 560 252.86 552.2L254 534Z"
+                      fill="#6A4B45"
+                    />
+                    <ellipse
+                      cx="235"
+                      cy="534"
+                      fill="#F2CF9B"
+                      rx="19"
+                      ry="6.84"
+                    />
+                    <ellipse
+                      cx="235"
+                      cy="534"
+                      fill="none"
+                      rx="12.92"
+                      ry="4.65"
+                      stroke="#C08A57"
+                      stroke-width="1.9"
+                    />
+                    <ellipse
+                      cx="235"
+                      cy="534"
+                      fill="#C08A57"
+                      rx="6.08"
+                      ry="2.19"
+                    />
+                  </g>
+                  <g>
+                    <path
+                      d="M420 534L421.2 553.6Q419 562 410 564.8Q424 565.36 431 562.56Q440 568.72 449 562.56Q456 565.36 470 564.8Q461 562 458.8 553.6L460 534Z"
+                      fill="#805F59"
+                    />
+                    <path
+                      d="M447 534L446 563.68Q456 565.36 470 564.8Q461 562 458.8 553.6L460 534Z"
+                      fill="#6A4B45"
+                    />
+                    <ellipse
+                      cx="440"
+                      cy="534"
+                      fill="#F2CF9B"
+                      rx="20"
+                      ry="7.2"
+                    />
+                    <ellipse
+                      cx="440"
+                      cy="534"
+                      fill="none"
+                      rx="13.6"
+                      ry="4.9"
+                      stroke="#C08A57"
+                      stroke-width="2"
+                    />
+                    <ellipse
+                      cx="440"
+                      cy="534"
+                      fill="#C08A57"
+                      rx="6.4"
+                      ry="2.3"
+                    />
+                  </g>
+                  <g>
+                    <path
+                      d="M630 534L631.2 553.6Q629 562 620 564.8Q634 565.36 641 562.56Q650 568.72 659 562.56Q666 565.36 680 564.8Q671 562 668.8 553.6L670 534Z"
+                      fill="#805F59"
+                    />
+                    <path
+                      d="M657 534L656 563.68Q666 565.36 680 564.8Q671 562 668.8 553.6L670 534Z"
+                      fill="#6A4B45"
+                    />
+                    <ellipse
+                      cx="650"
+                      cy="534"
+                      fill="#F2CF9B"
+                      rx="20"
+                      ry="7.2"
+                    />
+                    <ellipse
+                      cx="650"
+                      cy="534"
+                      fill="none"
+                      rx="13.6"
+                      ry="4.9"
+                      stroke="#C08A57"
+                      stroke-width="2"
+                    />
+                    <ellipse
+                      cx="650"
+                      cy="534"
+                      fill="#C08A57"
+                      rx="6.4"
+                      ry="2.3"
+                    />
+                  </g>
+                  <g>
+                    <path
+                      d="M107 543L108.38 565.4Q105.85 575 95.5 578.2Q111.6 578.84 119.65 575.64Q130 582.68 140.35 575.64Q148.4 578.84 164.5 578.2Q154.15 575 151.62 565.4L153 543Z"
+                      fill="#805F59"
+                    />
+                    <path
+                      d="M138.05 543L136.9 576.92Q148.4 578.84 164.5 578.2Q154.15 575 151.62 565.4L153 543Z"
+                      fill="#6A4B45"
+                    />
+                    <ellipse
+                      cx="130"
+                      cy="543"
+                      fill="#F2CF9B"
+                      rx="23"
+                      ry="8.28"
+                    />
+                    <ellipse
+                      cx="130"
+                      cy="543"
+                      fill="none"
+                      rx="15.64"
+                      ry="5.63"
+                      stroke="#C08A57"
+                      stroke-width="2.3"
+                    />
+                    <ellipse
+                      cx="130"
+                      cy="543"
+                      fill="#C08A57"
+                      rx="7.36"
+                      ry="2.65"
+                    />
+                  </g>
+                  <g>
+                    <path
+                      d="M722 548L723.38 570.4Q720.85 580 710.5 583.2Q726.6 583.84 734.65 580.64Q745 587.68 755.35 580.64Q763.4 583.84 779.5 583.2Q769.15 580 766.62 570.4L768 548Z"
+                      fill="#805F59"
+                    />
+                    <path
+                      d="M753.05 548L751.9 581.92Q763.4 583.84 779.5 583.2Q769.15 580 766.62 570.4L768 548Z"
+                      fill="#6A4B45"
+                    />
+                    <ellipse
+                      cx="745"
+                      cy="548"
+                      fill="#F2CF9B"
+                      rx="23"
+                      ry="8.28"
+                    />
+                    <ellipse
+                      cx="745"
+                      cy="548"
+                      fill="none"
+                      rx="15.64"
+                      ry="5.63"
+                      stroke="#C08A57"
+                      stroke-width="2.3"
+                    />
+                    <ellipse
+                      cx="745"
+                      cy="548"
+                      fill="#C08A57"
+                      rx="7.36"
+                      ry="2.65"
+                    />
+                  </g>
+                  <g>
+                    <path
+                      d="M520 547L521.5 571.5Q518.75 582 507.5 585.5Q525 586.2 533.75 582.7Q545 590.4 556.25 582.7Q565 586.2 582.5 585.5Q571.25 582 568.5 571.5L570 547Z"
+                      fill="#805F59"
+                    />
+                    <path
+                      d="M553.75 547L552.5 584.1Q565 586.2 582.5 585.5Q571.25 582 568.5 571.5L570 547Z"
+                      fill="#6A4B45"
+                    />
+                    <ellipse
+                      cx="545"
+                      cy="547"
+                      fill="#F2CF9B"
+                      rx="25"
+                      ry="9"
+                    />
+                    <ellipse
+                      cx="545"
+                      cy="547"
+                      fill="none"
+                      rx="17"
+                      ry="6.12"
+                      stroke="#C08A57"
+                      stroke-width="2.5"
+                    />
+                    <ellipse
+                      cx="545"
+                      cy="547"
+                      fill="#C08A57"
+                      rx="8"
+                      ry="2.88"
+                    />
+                  </g>
+                  <g>
+                    <path
+                      d="M308 552L309.62 578.6Q306.65 590 294.5 593.8Q313.4 594.56 322.85 590.76Q335 599.12 347.15 590.76Q356.6 594.56 375.5 593.8Q363.35 590 360.38 578.6L362 552Z"
+                      fill="#805F59"
+                    />
+                    <path
+                      d="M344.45 552L343.1 592.28Q356.6 594.56 375.5 593.8Q363.35 590 360.38 578.6L362 552Z"
+                      fill="#6A4B45"
+                    />
+                    <ellipse
+                      cx="335"
+                      cy="552"
+                      fill="#F2CF9B"
+                      rx="27"
+                      ry="9.72"
+                    />
+                    <ellipse
+                      cx="335"
+                      cy="552"
+                      fill="none"
+                      rx="18.36"
+                      ry="6.61"
+                      stroke="#C08A57"
+                      stroke-width="2.7"
+                    />
+                    <ellipse
+                      cx="335"
+                      cy="552"
+                      fill="#C08A57"
+                      rx="8.64"
+                      ry="3.11"
+                    />
+                  </g>
+                  <g>
+                    <path
+                      d="M155 590L157.1 625Q153.25 640 137.5 645Q162 646 174.25 641Q190 652 205.75 641Q218 646 242.5 645Q226.75 640 222.9 625L225 590Z"
+                      fill="#805F59"
+                    />
+                    <path
+                      d="M202.25 590L200.5 643Q218 646 242.5 645Q226.75 640 222.9 625L225 590Z"
+                      fill="#6A4B45"
+                    />
+                    <ellipse
+                      cx="190"
+                      cy="590"
+                      fill="#F2CF9B"
+                      rx="35"
+                      ry="12.6"
+                    />
+                    <ellipse
+                      cx="190"
+                      cy="590"
+                      fill="none"
+                      rx="23.8"
+                      ry="8.57"
+                      stroke="#C08A57"
+                      stroke-width="3.5"
+                    />
+                    <ellipse
+                      cx="190"
+                      cy="590"
+                      fill="#C08A57"
+                      rx="11.2"
+                      ry="4.03"
+                    />
+                  </g>
+                  <g>
+                    <path
+                      d="M576 592L578.04 625.6Q574.3 640 559 644.8Q582.8 645.76 594.7 640.96Q610 651.52 625.3 640.96Q637.2 645.76 661 644.8Q645.7 640 641.96 625.6L644 592Z"
+                      fill="#805F59"
+                    />
+                    <path
+                      d="M621.9 592L620.2 642.88Q637.2 645.76 661 644.8Q645.7 640 641.96 625.6L644 592Z"
+                      fill="#6A4B45"
+                    />
+                    <ellipse
+                      cx="610"
+                      cy="592"
+                      fill="#F2CF9B"
+                      rx="34"
+                      ry="12.24"
+                    />
+                    <ellipse
+                      cx="610"
+                      cy="592"
+                      fill="none"
+                      rx="23.12"
+                      ry="8.32"
+                      stroke="#C08A57"
+                      stroke-width="3.4"
+                    />
+                    <ellipse
+                      cx="610"
+                      cy="592"
+                      fill="#C08A57"
+                      rx="10.88"
+                      ry="3.92"
+                    />
+                  </g>
+                  <g>
+                    <path
+                      d="M391 599L393.34 638.2Q389.05 655 371.5 660.6Q398.8 661.72 412.45 656.12Q430 668.44 447.55 656.12Q461.2 661.72 488.5 660.6Q470.95 655 466.66 638.2L469 599Z"
+                      fill="#805F59"
+                    />
+                    <path
+                      d="M443.65 599L441.7 658.36Q461.2 661.72 488.5 660.6Q470.95 655 466.66 638.2L469 599Z"
+                      fill="#6A4B45"
+                    />
+                    <ellipse
+                      cx="430"
+                      cy="599"
+                      fill="#F2CF9B"
+                      rx="39"
+                      ry="14.04"
+                    />
+                    <ellipse
+                      cx="430"
+                      cy="599"
+                      fill="none"
+                      rx="26.52"
+                      ry="9.55"
+                      stroke="#C08A57"
+                      stroke-width="3.9"
+                    />
+                    <ellipse
+                      cx="430"
+                      cy="599"
+                      fill="#C08A57"
+                      rx="12.48"
+                      ry="4.49"
+                    />
+                  </g>
+                  <g
+                    transform="translate(542.8 251.6) scale(0.6)"
+                  >
+                    <path
+                      d="M668.75 369.37c2.04-8.13 3.25-16.6 3.25-25.37 0-57.44-46.56-104-104-104-6.03 0-11.91 0.62-17.66 1.61-18.19-11.1-39.48-17.61-62.34-17.61-66.27 0-120 53.73-120 120 0 2.97 0.23 5.89 0.44 8.81C338.4 386.7 320 431.15 320 480c0 106.04 85.96 192 192 192s192-85.96 192-192c0-41.24-13.12-79.34-35.25-110.63z"
+                      fill="#34BE71"
+                    />
+                    <path
+                      d="M668.75 369.37c2.04-8.13 3.25-16.6 3.25-25.37 0-57.44-46.56-104-104-104-6.03 0-11.91 0.62-17.66 1.61-18.19-11.1-39.48-17.61-62.34-17.61-49.31 0-91.63 29.76-110.08 72.28C399.29 271.65 430.87 256 466.19 256c22.21 0 42.89 6.28 60.56 16.98 5.59-0.95 11.29-1.55 17.15-1.55 55.79 0 101.02 44.9 101.02 100.29 0 8.45-1.17 16.62-3.15 24.46C663.26 426.35 676 463.09 676 502.86c0 58.51-27.41 110.59-70.1 144.52C664.41 614.48 704 551.9 704 480c0-41.24-13.12-79.34-35.25-110.63zM350.06 380.21c-0.06-0.88-0.07-1.77-0.13-2.65-2.05 3.23-3.94 6.55-5.8 9.9 1.96-2.43 3.85-4.92 5.93-7.25z"
+                      fill="#52C883"
+                    />
+                    <path
+                      d="M529.33 814.67H496l8-337.67h8.67z"
+                      fill="#805F59"
+                    />
+                    <path
+                      d="M507 607.29l-75-61-9 5 84 75zM512 533.39L461.11 492l-6.11 3.39 57 50.89zM512 575.29l75-61 9 5-84 75z"
+                      fill="#805F59"
+                    />
+                  </g>
+                  <g>
+                    <path
+                      d="M177.5 685L183.95 790Q172.12 835 123.75 850Q199 853 236.62 838Q285 871 333.38 838Q371 853 446.25 850Q397.88 835 386.05 790L392.5 685Z"
+                      fill="#805F59"
+                    />
+                    <path
+                      d="M322.62 685L317.25 844Q371 853 446.25 850Q397.88 835 386.05 790L392.5 685Z"
+                      fill="#6A4B45"
+                    />
+                    <ellipse
+                      cx="285"
+                      cy="685"
+                      fill="#F2CF9B"
+                      rx="107.5"
+                      ry="38.7"
+                    />
+                    <ellipse
+                      cx="285"
+                      cy="685"
+                      fill="none"
+                      rx="73.1"
+                      ry="26.32"
+                      stroke="#C08A57"
+                      stroke-width="10.75"
+                    />
+                    <ellipse
+                      cx="285"
+                      cy="685"
+                      fill="#C08A57"
+                      rx="34.4"
+                      ry="12.38"
+                    />
+                  </g>
+                  <g>
+                    <path
+                      d="M465 685L473.1 821.5Q458.25 880 397.5 899.5Q492 903.4 539.25 883.9Q600 926.8 660.75 883.9Q708 903.4 802.5 899.5Q741.75 880 726.9 821.5L735 685Z"
+                      fill="#805F59"
+                    />
+                    <path
+                      d="M647.25 685L640.5 891.7Q708 903.4 802.5 899.5Q741.75 880 726.9 821.5L735 685Z"
+                      fill="#6A4B45"
+                    />
+                    <ellipse
+                      cx="600"
+                      cy="685"
+                      fill="#F2CF9B"
+                      rx="135"
+                      ry="48.6"
+                    />
+                    <ellipse
+                      cx="600"
+                      cy="685"
+                      fill="none"
+                      rx="91.8"
+                      ry="33.05"
+                      stroke="#C08A57"
+                      stroke-width="13.5"
+                    />
+                    <ellipse
+                      cx="600"
+                      cy="685"
+                      fill="#C08A57"
+                      rx="43.2"
+                      ry="15.55"
+                    />
+                  </g>
+                </svg>
+              </div>
+              <h3
+                class="text-lg font-semibold text-fg"
+              >
+                Forest Area & Tree Cover Loss by Country
+              </h3>
+            </div>
+            <p
+              class="mt-4 grow text-fg-body"
+            >
+              How much forest each country has lost or gained since 1990, and what causes tree cover loss.
+            </p>
+            <p
+              class="mt-4"
+            >
+              <a
+                class="font-medium text-accent underline underline-offset-4 after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none group-hover:text-accent-hover"
+                href="/deforestation"
+              >
+                Explore Deforestation
+                <span
+                  aria-hidden="true"
+                >
+                   →
+                </span>
+              </a>
+            </p>
+          </li>
+          <li
+            class="group relative flex flex-col rounded-2xl border border-line-strong bg-surface-card p-5 transition-colors duration-150 hover:bg-hover has-focus-visible:ring-2 has-focus-visible:ring-focus-ring has-focus-visible:ring-offset-2 ring-offset-focus-offset sm:p-6"
+          >
+            <div
+              class="flex items-center gap-4"
+            >
+              <div
+                class="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-well p-2.5"
+              >
+                <svg
+                  aria-hidden="true"
+                  class="h-full w-full drop-shadow-icon-sm"
                   viewBox="0 0 64 64"
                   xmlns="http://www.w3.org/2000/svg"
                 >
@@ -955,22 +1455,22 @@ exports[`HomePage snapshots should match the full page snapshot 1`] = `
               <h3
                 class="text-lg font-semibold text-fg"
               >
-                Forest Area & Tree Cover Loss by Country
+                Wildfire Area Burned by Country
               </h3>
             </div>
             <p
               class="mt-4 grow text-fg-body"
             >
-              How much forest each country has lost or gained since 1990, and what causes tree cover loss.
+              How much land burns each year in every country, how this year compares, what burns and how much CO2 it releases.
             </p>
             <p
               class="mt-4"
             >
               <a
                 class="font-medium text-accent underline underline-offset-4 after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none group-hover:text-accent-hover"
-                href="/deforestation"
+                href="/wildfires"
               >
-                Explore Deforestation
+                Explore Wildfires
                 <span
                   aria-hidden="true"
                 >

@@ -2,8 +2,8 @@ import { ECO_CATEGORIES } from '../../src/lib/eco-category';
 import type { EcoCategory } from '../../src/lib/eco-category';
 
 describe('ECO_CATEGORIES', () => {
-  it('should have exactly 12 entries', () => {
-    expect(Object.keys(ECO_CATEGORIES)).toHaveLength(12);
+  it('should have exactly 13 entries', () => {
+    expect(Object.keys(ECO_CATEGORIES)).toHaveLength(13);
   });
 
   it('should contain all original category values', () => {
@@ -24,6 +24,11 @@ describe('ECO_CATEGORIES', () => {
     expect(values).toContain('plastic-pollution');
     expect(values).toContain('energy-sources');
     expect(values).toContain('water-footprint');
+  });
+
+  it('should place wildfires right after deforestation in the navigation order', () => {
+    const values = Object.values(ECO_CATEGORIES);
+    expect(values.indexOf('wildfires')).toBe(values.indexOf('deforestation') + 1);
   });
 });
 

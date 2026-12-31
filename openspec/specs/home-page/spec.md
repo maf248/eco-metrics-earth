@@ -66,7 +66,7 @@ through that single link.
 #### Scenario: Only live categories have a card
 
 - **WHEN** the home page is rendered
-- **THEN** it has one card for each of `air-quality`, `waste-recycling`, `endangered-species`, `global-temperature`, `deforestation`, `ocean-health`, `co2-emissions`, `reforestation`, `glacier-melting`, `plastic-pollution`, `energy-sources` and `water-footprint`, in that order
+- **THEN** it has one card for each of `air-quality`, `waste-recycling`, `endangered-species`, `global-temperature`, `deforestation`, `wildfires`, `ocean-health`, `co2-emissions`, `reforestation`, `glacier-melting`, `plastic-pollution`, `energy-sources` and `water-footprint`, in that order
 - **AND** no card or link for any placeholder category inside the page content
 
 #### Scenario: Card content and link
@@ -104,6 +104,11 @@ through that single link.
 - **GIVEN** a category gains live data and its card description
 - **WHEN** the home page is rendered
 - **THEN** its card appears at its position in the navigation order, with no change to the home page itself
+
+#### Scenario: Wildfires card
+
+- **WHEN** the card of `wildfires` is read
+- **THEN** it has an `<h3>` with `Wildfire Area Burned by Country`, the summary "How much land burns each year in every country, how this year compares, what burns and how much CO2 it releases." (at most 120 characters) and a link named `Explore Wildfires` to `/wildfires/`
 
 ### Requirement: Live categories come from configuration
 

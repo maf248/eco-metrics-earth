@@ -25,6 +25,7 @@ import { OwidModule } from '../modules/providers/owid/owid.module';
 import { ReforestationModule } from '../modules/reforestation/reforestation.module';
 import { WasteRecyclingModule } from '../modules/waste-recycling/waste-recycling.module';
 import { WaterFootprintModule } from '../modules/water-footprint/water-footprint.module';
+import { WildfiresModule } from '../modules/wildfires/wildfires.module';
 
 @Module({
   imports: [
@@ -54,6 +55,7 @@ import { WaterFootprintModule } from '../modules/water-footprint/water-footprint
     EnergySourcesModule,
     OceanHealthModule,
     DeforestationModule,
+    WildfiresModule,
     EndangeredSpeciesModule,
     AirQualityModule,
     GlacierMeltingModule,

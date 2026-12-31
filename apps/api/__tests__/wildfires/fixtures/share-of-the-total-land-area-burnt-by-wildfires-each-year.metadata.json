@@ -1,0 +1,20 @@
+{
+  "chart": {
+    "title": "Share of the total land area burnt by wildfires each year",
+    "citation": "Global Wildfire Information System (2026); Food and Agriculture Organization of the United Nations (2026)",
+    "originalChartUrl": "https://ourworldindata.org/grapher/share-of-the-total-land-area-burnt-by-wildfires-each-year?v=1&useColumnShortNames=true",
+    "selection": ["Africa", "Oceania", "South America", "Asia", "Europe", "North America"]
+  },
+  "columns": {
+    "share_area_ha": {
+      "titleShort": "Annual share of the total land area burnt by wildfires",
+      "unit": "%",
+      "timespan": "2012-2026",
+      "owidVariableId": 1366800,
+      "shortName": "share_area_ha",
+      "lastUpdated": "2026-12-10",
+      "citationShort": "Global Wildfire Information System (2026); Food and Agriculture Organization of the United Nations (2026) – with minor processing by Our World in Data"
+    }
+  },
+  "dateDownloaded": "2026-12-30"
+}

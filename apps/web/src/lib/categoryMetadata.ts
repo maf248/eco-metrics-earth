@@ -23,6 +23,8 @@ export const CATEGORY_DESCRIPTIONS: Record<EcoCategory, string> = {
     'Endangered species: IUCN Red List counts by group, the Living Planet Index and threatened species by country. Data from GBIF, Our World in Data and World Bank.',
   deforestation:
     'Forest area by country since 1990, a map and ranking of forest change, and tree cover loss by cause. Data from FAO, Global Forest Watch and Our World in Data.',
+  wildfires:
+    'Wildfires by country: land burned each year since 2012, the year so far, what burns and the CO2 released. Data from GWIS via Our World in Data.',
   'ocean-health':
     'Ocean health data: daily sea surface temperature and its record, ocean heat content, sea level and ocean pH. Data from Copernicus, NOAA and Our World in Data.',
   reforestation:
@@ -52,6 +54,7 @@ const METADATA_TITLE_OVERRIDES: Partial<Record<EcoCategory, string>> = {
   'plastic-pollution': 'Plastic Pollution & Ocean Plastic Data',
   'energy-sources': 'Electricity Mix by Country',
   deforestation: 'Forest Area & Tree Cover Loss by Country',
+  wildfires: 'Wildfire Area Burned by Country',
   reforestation: 'Reforestation Data by Country',
   'endangered-species': 'Endangered Species & IUCN Red List Data',
   'water-footprint': 'Water Footprint of Food & Products',

@@ -648,3 +648,13 @@ When `resolve` has no snapshot to serve for a `ProviderError`, it SHALL throw a 
 - **GIVEN** the provider of `ocean-health-sea-level` fails and nothing is stored
 - **WHEN** `GET /api/v1/ocean-health/sea-level` is called
 - **THEN** the response is the constant `502` body, and the error handled by the filter is a `ProviderUnavailableError` with `snapshotKey` `ocean-health-sea-level`
+
+### Requirement: Each wildfire section keeps its own snapshot
+
+The four wildfire services SHALL use the fixed snapshot keys `wildfires-burned-area`, `wildfires-year-to-date`, `wildfires-land-cover` and `wildfires-emissions` under the existing write policy.
+
+#### Scenario: Outage of one section
+
+- **GIVEN** a snapshot stored for `wildfires-emissions` and its chart failing
+- **WHEN** the four endpoints are requested
+- **THEN** only `emissions` answers with `meta.stale: true`

@@ -56,9 +56,9 @@ context: |
   - Imports order: external → workspace → relative
 
   ### Key Domain Concepts
-  - **EcoCategory**: one of 12 environmental categories:
+  - **EcoCategory**: one of 13 environmental categories:
     `waste-recycling`, `air-quality`, `endangered-species`, `global-temperature`,
-    `deforestation`, `ocean-health`, `co2-emissions`, `reforestation`,
+    `deforestation`, `wildfires`, `ocean-health`, `co2-emissions`, `reforestation`,
     `glacier-melting`, `plastic-pollution`, `energy-sources`, `water-footprint`
   - **ApiResponse<T>**: generic BFF response wrapper discriminated union `{ success: true; data: T } | { success: false; error: string }`
   - The API is a BFF — it aggregates external data sources and serves the web app

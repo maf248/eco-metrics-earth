@@ -20,10 +20,11 @@ const EXPECTED_ICONS = [
   'WasteRecyclingIcon',
   'WarningIcon',
   'WaterFootprintIcon',
+  'WildfiresIcon',
 ] as const;
 
 describe('Icon components barrel export', () => {
-  it('should export all 17 named icon components', () => {
+  it('should export all 18 named icon components', () => {
     EXPECTED_ICONS.forEach((name) => {
       expect(typeof Icons[name]).toBe('function');
     });

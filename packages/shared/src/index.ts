@@ -59,6 +59,17 @@ export type {
   TreeCoverLossDriverId,
   TreeCoverLossEntity,
 } from './lib/deforestation';
+export { BURNED_LAND_COVER_IDS, WILDFIRE_WEEKS } from './lib/wildfires';
+export type {
+  BurnedAreaData,
+  BurnedAreaEntity,
+  BurnedAreaToDateData,
+  BurnedAreaToDateEntity,
+  BurnedLandCoverData,
+  BurnedLandCoverId,
+  WildfireEmissionsData,
+  WildfireEmissionsEntity,
+} from './lib/wildfires';
 export {
   IUCN_CATEGORY_CODES,
   SPECIES_GROUP_IDS,

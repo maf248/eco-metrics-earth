@@ -42,6 +42,8 @@ export const LIVE_CATEGORY_SUMMARIES: Partial<Record<EcoCategory, string>> = {
     'Where each country’s electricity comes from: coal, gas, nuclear, hydro, wind, solar and more.',
   [ECO_CATEGORIES.DEFORESTATION]:
     'How much forest each country has lost or gained since 1990, and what causes tree cover loss.',
+  [ECO_CATEGORIES.WILDFIRES]:
+    'How much land burns each year in every country, how this year compares, what burns and how much CO2 it releases.',
   [ECO_CATEGORIES.REFORESTATION]:
     'How much forest is planted, which countries expand theirs, how far restoration pledges got, and how mangroves fare.',
   [ECO_CATEGORIES.ENDANGERED_SPECIES]:

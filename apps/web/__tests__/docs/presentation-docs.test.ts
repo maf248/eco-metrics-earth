@@ -224,6 +224,20 @@ describe('presentation docs', () => {
     });
   });
 
+  describe('design-system.md wildfires conventions', () => {
+    const conventions = sectionFrom(designSystem, '### Wildfires page (burned area');
+
+    it.each([
+      /Figures, not conclusions/,
+      /Fixed map classes/,
+      /Earlier years as a band/,
+      /What burns is one world bar/,
+      /An incomplete year appears only in its own section/,
+    ])('should state the convention %s', (pattern) => {
+      expect(conventions).toMatch(pattern);
+    });
+  });
+
   describe('libraries.md', () => {
     it('should record the measured gzipped size added by the mark line component', () => {
       const markLineCost = sectionFrom(libraries, '### Reference line (mark line) cost');

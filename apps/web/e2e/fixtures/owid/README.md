@@ -118,3 +118,20 @@ its check of 100 countries and 50 per period.
   `updatedAt` 2026-08-12): the unit `hectares per year` the API checks, plus `origins`.
 
 No hand edits.
+
+## Wildfires
+
+Copies of `apps/api/__tests__/wildfires/fixtures/` (captured once by hand on 30 Dec 2026; its README
+holds the exact requests, the trimming and the 14 entities). The World values are the real ones.
+
+- `annual-area-burnt-by-wildfires.csv` and
+  `share-of-the-total-land-area-burnt-by-wildfires-each-year.csv`: area burned per year, 2012 to 2026.
+- `cumulative-area-burnt-by-wildfires-by-week.csv`: one row per week, one column per year; 2026 ends
+  at week 49.
+- `annual-burned-area-by-landcover.csv` (World only) and `annual-carbon-dioxide-emissions.csv`.
+- `<slug>.metadata.json` of the five charts, which the API reads to learn the current indicator ids,
+  and `indicator-1366730`, `-1366795`, `-1366799`, `-1366800` and `-1366906-metadata.json`.
+
+Facts the E2E spec relies on: 265 million hectares in 2025, 351 in 2024 and 444 in 2015; South Sudan
+has the largest share of land burned in 2025 (23.12%) and Australia the most hectares (35,686,836);
+Spain burned 397,253 hectares in 2025; American Samoa reports 0 every year; Aland Islands has no share.

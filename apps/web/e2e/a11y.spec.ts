@@ -403,6 +403,50 @@ test.describe('Accessibility audit — deforestation page', () => {
   });
 });
 
+test.describe('Accessibility audit — wildfires page', () => {
+  test.setTimeout(90_000);
+
+  const criticalAndSerious = (results: Awaited<ReturnType<typeof analyzeSettled>>) =>
+    results.violations.filter((v) => v.impact === 'critical' || v.impact === 'serious');
+
+  /** Scrolls every section into view, again on each poll, until the map and charts are mounted. */
+  async function mountEverything(page: Page): Promise<void> {
+    await expect
+      .poll(
+        async () => {
+          for (const section of await page.getByRole('region').all()) {
+            await section.scrollIntoViewIfNeeded();
+          }
+          return page.getByTestId('echart').locator('svg').count();
+        },
+        { timeout: 30_000 },
+      )
+      .toBeGreaterThanOrEqual(4);
+  }
+
+  for (const theme of ['light', 'dark'] as const) {
+    test(`should have zero critical and serious violations in the ${theme} theme with every table open and a country selected`, async ({
+      page,
+    }) => {
+      await page.addInitScript((value) => localStorage.setItem('eco-metrics-theme', value), theme);
+      await page.goto('/wildfires/');
+      await mountEverything(page);
+      expect(criticalAndSerious(await analyzeSettled(page))).toEqual([]);
+
+      for (const summary of await page.getByText('View data table').all()) {
+        await summary.click();
+      }
+      const spain = page
+        .getByTestId('burned-area-ranking-region')
+        .getByRole('button', { name: 'Spain' });
+      await spain.click();
+      await expect(spain).toHaveAttribute('aria-pressed', 'true');
+
+      expect(criticalAndSerious(await analyzeSettled(page))).toEqual([]);
+    });
+  }
+});
+
 test.describe('Accessibility audit — reforestation page', () => {
   test.setTimeout(90_000);
 

@@ -296,7 +296,7 @@ Below the explorer card the page SHALL render, in this order: a methodology foot
 #### Scenario: Description is live and within bounds
 
 - **WHEN** the description of `energy-sources` is read
-- **THEN** it is between 110 and 160 characters, does not contain "coming soon", and is unique among the 12 categories
+- **THEN** it is between 110 and 160 characters, does not contain "coming soon", and is unique among the categories
 
 #### Scenario: Title override
 

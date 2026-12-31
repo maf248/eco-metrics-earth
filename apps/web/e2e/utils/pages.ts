@@ -17,6 +17,7 @@ export const CATEGORY_TITLES: Record<EcoCategory, string> = {
   'energy-sources': 'Energy Sources',
   'waste-recycling': 'Waste & Recycling',
   'water-footprint': 'Water Footprint',
+  wildfires: 'Wildfires',
 };
 
 export const CATEGORY_SLUGS: EcoCategory[] = Object.values(ECO_CATEGORIES);
@@ -28,6 +29,7 @@ export const LIVE_CATEGORY_SLUGS: EcoCategory[] = [
   'endangered-species',
   'global-temperature',
   'deforestation',
+  'wildfires',
   'ocean-health',
   'co2-emissions',
   'reforestation',
@@ -77,6 +79,8 @@ export const CATEGORY_DESCRIPTION_SAMPLES = {
     'Forest area by country since 1990, a map and ranking of forest change, and tree cover loss by cause. Data from FAO, Global Forest Watch and Our World in Data.',
   'endangered-species':
     'Endangered species: IUCN Red List counts by group, the Living Planet Index and threatened species by country. Data from GBIF, Our World in Data and World Bank.',
+  wildfires:
+    'Wildfires by country: land burned each year since 2012, the year so far, what burns and the CO2 released. Data from GWIS via Our World in Data.',
   'ocean-health':
     'Ocean health data: daily sea surface temperature and its record, ocean heat content, sea level and ocean pH. Data from Copernicus, NOAA and Our World in Data.',
   'glacier-melting':
@@ -97,6 +101,7 @@ export const CATEGORY_METADATA_TITLES = {
   'air-quality': 'Air Pollution by Country (PM2.5)',
   'co2-emissions': 'CO2 Emissions by Country',
   deforestation: 'Forest Area & Tree Cover Loss by Country',
+  wildfires: 'Wildfire Area Burned by Country',
   reforestation: 'Reforestation Data by Country',
   'endangered-species': 'Endangered Species & IUCN Red List Data',
   'global-temperature': 'Global Temperature Anomalies by Country',

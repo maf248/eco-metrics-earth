@@ -208,10 +208,16 @@ test.describe('Deforestation page', () => {
       await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
     });
 
-    test('should link to reforestation among its related topics', async ({ page }) => {
+    test('should link to wildfires and reforestation among its related topics', async ({
+      page,
+    }) => {
       await page.goto(PAGE_URL);
 
       const related = page.getByTestId('related-category-links');
+      await expect(related.getByRole('link', { name: /^Wildfires/ })).toHaveAttribute(
+        'href',
+        '/wildfires/',
+      );
       await expect(related.getByRole('link', { name: /^Reforestation/ })).toHaveAttribute(
         'href',
         '/reforestation/',

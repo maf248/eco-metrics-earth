@@ -82,6 +82,7 @@ test.describe('Category page metadata', () => {
       'co2-emissions',
       'global-temperature',
       'deforestation',
+      'wildfires',
       'ocean-health',
       'glacier-melting',
       'plastic-pollution',
@@ -251,6 +252,7 @@ test.describe('Robots meta', () => {
     '/glacier-melting/',
     '/plastic-pollution/',
     '/deforestation/',
+    '/wildfires/',
     '/reforestation/',
     '/endangered-species/',
     '/data-sources/',
@@ -364,6 +366,7 @@ test.describe('Complete HTML on direct visits', () => {
     { path: '/glacier-melting/', heading: 'Glacier Melting', content: '"@type":"Dataset"' },
     { path: '/plastic-pollution/', heading: 'Plastic Pollution', content: '"@type":"Dataset"' },
     { path: '/deforestation/', heading: 'Deforestation', content: '"@type":"Dataset"' },
+    { path: '/wildfires/', heading: 'Wildfires', content: '"@type":"Dataset"' },
     {
       path: '/endangered-species/',
       heading: 'Endangered Species',

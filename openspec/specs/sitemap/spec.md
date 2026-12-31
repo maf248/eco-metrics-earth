@@ -25,7 +25,7 @@ All URLs SHALL end with a trailing slash.
 #### Scenario: Sitemap includes all category URLs
 
 - **WHEN** the sitemap function is called and awaited
-- **THEN** the result contains exactly one category entry per category with live data (currently 12: every category)
+- **THEN** the result contains exactly one category entry per category with live data (currently 13: every category)
 
 #### Scenario: Sitemap excludes placeholder categories
 

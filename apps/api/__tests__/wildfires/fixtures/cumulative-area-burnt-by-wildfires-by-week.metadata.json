@@ -1,0 +1,149 @@
+{
+  "chart": {
+    "title": "Cumulative area burnt by wildfires by week",
+    "subtitle": "Cumulative area burnt by wildfires in hectares.",
+    "note": "The numbers 1 to 52 on the horizontal axis represent the weeks from the start of the year, from 1 for the first week of January to 52 for the last week of December.",
+    "xAxisLabel": "Week of the year",
+    "citation": "Global Wildfire Information System (2026)",
+    "originalChartUrl": "https://ourworldindata.org/grapher/cumulative-area-burnt-by-wildfires-by-week?v=1&useColumnShortNames=true",
+    "selection": ["World"]
+  },
+  "columns": {
+    "_2024_area_ha_cumulative": {
+      "titleShort": "2024",
+      "unit": "hectares",
+      "timespan": "1-52",
+      "owidVariableId": 1366905,
+      "shortName": "_2024_area_ha_cumulative",
+      "lastUpdated": "2026-12-10",
+      "citationShort": "Global Wildfire Information System (2026) – with minor processing by Our World in Data"
+    },
+    "_2023_area_ha_cumulative": {
+      "titleShort": "2023",
+      "unit": "hectares",
+      "timespan": "1-52",
+      "owidVariableId": 1366903,
+      "shortName": "_2023_area_ha_cumulative",
+      "lastUpdated": "2026-12-10",
+      "citationShort": "Global Wildfire Information System (2026) – with minor processing by Our World in Data"
+    },
+    "_2022_area_ha_cumulative": {
+      "titleShort": "2022",
+      "unit": "hectares",
+      "timespan": "1-52",
+      "owidVariableId": 1366902,
+      "shortName": "_2022_area_ha_cumulative",
+      "lastUpdated": "2026-12-10",
+      "citationShort": "Global Wildfire Information System (2026) – with minor processing by Our World in Data"
+    },
+    "_2021_area_ha_cumulative": {
+      "titleShort": "2021",
+      "unit": "hectares",
+      "timespan": "1-52",
+      "owidVariableId": 1366901,
+      "shortName": "_2021_area_ha_cumulative",
+      "lastUpdated": "2026-12-10",
+      "citationShort": "Global Wildfire Information System (2026) – with minor processing by Our World in Data"
+    },
+    "_2020_area_ha_cumulative": {
+      "titleShort": "2020",
+      "unit": "hectares",
+      "timespan": "1-52",
+      "owidVariableId": 1366900,
+      "shortName": "_2020_area_ha_cumulative",
+      "lastUpdated": "2026-12-10",
+      "citationShort": "Global Wildfire Information System (2026) – with minor processing by Our World in Data"
+    },
+    "_2019_area_ha_cumulative": {
+      "titleShort": "2019",
+      "unit": "hectares",
+      "timespan": "1-52",
+      "owidVariableId": 1366899,
+      "shortName": "_2019_area_ha_cumulative",
+      "lastUpdated": "2026-12-10",
+      "citationShort": "Global Wildfire Information System (2026) – with minor processing by Our World in Data"
+    },
+    "_2018_area_ha_cumulative": {
+      "titleShort": "2018",
+      "unit": "hectares",
+      "timespan": "1-52",
+      "owidVariableId": 1366898,
+      "shortName": "_2018_area_ha_cumulative",
+      "lastUpdated": "2026-12-10",
+      "citationShort": "Global Wildfire Information System (2026) – with minor processing by Our World in Data"
+    },
+    "_2017_area_ha_cumulative": {
+      "titleShort": "2017",
+      "unit": "hectares",
+      "timespan": "1-52",
+      "owidVariableId": 1366897,
+      "shortName": "_2017_area_ha_cumulative",
+      "lastUpdated": "2026-12-10",
+      "citationShort": "Global Wildfire Information System (2026) – with minor processing by Our World in Data"
+    },
+    "_2016_area_ha_cumulative": {
+      "titleShort": "2016",
+      "unit": "hectares",
+      "timespan": "1-52",
+      "owidVariableId": 1366896,
+      "shortName": "_2016_area_ha_cumulative",
+      "lastUpdated": "2026-12-10",
+      "citationShort": "Global Wildfire Information System (2026) – with minor processing by Our World in Data"
+    },
+    "_2015_area_ha_cumulative": {
+      "titleShort": "2015",
+      "unit": "hectares",
+      "timespan": "1-52",
+      "owidVariableId": 1366894,
+      "shortName": "_2015_area_ha_cumulative",
+      "lastUpdated": "2026-12-10",
+      "citationShort": "Global Wildfire Information System (2026) – with minor processing by Our World in Data"
+    },
+    "_2014_area_ha_cumulative": {
+      "titleShort": "2014",
+      "unit": "hectares",
+      "timespan": "1-52",
+      "owidVariableId": 1366895,
+      "shortName": "_2014_area_ha_cumulative",
+      "lastUpdated": "2026-12-10",
+      "citationShort": "Global Wildfire Information System (2026) – with minor processing by Our World in Data"
+    },
+    "_2013_area_ha_cumulative": {
+      "titleShort": "2013",
+      "unit": "hectares",
+      "timespan": "1-52",
+      "owidVariableId": 1366892,
+      "shortName": "_2013_area_ha_cumulative",
+      "lastUpdated": "2026-12-10",
+      "citationShort": "Global Wildfire Information System (2026) – with minor processing by Our World in Data"
+    },
+    "_2012_area_ha_cumulative": {
+      "titleShort": "2012",
+      "unit": "hectares",
+      "timespan": "1-52",
+      "owidVariableId": 1366893,
+      "shortName": "_2012_area_ha_cumulative",
+      "lastUpdated": "2026-12-10",
+      "citationShort": "Global Wildfire Information System (2026) – with minor processing by Our World in Data"
+    },
+    "_2025_area_ha_cumulative": {
+      "titleShort": "2025",
+      "unit": "hectares",
+      "timespan": "1-52",
+      "owidVariableId": 1366904,
+      "shortName": "_2025_area_ha_cumulative",
+      "lastUpdated": "2026-12-10",
+      "citationShort": "Global Wildfire Information System (2026) – with minor processing by Our World in Data"
+    },
+    "_2026_area_ha_cumulative": {
+      "titleShort": "2026",
+      "unit": "hectares",
+      "timespan": "1-49",
+      "owidVariableId": 1366906,
+      "shortName": "_2026_area_ha_cumulative",
+      "lastUpdated": "2026-12-10",
+      "citationShort": "Global Wildfire Information System (2026) – with minor processing by Our World in Data"
+    }
+  },
+  "dateDownloaded": "2026-12-30"
+}
