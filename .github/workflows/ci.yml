@@ -159,7 +159,7 @@ jobs:
 
   ci:
     # CONTRACT: this exact name is selected in Vercel Deployment Checks and the
-    # `deploy-api-*` jobs depend on this job. It is also the CI_CHECK_NAME the
+    # `deploy-api-production` job depends on this job. It is also the CI_CHECK_NAME the
     # E2E gate above looks up on the base commit. Do not rename it without
     # updating Vercel (see docs/deploy/vercel.md) and CI_CHECK_NAME.
     name: Format, Lint, Typecheck, Build & Test
@@ -190,7 +190,7 @@ jobs:
   # so a broken image fails here instead of at deploy time. Separate from the
   # verification jobs: the Playwright container has no Docker daemon.
   # Gating is step-level on purpose: a job skipped by a job-level `if` would
-  # also skip the `deploy-api-*` jobs that need it.
+  # also skip the `deploy-api-production` job that needs it.
   api-image:
     name: Build API image (no push)
     runs-on: ubuntu-latest
@@ -233,7 +233,8 @@ jobs:
           cache-to: type=gha,mode=max,scope=api-image
 
   # Production follows `main`, like the web app on Vercel; `develop` feeds the
-  # dev service that Vercel previews consume. Both deploy only after CI passes.
+  # dev service that Vercel previews consume. Production deploys only after CI
+  # passes; development deploys with the push (see its job below).
   #
   # Contract with Vercel Deployment Checks: the `name` below is the first half of the
   # check `Deploy API (production) / Build and deploy API to Cloud Run (production)`;
@@ -250,9 +251,11 @@ jobs:
     with:
       target: production
 
+  # No `needs` on purpose: Vercel builds the `develop` preview right after the push,
+  # so waiting for CI would leave it on the previous API for minutes. An image that
+  # does not build or start never replaces the running one.
   deploy-api-development:
     name: Deploy API (development)
-    needs: [ci, api-image]
     if: github.event_name == 'push' && github.ref == 'refs/heads/develop'
     permissions:
       contents: read

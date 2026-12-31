@@ -130,10 +130,10 @@ The Vercel project SHALL have a second **Deployment Check** selecting the GitHub
 
 #### Scenario: Develop previews accept a short mismatch window
 
-- **GIVEN** a push to `develop` followed quickly by another push
-- **WHEN** CI cancels the older run (`cancel-in-progress` on non-`main` refs) before `Deploy API (development)` starts
-- **THEN** the preview of the older commit may talk to an older dev API, which is accepted and documented
-- **AND** the window is bounded by one CI run: the next green run deploys every API change accumulated since the serving SHA, because change detection diffs against it
+- **GIVEN** a push to `develop` that changes the web and the API
+- **WHEN** Vercel finishes the preview before `Deploy API (development)`, which started with the same push, finishes
+- **THEN** that preview may talk to the previous dev API for a moment, which is accepted and documented
+- **AND** the window lasts as long as the API deploy takes, not a CI run; after a failed deploy the next push deploys every API change accumulated since the serving SHA, because change detection diffs against it
 
 ### Requirement: The API deploy check name is a two-file contract
 

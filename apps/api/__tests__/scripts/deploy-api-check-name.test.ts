@@ -46,10 +46,6 @@ describe('API production deploy check name contract', () => {
     expect(callerJob).toContain('uses: ./.github/workflows/deploy-api.yml');
   });
 
-  it('should wait for CI so a failed CI leaves the check unreported', () => {
-    expect(callerJob).toMatch(/needs: \[ci, /);
-  });
-
   it('should carry a contract comment above the caller job in ci.yml', () => {
     const start = CI.indexOf('\n  deploy-api-production:\n');
     const before = CI.slice(0, start);
@@ -64,6 +60,37 @@ describe('API production deploy check name contract', () => {
     expect(before).toContain(`\`${FULL_CHECK_NAME}\``);
     expect(before.slice(-700)).toContain('docs/deploy/vercel.md');
     expect(before.slice(-700)).toContain('ci.yml');
+  });
+});
+
+describe('ci.yml deploy triggers per branch', () => {
+  const production = jobText(CI, 'deploy-api-production');
+  const development = jobText(CI, 'deploy-api-development');
+
+  it('should make production wait for the CI gate and the image build', () => {
+    expect(field(production, /^ {4}needs: (.+)$/m)).toBe('[ci, api-image]');
+  });
+
+  it('should start the development deploy with the push, without waiting for any job', () => {
+    expect(development).not.toMatch(/^ {4}needs:/m);
+  });
+
+  it.each([
+    ['production', 'main', production],
+    ['development', 'develop', development],
+  ])('should deploy %s only from pushes to %s', (target, branch, job) => {
+    expect(field(job, /^ {4}if: (.+)$/m)).toBe(
+      `github.event_name == 'push' && github.ref == 'refs/heads/${branch}'`,
+    );
+    expect(field(job, /^ {6}target: (.+)$/m)).toBe(target);
+  });
+
+  it.each([
+    ['production', production],
+    ['development', development],
+  ])('should give the %s deploy only the permissions it needs and no secrets', (_target, job) => {
+    expect(job).toMatch(/\n {4}permissions:\n {6}contents: read\n {6}id-token: write\n {4}uses:/);
+    expect(job).not.toMatch(/^ {4}secrets:/m);
   });
 });
 
@@ -151,7 +178,7 @@ describe('deploy-api.yml deploy gating and concurrency', () => {
     }
   });
 
-  it('should keep the gate job the deploys need out of any cancellation group', () => {
+  it('should keep the gate job the production deploy needs out of any cancellation group', () => {
     expect(jobText(CI, 'ci')).not.toMatch(/^ {4}concurrency:/m);
   });
 });

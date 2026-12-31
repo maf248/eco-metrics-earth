@@ -1,7 +1,7 @@
 name: Deploy API
 
-# Runs only after CI has passed (called from ci.yml, jobs `deploy-api-production`
-# and `deploy-api-development`) or when dispatched manually. A manual dispatch
+# Called from ci.yml: `deploy-api-production` runs only after CI has passed and
+# `deploy-api-development` runs with the push. Also dispatched manually: a dispatch
 # always deploys the dispatched ref and skips change detection. Production only
 # deploys from `main`; dispatching `development` from a branch is how edits to
 # this workflow are tested before they are merged.

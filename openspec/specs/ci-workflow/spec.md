@@ -8,12 +8,12 @@ Defines the contracts of the GitHub Actions CI workflow that other systems depen
 
 ### Requirement: The CI job name is a stable contract
 
-The CI workflow (`.github/workflows/ci.yml`) SHALL keep exactly one job named `Format, Lint, Typecheck, Build & Test`, with job id `ci`. It is the gate job: it does no verification of its own, and it concludes from the verification jobs `checks` and `e2e` (see "The gate job concludes from the verification jobs"). That name is consumed by the Vercel Deployment Check (see capability `web-production-deploy-gate`), by the deploy jobs' `needs` and by the docs-only E2E detector. It SHALL NOT be renamed without updating the Vercel setting in the same change. The workflow SHALL carry a YAML comment next to the job name stating this contract. No other job in any workflow SHALL reuse that name, and job names SHALL be unique across workflows, because Vercel identifies checks by job name. The verification jobs SHALL have their own distinct names.
+The CI workflow (`.github/workflows/ci.yml`) SHALL keep exactly one job named `Format, Lint, Typecheck, Build & Test`, with job id `ci`. It is the gate job: it does no verification of its own, and it concludes from the verification jobs `checks` and `e2e` (see "The gate job concludes from the verification jobs"). That name is consumed by the Vercel Deployment Check (see capability `web-production-deploy-gate`), by the production deploy and by the docs-only E2E detector. It SHALL NOT be renamed without updating the Vercel setting in the same change. The workflow SHALL carry a YAML comment next to the job name stating this contract. No other job in any workflow SHALL reuse that name, and job names SHALL be unique across workflows, because Vercel identifies checks by job name. The verification jobs SHALL have their own distinct names.
 
 #### Scenario: Contract is visible where it can be broken
 
 - **WHEN** a developer opens `ci.yml` to edit the CI job
-- **THEN** a comment adjacent to `name: Format, Lint, Typecheck, Build & Test` states that Vercel Deployment Checks and the deploy gate depend on the name
+- **THEN** a comment adjacent to `name: Format, Lint, Typecheck, Build & Test` states that Vercel Deployment Checks and the production deploy depend on the name
 
 #### Scenario: Job names are unique
 
@@ -28,7 +28,7 @@ The CI workflow SHALL NOT declare a workflow-level `concurrency` block. Each ver
 - `checks`: group `${{ github.workflow }}-${{ github.ref }}`.
 - each `e2e` shard: group `${{ github.workflow }}-e2e-${{ matrix.shard }}-${{ github.ref }}`. The shard index is in the key, so the shards of one run never cancel each other.
 
-A newer push to the same non-`main` ref therefore supersedes the running verification jobs, and runs on `main` are never cancelled. The gate job `ci` and the jobs downstream of it (the API deploys) SHALL NOT be subject to these cancellation groups, so a newer push can never cancel a deploy that is already running.
+A newer push to the same non-`main` ref therefore supersedes the running verification jobs, and runs on `main` are never cancelled. The gate job `ci` and the API deploy jobs SHALL NOT be subject to these cancellation groups, so a newer push can never cancel a deploy that is already running.
 
 #### Scenario: Superseded CI run is cancelled
 
@@ -96,7 +96,7 @@ The verification jobs `checks` and `e2e` SHALL run with `container.image` set to
 
 - **WHEN** `.github/workflows/ci.yml` is read
 - **THEN** the job `ci` is still named `Format, Lint, Typecheck, Build & Test` with the contract comment
-- **AND** the `needs` of `deploy-api-production` and `deploy-api-development` still include `ci` (they additionally include `api-image`)
+- **AND** `deploy-api-production` needs `ci` and `api-image`, and `deploy-api-development` needs no job
 
 #### Scenario: Existing CI steps work inside the container
 
@@ -460,20 +460,20 @@ if: ${{ always() && (github.ref == 'refs/heads/main' || !contains(needs.*.result
 
 - **GIVEN** `checks` and every shard concluded `success`
 - **WHEN** the gate job runs
-- **THEN** it concludes `success` and the deploy jobs that `need` it may start
+- **THEN** it concludes `success` and, on `main`, the production deploy job that needs it may start
 
 #### Scenario: A verification job fails
 
 - **GIVEN** the unit tests in `checks` fail, or a shard fails
 - **WHEN** the gate job runs
 - **THEN** it concludes `failure` and names the failed job's result
-- **AND** the deploy jobs are skipped and the Vercel production deployment stays held
+- **AND** on `main` the production deploy job is skipped and the Vercel production deployment stays held
 
 #### Scenario: Superseded run off main
 
 - **GIVEN** a run on `develop` whose verification jobs were cancelled by a newer push
 - **WHEN** the gate job is evaluated
-- **THEN** it is `skipped`, and so are the deploy jobs of that run
+- **THEN** it is `skipped`, and the development deploy of that run, which does not need it, goes on
 
 #### Scenario: Cancelled run on main
 

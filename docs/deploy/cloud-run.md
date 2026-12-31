@@ -1,6 +1,6 @@
 # Deploy `apps/api` on Google Cloud Run
 
-This runbook configures the GCP project, GitHub Actions OIDC authentication, Artifact Registry, and two Cloud Run services so that the NestJS BFF is built and deployed automatically **after CI passes** (each deploy job `needs` the CI job and the `Build API image (no push)` job; a red or cancelled run of either never deploys):
+This runbook configures the GCP project, GitHub Actions OIDC authentication, Artifact Registry, and two Cloud Run services so that the NestJS BFF is built and deployed automatically: **production after CI passes** (its deploy job `needs` the CI job and the `Build API image (no push)` job; a red or cancelled run of either never deploys) and **development as soon as `develop` is pushed**, in parallel with CI, so that the API and the Vercel preview of a commit are ready at about the same time:
 
 | Target        | Cloud Run service     | Deployed from | Consumed by                                      |
 | ------------- | --------------------- | ------------- | ------------------------------------------------ |
@@ -175,7 +175,7 @@ After creating the WIF provider and grants, wait **~5 minutes** before the first
 
 Pick one:
 
-- **Push to `develop` or merge to `main`.** The **CI** workflow runs first; the `Deploy API (development)` job (on `develop`) or `Deploy API (production)` job (on `main`) starts only if the CI job `Format, Lint, Typecheck, Build & Test` succeeds on that commit. Before building, the deploy reads the image that is currently serving on **that target's** service and diffs it against the commit being deployed (change detection, see [Optional change-detection verification](#15-optional-change-detection-verification)). When the service does not exist yet or its image tag is not a commit SHA, it always deploys — so the first push creates the service.
+- **Push to `develop` or merge to `main`.** On `develop`, the `Deploy API (development)` job starts with the **CI** workflow and does not wait for its result. On `main`, the `Deploy API (production)` job starts only if the jobs `Format, Lint, Typecheck, Build & Test` and `Build API image (no push)` succeed on that commit. Before building, the deploy reads the image that is currently serving on **that target's** service and diffs it against the commit being deployed (change detection, see [Optional change-detection verification](#15-optional-change-detection-verification)). When the service does not exist yet or its image tag is not a commit SHA, it always deploys — so the first push creates the service.
 - **Manual run.** Go to **Actions → Deploy API → Run workflow**, pick the branch and the **target** (`development` or `production`). A manual run **skips the CI gate and change detection** and always deploys the dispatched ref. Use it for a first deploy, to force a redeploy (for example after rotating a secret) or to test edits to the deploy workflow from a branch (target `development`).
   - **`production` runs only from `main`.** Dispatching `production` from any other branch fails in the pre-flight step before touching GCP.
 
@@ -244,9 +244,9 @@ If the variable is missing or wrong in Vercel, the web server's fetches get `401
 
 The `Detect api-affecting changes` step compares the commit being deployed with the commit of the image that is serving **on the target's own service** (the image tag is the commit SHA): production diffs against what `eco-metrics-api` runs, development against what `eco-metrics-api-dev` runs. The path list is read from `scripts/api-image-inputs.pattern`, shared with the CI image build check (`Build API image (no push)`). It deploys when any file in the diff is one of `apps/api/**`, `packages/shared/**`, `Dockerfile`, `.dockerignore`, `.github/workflows/deploy-api.yml`, or a root build manifest (`package.json`, `package-lock.json`, `.npmrc`, `.nvmrc`, `nx.json`, `tsconfig.base.json`, `tsconfig.json`). It logs the deployed SHA, the target SHA, the matched files and the decision, and repeats them in the job summary.
 
-- Push a change that touches only `apps/web/**` → CI passes, the `Deploy API` job runs but skips build and deploy (the job summary says no API inputs changed), and Vercel builds as usual.
-- Push a change that touches only `apps/api/**`, `packages/shared/**` or any other file listed above → CI passes, then the `Deploy API` job builds and deploys, and Vercel skips the build.
-- Push a commit that fails CI → the deploy job is skipped (it does not run at all) and no new revision is created.
+- Push a change that touches only `apps/web/**` → the `Deploy API` job runs but skips build and deploy (the job summary says no API inputs changed), and Vercel builds as usual.
+- Push a change that touches only `apps/api/**`, `packages/shared/**` or any other file listed above → the `Deploy API` job builds and deploys (at once on `develop`, after CI passes on `main`). Vercel skips the build when only `apps/api/**` changed.
+- Merge a commit that fails CI to `main` → the production deploy job is skipped (it does not run at all) and no new revision is created. On `develop` a red CI does not stop the deploy; only an image that does not build, or a container that does not start, keeps the previous revision.
 - Edits to `.github/workflows/ci.yml`, `scripts/api-image-inputs.pattern` or `scripts/detect-api-image-changes.sh` run the CI image build but do not deploy: they do not change the image.
 - Release commits on `main` (`[skip ci]`) never deploy by themselves. Because they touch `package.json`/`package-lock.json`, the next deploy of each target rebuilds even without API changes; this is expected.
 
@@ -548,9 +548,9 @@ End users only wait on a cold start for that first request after a deploy.
 
 ### The Deploy API job was skipped
 
-**Symptom:** a push to `develop` (or `main`) shows `Deploy API (development)` (or `Deploy API (production)`) as skipped (grey) and no new revision exists.
+**Symptom:** a merge to `main` shows `Deploy API (production)` as skipped (grey) and no new revision exists.
 
-**Fix:** the job `needs` both CI jobs, so it is skipped when `Format, Lint, Typecheck, Build & Test` or `Build API image (no push)` failed or was cancelled (a newer push to the same ref supersedes a running CI). The image job's step summary (`API image change detection`) shows whether it built and why. Fix CI and push again; the next successful run deploys every change since the serving revision. The job for the other branch is always skipped (a push to `develop` never runs the production job, and vice versa), and neither runs for other branches or pull requests.
+**Fix:** the production job `needs` both CI jobs, so it is skipped when `Format, Lint, Typecheck, Build & Test` or `Build API image (no push)` failed or was cancelled. The image job's step summary (`API image change detection`) shows whether it built and why. Fix CI and push again; the next successful run deploys every change since the serving revision. The job for the other branch is always skipped (a push to `develop` never runs the production job, and vice versa), and neither runs for other branches or pull requests. `Deploy API (development)` needs no other job, so on `develop` it always runs; when it finishes without deploying, its job summary says why.
 
 ### Production dispatch fails with "Production deploys only from main"
 
