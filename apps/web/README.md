@@ -51,6 +51,7 @@ src/components/
 ├── MeasureToggle.tsx      # Generic radio-group toggle between the measures of a chart
 ├── YearDataTable.tsx      # Generic collapsed year table, the text equivalent of a chart (`wide` for many columns)
 ├── RowDataTable.tsx       # Generic collapsed table of date-keyed rows (daily values, monthly measurements), with an optional note
+├── RankingTable.tsx       # Generic sortable ranking that accompanies a map: rank, flag and place buttons sharing the map selection, value columns, optional note
 ├── DataAttribution.tsx    # Generic "Data:" line from the API's meta and dataset identity
 ├── OriginCredit.tsx       # Credit of an upstream origin (producer, linked title and license, notice, citation)
 ├── air-quality/           # Air Quality page: key figures, PM2.5 and years of life lost map with year playback and ranking, country trend sharing the map selection, change lists, emissions and sources cards, methodology note; five sections

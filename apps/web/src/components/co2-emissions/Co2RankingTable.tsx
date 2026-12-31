@@ -1,14 +1,8 @@
-'use client';
+import type { ReactNode } from 'react';
 
-import { useEffect, useRef } from 'react';
-
-import { CountryFlag } from '@/components/CountryFlag';
-import { DataTableDisclosure } from '@/components/DataTableDisclosure';
-import { ScrollRegion } from '@/components/ScrollRegion';
-import { SortHeader } from '@/components/SortHeader';
+import { RankingTable, type RankingColumn } from '@/components/RankingTable';
 import type { Co2RankingRow, RankingKey, RankingSort } from '@/lib/co2Ranking';
 import { formatPerCapita, formatTotal } from '@/lib/formatNumber';
-import { scrollRowIntoRegion } from '@/lib/scrollRowIntoRegion';
 
 interface Co2RankingTableProps {
   rows: readonly Co2RankingRow[];
@@ -21,133 +15,52 @@ interface Co2RankingTableProps {
   onSelect: (code: string) => void;
 }
 
-const EMPTY_CELL = '—';
 const MEASURE_LABELS: Record<RankingKey, string> = {
   perCapita: 'CO2 emissions per capita',
   total: 'total CO2 emissions',
 };
-const COLUMNS: { key: RankingKey; label: string; unit: string; unitTitle: string }[] = [
-  { key: 'perCapita', label: 'Per capita', unit: 't/person', unitTitle: 'tonnes per person' },
-  { key: 'total', label: 'Total', unit: 'Mt', unitTitle: 'million tonnes' },
+
+function measureHeader(label: string, unit: string, unitTitle: string): ReactNode {
+  return (
+    <span className="flex flex-col items-end">
+      <span className="sm:whitespace-nowrap">{label}</span>
+      <span className="text-xs font-normal">
+        <abbr title={unitTitle} className="no-underline">
+          {unit}
+        </abbr>
+      </span>
+    </span>
+  );
+}
+
+const COLUMNS: RankingColumn<Co2RankingRow, RankingKey>[] = [
+  {
+    key: 'perCapita',
+    header: measureHeader('Per capita', 't/person', 'tonnes per person'),
+    format: ({ perCapita }) => formatPerCapita(perCapita),
+  },
+  {
+    key: 'total',
+    header: measureHeader('Total', 'Mt', 'million tonnes'),
+    format: ({ total }) => (total === null ? null : formatTotal(total)),
+  },
 ];
-// The last column keeps sm's 12 px at the right: the region reaches the screen edge below sm.
-const CELL_CLASS_NAME = 'px-1 py-1.5 text-right last:pr-3 sm:px-3';
 
-/**
- * Countries compared in the selected year, as indexable, keyboard-reachable text: the
- * comparison the map shows, collapsed under "View data table" like every other data table.
- * Sortable by emissions per capita or total, either way; the selected country's row is marked
- * and kept in view.
- */
-export function Co2RankingTable({
-  rows,
-  year,
-  sort,
-  onSortChange,
-  selectedCode,
-  onSelect,
-}: Co2RankingTableProps) {
-  const regionRef = useRef<HTMLDivElement>(null);
-  const selectedRowRef = useRef<HTMLTableRowElement>(null);
-
-  // The selected row moves when the selection, the year or the order changes. A closed table
-  // has no layout, so opening it reveals the row too (`onToggle` below).
-  useEffect(() => {
-    scrollRowIntoRegion(regionRef.current, selectedRowRef.current);
-  }, [selectedCode, year, sort]);
-
+/** The countries of the CO2 map ranked by emissions per capita or total in the selected year. */
+export function Co2RankingTable({ year, sort, ...props }: Readonly<Co2RankingTableProps>) {
   const measure = MEASURE_LABELS[sort.key];
 
   return (
-    <DataTableDisclosure
-      // Two tables on the page share the visible text; the name says which one this is.
+    <RankingTable
+      {...props}
+      columns={COLUMNS}
+      placeOf={({ entity }) => entity}
+      placeHeader="Country"
+      sort={sort}
+      caption={`Countries ranked by ${measure}, ${year}`}
+      regionLabel={`Countries ranked by ${measure} in ${year}`}
       srLabel="countries ranked"
-      onToggle={(event) => {
-        if (event.currentTarget.open) {
-          scrollRowIntoRegion(regionRef.current, selectedRowRef.current);
-        }
-      }}
-    >
-      <ScrollRegion
-        label={`Countries ranked by ${measure} in ${year}`}
-        className="relative mt-2 max-h-96"
-        testId="co2-ranking-region"
-        ref={regionRef}
-      >
-        {/* Borders on the cells: a collapsed border scrolls away from the sticky header. */}
-        <table className="w-full border-separate border-spacing-0 text-[13px] tabular-nums sm:text-sm">
-          <caption className="px-3 py-2 text-left font-medium text-fg">
-            {`Countries ranked by ${measure}, ${year}`}
-          </caption>
-          <thead className="sticky top-0 z-10 bg-surface-card">
-            <tr className="text-fg *:border-b *:border-line-strong">
-              <th scope="col" className="w-7 px-1 py-2 text-right font-semibold sm:w-12 sm:px-3">
-                <span aria-hidden="true" className="sm:hidden">
-                  #
-                </span>
-                <span className="sr-only sm:not-sr-only">Rank</span>
-              </th>
-              <th scope="col" className="px-1.5 py-2 text-left font-semibold sm:px-3">
-                Country
-              </th>
-              {COLUMNS.map(({ key, label, unit, unitTitle }) => (
-                <SortHeader
-                  key={key}
-                  active={sort.key === key}
-                  order={sort.order}
-                  onSort={(order) => onSortChange({ key, order })}
-                  className="px-1 py-1 text-right font-semibold last:pr-3 sm:px-3"
-                >
-                  <span className="flex flex-col items-end">
-                    <span className="sm:whitespace-nowrap">{label}</span>
-                    <span className="text-xs font-normal">
-                      <abbr title={unitTitle} className="no-underline">
-                        {unit}
-                      </abbr>
-                    </span>
-                  </span>
-                </SortHeader>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map(({ rank, entity, perCapita, total }) => {
-              const selected = entity.code === selectedCode;
-              return (
-                <tr
-                  key={entity.code}
-                  ref={selected ? selectedRowRef : undefined}
-                  aria-current={selected ? 'true' : undefined}
-                  className={`*:border-b *:border-line-subtle last:*:border-b-0 ${selected ? 'bg-hover' : ''}`}
-                >
-                  <td
-                    className={`${CELL_CLASS_NAME} ${selected ? 'font-semibold text-accent' : 'text-fg-muted'}`}
-                  >
-                    {rank ?? EMPTY_CELL}
-                  </td>
-                  <th scope="row" className="px-0.5 py-0.5 text-left font-medium text-fg sm:px-1">
-                    <button
-                      type="button"
-                      onClick={() => onSelect(entity.code)}
-                      aria-pressed={selected}
-                      className={`flex min-h-11 w-full items-center gap-1.5 rounded-md px-1 text-left hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring sm:gap-2 sm:px-2 ${selected ? 'text-accent' : ''}`}
-                    >
-                      <CountryFlag iso2={entity.iso2} lazy />
-                      <span className="hyphens-auto">{entity.name}</span>
-                    </button>
-                  </th>
-                  <td className={`${CELL_CLASS_NAME} text-fg-body`}>
-                    {formatPerCapita(perCapita)}
-                  </td>
-                  <td className={`${CELL_CLASS_NAME} text-fg-body`}>
-                    {total === null ? EMPTY_CELL : formatTotal(total)}
-                  </td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
-      </ScrollRegion>
-    </DataTableDisclosure>
+      testId="co2-ranking"
+    />
   );
 }

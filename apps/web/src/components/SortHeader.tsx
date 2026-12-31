@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 
 import { FOCUS_RING_CLASS_NAME } from '@/lib/cardClassNames';
 
-type SortOrder = 'ascending' | 'descending';
+export type SortOrder = 'ascending' | 'descending';
 
 interface SortHeaderProps {
   /** Whether the table is currently sorted by this column. */
