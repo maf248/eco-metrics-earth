@@ -1,3 +1,5 @@
+## [2.34.0](https://github.com/maf248/eco-metrics-earth/compare/web-v2.33.0...web-v2.34.0) (2026-12-31)
+
 ## [2.33.0](https://github.com/maf248/eco-metrics-earth/compare/web-v2.32.1...web-v2.33.0) (2026-12-22)
 
 ### Features
