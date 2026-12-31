@@ -1,3 +1,9 @@
+## [2.38.0](https://github.com/maf248/eco-metrics-earth/compare/v2.37.0...v2.38.0) (2026-12-31)
+
+### Features
+
+* **wildfires:** add wildfires page with GWIS burned area, land cover and CO2 data ([6175e56](https://github.com/maf248/eco-metrics-earth/commit/6175e560a24e76f7d2946ee9d8452c644983bdf1))
+
 ## [2.37.0](https://github.com/maf248/eco-metrics-earth/compare/v2.36.2...v2.37.0) (2026-12-22)
 
 ### Features
