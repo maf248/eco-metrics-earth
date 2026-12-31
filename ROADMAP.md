@@ -75,7 +75,11 @@ _Sin propuestas abiertas._
 
 ## 🟡 Importante / Media Prioridad
 
-_Sin propuestas abiertas._
+- **I31.** Scroll horizontal en mobile: **lo próximo a revisar, antes que el resto del backlog** (importante, no urgente). En un celular real la página entera se puede desplazar 1 o 2 cm hacia la derecha: los gráficos quedan cortados a la izquierda y aparece una franja vacía, del color del fondo, a la derecha.
+  - **Estado (30 Dic 2026):** no se reproduce en emulación. En producción, las 16 páginas revisadas no tienen desborde en Pixel 5, Android de 360 px (Chromium) ni iPhone 12 (WebKit), recién cargadas y recorridas hasta el final. Falta probar interactuando.
+  - **Datos a juntar en el celular:** modelo, navegador, página, si pasa al cargar o después de algo (tocar un gráfico o un mapa, abrir una tabla, girar la pantalla, cambiar de página, hacer zoom) y si usa texto agrandado.
+  - **Cómo validarlo:** en el celular, contra el entorno local en la misma red o el preview de `develop`; con depuración remota se identifica el elemento que desborda.
+  - **Al corregirlo:** arreglar el elemento que desborda, no taparlo con `overflow-x: hidden` en toda la página, y sumar un test E2E del caso.
 
 ---
 
@@ -83,7 +87,8 @@ _Sin propuestas abiertas._
 
 Si no estás seguro por dónde empezar, este es el orden recomendado:
 
-1. Sumar las categorías nuevas planeadas.
+1. Revisar el scroll horizontal en mobile (I31).
+2. Sumar las categorías nuevas planeadas.
 
 D1 (TypeScript 7) queda en seguimiento hasta que NX la soporte; D7 está decidido (seguir con las skills 1.x) y solo se revisa si el CLI depreca `archive`; D2 y D3 esperan el paso a Node 26 LTS; D4, D5, D6 y D8 (vulnerabilidades de desarrollo, auditadas el 22 Dic 2026; producción sin advisories) esperan releases de terceros — sin acción por ahora.
 
@@ -211,6 +216,7 @@ Lista de hallazgos del análisis de repositorio, ordenados por prioridad (más c
 
 - **I12.** Investigar multi-idioma: viabilidad y costo (i18n del App Router, rutas por idioma con `hreflang` y sitemap, traducción de copys, cifras y fechas, datos de proveedores que solo vienen en inglés), qué idiomas incluir según la audiencia (español como primer candidato) y el impacto en SEO, caché e E2E. Solo evaluar; adoptarlo requiere spec.
 - **I15.** Contenedor desplegable de información adicional en cada categoría, con contenido propio y distinto en cada una: aclaraciones, texto explicativo basado en las cifras de la página o citas de frases alusivas al tema. Suma texto propio e indexable (hoy CO2 tiene unas 200 palabras fuera de las tablas). A analizar: qué tipos de contenido van en cada categoría, ubicación y diseño del desplegable (definirlo en `docs/design-system.md`), que el texto esté en el HTML del servidor aunque esté cerrado (`<details>`, como las tablas de datos), que las cifras citadas salgan del payload para que no envejezcan, y autoría, fuente verificable y derechos de cada cita. Solo evaluar; adoptarlo requiere spec.
+- **I30.** Wildfires, sección "What burns": evaluar un gráfico apilado por año debajo de la barra, para ver cómo cambia qué tipo de tierra se quema. No requiere cambios en la API: el payload ya trae la serie mundial por tipo de tierra desde 2002, y hoy solo se ve completa en la tabla. A decidir: hectáreas (muestra también el total) o porcentaje (muestra la mezcla, como la barra), columnas o áreas, y si suma algo que la barra y la tabla no digan. Reusar los colores de la barra. Dificultad: 2/10. Requiere: spec OpenSpec.
 
 ---
 
@@ -222,4 +228,4 @@ Lista de hallazgos del análisis de repositorio, ordenados por prioridad (más c
 - **I07.** Reevaluar un subagente `designer` — se descartó porque solo haría "leer `docs/design-system.md` y aplicarlo", que ya hace `@coder` (ver _Tooling note_ en ese doc). Reconsiderarlo solo si el doc deja de ser barato de leer entero (recetas por tipo de chart, inventario de componentes, después de las categorías restantes) y hay evidencia de algo que `@coder` + `@reviewer` con el doc no cubran. Baja prioridad; si no se justifica, no se hace.
 - **I14.** Categoría de agricultura — evaluada y descartada por ahora: sumaría más deuda técnica que valor. Había datos comerciales (FAOSTAT, CC BY 4.0: tierra agrícola, fertilizante y pesticidas por hectárea, emisiones del sistema agroalimentario por país); HYDE es CC BY-NC y Poore & Nemecek no declara licencia. Reconsiderarla solo si sobra espacio después de las categorías planeadas.
 
-**Última actualización:** 26 Dic 2026
+**Última actualización:** 30 Dic 2026
